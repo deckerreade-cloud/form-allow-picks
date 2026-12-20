@@ -1,0 +1,370 @@
+import datetime
+import json
+import sys
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+UA = {'User-Agent': 'Mozilla/5.0'}
+CFG = {
+    'NFL': ('football/nfl', 1.5, 2.0, '&limit=100'),
+    'CBB': ('basketball/mens-college-basketball', 2.5, 3.0, '&groups=50&limit=400'),
+}
+KEY_POS = {'QB', 'RB', 'WR', 'TE', 'OT', 'G', 'C', 'DE', 'LB', 'CB', 'S', 'DT'}
+
+
+def get(url):
+    req = urllib.request.Request(url, headers=UA)
+    return json.loads(urllib.request.urlopen(req, timeout=25).read())
+
+
+def sv(x):
+    s = x.get('score')
+    if isinstance(s, dict):
+        s = s.get('value')
+    try:
+        return int(float(s))
+    except Exception:
+        return None
+
+
+def fetch_logs(path, tid):
+    out = []
+    try:
+        evs = get(f'https://site.api.espn.com/apis/site/v2/sports/{path}/teams/{tid}/schedule').get('events') or []
+    except Exception:
+        return out
+    for ev in evs:
+        c = ev['competitions'][0]
+        if not c['status']['type'].get('completed'):
+            continue
+        me = [x for x in c['competitors'] if x['team']['id'] == tid]
+        op = [x for x in c['competitors'] if x['team']['id'] != tid]
+        if not me or not op:
+            continue
+        gf, ga = sv(me[0]), sv(op[0])
+        if gf is None or ga is None:
+            continue
+        out.append({'d': ev['date'][:10], 'ha': me[0]['homeAway'], 'gf': gf, 'ga': ga})
+    out.sort(key=lambda x: x['d'])
+    return out
+
+
+def venue_slice(lg, ha):
+    xs = [x for x in lg if x['ha'] == ha]
+    return (xs[-6:], 'site') if len(xs) >= 4 else (lg[-6:], 'all')
+
+
+def hits(vals, line, side):
+    return sum(1 for v in vals if (v > line if side == 'O' else v < line))
+
+
+def need_hits(vals):
+    return 4 if len(vals) >= 6 else 3
+
+
+def fetch_h2h(path, hid, aid, target_id, line, side, seasons=(2026, 2025, 2024)):
+    meets = set()
+    for season in seasons:
+        try:
+            js = get(f'https://site.api.espn.com/apis/site/v2/sports/{path}/teams/{hid}/schedule?season={season}')
+        except Exception:
+            continue
+        for ev in js.get('events') or []:
+            c = ev['competitions'][0]
+            if not c['status']['type'].get('completed'):
+                continue
+            cs = {x['team']['id']: sv(x) for x in c['competitors']}
+            if aid in cs and None not in cs.values():
+                val = sum(cs.values()) if target_id == 'GAME' else cs.get(target_id)
+                if val is not None:
+                    meets.add((ev['date'][:10], val))
+    m = sorted(meets)[-4:]
+    n = len(m)
+    agree = sum(1 for _, v in m if (v > line if side == 'O' else v < line))
+    return m, agree, n
+
+
+def apply_h2h(base_u, agree, n):
+    if n < 2:
+        note = f'H2H n={n} (cite only)' if n == 1 else 'no H2H'
+        return base_u, note
+    if n == 2:
+        if agree == 2:
+            return base_u, 'H2H 2/2 agree (n=2 cite only)'
+        if agree == 0:
+            return max(0.5, base_u - 0.5), 'H2H 0/2 fight → -0.5U'
+        return base_u, 'H2H 1/2 mixed'
+    # n >= 3
+    if agree == 0:
+        return min(1.0, base_u), f'H2H 0/{n} strong fight → 1U cap'
+    if agree <= 1:
+        return max(0.5, base_u - 0.5), f'H2H {agree}/{n} fight → -0.5U'
+    if agree >= n - 1:
+        return min(2.0, base_u + 0.5), f'H2H {agree}/{n} agree → +0.5U'
+    return base_u, f'H2H {agree}/{n} mixed'
+
+
+def fetch_nfl_context(event_id, away_ab, home_ab):
+    try:
+        s = get(f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={event_id}')
+    except Exception:
+        return '', [], []
+    gi = s.get('gameInfo') or {}
+    venue = gi.get('venue') or {}
+    w = gi.get('weather') or {}
+    if venue.get('indoor'):
+        wx = f"dome ({venue.get('fullName', '')})"
+    else:
+        parts = []
+        if w.get('temperature') is not None:
+            parts.append(f"{w['temperature']}F")
+        if w.get('gust'):
+            parts.append(f"gust {w['gust']}")
+        if w.get('precipitation') is not None:
+            parts.append(f"precip {w['precipitation']}%")
+        wx = ', '.join(parts) if parts else venue.get('fullName', '')
+
+    qb_kills = []
+    inj_notes = []
+    for t in s.get('injuries') or []:
+        tab = (t.get('team') or {}).get('abbreviation', '')
+        for i in t.get('injuries') or []:
+            ath = i.get('athlete') or {}
+            pos = (ath.get('position') or {}).get('abbreviation', '')
+            st = i.get('status', '')
+            name = ath.get('displayName', '')
+            if pos == 'QB' and st in ('Out', 'Doubtful'):
+                qb_kills.append((tab, name, st))
+            if st in ('Out', 'Doubtful') and pos in KEY_POS:
+                inj_notes.append(f"{tab} {pos} {name} {st}")
+    return wx, qb_kills, inj_notes
+
+
+def base_units(oh, ah, is_anchor):
+    if is_anchor:
+        return 2.0
+    if (oh >= 5 and ah >= 5) or (max(oh, ah) >= 5 and min(oh, ah) >= 4):
+        return 1.5
+    return 1.0
+
+
+def run_scan(date_str):
+    all_candidates = {'NFL': [], 'CBB': []}
+    passed_notes = {'NFL': [], 'CBB': []}
+
+    for sport, (path, tt_gap, gt_gap, extra) in CFG.items():
+        sb = get(f'https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={date_str}{extra}')
+        games = []
+        for ev in sb.get('events') or []:
+            c = ev['competitions'][0]
+            if c['status']['type'].get('state') != 'pre':
+                continue
+            od = (c.get('odds') or [None])[0] or {}
+            if not od.get('overUnder') or od.get('spread') is None:
+                continue
+            tm = {x['homeAway']: x['team'] for x in c['competitors']}
+            tot = float(od['overUnder'])
+            sp = abs(float(od['spread']))
+            hs = -sp if (od.get('homeTeamOdds') or {}).get('favorite') else sp
+            games.append({
+                'id': ev['id'],
+                'h': tm['home'],
+                'a': tm['away'],
+                'tot': tot,
+                'hs': hs,
+                'sp': sp,
+                't': ev['date'][11:16],
+            })
+
+        ids = {g['h']['id'] for g in games} | {g['a']['id'] for g in games}
+        with ThreadPoolExecutor(12) as ex:
+            logs_map = dict(zip(ids, ex.map(lambda i: fetch_logs(path, i), ids)))
+
+        for g in games:
+            h, a = g['h'], g['a']
+            matchup = f"{a['abbreviation']} @ {h['abbreviation']}"
+            if g['sp'] > 20:
+                passed_notes[sport].append(f"{matchup} (spread {g['sp']:.1f} > 20)")
+                continue
+            hl, al = logs_map[h['id']], logs_map[a['id']]
+            if len(hl) < 4 or len(al) < 4:
+                continue
+
+            a_own, at = venue_slice(al, 'away')
+            h_own, ht = venue_slice(hl, 'home')
+            a_gf = [x['gf'] for x in a_own]
+            a_ga = [x['ga'] for x in a_own]
+            h_gf = [x['gf'] for x in h_own]
+            h_ga = [x['ga'] for x in h_own]
+            a_tt = (g['tot'] + g['hs']) / 2
+            h_tt = (g['tot'] - g['hs']) / 2
+            avg = lambda v: sum(v) / len(v)
+            a_bl = (avg(a_gf) + avg(h_ga)) / 2
+            h_bl = (avg(h_gf) + avg(a_ga)) / 2
+
+            # Team totals
+            for team, tid, own, allow, tt, bl, tag in (
+                (a['abbreviation'], a['id'], a_gf, h_ga, a_tt, a_bl, f'{at}/{ht}'),
+                (h['abbreviation'], h['id'], h_gf, a_ga, h_tt, h_bl, f'{ht}/{at}'),
+            ):
+                for side in ('O', 'U'):
+                    oh, ah = hits(own, tt, side), hits(allow, tt, side)
+                    gap = (bl - tt) if side == 'O' else (tt - bl)
+                    if oh >= need_hits(own) and ah >= need_hits(allow) and gap >= tt_gap:
+                        all_candidates[sport].append({
+                            'sport': sport,
+                            'path': path,
+                            'event_id': g['id'],
+                            'matchup': matchup,
+                            'time': g['t'],
+                            'hid': h['id'],
+                            'aid': a['id'],
+                            'hab': h['abbreviation'],
+                            'aab': a['abbreviation'],
+                            'market': 'TT',
+                            'team': team,
+                            'target_id': tid,
+                            'side': side,
+                            'line': tt,
+                            'play': f"{team} TT {side}{tt:.1f}",
+                            'oh': oh,
+                            'no': len(own),
+                            'ah': ah,
+                            'na': len(allow),
+                            'blend': bl,
+                            'gap': gap,
+                            'tag': tag,
+                        })
+
+            # Game totals
+            a_gt = [x['gf'] + x['ga'] for x in al[-6:]]
+            h_gt = [x['gf'] + x['ga'] for x in hl[-6:]]
+            if len(a_gt) == 6 and len(h_gt) == 6:
+                proj = a_bl + h_bl
+                for side in ('O', 'U'):
+                    oh, ah = hits(a_gt, g['tot'], side), hits(h_gt, g['tot'], side)
+                    gap = (proj - g['tot']) if side == 'O' else (g['tot'] - proj)
+                    if oh >= 4 and ah >= 4 and gap >= gt_gap:
+                        all_candidates[sport].append({
+                            'sport': sport,
+                            'path': path,
+                            'event_id': g['id'],
+                            'matchup': matchup,
+                            'time': g['t'],
+                            'hid': h['id'],
+                            'aid': a['id'],
+                            'hab': h['abbreviation'],
+                            'aab': a['abbreviation'],
+                            'market': 'GAME',
+                            'team': 'GAME',
+                            'target_id': 'GAME',
+                            'side': side,
+                            'line': g['tot'],
+                            'play': f"{a['abbreviation']}/{h['abbreviation']} {side}{g['tot']:.1f}",
+                            'oh': oh,
+                            'no': 6,
+                            'ah': ah,
+                            'na': 6,
+                            'blend': proj,
+                            'gap': gap,
+                            'tag': 'L6gt',
+                        })
+
+    # Rank by gap, enrich with H2H + NFL weather/injuries/QB kill, de-nest
+    final_plays = {'NFL': [], 'CBB': []}
+    killed = []
+
+    nfl_ctx_cache = {}
+    for sport in ('NFL', 'CBB'):
+        cands = sorted(all_candidates[sport], key=lambda x: -x['gap'])
+        used_games = set()
+        anchor_assigned = False
+
+        for p in cands:
+            if p['event_id'] in used_games:
+                passed_notes[sport].append(f"{p['play']} (de-nested; stronger play in {p['matchup']})")
+                continue
+
+            # NFL weather, injuries, QB kill
+            wx, inj_notes = '', []
+            if sport == 'NFL':
+                if p['event_id'] not in nfl_ctx_cache:
+                    nfl_ctx_cache[p['event_id']] = fetch_nfl_context(p['event_id'], p['aab'], p['hab'])
+                wx, qb_kills, inj_notes = nfl_ctx_cache[p['event_id']]
+                # Check QB hard kill
+                kill_hit = None
+                for qtab, qname, qst in qb_kills:
+                    if p['market'] == 'TT' and p['team'] == qtab:
+                        kill_hit = f"{qtab} QB {qname} {qst}"
+                    elif p['market'] == 'GAME' and p['side'] == 'O':
+                        kill_hit = f"{qtab} QB {qname} {qst}"
+                if kill_hit:
+                    killed.append(f"{p['sport']} {p['play']} ({p['matchup']}) — HARD KILL: {kill_hit}")
+                    continue
+
+            # H2H
+            m, agree, n = fetch_h2h(p['path'], p['hid'], p['aid'], p['target_id'], p['line'], p['side'])
+            bu = base_units(p['oh'], p['ah'], is_anchor=(not anchor_assigned))
+            units, h2h_note = apply_h2h(bu, agree, n)
+            anchor_assigned = True
+            used_games.add(p['event_id'])
+
+            p.update({
+                'base_u': bu,
+                'units': units,
+                'h2h_note': h2h_note,
+                'wx': wx,
+                'inj': inj_notes[:6],
+            })
+            final_plays[sport].append(p)
+
+    # Cap to preferred slip sizes: top 4 CBB, top 4 NFL
+    slip_cbb = final_plays['CBB'][:4]
+    slip_nfl = final_plays['NFL'][:4]
+    return slip_nfl, slip_cbb, killed, passed_notes
+
+
+def format_card(date_str, slip_nfl, slip_cbb, killed, passed_notes):
+    lines = [f"Form Allow Daily Card — {date_str[:4]}-{date_str[4:6]}-{date_str[6:]}",
+             "Venue-split L6 duals + blend gap + H2H sizing + weather/injuries/QB kill",
+             "=" * 68]
+
+    for sport, plays in (('NFL', slip_nfl), ('CBB', slip_cbb)):
+        lines.append(f"\n[{sport}]")
+        if not plays:
+            lines.append("  No qualifying plays.")
+            continue
+        for i, p in enumerate(plays, 1):
+            lines.append(
+                f"  {i}. {p['units']:.1f}U {p['play']} ({p['matchup']}, {p['time']}Z) "
+                f"— {p['oh']}/{p['no']} + {p['ah']}/{p['na']} · blend {p['blend']:.1f} (gap {p['gap']:+.1f}) · {p['h2h_note']}"
+            )
+            if p['wx']:
+                lines.append(f"     WX: {p['wx']}")
+            if p['inj']:
+                lines.append(f"     INJ: {'; '.join(p['inj'])}")
+
+    total_u = sum(p['units'] for p in slip_nfl + slip_cbb)
+    lines.append(f"\nTotal NFL+CBB exposure: {total_u:.1f}U")
+    if slip_cbb:
+        cbb_u = sum(p['units'] for p in slip_cbb[:3])
+        lines.append(f"CBB-only tighter slip: top {min(3, len(slip_cbb))} ({cbb_u:.1f}U)")
+
+    if killed:
+        lines.append("\n[HARD KILLS]")
+        for k in killed:
+            lines.append(f"  - {k}")
+
+    passes = passed_notes['NFL'] + passed_notes['CBB']
+    if passes:
+        lines.append("\n[PASSED]")
+        for note in passes[:10]:
+            lines.append(f"  - {note}")
+
+    return '\n'.join(lines)
+
+
+if __name__ == '__main__':
+    date_str = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else datetime.datetime.utcnow().strftime('%Y%m%d')
+    slip_nfl, slip_cbb, killed, passed_notes = run_scan(date_str)
+    print(format_card(date_str, slip_nfl, slip_cbb, killed, passed_notes))
