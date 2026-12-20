@@ -1,0 +1,200 @@
+"""Automatically grade pending plays in brand/grade-ledger.csv from ESPN final scores.
+
+Run daily before build_site.py in .github/workflows/daily-card.yml.
+Usage:
+    python3 auto_grade.py            # grade completed pending plays in place
+    python3 auto_grade.py --dry-run  # preview without writing
+"""
+import csv
+import datetime
+import json
+import os
+import re
+import sys
+import urllib.request
+from zoneinfo import ZoneInfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LEDGER_CSV = os.path.join(HERE, 'brand', 'grade-ledger.csv')
+ET = ZoneInfo('America/New_York')
+
+SPORT_API = {
+    'NFL': ('football/nfl', '&limit=100'),
+    'CBB': ('basketball/mens-college-basketball', '&groups=50&limit=400'),
+    'CFB': ('football/college-football', '&groups=80&limit=200'),
+}
+FIELDS = ['date', 'sport', 'matchup', 'play', 'market', 'units', 'odds', 'result', 'pnl_units', 'h2h_note', 'notes']
+
+
+def fetch_scoreboard(sport, date_str):
+    cfg = SPORT_API.get(sport)
+    if not cfg:
+        return []
+    path, extra = cfg
+    url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={date_str}{extra}"
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return json.loads(resp.read()).get('events', [])
+    except Exception:
+        return []
+
+
+def extract_finals(events):
+    finals = []
+    for ev in events:
+        comp = (ev.get('competitions') or [{}])[0]
+        status = (comp.get('status') or {}).get('type') or {}
+        if not status.get('completed'):
+            continue
+        teams = {}
+        for c in comp.get('competitors', []):
+            ha = c.get('homeAway')
+            t = c.get('team') or {}
+            try:
+                sc = float(c.get('score'))
+            except (TypeError, ValueError):
+                continue
+            teams[ha] = {
+                'abbr': (t.get('abbreviation') or '').upper(),
+                'name': (t.get('displayName') or '').upper(),
+                'short': (t.get('shortDisplayName') or '').upper(),
+                'score': sc,
+            }
+        if 'away' in teams and 'home' in teams:
+            finals.append(teams)
+    return finals
+
+
+def match_game(finals, matchup):
+    m = re.match(r'\s*([A-Z0-9.\-& ]+?)\s*@\s*([A-Z0-9.\-& ]+)\s*', (matchup or '').upper())
+    if not m:
+        return None
+    away_q, home_q = m.group(1).strip(), m.group(2).strip()
+    for g in finals:
+        a, h = g['away'], g['home']
+        a_hit = away_q in (a['abbr'], a['short'], a['name']) or away_q in a['name']
+        h_hit = home_q in (h['abbr'], h['short'], h['name']) or home_q in h['name']
+        if a_hit and h_hit:
+            return g
+    return None
+
+
+def calc_pnl(res, units, odds_str):
+    if res == 'P':
+        return 0.0
+    if res == 'L':
+        return round(-units, 4)
+    try:
+        odds = int(str(odds_str or '-110').strip())
+    except ValueError:
+        odds = -110
+    if odds > 0:
+        return round(units * (odds / 100.0), 4)
+    return round(units * (100.0 / abs(odds)), 4)
+
+
+def grade_row(row, game):
+    play = (row.get('play') or '').strip()
+    market = (row.get('market') or '').strip().upper()
+    a, h = game['away'], game['home']
+    total_pts = a['score'] + h['score']
+
+    # 1. Team total: e.g. "PIT TT O21.0", "GB TT U28.5", "PIT o20.5 -105"
+    m_tt = re.search(r'\b([A-Z0-9]+)\s+(?:TT\s+)?([OU])\s*(\d+(?:\.\d+)?)', play.upper())
+    if market == 'FG_TT' or (m_tt and 'TT' in play.upper()):
+        if not m_tt:
+            return None
+        team_abbr, side, line = m_tt.group(1), m_tt.group(2), float(m_tt.group(3))
+        if team_abbr == a['abbr'] or team_abbr in a['name']:
+            val = a['score']
+        elif team_abbr == h['abbr'] or team_abbr in h['name']:
+            val = h['score']
+        else:
+            return None
+        if val == line:
+            return 'P'
+        return 'W' if ((side == 'O' and val > line) or (side == 'U' and val < line)) else 'L'
+
+    # 2. Full-game total: e.g. "JAX/HOU O40.5", "Game total U144.5"
+    m_gt = re.search(r'\b([OU])\s*(\d+(?:\.\d+)?)', play.upper())
+    if market in ('FG_GAME', 'GAME', 'OVER', 'UNDER') and m_gt:
+        side, line = m_gt.group(1), float(m_gt.group(2))
+        if total_pts == line:
+            return 'P'
+        return 'W' if ((side == 'O' and total_pts > line) or (side == 'U' and total_pts < line)) else 'L'
+
+    # 3. Spread (e.g. "(Live) PIT +7 -108")
+    m_sp = re.search(r'\b([A-Z0-9]+)\s+([+-]\d+(?:\.\d+)?)', play.upper())
+    if m_sp and abs(float(m_sp.group(2))) < 60:
+        team_abbr, spread = m_sp.group(1), float(m_sp.group(2))
+        if team_abbr == a['abbr']:
+            margin = a['score'] + spread - h['score']
+        elif team_abbr == h['abbr']:
+            margin = h['score'] + spread - a['score']
+        else:
+            return None
+        if margin == 0:
+            return 'P'
+        return 'W' if margin > 0 else 'L'
+
+    return None
+
+
+def main():
+    dry_run = '--dry-run' in sys.argv[1:]
+    if not os.path.exists(LEDGER_CSV):
+        print('No ledger file found.')
+        return
+
+    with open(LEDGER_CSV, newline='') as f:
+        rows = list(csv.DictReader(f))
+
+    # Find pending rows for supported sports
+    needed = set()
+    for r in rows:
+        if (r.get('result') or '').strip().upper() in ('W', 'L', 'P'):
+            continue
+        sp = (r.get('sport') or '').strip().upper()
+        dt = (r.get('date') or '').strip().replace('-', '')
+        if sp in SPORT_API and len(dt) == 8:
+            needed.add((sp, dt))
+
+    cache = {}
+    for sp, dt in sorted(needed):
+        cache[(sp, dt)] = extract_finals(fetch_scoreboard(sp, dt))
+
+    graded_count = 0
+    for r in rows:
+        if (r.get('result') or '').strip().upper() in ('W', 'L', 'P'):
+            continue
+        sp = (r.get('sport') or '').strip().upper()
+        dt = (r.get('date') or '').strip().replace('-', '')
+        finals = cache.get((sp, dt), [])
+        game = match_game(finals, r.get('matchup', ''))
+        if not game:
+            continue
+        res = grade_row(r, game)
+        if not res:
+            continue
+        try:
+            u = float(r.get('units') or 1.0)
+        except ValueError:
+            u = 1.0
+        pnl = calc_pnl(res, u, r.get('odds'))
+        r['result'] = res
+        r['pnl_units'] = f"{pnl:g}"
+        graded_count += 1
+        print(f"{'[DRY] ' if dry_run else ''}Graded {r['date']} {sp} {r['play']} -> {res} ({pnl:+.2f}U)")
+
+    if not dry_run and graded_count > 0:
+        with open(LEDGER_CSV, 'w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS)
+            w.writeheader()
+            for r in rows:
+                w.writerow({k: r.get(k, '') for k in FIELDS})
+    print(f"auto_grade: {graded_count} play(s) graded")
+
+
+if __name__ == '__main__':
+    main()

@@ -499,6 +499,54 @@ def build_history(updated_str, stats, today):
     return page('Form Allow Picks · History', HISTORY_CSS, body)
 
 
+LEDGER_FIELDS = ['date', 'sport', 'matchup', 'play', 'market', 'units', 'odds', 'result', 'pnl_units', 'h2h_note', 'notes']
+
+
+def append_slip_to_ledger(date_iso, slip_nfl, slip_cbb):
+    existing = set()
+    if os.path.exists(LEDGER_CSV):
+        with open(LEDGER_CSV, newline='') as f:
+            for r in csv.DictReader(f):
+                existing.add((r.get('date', ''), r.get('sport', ''), r.get('matchup', ''), r.get('play', '')))
+
+    to_add = []
+    for sp, plays in (('NFL', slip_nfl), ('CBB', slip_cbb)):
+        for p in plays:
+            matchup = p.get('game', '')
+            if p.get('market') == 'GAME':
+                play = f"{matchup.replace(' @ ', '/')} {p['side']}{p['line']:.1f}"
+                market = 'FG_GAME'
+            else:
+                play = f"{p['team']} TT {p['side']}{p['line']:.1f}"
+                market = 'FG_TT'
+            key = (date_iso, sp, matchup, play)
+            if key in existing:
+                continue
+            existing.add(key)
+            to_add.append({
+                'date': date_iso,
+                'sport': sp,
+                'matchup': matchup,
+                'play': play,
+                'market': market,
+                'units': f"{p['units']:g}",
+                'odds': '-110',
+                'result': '',
+                'pnl_units': '',
+                'h2h_note': p.get('h2h_note', ''),
+                'notes': f"{p['oh']}/{p['no']}+{p['ah']}/{p['na']}; blend {p['blend']:.1f} gap {p['gap']:+.1f}",
+            })
+
+    if not to_add:
+        return
+    file_exists = os.path.exists(LEDGER_CSV)
+    with open(LEDGER_CSV, 'a', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=LEDGER_FIELDS)
+        if not file_exists:
+            w.writeheader()
+        w.writerows(to_add)
+
+
 def main():
     now = et_now()
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -525,6 +573,7 @@ def main():
         os.makedirs(os.path.dirname(TODAY_SLIP_JSON), exist_ok=True)
         with open(TODAY_SLIP_JSON, 'w') as f:
             json.dump({'date': date_str, 'slip_nfl': slip_nfl, 'slip_cbb': slip_cbb, 'killed': killed}, f)
+        append_slip_to_ledger(date_iso, slip_nfl, slip_cbb)
 
     live_plays = load_live_plays(date_iso)
     stats = load_ledger_stats()

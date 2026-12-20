@@ -21,6 +21,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Auto-grade completed pending plays
+        run: python3 auto_grade.py
+
       - name: Build daily card page
         run: python3 build_site.py
 
@@ -28,6 +31,6 @@ jobs:
         run: |
           git config user.name "Form Allow Bot"
           git config user.email "bot@formallowpicks.local"
-          git add index.html history.html data/today-slip.json
+          git add index.html history.html data/today-slip.json brand/grade-ledger.csv
           git diff --staged --quiet || git commit -m "Update daily card $(date -u +%Y-%m-%d)"
           git push
