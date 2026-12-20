@@ -1,12 +1,13 @@
-"""Build the shareable Form Allow Picks webpage (index.html).
+"""Build the shareable Form Allow Picks site.
 
-Combines:
-1. Today's automated Preferred Slip (NFL + CBB via scan_venue_blend.py)
-2. Overall Record & Running Tally (from brand/grade-ledger.csv)
-3. Sport breakdown + Recent Graded Plays log
+Pages:
+- index.html: today's NFL + CBB slip (scan_venue_blend.py) and the running record
+- history.html: daily profit calendar, cumulative units chart, daily units chart
 
+Record comes from graded rows in brand/grade-ledger.csv.
 Run daily by GitHub Actions (or locally) to update GitHub Pages.
 """
+import calendar
 import csv
 import datetime
 import html
@@ -19,22 +20,37 @@ sys.path.insert(0, HERE)
 
 import scan_venue_blend as scan  # noqa: E402
 
-OUT_HTML = os.path.join(HERE, 'index.html')
+OUT_INDEX = os.path.join(HERE, 'index.html')
+OUT_HISTORY = os.path.join(HERE, 'history.html')
 LEDGER_CSV = os.path.join(HERE, 'brand', 'grade-ledger.csv')
+
+GREEN = '#059669'
+RED = '#dc2626'
 
 
 def et_now():
     return datetime.datetime.now(ZoneInfo('America/New_York'))
 
 
-def load_ledger_stats():
-    if not os.path.exists(LEDGER_CSV):
-        return {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0, 'risk': 0.0, 'by_sport': {}, 'recent': []}
-    w = l = pu = 0
-    pnl = risk = 0.0
-    by_sport = {}
+def pnl_for(res, units, raw):
+    if raw:
+        try:
+            return float(raw)
+        except ValueError:
+            pass
+    if res == 'W':
+        return units * 100 / 110
+    if res == 'L':
+        return -units
+    return 0.0
+
+
+def load_ledger_stats(path=LEDGER_CSV):
+    stats = {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0, 'risk': 0.0, 'by_sport': {}, 'recent': [], 'daily': {}}
+    if not os.path.exists(path):
+        return stats
     graded = []
-    with open(LEDGER_CSV, newline='') as f:
+    with open(path, newline='') as f:
         for r in csv.DictReader(f):
             res = (r.get('result') or '').strip().upper()
             if res not in ('W', 'L', 'P'):
@@ -44,32 +60,25 @@ def load_ledger_stats():
                 u = float(r.get('units') or 1.0)
             except ValueError:
                 u = 1.0
-            try:
-                p_u = float(r.get('pnl_units')) if r.get('pnl_units') else (u * 100 / 110 if res == 'W' else (-u if res == 'L' else 0.0))
-            except ValueError:
-                p_u = u * 100 / 110 if res == 'W' else (-u if res == 'L' else 0.0)
+            p_u = pnl_for(res, u, r.get('pnl_units'))
+            date = (r.get('date') or '').strip()
 
-            s = by_sport.setdefault(sp, {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0, 'risk': 0.0})
-            if res == 'W':
-                w += 1; s['w'] += 1
-            elif res == 'L':
-                l += 1; s['l'] += 1
-            else:
-                pu += 1; s['p'] += 1
-            pnl += p_u; s['pnl'] += p_u
+            s = stats['by_sport'].setdefault(sp, {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0, 'risk': 0.0})
+            d = stats['daily'].setdefault(date, {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0})
+            key = {'W': 'w', 'L': 'l', 'P': 'p'}[res]
+            stats[key] += 1
+            s[key] += 1
+            d[key] += 1
+            stats['pnl'] += p_u
+            s['pnl'] += p_u
+            d['pnl'] += p_u
             if res != 'P':
-                risk += u; s['risk'] += u
-            graded.append({
-                'date': r.get('date', ''),
-                'sport': sp,
-                'matchup': r.get('matchup', ''),
-                'play': r.get('play', ''),
-                'units': u,
-                'res': res,
-                'pnl': p_u,
-            })
+                stats['risk'] += u
+                s['risk'] += u
+            graded.append({'date': date, 'sport': sp, 'play': r.get('play', ''), 'units': u, 'res': res, 'pnl': p_u})
     graded.sort(key=lambda x: x['date'], reverse=True)
-    return {'w': w, 'l': l, 'p': pu, 'pnl': pnl, 'risk': risk, 'by_sport': by_sport, 'recent': graded[:25]}
+    stats['recent'] = graded[:25]
+    return stats
 
 
 def kickoff_et(iso):
@@ -80,13 +89,6 @@ def kickoff_et(iso):
         return ''
 
 
-def describe_play(p):
-    side = 'OVER' if p['side'] == 'O' else 'UNDER'
-    if p['market'] == 'GAME':
-        return f"Game total {side} {p['line']:.1f}"
-    return f"{p['team_name']} team total {side} {p['line']:.1f}"
-
-
 def line_info(p):
     hs = p['hs']
     if hs < 0:
@@ -94,8 +96,8 @@ def line_info(p):
     elif hs > 0:
         fav, spread = p['aname'], hs
     else:
-        return f"Pick'em · Total {p['tot']:.1f}"
-    return f"{fav} −{spread:g} · Total {p['tot']:.1f}"
+        return f"Pick'em · O/U {p['tot']:.1f}"
+    return f"{fav} −{spread:g} · O/U {p['tot']:.1f}"
 
 
 def unit_tier(u):
@@ -108,197 +110,312 @@ def unit_tier(u):
     return 't05'
 
 
-def render_play(p):
-    tier = unit_tier(p['units'])
-    side_word = 'OVER' if p['side'] == 'O' else 'UNDER'
-    subject = 'Game total' if p['market'] == 'GAME' else f"{p['team_name']} team total"
-    chips = [
-        ('Form', f"{p['oh']}/{p['no']}"),
-        ('Allow', f"{p['ah']}/{p['na']}"),
-        ('Blend', f"{p['blend']:.1f}"),
-        ('Gap', f"{p['gap']:+.1f}"),
-    ]
-    chip_html = ''.join(f"<span class='chip'><b>{k}</b>{html.escape(v)}</span>" for k, v in chips)
-    notes = [f"<div class='note-row'><span class='tag'>H2H</span>{html.escape(p['h2h_note'])}</div>"]
-    if p['wx']:
-        notes.append(f"<div class='note-row'><span class='tag'>Weather</span>{html.escape(p['wx'])}</div>")
-    if p['inj']:
-        notes.append(f"<div class='note-row'><span class='tag'>Injuries</span>{html.escape('; '.join(p['inj']))}</div>")
-    return f"""
-    <article class="play {tier}">
-      <div class="units"><span class="num">{p['units']:g}</span><span class="u">UNITS</span></div>
-      <div class="body">
-        <div class="kicker">{html.escape(kickoff_et(p['iso']))}</div>
-        <h3>{html.escape(subject)} <span class="side side-{p['side']}">{side_word} {p['line']:.1f}</span></h3>
-        <div class="teams">{html.escape(p['aname'])} <span class="at">@</span> {html.escape(p['hname'])}</div>
-        <div class="line">{html.escape(line_info(p))}</div>
-        <div class="chips">{chip_html}</div>
-        {''.join(notes)}
-      </div>
-    </article>"""
+BASE_CSS = """
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f5f4ef; color:#111827; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:18px 16px 56px; }
+  .nav { display:flex; gap:6px; background:#e9e7df; padding:4px; border-radius:12px; margin-bottom:16px; }
+  .nav a { flex:1; text-align:center; padding:9px 0; border-radius:9px; font-size:13px; font-weight:700; color:#6b7280; text-decoration:none; }
+  .nav a.on { background:#fff; color:#111827; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  .hdr { border-bottom:2px solid #111827; padding-bottom:12px; margin-bottom:14px; }
+  h1 { margin:0 0 4px; font-size:28px; font-weight:800; letter-spacing:-.02em; }
+  .sub { font-size:12px; color:#6b7280; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0; }
+  .kpi { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:10px 6px; text-align:center; }
+  .kpi .l { font-size:10px; color:#6b7280; text-transform:uppercase; letter-spacing:.06em; }
+  .kpi .v { font-size:18px; font-weight:800; margin-top:2px; }
+  .pos { color:#059669; } .neg { color:#dc2626; }
+  .sec { display:flex; justify-content:space-between; align-items:baseline; font-size:11px; font-weight:800; letter-spacing:.1em; color:#6b7280; margin:22px 0 8px; text-transform:uppercase; }
+  .panel { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:14px; margin-bottom:10px; }
+  .empty { color:#6b7280; font-size:13px; padding:8px 2px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #f0efe9; font-size:13px; }
+  .row:last-child { border-bottom:none; }
+  .disclaimer { margin-top:22px; font-size:11px; color:#6b7280; text-align:center; line-height:1.6; }
+  @media (max-width:560px) { .kpis { grid-template-columns:repeat(2,1fr); } h1 { font-size:24px; } }
+"""
+
+INDEX_CSS = """
+  .card { display:flex; gap:12px; background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:12px; margin-bottom:10px; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+  .u { flex:0 0 54px; height:54px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:800; font-size:18px; line-height:1; }
+  .u small { font-size:9px; font-weight:700; letter-spacing:.1em; margin-top:3px; opacity:.8; }
+  .t2 .u { background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
+  .t15 .u { background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; }
+  .t1 .u { background:#fffbeb; color:#b45309; border:1px solid #fde68a; }
+  .t05 .u { background:#f3f4f6; color:#4b5563; border:1px solid #e5e7eb; }
+  .c { flex:1; min-width:0; }
+  .top { font-size:11px; color:#6b7280; font-weight:600; }
+  .title { font-size:15px; font-weight:800; margin:3px 0; line-height:1.35; }
+  .pill-O, .pill-U { color:#fff; padding:1px 7px; border-radius:5px; font-size:12px; white-space:nowrap; }
+  .pill-O { background:#059669; } .pill-U { background:#2563eb; }
+  .match { font-size:13px; font-weight:600; color:#374151; }
+  .stats { display:flex; gap:6px; flex-wrap:wrap; margin-top:7px; }
+  .stats span { font-size:11px; background:#f3f4f6; color:#374151; padding:2px 7px; border-radius:6px; font-weight:600; }
+  .note { font-size:11px; color:#6b7280; margin-top:6px; }
+  .note b { color:#374151; }
+  .kill { border-color:#fecaca; }
+  .kill li { color:#dc2626; font-size:13px; margin-bottom:4px; }
+  .kill ul { margin:0; padding-left:18px; }
+  .res { width:24px; height:24px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; flex:0 0 24px; }
+  .res-W { background:#ecfdf5; color:#047857; } .res-L { background:#fef2f2; color:#dc2626; } .res-P { background:#f3f4f6; color:#6b7280; }
+  .rplay { flex:1; min-width:0; } .rplay small { display:block; color:#6b7280; font-size:11px; }
+"""
+
+HISTORY_CSS = """
+  .cal-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+  .cal-head b { font-size:15px; }
+  .cal-head span { font-size:12px; font-weight:700; }
+  .cal { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+  .dow { font-size:10px; font-weight:700; color:#9ca3af; text-align:center; padding-bottom:2px; }
+  .day { aspect-ratio:1/1; border-radius:8px; background:#f9fafb; border:1px solid #f0efe9; padding:4px; display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
+  .day.blank { background:transparent; border:none; }
+  .day .n { font-size:10px; font-weight:700; color:#9ca3af; }
+  .day .p { font-size:11px; font-weight:800; text-align:right; white-space:nowrap; }
+  .day.win { background:#ecfdf5; border-color:#a7f3d0; } .day.win .p { color:#047857; }
+  .day.loss { background:#fef2f2; border-color:#fecaca; } .day.loss .p { color:#dc2626; }
+  .day.push { background:#f3f4f6; } .day.push .p { color:#6b7280; }
+  .day.today { outline:2px solid #111827; outline-offset:-1px; }
+  .chart svg { width:100%; height:auto; display:block; }
+  .legend { display:flex; gap:12px; font-size:11px; color:#6b7280; margin-top:8px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+"""
 
 
-def build_html(date_str, updated_str, slip_nfl, slip_cbb, killed, passed_notes, stats):
-    d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
-    pretty_date = d.strftime('%A, %B %-d')
-    total_u = sum(p['units'] for p in slip_nfl + slip_cbb)
-    n_plays = len(slip_nfl) + len(slip_cbb)
-
-    w, l, pu = stats['w'], stats['l'], stats['p']
-    win_pct = (100 * w / (w + l)) if (w + l) else 0.0
-    roi = (100 * stats['pnl'] / stats['risk']) if stats['risk'] else 0.0
-    pnl_cls = 'pos' if stats['pnl'] >= 0 else 'neg'
-    record = f"{w}-{l}" + (f"-{pu}" if pu else '')
-
-    by_units = lambda x: (-x['units'], -x['gap'])
-
-    def section(title, plays, empty):
-        body = ''.join(render_play(p) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
-        units = sum(p['units'] for p in plays)
-        return f"""
-  <section class="sport">
-    <div class="sport-head"><h2>{title}</h2><span class="count">{len(plays)} plays · {units:g}U</span></div>
-    {body}
-  </section>"""
-
-    sport_rows = ''.join(
-        f"<div class='srow'><span class='sname'>{html.escape(sp)}</span><span>{s['w']}-{s['l']}</span>"
-        f"<span class='{'pos' if s['pnl'] >= 0 else 'neg'}'>{s['pnl']:+.2f}U</span></div>"
-        for sp, s in sorted(stats['by_sport'].items())
-    ) or "<div class='empty small'>No graded plays yet — tally started fresh.</div>"
-
-    recent = ''.join(
-        f"<div class='rrow'><span class='res res-{g['res']}'>{g['res']}</span>"
-        f"<span class='rplay'>{html.escape(g['play'])}<small>{html.escape(g['date'])} · {html.escape(g['sport'])} · {g['units']:g}U</small></span>"
-        f"<span class='{'pos' if g['pnl'] >= 0 else 'neg'}'>{g['pnl']:+.2f}U</span></div>"
-        for g in stats['recent']
-    ) or "<div class='empty small'>Graded plays will show up here.</div>"
-
-    kills = ''.join(f"<li>{html.escape(k)}</li>" for k in killed)
-    kill_block = f"<section class='panel kill'><h2>Hard kills</h2><ul>{kills}</ul></section>" if kills else ''
-
+def page(title, css, body):
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07110d">
-<title>Form Allow Picks · {pretty_date}</title>
+<meta name="theme-color" content="#f5f4ef">
+<title>{html.escape(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-<style>
-  :root {{
-    --bg:#07110d; --bg2:#0c1a14; --card:#10211a; --line:#1f3a2e;
-    --tx:#eef6f1; --mut:#8fa99b; --acc:#2ee59d; --gold:#f5c451; --blue:#5cc8ff; --red:#ff6b6b;
-  }}
-  * {{ box-sizing:border-box; }}
-  body {{ margin:0; background:radial-gradient(1200px 600px at 50% -200px,#123a2a 0%,var(--bg) 60%); color:var(--tx);
-         font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }}
-  .wrap {{ max-width:760px; margin:0 auto; padding:20px 16px 56px; }}
-  .hero {{ padding:22px 20px; border-radius:20px; border:1px solid var(--line);
-          background:linear-gradient(135deg,#0f2b20 0%,#0a1712 55%,#132a3a 100%); position:relative; overflow:hidden; }}
-  .hero:after {{ content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%;
-                background:radial-gradient(circle,rgba(46,229,157,.25),transparent 70%); }}
-  .logo {{ font-family:Oswald,Inter,sans-serif; letter-spacing:.14em; font-size:13px; color:var(--acc); text-transform:uppercase; }}
-  .hero h1 {{ font-family:Oswald,Inter,sans-serif; font-size:34px; line-height:1.05; margin:8px 0 6px; text-transform:uppercase; }}
-  .hero .sub {{ color:var(--mut); font-size:13px; }}
-  .hero-stats {{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; position:relative; z-index:1; }}
-  .pill {{ background:rgba(255,255,255,.06); border:1px solid var(--line); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:600; }}
-  .pill b {{ color:var(--acc); }}
-  .kpis {{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0 6px; }}
-  .kpi {{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 8px; text-align:center; }}
-  .kpi .l {{ font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); }}
-  .kpi .v {{ font-family:Oswald,Inter,sans-serif; font-size:22px; margin-top:4px; }}
-  .pos {{ color:var(--acc); }} .neg {{ color:var(--red); }}
-  .sport {{ margin-top:26px; }}
-  .sport-head {{ display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:12px; }}
-  .sport-head h2 {{ font-family:Oswald,Inter,sans-serif; font-size:22px; text-transform:uppercase; letter-spacing:.04em; margin:0; }}
-  .count {{ color:var(--mut); font-size:12px; font-weight:600; }}
-  .play {{ display:flex; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px; position:relative; }}
-  .play:before {{ content:""; position:absolute; left:0; top:14px; bottom:14px; width:4px; border-radius:0 4px 4px 0; background:var(--tier); }}
-  .t2 {{ --tier:var(--acc); }} .t15 {{ --tier:var(--blue); }} .t1 {{ --tier:var(--gold); }} .t05 {{ --tier:#7d8f86; }}
-  .units {{ flex:0 0 64px; height:64px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center;
-           background:color-mix(in srgb,var(--tier) 16%,transparent); border:1px solid color-mix(in srgb,var(--tier) 45%,transparent); }}
-  .units .num {{ font-family:Oswald,Inter,sans-serif; font-size:26px; color:var(--tier); line-height:1; }}
-  .units .u {{ font-size:9px; letter-spacing:.12em; color:var(--mut); margin-top:3px; }}
-  .body {{ flex:1; min-width:0; }}
-  .kicker {{ font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mut); font-weight:600; }}
-  .play h3 {{ margin:4px 0 6px; font-size:17px; line-height:1.3; }}
-  .side {{ display:inline-block; padding:1px 8px; border-radius:6px; font-size:13px; font-weight:800; margin-left:2px; }}
-  .side-O {{ background:rgba(46,229,157,.15); color:var(--acc); }}
-  .side-U {{ background:rgba(92,200,255,.15); color:var(--blue); }}
-  .teams {{ font-size:14px; font-weight:600; }}
-  .at {{ color:var(--mut); font-weight:400; padding:0 2px; }}
-  .line {{ font-size:12px; color:var(--mut); margin-top:2px; }}
-  .chips {{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }}
-  .chip {{ font-size:12px; background:var(--bg2); border:1px solid var(--line); border-radius:8px; padding:4px 8px; }}
-  .chip b {{ color:var(--mut); font-weight:600; margin-right:5px; }}
-  .note-row {{ font-size:12px; color:#c3d6cb; margin-top:8px; display:flex; gap:8px; align-items:flex-start; }}
-  .tag {{ flex:0 0 auto; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); border:1px solid var(--line); border-radius:6px; padding:1px 6px; }}
-  .panel {{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-top:16px; }}
-  .panel h2 {{ font-family:Oswald,Inter,sans-serif; font-size:16px; text-transform:uppercase; letter-spacing:.06em; margin:0 0 10px; }}
-  .kill {{ border-color:rgba(255,107,107,.4); }}
-  .kill ul {{ margin:0; padding-left:18px; color:var(--red); font-size:13px; }}
-  .grid2 {{ display:grid; grid-template-columns:1fr 1.4fr; gap:12px; }}
-  .srow, .rrow {{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; }}
-  .srow:last-child, .rrow:last-child {{ border-bottom:none; }}
-  .sname {{ font-weight:700; }}
-  .res {{ flex:0 0 26px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; }}
-  .res-W {{ background:rgba(46,229,157,.18); color:var(--acc); }} .res-L {{ background:rgba(255,107,107,.18); color:var(--red); }} .res-P {{ background:#1d2a24; color:var(--mut); }}
-  .rplay {{ flex:1; min-width:0; }} .rplay small {{ display:block; color:var(--mut); font-size:11px; margin-top:2px; }}
-  .empty {{ color:var(--mut); font-size:14px; padding:10px 2px; }} .empty.small {{ font-size:12px; }}
-  .disclaimer {{ margin-top:22px; font-size:11px; color:var(--mut); text-align:center; line-height:1.6; }}
-  @media (max-width:560px) {{
-    .kpis {{ grid-template-columns:repeat(2,1fr); }}
-    .grid2 {{ grid-template-columns:1fr; }}
-    .hero h1 {{ font-size:28px; }}
-  }}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>{BASE_CSS}{css}</style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hero">
-    <div class="logo">@FormAllowPicks</div>
-    <h1>{pretty_date}</h1>
-    <div class="sub">Updated {html.escape(updated_str)} · Form + allow duals, sized by H2H</div>
-    <div class="hero-stats">
-      <span class="pill"><b>{n_plays}</b> plays</span>
-      <span class="pill"><b>{total_u:g}U</b> total exposure</span>
-    </div>
-  </header>
-
-  <div class="kpis">
-    <div class="kpi"><div class="l">Record</div><div class="v">{record}</div></div>
-    <div class="kpi"><div class="l">Units</div><div class="v {pnl_cls}">{stats['pnl']:+.2f}</div></div>
-    <div class="kpi"><div class="l">Win %</div><div class="v">{win_pct:.1f}%</div></div>
-    <div class="kpi"><div class="l">ROI</div><div class="v {pnl_cls}">{roi:+.1f}%</div></div>
-  </div>
-{section('NFL', slip_nfl, 'No qualifying NFL plays today.')}
-{section('College Basketball', slip_cbb, 'No qualifying college basketball plays today.')}
-  {kill_block}
-
-  <div class="grid2">
-    <section class="panel"><h2>By sport</h2>{sport_rows}</section>
-    <section class="panel"><h2>Recent results</h2>{recent}</section>
-  </div>
-
-  <p class="disclaimer">Shop real lines before kickoff — skip a play if the number moves past the card.<br>18+ · For entertainment only · Not financial advice</p>
+{body}
+  <p class="disclaimer">Shop real lines before kickoff. Skip a play if the number moves past the card.<br>18+ · For entertainment only · Not financial advice</p>
 </div>
 </body>
 </html>
 """
 
 
+def nav(active):
+    tab = lambda href, label, key: f"<a href='{href}' class='{'on' if key == active else ''}'>{label}</a>"
+    return f"<nav class='nav'>{tab('index.html', 'Today', 'today')}{tab('history.html', 'History', 'history')}</nav>"
+
+
+def kpis(stats):
+    w, l, pu = stats['w'], stats['l'], stats['p']
+    win_pct = (100 * w / (w + l)) if (w + l) else 0.0
+    roi = (100 * stats['pnl'] / stats['risk']) if stats['risk'] else 0.0
+    cls = 'pos' if stats['pnl'] >= 0 else 'neg'
+    record = f"{w}-{l}" + (f"-{pu}" if pu else '')
+    return f"""
+  <div class="kpis">
+    <div class="kpi"><div class="l">Record</div><div class="v">{record}</div></div>
+    <div class="kpi"><div class="l">Units</div><div class="v {cls}">{stats['pnl']:+.2f}</div></div>
+    <div class="kpi"><div class="l">Win %</div><div class="v">{win_pct:.1f}%</div></div>
+    <div class="kpi"><div class="l">ROI</div><div class="v {cls}">{roi:+.1f}%</div></div>
+  </div>"""
+
+
+def render_play(p):
+    side_word = 'OVER' if p['side'] == 'O' else 'UNDER'
+    subject = 'Game total' if p['market'] == 'GAME' else f"{p['team_name']} TT"
+    stats = f"<span>Form {p['oh']}/{p['no']}</span><span>Allow {p['ah']}/{p['na']}</span><span>Blend {p['blend']:.1f}</span><span>Gap {p['gap']:+.1f}</span>"
+    h2h = p['h2h_note'].removeprefix('H2H').strip()
+    notes = [f"<b>H2H</b> {html.escape(h2h)}"]
+    if p['wx']:
+        notes.append(f"<b>Weather</b> {html.escape(p['wx'])}")
+    if p['inj']:
+        notes.append(f"<b>Injuries</b> {html.escape('; '.join(p['inj']))}")
+    return f"""
+  <div class="card {unit_tier(p['units'])}">
+    <div class="u">{p['units']:g}U<small>UNITS</small></div>
+    <div class="c">
+      <div class="top">{html.escape(kickoff_et(p['iso']))} · {html.escape(line_info(p))}</div>
+      <div class="title">{html.escape(subject)} <span class="pill-{p['side']}">{side_word} {p['line']:.1f}</span></div>
+      <div class="match">{html.escape(p['aname'])} @ {html.escape(p['hname'])}</div>
+      <div class="stats">{stats}</div>
+      <div class="note">{' · '.join(notes)}</div>
+    </div>
+  </div>"""
+
+
+def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats):
+    d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
+    total_u = sum(p['units'] for p in slip_nfl + slip_cbb)
+    n_plays = len(slip_nfl) + len(slip_cbb)
+    by_units = lambda x: (-x['units'], -x['gap'])
+
+    def section(title, plays, empty):
+        body = ''.join(render_play(p) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
+        units = sum(p['units'] for p in plays)
+        return f"<div class='sec'><span>{title}</span><span>{len(plays)} plays · {units:g}U</span></div>{body}"
+
+    kills = ''.join(f"<li>{html.escape(k)}</li>" for k in killed)
+    kill_block = f"<div class='sec'><span>Hard kills</span></div><div class='panel kill'><ul>{kills}</ul></div>" if kills else ''
+
+    recent = ''.join(
+        f"<div class='row'><span class='res res-{g['res']}'>{g['res']}</span>"
+        f"<span class='rplay'>{html.escape(g['play'])}<small>{html.escape(g['date'])} · {html.escape(g['sport'])} · {g['units']:g}U</small></span>"
+        f"<span class='{'pos' if g['pnl'] >= 0 else 'neg'}'>{g['pnl']:+.2f}U</span></div>"
+        for g in stats['recent'][:10]
+    ) or "<div class='empty'>Graded plays will show up here.</div>"
+
+    body = f"""
+  {nav('today')}
+  <header class="hdr">
+    <h1>{d.strftime('%A, %B %-d')}</h1>
+    <div class="sub">Updated {html.escape(updated_str)} · {n_plays} plays · {total_u:g}U total exposure</div>
+  </header>
+  {kpis(stats)}
+  {section('NFL', slip_nfl, 'No qualifying NFL plays today.')}
+  {section('College Basketball', slip_cbb, 'No qualifying college basketball plays today.')}
+  {kill_block}
+  <div class="sec"><span>Recent results</span></div>
+  <div class="panel">{recent}</div>"""
+    return page(f"Form Allow Picks · {d.strftime('%b %-d')}", INDEX_CSS, body)
+
+
+def month_calendar(year, month, daily, today):
+    cal = calendar.Calendar(firstweekday=6)
+    cells = [f"<div class='dow'>{d}</div>" for d in ('S', 'M', 'T', 'W', 'T', 'F', 'S')]
+    month_pnl = 0.0
+    for day in cal.itermonthdates(year, month):
+        if day.month != month:
+            cells.append("<div class='day blank'></div>")
+            continue
+        rec = daily.get(day.isoformat())
+        cls, pnl_txt = '', ''
+        if rec and (rec['w'] or rec['l'] or rec['p']):
+            month_pnl += rec['pnl']
+            cls = 'win' if rec['pnl'] > 0 else ('loss' if rec['pnl'] < 0 else 'push')
+            pnl_txt = f"{rec['pnl']:+.1f}"
+        if day == today:
+            cls += ' today'
+        cells.append(f"<div class='day {cls}'><span class='n'>{day.day}</span><span class='p'>{pnl_txt}</span></div>")
+    mcls = 'pos' if month_pnl >= 0 else 'neg'
+    title = datetime.date(year, month, 1).strftime('%B %Y')
+    return f"""
+  <div class="panel">
+    <div class="cal-head"><b>{title}</b><span class="{mcls}">{month_pnl:+.2f}U</span></div>
+    <div class="cal">{''.join(cells)}</div>
+  </div>"""
+
+
+def cumulative_chart(days):
+    w, h, pad = 640, 220, 32
+    if not days:
+        return "<div class='empty'>The chart fills in once plays are graded.</div>"
+    running, pts = 0.0, []
+    for _, rec in days:
+        running += rec['pnl']
+        pts.append(running)
+    series = [0.0] + pts
+    lo, hi = min(series), max(series)
+    if hi - lo < 1:
+        hi, lo = hi + 0.5, lo - 0.5
+    sx = lambda i: pad + i * (w - 2 * pad) / max(1, len(series) - 1)
+    sy = lambda v: h - pad - (v - lo) * (h - 2 * pad) / (hi - lo)
+    path = ' '.join(f"{'M' if i == 0 else 'L'}{sx(i):.1f},{sy(v):.1f}" for i, v in enumerate(series))
+    area = f"{path} L{sx(len(series) - 1):.1f},{sy(0):.1f} L{sx(0):.1f},{sy(0):.1f} Z"
+    color = GREEN if series[-1] >= 0 else RED
+    dots = ''.join(f"<circle cx='{sx(i):.1f}' cy='{sy(v):.1f}' r='3' fill='{color}'/>" for i, v in enumerate(series) if i)
+    first, last = days[0][0][5:], days[-1][0][5:]
+    return f"""<svg viewBox="0 0 {w} {h}" role="img" aria-label="Cumulative units">
+      <line x1="{pad}" x2="{w - pad}" y1="{sy(0):.1f}" y2="{sy(0):.1f}" stroke="#d1d5db" stroke-dasharray="4 4"/>
+      <path d="{area}" fill="{color}" opacity="0.10"/>
+      <path d="{path}" fill="none" stroke="{color}" stroke-width="2.5" stroke-linejoin="round"/>
+      {dots}
+      <text x="{pad}" y="{h - 8}" font-size="11" fill="#6b7280">{first}</text>
+      <text x="{w - pad}" y="{h - 8}" font-size="11" fill="#6b7280" text-anchor="end">{last}</text>
+      <text x="{w - pad}" y="{sy(series[-1]) - 8:.1f}" font-size="13" font-weight="800" fill="{color}" text-anchor="end">{series[-1]:+.2f}U</text>
+      <text x="4" y="{sy(0) + 4:.1f}" font-size="10" fill="#9ca3af">0</text>
+    </svg>"""
+
+
+def daily_bars(days):
+    w, h, pad = 640, 200, 28
+    if not days:
+        return "<div class='empty'>The chart fills in once plays are graded.</div>"
+    vals = [rec['pnl'] for _, rec in days]
+    m = max(1.0, max(abs(v) for v in vals))
+    zero = h / 2
+    bw = (w - 2 * pad) / len(vals)
+    bars = []
+    for i, v in enumerate(vals):
+        bh = abs(v) / m * (h / 2 - pad)
+        y = zero - bh if v >= 0 else zero
+        x = pad + i * bw + bw * 0.15
+        bars.append(f"<rect x='{x:.1f}' y='{y:.1f}' width='{bw * 0.7:.1f}' height='{max(1, bh):.1f}' rx='3' fill='{GREEN if v >= 0 else RED}'/>")
+    first, last = days[0][0][5:], days[-1][0][5:]
+    return f"""<svg viewBox="0 0 {w} {h}" role="img" aria-label="Daily units">
+      <line x1="{pad}" x2="{w - pad}" y1="{zero}" y2="{zero}" stroke="#d1d5db"/>
+      {''.join(bars)}
+      <text x="{pad}" y="{h - 6}" font-size="11" fill="#6b7280">{first}</text>
+      <text x="{w - pad}" y="{h - 6}" font-size="11" fill="#6b7280" text-anchor="end">{last}</text>
+    </svg>"""
+
+
+def build_history(updated_str, stats, today):
+    daily = {k: v for k, v in stats['daily'].items() if k}
+    days = sorted(daily.items())
+    months = sorted({(int(k[:4]), int(k[5:7])) for k in daily} | {(today.year, today.month)}, reverse=True)
+    calendars = ''.join(month_calendar(y, m, daily, today) for y, m in months)
+
+    win_days = sum(1 for _, r in days if r['pnl'] > 0)
+    loss_days = sum(1 for _, r in days if r['pnl'] < 0)
+    best = max(days, key=lambda x: x[1]['pnl']) if days else None
+    worst = min(days, key=lambda x: x[1]['pnl']) if days else None
+    day_rows = ''
+    if days:
+        day_rows = (
+            f"<div class='row'><span>Winning days</span><b class='pos'>{win_days}</b></div>"
+            f"<div class='row'><span>Losing days</span><b class='neg'>{loss_days}</b></div>"
+            f"<div class='row'><span>Best day</span><b class='pos'>{best[0]} · {best[1]['pnl']:+.2f}U</b></div>"
+            f"<div class='row'><span>Worst day</span><b class='neg'>{worst[0]} · {worst[1]['pnl']:+.2f}U</b></div>"
+        )
+    sport_rows = ''.join(
+        f"<div class='row'><b>{html.escape(sp)}</b><span>{s['w']}-{s['l']}</span>"
+        f"<b class='{'pos' if s['pnl'] >= 0 else 'neg'}'>{s['pnl']:+.2f}U</b></div>"
+        for sp, s in sorted(stats['by_sport'].items())
+    )
+    summary = (day_rows + sport_rows) or "<div class='empty'>No graded days yet. The tally started fresh on Dec 20.</div>"
+
+    body = f"""
+  {nav('history')}
+  <header class="hdr">
+    <h1>History</h1>
+    <div class="sub">Updated {html.escape(updated_str)} · Daily units won or lost</div>
+  </header>
+  {kpis(stats)}
+  <div class="sec"><span>Calendar</span></div>
+  {calendars}
+  <div class="legend"><span><i style="background:#a7f3d0"></i>Up day</span><span><i style="background:#fecaca"></i>Down day</span><span><i style="background:#fff;outline:2px solid #111827"></i>Today</span></div>
+  <div class="sec"><span>Cumulative units</span></div>
+  <div class="panel chart">{cumulative_chart(days)}</div>
+  <div class="sec"><span>Daily units</span></div>
+  <div class="panel chart">{daily_bars(days)}</div>
+  <div class="sec"><span>Summary</span></div>
+  <div class="panel">{summary}</div>"""
+    return page('Form Allow Picks · History', HISTORY_CSS, body)
+
+
 def main():
     now = et_now()
     date_str = sys.argv[1] if len(sys.argv) > 1 else now.strftime('%Y%m%d')
-    slip_nfl, slip_cbb, killed, passed_notes = scan.run_scan(date_str)
+    slip_nfl, slip_cbb, killed, _passed = scan.run_scan(date_str)
     stats = load_ledger_stats()
-    updated_str = now.strftime('%b %d, %I:%M %p ET')
-    page = build_html(date_str, updated_str, slip_nfl, slip_cbb, killed, passed_notes, stats)
-    with open(OUT_HTML, 'w') as f:
-        f.write(page)
-    print(f"wrote {OUT_HTML} ({len(slip_nfl)} NFL, {len(slip_cbb)} CBB, ledger {stats['w']}-{stats['l']})")
+    updated_str = now.strftime('%b %-d, %-I:%M %p ET')
+    with open(OUT_INDEX, 'w') as f:
+        f.write(build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats))
+    with open(OUT_HISTORY, 'w') as f:
+        f.write(build_history(updated_str, stats, now.date()))
+    print(f"wrote index.html + history.html ({len(slip_nfl)} NFL, {len(slip_cbb)} CBB, ledger {stats['w']}-{stats['l']})")
 
 
 if __name__ == '__main__':

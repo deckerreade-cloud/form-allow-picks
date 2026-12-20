@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f4ef">
+<title>Form Allow Picks · History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f5f4ef; color:#111827; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:18px 16px 56px; }
+  .nav { display:flex; gap:6px; background:#e9e7df; padding:4px; border-radius:12px; margin-bottom:16px; }
+  .nav a { flex:1; text-align:center; padding:9px 0; border-radius:9px; font-size:13px; font-weight:700; color:#6b7280; text-decoration:none; }
+  .nav a.on { background:#fff; color:#111827; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  .hdr { border-bottom:2px solid #111827; padding-bottom:12px; margin-bottom:14px; }
+  h1 { margin:0 0 4px; font-size:28px; font-weight:800; letter-spacing:-.02em; }
+  .sub { font-size:12px; color:#6b7280; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0; }
+  .kpi { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:10px 6px; text-align:center; }
+  .kpi .l { font-size:10px; color:#6b7280; text-transform:uppercase; letter-spacing:.06em; }
+  .kpi .v { font-size:18px; font-weight:800; margin-top:2px; }
+  .pos { color:#059669; } .neg { color:#dc2626; }
+  .sec { display:flex; justify-content:space-between; align-items:baseline; font-size:11px; font-weight:800; letter-spacing:.1em; color:#6b7280; margin:22px 0 8px; text-transform:uppercase; }
+  .panel { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:14px; margin-bottom:10px; }
+  .empty { color:#6b7280; font-size:13px; padding:8px 2px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #f0efe9; font-size:13px; }
+  .row:last-child { border-bottom:none; }
+  .disclaimer { margin-top:22px; font-size:11px; color:#6b7280; text-align:center; line-height:1.6; }
+  @media (max-width:560px) { .kpis { grid-template-columns:repeat(2,1fr); } h1 { font-size:24px; } }
+
+  .cal-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+  .cal-head b { font-size:15px; }
+  .cal-head span { font-size:12px; font-weight:700; }
+  .cal { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+  .dow { font-size:10px; font-weight:700; color:#9ca3af; text-align:center; padding-bottom:2px; }
+  .day { aspect-ratio:1/1; border-radius:8px; background:#f9fafb; border:1px solid #f0efe9; padding:4px; display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
+  .day.blank { background:transparent; border:none; }
+  .day .n { font-size:10px; font-weight:700; color:#9ca3af; }
+  .day .p { font-size:11px; font-weight:800; text-align:right; white-space:nowrap; }
+  .day.win { background:#ecfdf5; border-color:#a7f3d0; } .day.win .p { color:#047857; }
+  .day.loss { background:#fef2f2; border-color:#fecaca; } .day.loss .p { color:#dc2626; }
+  .day.push { background:#f3f4f6; } .day.push .p { color:#6b7280; }
+  .day.today { outline:2px solid #111827; outline-offset:-1px; }
+  .chart svg { width:100%; height:auto; display:block; }
+  .legend { display:flex; gap:12px; font-size:11px; color:#6b7280; margin-top:8px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class='nav'><a href='index.html' class=''>Today</a><a href='history.html' class='on'>History</a></nav>
+  <header class="hdr">
+    <h1>History</h1>
+    <div class="sub">Updated Dec 20, 8:47 AM ET · Daily units won or lost</div>
+  </header>
+  
+  <div class="kpis">
+    <div class="kpi"><div class="l">Record</div><div class="v">0-0</div></div>
+    <div class="kpi"><div class="l">Units</div><div class="v pos">+0.00</div></div>
+    <div class="kpi"><div class="l">Win %</div><div class="v">0.0%</div></div>
+    <div class="kpi"><div class="l">ROI</div><div class="v pos">+0.0%</div></div>
+  </div>
+  <div class="sec"><span>Calendar</span></div>
+  
+  <div class="panel">
+    <div class="cal-head"><b>December 2026</b><span class="pos">+0.00U</span></div>
+    <div class="cal"><div class='dow'>S</div><div class='dow'>M</div><div class='dow'>T</div><div class='dow'>W</div><div class='dow'>T</div><div class='dow'>F</div><div class='dow'>S</div><div class='day blank'></div><div class='day blank'></div><div class='day '><span class='n'>1</span><span class='p'></span></div><div class='day '><span class='n'>2</span><span class='p'></span></div><div class='day '><span class='n'>3</span><span class='p'></span></div><div class='day '><span class='n'>4</span><span class='p'></span></div><div class='day '><span class='n'>5</span><span class='p'></span></div><div class='day '><span class='n'>6</span><span class='p'></span></div><div class='day '><span class='n'>7</span><span class='p'></span></div><div class='day '><span class='n'>8</span><span class='p'></span></div><div class='day '><span class='n'>9</span><span class='p'></span></div><div class='day '><span class='n'>10</span><span class='p'></span></div><div class='day '><span class='n'>11</span><span class='p'></span></div><div class='day '><span class='n'>12</span><span class='p'></span></div><div class='day '><span class='n'>13</span><span class='p'></span></div><div class='day '><span class='n'>14</span><span class='p'></span></div><div class='day '><span class='n'>15</span><span class='p'></span></div><div class='day '><span class='n'>16</span><span class='p'></span></div><div class='day '><span class='n'>17</span><span class='p'></span></div><div class='day '><span class='n'>18</span><span class='p'></span></div><div class='day '><span class='n'>19</span><span class='p'></span></div><div class='day  today'><span class='n'>20</span><span class='p'></span></div><div class='day '><span class='n'>21</span><span class='p'></span></div><div class='day '><span class='n'>22</span><span class='p'></span></div><div class='day '><span class='n'>23</span><span class='p'></span></div><div class='day '><span class='n'>24</span><span class='p'></span></div><div class='day '><span class='n'>25</span><span class='p'></span></div><div class='day '><span class='n'>26</span><span class='p'></span></div><div class='day '><span class='n'>27</span><span class='p'></span></div><div class='day '><span class='n'>28</span><span class='p'></span></div><div class='day '><span class='n'>29</span><span class='p'></span></div><div class='day '><span class='n'>30</span><span class='p'></span></div><div class='day '><span class='n'>31</span><span class='p'></span></div><div class='day blank'></div><div class='day blank'></div></div>
+  </div>
+  <div class="legend"><span><i style="background:#a7f3d0"></i>Up day</span><span><i style="background:#fecaca"></i>Down day</span><span><i style="background:#fff;outline:2px solid #111827"></i>Today</span></div>
+  <div class="sec"><span>Cumulative units</span></div>
+  <div class="panel chart"><div class='empty'>The chart fills in once plays are graded.</div></div>
+  <div class="sec"><span>Daily units</span></div>
+  <div class="panel chart"><div class='empty'>The chart fills in once plays are graded.</div></div>
+  <div class="sec"><span>Summary</span></div>
+  <div class="panel"><div class='empty'>No graded days yet. The tally started fresh on Dec 20.</div></div>
+  <p class="disclaimer">Shop real lines before kickoff. Skip a play if the number moves past the card.<br>18+ · For entertainment only · Not financial advice</p>
+</div>
+</body>
+</html>
