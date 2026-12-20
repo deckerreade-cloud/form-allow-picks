@@ -1,0 +1,31 @@
+name: Live Grade Results
+
+on:
+  schedule:
+    # Every 30 minutes from 11:00 AM ET to 12:30 AM ET
+    - cron: '*/30 16-23,0-5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Grade completed plays
+        run: python3 auto_grade.py
+      - name: Rebuild and publish if any play was graded
+        run: |
+          if ! git diff --quiet brand/grade-ledger.csv; then
+            python3 build_site.py --cached
+            git config user.name "Form Allow Bot"
+            git config user.email "bot@formallowpicks.local"
+            git add brand/grade-ledger.csv index.html history.html
+            git commit -m "Grade completed plays $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
