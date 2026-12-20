@@ -109,7 +109,6 @@ def render_play(p):
     return (
         f"<div class='card'>"
         f"<div class='row'><span class='badge {u_cls}'>{p['units']:.1f}U</span>"
-        f"<span class='sport'>{html.escape(p['sport'])}</span>"
         f"<span class='play'>{html.escape(describe_play(p))}</span></div>"
         f"<div class='match'>{html.escape(p['aname'])} @ {html.escape(p['hname'])}</div>"
         f"<div class='sub'>{html.escape(kickoff_et(p['iso']))} · {html.escape(line_info(p))}</div>"
@@ -150,8 +149,9 @@ def build_html(date_str, updated_str, slip_nfl, slip_cbb, killed, passed_notes, 
         )
     recent_tbl = ''.join(recent_rows) or "<tr><td colspan='5' class='mut'>No graded plays yet.</td></tr>"
 
-    card = sorted(slip_nfl + slip_cbb, key=lambda x: (-x['units'], -x['gap']))
-    card_html = ''.join(render_play(p) for p in card) or "<div class='empty'>No qualifying plays today.</div>"
+    by_units = lambda x: (-x['units'], -x['gap'])
+    nfl_html = ''.join(render_play(p) for p in sorted(slip_nfl, key=by_units)) or "<div class='empty'>No qualifying NFL plays today.</div>"
+    cbb_html = ''.join(render_play(p) for p in sorted(slip_cbb, key=by_units)) or "<div class='empty'>No qualifying CBB plays today.</div>"
     kill_html = ''.join(f"<li>{html.escape(k)}</li>" for k in killed) or "<li>None</li>"
 
     return f"""<!doctype html>
@@ -186,7 +186,6 @@ def build_html(date_str, updated_str, slip_nfl, slip_cbb, killed, passed_notes, 
   .u15 {{ background:var(--b); }}
   .u1 {{ background:var(--y); }}
   .u05 {{ background:#8b949e; }}
-  .sport {{ padding:2px 6px; border-radius:6px; font-size:11px; font-weight:700; background:#1f2937; color:var(--mut); }}
   .play {{ font-size:16px; font-weight:700; }}
   .time {{ margin-left:auto; font-size:12px; color:var(--mut); }}
   .match {{ margin-top:6px; font-size:14px; font-weight:600; color:var(--tx); }}
@@ -220,8 +219,11 @@ def build_html(date_str, updated_str, slip_nfl, slip_cbb, killed, passed_notes, 
 
   <div class="note">Shop real team totals &amp; game totals before kickoff. 18+ · Entertainment only, not financial advice.</div>
 
-  <h2>Today's Card — NFL + CBB (by unit size)</h2>
-  {card_html}
+  <h2>NFL — Today's Slip (by unit size)</h2>
+  {nfl_html}
+
+  <h2>College Basketball — Today's Slip (by unit size)</h2>
+  {cbb_html}
 
   <h2>Hard Kills</h2>
   <ul>{kill_html}</ul>
