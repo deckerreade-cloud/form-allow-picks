@@ -75,7 +75,7 @@ def parse_history_csv(path):
             'result': res,
             'pnl_units': (r.get('Units Net') or '0').strip(),
             'h2h_note': '',
-            'notes': 'live' if '(Live)' in desc else 'imported',
+            'notes': 'imported; live' if '(Live)' in desc else 'imported',
         })
 
     # 2. Parlays/Teasers section
