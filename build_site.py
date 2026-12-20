@@ -612,6 +612,21 @@ def main():
 
     if not loaded_cache:
         slip_nfl, slip_cbb, killed, _passed = scan.run_scan(date_str)
+        # Preserve already-posted plays for today if a later re-run happens after kickoff
+        if os.path.exists(TODAY_SLIP_JSON):
+            try:
+                with open(TODAY_SLIP_JSON) as f:
+                    prev = json.load(f)
+                if prev.get('date') == date_str:
+                    def merge_plays(old_list, new_list):
+                        key = lambda x: (x.get('aname'), x.get('hname'), x.get('market'), x.get('team_name'), x.get('side'))
+                        seen = {key(x) for x in old_list}
+                        return old_list + [x for x in new_list if key(x) not in seen]
+                    slip_nfl = merge_plays(prev.get('slip_nfl', []), slip_nfl)
+                    slip_cbb = merge_plays(prev.get('slip_cbb', []), slip_cbb)
+                    killed = list(dict.fromkeys(prev.get('killed', []) + killed))
+            except Exception:
+                pass
         os.makedirs(os.path.dirname(TODAY_SLIP_JSON), exist_ok=True)
         with open(TODAY_SLIP_JSON, 'w') as f:
             json.dump({'date': date_str, 'slip_nfl': slip_nfl, 'slip_cbb': slip_cbb, 'killed': killed}, f)
