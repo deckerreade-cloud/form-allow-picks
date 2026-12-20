@@ -81,17 +81,17 @@ def match_game(finals, matchup):
 
 
 def calc_pnl(res, units, odds_str):
+    # Card units are "to win" on favorites (matches the tracker): a 1.5U win at -110 pays +1.5U
+    # and a loss costs 1.65U. On plus-money odds the units are the risk.
     if res == 'P':
         return 0.0
-    if res == 'L':
-        return round(-units, 4)
     try:
         odds = int(str(odds_str or '-110').strip())
     except ValueError:
         odds = -110
-    if odds > 0:
-        return round(units * (odds / 100.0), 4)
-    return round(units * (100.0 / abs(odds)), 4)
+    if res == 'W':
+        return round(units * odds / 100.0, 4) if odds > 0 else round(units, 4)
+    return round(-units, 4) if odds > 0 else round(-units * abs(odds) / 100.0, 4)
 
 
 def grade_row(row, game):

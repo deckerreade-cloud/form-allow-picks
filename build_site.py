@@ -42,9 +42,9 @@ def pnl_for(res, units, raw):
         except ValueError:
             pass
     if res == 'W':
-        return units * 100 / 110
+        return units
     if res == 'L':
-        return -units
+        return -units * 1.1
     return 0.0
 
 
@@ -74,6 +74,15 @@ def load_ledger_stats(path=LEDGER_CSV, today=None):
                 u = 1.0
             p_u = pnl_for(res, u, r.get('pnl_units'))
             date = (r.get('date') or '').strip()
+            # Imported tracker rows store the wagered amount; card rows store the to-win amount
+            if 'imported' in (r.get('notes') or ''):
+                risk_u = u
+            else:
+                try:
+                    o = int(str(r.get('odds') or '-110').strip())
+                except ValueError:
+                    o = -110
+                risk_u = u if o > 0 else u * abs(o) / 100
 
             s = stats['by_sport'].setdefault(sp, blank())
             d = stats['daily'].setdefault(date, {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0})
@@ -87,7 +96,7 @@ def load_ledger_stats(path=LEDGER_CSV, today=None):
                 t[key] += 1
                 t['pnl'] += p_u
                 if res != 'P' and 'risk' in t:
-                    t['risk'] += u
+                    t['risk'] += risk_u
             item = {'date': date, 'idx': idx, 'sport': sp, 'play': r.get('play', ''), 'units': u, 'res': res, 'pnl': round(p_u, 2)}
             graded.append(item)
             stats['by_date'].setdefault(date, []).append(item)
@@ -465,13 +474,14 @@ def live_refresh_script(date_str, date_iso, stats):
         res = tot === line ? 'P' : ((side === 'O' && tot > line) || (side === 'U' && tot < line) ? 'W' : 'L');
       }}
       if(!res) return;
-      var pnl = res === 'W' ? (row.odds > 0 ? row.units * (row.odds / 100) : row.units * (100 / Math.abs(row.odds))) : (res === 'L' ? -row.units : 0);
+      var riskU = row.odds > 0 ? row.units : row.units * Math.abs(row.odds) / 100;
+      var pnl = res === 'W' ? (row.odds > 0 ? row.units * row.odds / 100 : row.units) : (res === 'L' ? -riskU : 0);
       newly.push({{ date: dateIso, sport: row.sport, play: row.play, units: row.units, res: res, pnl: Math.round(pnl * 100) / 100 }});
       ['today', 'd7', 'd30', 'all'].forEach(function(k){{
         var b = base[k];
         if(res === 'W') b.w++; else if(res === 'L') b.l++; else b.p++;
         b.pnl += pnl;
-        if(res !== 'P') b.risk += row.units;
+        if(res !== 'P') b.risk += riskU;
       }});
     }});
     if(!newly.length) return;
