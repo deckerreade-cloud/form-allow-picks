@@ -48,13 +48,22 @@ def pnl_for(res, units, raw):
     return 0.0
 
 
-def load_ledger_stats(path=LEDGER_CSV):
-    stats = {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0, 'risk': 0.0, 'by_sport': {}, 'recent': [], 'daily': {}}
+def load_ledger_stats(path=LEDGER_CSV, today=None):
+    today = today or et_now().date()
+    cut7 = (today - datetime.timedelta(days=6)).isoformat()
+    cut30 = (today - datetime.timedelta(days=29)).isoformat()
+    blank = lambda: {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0, 'risk': 0.0}
+    stats = {
+        'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0, 'risk': 0.0,
+        'd7': blank(), 'd30': blank(),
+        'hot_streak': 0, 'best_7d': (0.0, '', ''),
+        'by_sport': {}, 'recent': [], 'daily': {},
+    }
     if not os.path.exists(path):
         return stats
     graded = []
     with open(path, newline='') as f:
-        for r in csv.DictReader(f):
+        for idx, r in enumerate(csv.DictReader(f)):
             res = (r.get('result') or '').strip().upper()
             if res not in ('W', 'L', 'P'):
                 continue
@@ -66,20 +75,51 @@ def load_ledger_stats(path=LEDGER_CSV):
             p_u = pnl_for(res, u, r.get('pnl_units'))
             date = (r.get('date') or '').strip()
 
-            s = stats['by_sport'].setdefault(sp, {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0, 'risk': 0.0})
+            s = stats['by_sport'].setdefault(sp, blank())
             d = stats['daily'].setdefault(date, {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0})
             key = {'W': 'w', 'L': 'l', 'P': 'p'}[res]
-            stats[key] += 1
-            s[key] += 1
-            d[key] += 1
-            stats['pnl'] += p_u
-            s['pnl'] += p_u
-            d['pnl'] += p_u
-            if res != 'P':
-                stats['risk'] += u
-                s['risk'] += u
-            graded.append({'date': date, 'sport': sp, 'play': r.get('play', ''), 'units': u, 'res': res, 'pnl': p_u})
-    graded.sort(key=lambda x: x['date'], reverse=True)
+            targets = [stats, s, d]
+            if date >= cut7:
+                targets.append(stats['d7'])
+            if date >= cut30:
+                targets.append(stats['d30'])
+            for t in targets:
+                t[key] += 1
+                t['pnl'] += p_u
+                if res != 'P' and 'risk' in t:
+                    t['risk'] += u
+            graded.append({'date': date, 'idx': idx, 'sport': sp, 'play': r.get('play', ''), 'units': u, 'res': res, 'pnl': p_u})
+
+    # Longest hot streak (consecutive wins in chronological order; pushes don't break streak)
+    cur = best_streak = 0
+    for g in sorted(graded, key=lambda x: (x['date'], x['idx'])):
+        if g['res'] == 'W':
+            cur += 1
+            best_streak = max(best_streak, cur)
+        elif g['res'] == 'L':
+            cur = 0
+    stats['hot_streak'] = best_streak
+
+    # Most units won in any rolling 7-day calendar window
+    if stats['daily']:
+        dates = sorted(datetime.date.fromisoformat(k) for k in stats['daily'] if k)
+        d0, d1 = dates[0], dates[-1]
+        best_val, best_a, best_b = None, '', ''
+        cur_d = d0
+        while cur_d <= d1:
+            end_d = cur_d + datetime.timedelta(days=6)
+            total = sum(
+                rec['pnl'] for ds, rec in stats['daily'].items()
+                if cur_d.isoformat() <= ds <= end_d.isoformat()
+            )
+            if best_val is None or total > best_val:
+                best_val = total
+                best_a = cur_d.strftime('%b %-d')
+                best_b = min(end_d, d1).strftime('%b %-d')
+            cur_d += datetime.timedelta(days=1)
+        stats['best_7d'] = (best_val or 0.0, best_a, best_b)
+
+    graded.sort(key=lambda x: (x['date'], x['idx']), reverse=True)
     stats['recent'] = graded[:25]
     return stats
 
@@ -123,10 +163,16 @@ BASE_CSS = """
   .hdr { border-bottom:2px solid #111827; padding-bottom:12px; margin-bottom:14px; }
   h1 { margin:0 0 4px; font-size:28px; font-weight:800; letter-spacing:-.02em; }
   .sub { font-size:12px; color:#6b7280; }
-  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0; }
-  .kpi { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:10px 6px; text-align:center; }
-  .kpi .l { font-size:10px; color:#6b7280; text-transform:uppercase; letter-spacing:.06em; }
-  .kpi .v { font-size:18px; font-weight:800; margin-top:2px; }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0 8px; }
+  .kpi { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:10px 8px; text-align:center; }
+  .kpi .l { font-size:10px; color:#6b7280; text-transform:uppercase; letter-spacing:.06em; font-weight:700; }
+  .kpi .v { font-size:19px; font-weight:800; margin-top:3px; }
+  .kpi .m { font-size:11px; color:#6b7280; margin-top:3px; font-weight:600; }
+  .highlights { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:0 0 14px; }
+  .hi { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:9px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .hi .l { font-size:10px; color:#6b7280; text-transform:uppercase; letter-spacing:.06em; font-weight:700; }
+  .hi .m { font-size:11px; color:#6b7280; margin-top:2px; }
+  .hi .v { font-size:16px; font-weight:800; white-space:nowrap; }
   .pos { color:#059669; } .neg { color:#dc2626; }
   .sec { display:flex; justify-content:space-between; align-items:baseline; font-size:11px; font-weight:800; letter-spacing:.1em; color:#6b7280; margin:22px 0 8px; text-transform:uppercase; }
   .panel { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:14px; margin-bottom:10px; }
@@ -134,7 +180,7 @@ BASE_CSS = """
   .row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #f0efe9; font-size:13px; }
   .row:last-child { border-bottom:none; }
   .disclaimer { margin-top:22px; font-size:11px; color:#6b7280; text-align:center; line-height:1.6; }
-  @media (max-width:560px) { .kpis { grid-template-columns:repeat(2,1fr); } h1 { font-size:24px; } }
+  @media (max-width:560px) { h1 { font-size:24px; } .kpi .v { font-size:16px; } .highlights { grid-template-columns:1fr; } }
 """
 
 INDEX_CSS = """
@@ -211,17 +257,30 @@ def nav(active):
 
 
 def kpis(stats):
-    w, l, pu = stats['w'], stats['l'], stats['p']
-    win_pct = (100 * w / (w + l)) if (w + l) else 0.0
-    roi = (100 * stats['pnl'] / stats['risk']) if stats['risk'] else 0.0
-    cls = 'pos' if stats['pnl'] >= 0 else 'neg'
-    record = f"{w}-{l}" + (f"-{pu}" if pu else '')
+    def tile(label, b):
+        w, l, pu = b['w'], b['l'], b['p']
+        rec = f"{w}-{l}" + (f"-{pu}" if pu else '')
+        win_pct = (100 * w / (w + l)) if (w + l) else 0.0
+        roi = (100 * b['pnl'] / b['risk']) if b['risk'] else 0.0
+        cls = 'pos' if b['pnl'] >= 0 else 'neg'
+        return (
+            f"<div class='kpi'><div class='l'>{label}</div>"
+            f"<div class='v {cls}'>{b['pnl']:+.2f}U</div>"
+            f"<div class='m'>{rec} · {win_pct:.0f}% · {roi:+.1f}%</div></div>"
+        )
+
+    b7_val, b7_a, b7_b = stats['best_7d']
+    b7_range = f"{b7_a} – {b7_b}" if b7_a else '—'
+    b7_cls = 'pos' if b7_val >= 0 else 'neg'
     return f"""
   <div class="kpis">
-    <div class="kpi"><div class="l">Record</div><div class="v">{record}</div></div>
-    <div class="kpi"><div class="l">Units</div><div class="v {cls}">{stats['pnl']:+.2f}</div></div>
-    <div class="kpi"><div class="l">Win %</div><div class="v">{win_pct:.1f}%</div></div>
-    <div class="kpi"><div class="l">ROI</div><div class="v {cls}">{roi:+.1f}%</div></div>
+    {tile('Last 7 Days', stats['d7'])}
+    {tile('Last 30 Days', stats['d30'])}
+    {tile('All Time', stats)}
+  </div>
+  <div class="highlights">
+    <div class="hi"><div><div class="l">Longest Hot Streak</div><div class="m">Consecutive wins</div></div><div class="v pos">{stats['hot_streak']}W</div></div>
+    <div class="hi"><div><div class="l">Best 7-Day Run</div><div class="m">{b7_range}</div></div><div class="v {b7_cls}">{b7_val:+.2f}U</div></div>
   </div>"""
 
 
