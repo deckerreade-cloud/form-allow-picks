@@ -11,6 +11,7 @@ import calendar
 import csv
 import datetime
 import html
+import json
 import os
 import sys
 from zoneinfo import ZoneInfo
@@ -23,6 +24,8 @@ import scan_venue_blend as scan  # noqa: E402
 OUT_INDEX = os.path.join(HERE, 'index.html')
 OUT_HISTORY = os.path.join(HERE, 'history.html')
 LEDGER_CSV = os.path.join(HERE, 'brand', 'grade-ledger.csv')
+LIVE_PLAYS_JSON = os.path.join(HERE, 'data', 'live-plays.json')
+TODAY_SLIP_JSON = os.path.join(HERE, 'data', 'today-slip.json')
 
 GREEN = '#059669'
 RED = '#dc2626'
@@ -145,8 +148,8 @@ INDEX_CSS = """
   .c { flex:1; min-width:0; }
   .top { font-size:11px; color:#6b7280; font-weight:600; }
   .title { font-size:15px; font-weight:800; margin:3px 0; line-height:1.35; }
-  .pill-O, .pill-U { color:#fff; padding:1px 7px; border-radius:5px; font-size:12px; white-space:nowrap; }
-  .pill-O { background:#059669; } .pill-U { background:#2563eb; }
+  .pill-O, .pill-U, .pill-live { color:#fff; padding:1px 7px; border-radius:5px; font-size:12px; white-space:nowrap; }
+  .pill-O { background:#059669; } .pill-U { background:#2563eb; } .pill-live { background:#dc2626; font-size:10px; font-weight:800; letter-spacing:.06em; vertical-align:1px; margin-right:5px; }
   .match { font-size:13px; font-weight:600; color:#374151; }
   .stats { display:flex; gap:6px; flex-wrap:wrap; margin-top:7px; }
   .stats span { font-size:11px; background:#f3f4f6; color:#374151; padding:2px 7px; border-radius:6px; font-weight:600; }
@@ -245,16 +248,54 @@ def render_play(p):
   </div>"""
 
 
-def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats):
+def load_live_plays(date_iso):
+    if not os.path.exists(LIVE_PLAYS_JSON):
+        return []
+    try:
+        with open(LIVE_PLAYS_JSON) as f:
+            plays = json.load(f)
+    except Exception:
+        return []
+    return [p for p in plays if p.get('date') == date_iso]
+
+
+def render_live_play(p):
+    u = float(p.get('units') or 1.0)
+    top_bits = [p.get('sport', ''), p.get('time_et', '')]
+    if p.get('odds'):
+        top_bits.append(f"Odds {p['odds']}")
+    top = ' · '.join(b for b in top_bits if b)
+    match = f"<div class='match'>{html.escape(p['matchup'])}</div>" if p.get('matchup') else ''
+    note = f"<div class='note'>{html.escape(p['note'])}</div>" if p.get('note') else ''
+    return f"""
+  <div class="card {unit_tier(u)}">
+    <div class="u">{u:g}U<small>UNITS</small></div>
+    <div class="c">
+      <div class="top">{html.escape(top)}</div>
+      <div class="title"><span class="pill-live">LIVE</span>{html.escape(p.get('play', ''))}</div>
+      {match}
+      {note}
+    </div>
+  </div>"""
+
+
+def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_plays=None):
+    live_plays = live_plays or []
     d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
-    total_u = sum(p['units'] for p in slip_nfl + slip_cbb)
-    n_plays = len(slip_nfl) + len(slip_cbb)
+    total_u = sum(p['units'] for p in slip_nfl + slip_cbb) + sum(float(p.get('units') or 0) for p in live_plays)
+    n_plays = len(slip_nfl) + len(slip_cbb) + len(live_plays)
     by_units = lambda x: (-x['units'], -x['gap'])
 
     def section(title, plays, empty):
         body = ''.join(render_play(p) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
         units = sum(p['units'] for p in plays)
         return f"<div class='sec'><span>{title}</span><span>{len(plays)} plays · {units:g}U</span></div>{body}"
+
+    live_block = ''
+    if live_plays:
+        lu = sum(float(p.get('units') or 0) for p in live_plays)
+        lbody = ''.join(render_live_play(p) for p in reversed(live_plays))
+        live_block = f"<div class='sec'><span>Live Plays</span><span>{len(live_plays)} plays · {lu:g}U</span></div>{lbody}"
 
     kills = ''.join(f"<li>{html.escape(k)}</li>" for k in killed)
     kill_block = f"<div class='sec'><span>Hard kills</span></div><div class='panel kill'><ul>{kills}</ul></div>" if kills else ''
@@ -273,6 +314,7 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats):
     <div class="sub">Updated {html.escape(updated_str)} · {n_plays} plays · {total_u:g}U total exposure</div>
   </header>
   {kpis(stats)}
+  {live_block}
   {section('NFL', slip_nfl, 'No qualifying NFL plays today.')}
   {section('College Basketball', slip_cbb, 'No qualifying college basketball plays today.')}
   {kill_block}
@@ -407,15 +449,39 @@ def build_history(updated_str, stats, today):
 
 def main():
     now = et_now()
-    date_str = sys.argv[1] if len(sys.argv) > 1 else now.strftime('%Y%m%d')
-    slip_nfl, slip_cbb, killed, _passed = scan.run_scan(date_str)
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    use_cache = '--cached' in sys.argv[1:]
+    date_str = args[0] if args else now.strftime('%Y%m%d')
+    date_iso = f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}"
+
+    slip_nfl, slip_cbb, killed = [], [], []
+    loaded_cache = False
+    if use_cache and os.path.exists(TODAY_SLIP_JSON):
+        try:
+            with open(TODAY_SLIP_JSON) as f:
+                cached = json.load(f)
+            if cached.get('date') == date_str:
+                slip_nfl = cached.get('slip_nfl', [])
+                slip_cbb = cached.get('slip_cbb', [])
+                killed = cached.get('killed', [])
+                loaded_cache = True
+        except Exception:
+            pass
+
+    if not loaded_cache:
+        slip_nfl, slip_cbb, killed, _passed = scan.run_scan(date_str)
+        os.makedirs(os.path.dirname(TODAY_SLIP_JSON), exist_ok=True)
+        with open(TODAY_SLIP_JSON, 'w') as f:
+            json.dump({'date': date_str, 'slip_nfl': slip_nfl, 'slip_cbb': slip_cbb, 'killed': killed}, f)
+
+    live_plays = load_live_plays(date_iso)
     stats = load_ledger_stats()
     updated_str = now.strftime('%b %-d, %-I:%M %p ET')
     with open(OUT_INDEX, 'w') as f:
-        f.write(build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats))
+        f.write(build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_plays))
     with open(OUT_HISTORY, 'w') as f:
         f.write(build_history(updated_str, stats, now.date()))
-    print(f"wrote index.html + history.html ({len(slip_nfl)} NFL, {len(slip_cbb)} CBB, ledger {stats['w']}-{stats['l']})")
+    print(f"wrote index.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
 
 
 if __name__ == '__main__':

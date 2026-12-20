@@ -1,0 +1,70 @@
+name: Post Live Play
+
+on:
+  workflow_dispatch:
+    inputs:
+      sport:
+        description: "Sport"
+        required: true
+        type: choice
+        options:
+          - NFL
+          - CBB
+          - CFB
+          - SOCCER
+          - OTHER
+        default: NFL
+      play:
+        description: "Play (e.g. PIT +7 -108 or BUF o24.5 -110)"
+        required: true
+        type: string
+      matchup:
+        description: "Matchup (optional, e.g. BAL @ PIT)"
+        required: false
+        type: string
+        default: ""
+      units:
+        description: "Units"
+        required: true
+        type: string
+        default: "1.0"
+      odds:
+        description: "Odds (e.g. -110)"
+        required: false
+        type: string
+        default: "-110"
+      note:
+        description: "Note (optional)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  post-live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add live play
+        env:
+          LIVE_SPORT: ${{ inputs.sport }}
+          LIVE_PLAY: ${{ inputs.play }}
+          LIVE_MATCHUP: ${{ inputs.matchup }}
+          LIVE_UNITS: ${{ inputs.units }}
+          LIVE_ODDS: ${{ inputs.odds }}
+          LIVE_NOTE: ${{ inputs.note }}
+        run: python3 add_live_play.py
+      - name: Rebuild site (cached slip)
+        run: python3 build_site.py --cached
+      - name: Commit & publish
+        run: |
+          git config user.name "Form Allow Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.html history.html data/live-plays.json brand/grade-ledger.csv
+          git diff --cached --quiet || git commit -m "Live play: ${{ inputs.sport }} ${{ inputs.play }}"
+          git push
