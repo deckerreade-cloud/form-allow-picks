@@ -57,7 +57,7 @@ def load_ledger_stats(path=LEDGER_CSV, today=None):
         'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0, 'risk': 0.0,
         'd7': blank(), 'd30': blank(),
         'best_7d': (0.0, '', ''),
-        'by_sport': {}, 'recent': [], 'daily': {},
+        'by_sport': {}, 'recent': [], 'daily': {}, 'by_date': {},
     }
     if not os.path.exists(path):
         return stats
@@ -88,7 +88,9 @@ def load_ledger_stats(path=LEDGER_CSV, today=None):
                 t['pnl'] += p_u
                 if res != 'P' and 'risk' in t:
                     t['risk'] += u
-            graded.append({'date': date, 'idx': idx, 'sport': sp, 'play': r.get('play', ''), 'units': u, 'res': res, 'pnl': p_u})
+            item = {'date': date, 'idx': idx, 'sport': sp, 'play': r.get('play', ''), 'units': u, 'res': res, 'pnl': round(p_u, 2)}
+            graded.append(item)
+            stats['by_date'].setdefault(date, []).append(item)
 
     # Most units won in any rolling 7-day calendar window
     if stats['daily']:
@@ -235,6 +237,17 @@ HISTORY_CSS = """
   .day.loss { background:var(--loss-bg); border-color:var(--loss-bd); } .day.loss .p { color:var(--loss-tx); }
   .day.push { background:var(--chip-bg); } .day.push .p { color:var(--muted); }
   .day.today { outline:2px solid var(--text); outline-offset:-1px; }
+  .day.has-plays { cursor:pointer; transition:transform .08s ease; }
+  .day.has-plays:hover { transform:scale(1.03); }
+  .day.selected { outline:2px solid #2563eb; outline-offset:-1px; }
+  .day-detail { display:none; }
+  .day-detail.open { display:block; }
+  .dd-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; }
+  .dd-head b { font-size:15px; }
+  .dd-close { background:var(--chip-bg); color:var(--muted); border:none; border-radius:6px; padding:4px 9px; font-size:11px; font-weight:700; cursor:pointer; }
+  .res { width:24px; height:24px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; flex:0 0 24px; }
+  .res-W { background:var(--win-bg); color:var(--win-tx); } .res-L { background:var(--loss-bg); color:var(--loss-tx); } .res-P { background:var(--chip-bg); color:var(--muted); }
+  .rplay { flex:1; min-width:0; } .rplay small { display:block; color:var(--muted); font-size:11px; }
   .chart svg { width:100%; height:auto; display:block; }
   .legend { display:flex; gap:12px; font-size:11px; color:var(--muted); margin-top:8px; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
@@ -524,14 +537,15 @@ def month_calendar(year, month, daily, today):
             cells.append("<div class='day blank'></div>")
             continue
         rec = daily.get(day.isoformat())
-        cls, pnl_txt = '', ''
+        cls, pnl_txt, attr = '', '', ''
         if rec and (rec['w'] or rec['l'] or rec['p']):
             month_pnl += rec['pnl']
-            cls = 'win' if rec['pnl'] > 0 else ('loss' if rec['pnl'] < 0 else 'push')
+            cls = ('win' if rec['pnl'] > 0 else ('loss' if rec['pnl'] < 0 else 'push')) + ' has-plays'
             pnl_txt = f"{rec['pnl']:+.1f}"
+            attr = f" data-date='{day.isoformat()}'"
         if day == today:
             cls += ' today'
-        cells.append(f"<div class='day {cls}'><span class='n'>{day.day}</span><span class='p'>{pnl_txt}</span></div>")
+        cells.append(f"<div class='day {cls}'{attr}><span class='n'>{day.day}</span><span class='p'>{pnl_txt}</span></div>")
     mcls = 'pos' if month_pnl >= 0 else 'neg'
     title = datetime.date(year, month, 1).strftime('%B %Y')
     return f"""
@@ -629,13 +643,60 @@ def build_history(updated_str, stats, today):
   {kpis(stats)}
   <div class="sec"><span>Cumulative units</span></div>
   <div class="panel chart">{cumulative_chart(days)}</div>
-  <div class="sec"><span>Calendar</span></div>
+  <div class="sec"><span>Calendar</span><span>Tap a day for plays</span></div>
   {calendars}
   <div class="legend"><span><i style="background:#a7f3d0"></i>Up day</span><span><i style="background:#fecaca"></i>Down day</span><span><i style="background:#fff;outline:2px solid #111827"></i>Today</span></div>
+  <div class="panel day-detail" id="day-detail">
+    <div class="dd-head"><div><b id="dd-title"></b> <span id="dd-meta" style="font-size:12px;font-weight:700;margin-left:6px"></span></div><button type="button" class="dd-close" id="dd-close">Close</button></div>
+    <div id="dd-rows"></div>
+  </div>
   <div class="sec"><span>Summary</span></div>
   <div class="panel">{summary}</div>
   <div class="sec"><span>Daily units</span></div>
-  <div class="panel chart">{daily_bars(days)}</div>"""
+  <div class="panel chart">{daily_bars(days)}</div>
+  <script>
+  (function(){{
+    var byDate = {json.dumps(stats['by_date'])};
+    var panel = document.getElementById('day-detail');
+    var title = document.getElementById('dd-title');
+    var meta = document.getElementById('dd-meta');
+    var rows = document.getElementById('dd-rows');
+    var closeBtn = document.getElementById('dd-close');
+    var activeDate = null;
+    function esc(s){{ return String(s).replace(/[&<>"]/g, function(c){{ return ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]; }}); }}
+    function close(){{
+      activeDate = null;
+      panel.classList.remove('open');
+      document.querySelectorAll('.day.selected').forEach(function(el){{ el.classList.remove('selected'); }});
+    }}
+    closeBtn.addEventListener('click', close);
+    document.querySelectorAll('.day[data-date]').forEach(function(el){{
+      el.addEventListener('click', function(){{
+        var d = el.getAttribute('data-date');
+        if(d === activeDate){{ close(); return; }}
+        var plays = byDate[d] || [];
+        if(!plays.length) return;
+        activeDate = d;
+        document.querySelectorAll('.day.selected').forEach(function(x){{ x.classList.remove('selected'); }});
+        el.classList.add('selected');
+        var w = 0, l = 0, p = 0, pnl = 0;
+        plays.forEach(function(g){{ if(g.res==='W') w++; else if(g.res==='L') l++; else p++; pnl += g.pnl; }});
+        title.textContent = d;
+        meta.textContent = w + '-' + l + (p ? '-' + p : '') + ' · ' + (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + 'U';
+        meta.className = pnl >= 0 ? 'pos' : 'neg';
+        rows.innerHTML = plays.map(function(g){{
+          var cls = g.pnl >= 0 ? 'pos' : 'neg';
+          var ptxt = (g.pnl >= 0 ? '+' : '') + g.pnl.toFixed(2) + 'U';
+          return "<div class='row'><span class='res res-" + g.res + "'>" + g.res + "</span>"
+            + "<span class='rplay'>" + esc(g.play) + "<small>" + esc(g.sport) + " · " + g.units + "U</small></span>"
+            + "<b class='" + cls + "'>" + ptxt + "</b></div>";
+        }}).join('');
+        panel.classList.add('open');
+        panel.scrollIntoView({{ behavior: 'smooth', block: 'nearest' }});
+      }});
+    }});
+  }})();
+  </script>"""
     return page('Form Allow Picks · History', HISTORY_CSS, body)
 
 
