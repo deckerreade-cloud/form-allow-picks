@@ -56,7 +56,7 @@ def load_ledger_stats(path=LEDGER_CSV, today=None):
     stats = {
         'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0, 'risk': 0.0,
         'd7': blank(), 'd30': blank(),
-        'hot_streak': 0, 'best_7d': (0.0, '', ''),
+        'best_7d': (0.0, '', ''),
         'by_sport': {}, 'recent': [], 'daily': {},
     }
     if not os.path.exists(path):
@@ -89,16 +89,6 @@ def load_ledger_stats(path=LEDGER_CSV, today=None):
                 if res != 'P' and 'risk' in t:
                     t['risk'] += u
             graded.append({'date': date, 'idx': idx, 'sport': sp, 'play': r.get('play', ''), 'units': u, 'res': res, 'pnl': p_u})
-
-    # Longest hot streak (consecutive wins in chronological order; pushes don't break streak)
-    cur = best_streak = 0
-    for g in sorted(graded, key=lambda x: (x['date'], x['idx'])):
-        if g['res'] == 'W':
-            cur += 1
-            best_streak = max(best_streak, cur)
-        elif g['res'] == 'L':
-            cur = 0
-    stats['hot_streak'] = best_streak
 
     # Most units won in any rolling 7-day calendar window
     if stats['daily']:
@@ -272,6 +262,9 @@ def kpis(stats):
     b7_val, b7_a, b7_b = stats['best_7d']
     b7_range = f"{b7_a} – {b7_b}" if b7_a else '—'
     b7_cls = 'pos' if b7_val >= 0 else 'neg'
+    graded_n = stats['w'] + stats['l'] + stats['p']
+    avg_per_play = (stats['pnl'] / graded_n) if graded_n else 0.0
+    avg_cls = 'pos' if avg_per_play >= 0 else 'neg'
     return f"""
   <div class="kpis">
     {tile('Last 7 Days', stats['d7'])}
@@ -279,7 +272,7 @@ def kpis(stats):
     {tile('All Time', stats)}
   </div>
   <div class="highlights">
-    <div class="hi"><div><div class="l">Longest Hot Streak</div><div class="m">Consecutive wins</div></div><div class="v pos">{stats['hot_streak']}W</div></div>
+    <div class="hi"><div><div class="l">Avg Per Play</div><div class="m">All-time units per graded play</div></div><div class="v {avg_cls}">{avg_per_play:+.2f}U</div></div>
     <div class="hi"><div><div class="l">Best 7-Day Run</div><div class="m">{b7_range}</div></div><div class="v {b7_cls}">{b7_val:+.2f}U</div></div>
   </div>"""
 
