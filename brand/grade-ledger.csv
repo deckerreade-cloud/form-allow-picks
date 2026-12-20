@@ -213,3 +213,7 @@ date,sport,matchup,play,market,units,odds,result,pnl_units,h2h_note,notes
 2026-12-20,CBB,SHU @ DART,SHU TT U75.5,FG_TT,0.5,-110,,,H2H 1/3 fight → -0.5U,4/6+4/5; blend 67.9 gap +7.6
 2026-12-20,CBB,HOU @ FSU,HOU TT U81.0,FG_TT,1.5,-110,,,H2H n=1 (cite only),4/6+5/6; blend 74.0 gap +7.0
 2026-12-20,CBB,BU @ UML,BU TT U70.5,FG_TT,0.5,-110,,,H2H 1/3 fight → -0.5U,4/6+4/6; blend 63.9 gap +6.6
+2026-12-20,NFL,,LV TT O19.0,FG_TT,1.5,-110,,,H2H 1/4 fight → -0.5U,4/6+4/6; blend 21.9 gap +2.9
+2026-12-20,CBB,,SHU TT U75.5,FG_TT,1.5,-110,,,H2H 1/3 fight → -0.5U,4/6+4/5; blend 67.9 gap +7.6
+2026-12-20,CBB,, O142.5,FG_GAME,1,-110,,,no H2H,4/6+4/6; blend 147.9 gap +5.4
+2026-12-20,CBB,,KENT TT O77.5,FG_TT,1,-110,,,no H2H,3/5+4/6; blend 81.5 gap +4.0
