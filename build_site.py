@@ -319,7 +319,7 @@ def kpis(stats):
   </div>"""
 
 
-def render_play(p):
+def render_play(p, result_row=None):
     side_word = 'OVER' if p['side'] == 'O' else 'UNDER'
     subject = 'Game total' if p['market'] == 'GAME' else f"{p['team_name']} TT"
     stats = f"<span>Form {p['oh']}/{p['no']}</span><span>Allow {p['ah']}/{p['na']}</span><span>Blend {p['blend']:.1f}</span><span>Gap {p['gap']:+.1f}</span>"
@@ -329,12 +329,17 @@ def render_play(p):
         notes.append(f"<b>Weather</b> {html.escape(p['wx'])}")
     if p['inj']:
         notes.append(f"<b>Injuries</b> {html.escape('; '.join(p['inj']))}")
+    badge = ''
+    if result_row:
+        res = result_row['res']
+        pnl = result_row['pnl']
+        badge = f" <span class='res res-{res}' style='width:auto;padding:0 7px;margin-left:6px;font-size:11px'>{res} {pnl:+.2f}U</span>"
     return f"""
   <div class="card {unit_tier(p['units'])}">
     <div class="u">{p['units']:g}U<small>UNITS</small></div>
     <div class="c">
       <div class="top">{html.escape(kickoff_et(p['iso']))} · {html.escape(line_info(p))}</div>
-      <div class="title">{html.escape(subject)} <span class="pill-{p['side']}">{side_word} {p['line']:.1f}</span></div>
+      <div class="title">{html.escape(subject)} <span class="pill-{p['side']}">{side_word} {p['line']:.1f}</span>{badge}</div>
       <div class="match">{html.escape(p['aname'])} @ {html.escape(p['hname'])}</div>
       <div class="stats">{stats}</div>
       <div class="note">{' · '.join(notes)}</div>
@@ -376,12 +381,39 @@ def render_live_play(p):
 def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_plays=None):
     live_plays = live_plays or []
     d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
+    date_iso = d.isoformat()
     total_u = sum(p['units'] for p in slip_nfl + slip_cbb) + sum(float(p.get('units') or 0) for p in live_plays)
     n_plays = len(slip_nfl) + len(slip_cbb) + len(live_plays)
     by_units = lambda x: (-x['units'], -x['gap'])
 
-    def section(title, plays, empty):
-        body = ''.join(render_play(p) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
+    today_graded = [g for g in stats['recent'] if g['date'] == date_iso]
+    today_rec = stats['daily'].get(date_iso)
+    today_block = ''
+    if today_rec and (today_rec['w'] or today_rec['l'] or today_rec['p']):
+        t_rec = f"{today_rec['w']}-{today_rec['l']}" + (f"-{today_rec['p']}" if today_rec['p'] else '')
+        t_cls = 'pos' if today_rec['pnl'] >= 0 else 'neg'
+        t_rows = ''.join(
+            f"<div class='row'><span class='res res-{g['res']}'>{g['res']}</span>"
+            f"<span class='rplay'>{html.escape(g['play'])}<small>{html.escape(g['sport'])} · {g['units']:g}U</small></span>"
+            f"<b class='{'pos' if g['pnl'] >= 0 else 'neg'}'>{g['pnl']:+.2f}U</b></div>"
+            for g in today_graded
+        )
+        today_block = (
+            f"<div class='sec'><span>Today's results</span><span class='{t_cls}'>{t_rec} · {today_rec['pnl']:+.2f}U</span></div>"
+            f"<div class='panel'>{t_rows}</div>"
+        )
+
+    def find_result(sp, p):
+        team = (p.get('team') or '').upper()
+        for g in today_graded:
+            if g['sport'] != sp:
+                continue
+            if team and team in g['play'].upper().split():
+                return g
+        return None
+
+    def section(title, sp, plays, empty):
+        body = ''.join(render_play(p, find_result(sp, p)) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
         units = sum(p['units'] for p in plays)
         return f"<div class='sec'><span>{title}</span><span>{len(plays)} plays · {units:g}U</span></div>{body}"
 
@@ -408,9 +440,10 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_p
     <div class="sub">Updated {html.escape(updated_str)} · {n_plays} plays · {total_u:g}U total exposure</div>
   </header>
   {kpis(stats)}
+  {today_block}
   {live_block}
-  {section('NFL', slip_nfl, 'No qualifying NFL plays today.')}
-  {section('College Basketball', slip_cbb, 'No qualifying college basketball plays today.')}
+  {section('NFL', 'NFL', slip_nfl, 'No qualifying NFL plays today.')}
+  {section('College Basketball', 'CBB', slip_cbb, 'No qualifying college basketball plays today.')}
   {kill_block}
   <div class="sec"><span>Recent results</span></div>
   <div class="panel">{recent}</div>"""
