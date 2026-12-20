@@ -386,17 +386,95 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_p
     n_plays = len(slip_nfl) + len(slip_cbb) + len(live_plays)
     by_units = lambda x: (-x['units'], -x['gap'])
 
-    today_graded = [g for g in stats['recent'] if g['date'] == date_iso]
-    today_rec = stats['daily'].get(date_iso)
-    today_block = ''
-    if today_rec and (today_rec['w'] or today_rec['l'] or today_rec['p']):
-        t_rec = f"{today_rec['w']}-{today_rec['l']}" + (f"-{today_rec['p']}" if today_rec['p'] else '')
-        t_cls = 'pos' if today_rec['pnl'] >= 0 else 'neg'
-        today_block = (
-            f"<div class='sec'><span>Today's results</span></div>"
-            f"<div class='panel'><div class='row' style='border-bottom:none'><span>Record</span><b>{t_rec}</b></div>"
-            f"<div class='row' style='border-bottom:none'><span>Units</span><b class='{t_cls}'>{today_rec['pnl']:+.2f}U</b></div></div>"
-        )
+    today_rec = stats['daily'].get(date_iso) or {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0}
+    t_rec = f"{today_rec['w']}-{today_rec['l']}" + (f"-{today_rec['p']}" if today_rec['p'] else '')
+    t_cls = 'pos' if today_rec['pnl'] >= 0 else 'neg'
+    today_block = (
+        f"<div class='sec'><span>Today's results</span></div>"
+        f"<div class='panel' id='today-results'>"
+        f"<div class='row' style='border-bottom:none'><span>Record</span><b id='today-rec'>{t_rec}</b></div>"
+        f"<div class='row' style='border-bottom:none'><span>Units</span><b id='today-pnl' class='{t_cls}'>{today_rec['pnl']:+.2f}U</b></div>"
+        f"</div>"
+    )
+
+    pending_today = []
+    if os.path.exists(LEDGER_CSV):
+        with open(LEDGER_CSV, newline='') as f:
+            for r in csv.DictReader(f):
+                if (r.get('date') or '').strip() == date_iso and (r.get('result') or '').strip().upper() not in ('W', 'L', 'P'):
+                    pending_today.append({
+                        'sport': (r.get('sport') or '').strip().upper(),
+                        'matchup': (r.get('matchup') or '').strip(),
+                        'play': (r.get('play') or '').strip(),
+                        'market': (r.get('market') or '').strip().upper(),
+                        'units': float(r.get('units') or 1.0),
+                        'odds': int(str(r.get('odds') or '-110').strip() or '-110'),
+                    })
+
+    live_grade_js = f"""
+<script>
+(function(){{
+  var pending = {json.dumps(pending_today)};
+  var base = {json.dumps({'w': today_rec['w'], 'l': today_rec['l'], 'p': today_rec['p'], 'pnl': round(today_rec['pnl'], 4)})};
+  if(!pending.length) return;
+  var apis = {{
+    NFL: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={date_str}&limit=100',
+    CBB: 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates={date_str}&groups=50&limit=400',
+    CFB: 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates={date_str}&groups=80&limit=200'
+  }};
+  var sports = Array.from(new Set(pending.map(function(p){{ return p.sport; }}).filter(function(s){{ return apis[s]; }})));
+  Promise.all(sports.map(function(sp){{
+    return fetch(apis[sp]).then(function(r){{ return r.json(); }}).then(function(d){{ return [sp, d.events || []]; }}).catch(function(){{ return [sp, []]; }});
+  }})).then(function(results){{
+    var bySport = {{}};
+    results.forEach(function(pair){{
+      var finals = [];
+      pair[1].forEach(function(ev){{
+        var comp = (ev.competitions || [{{}}])[0];
+        if(!((comp.status || {{}}).type || {{}}).completed) return;
+        var g = {{}};
+        (comp.competitors || []).forEach(function(c){{
+          var t = c.team || {{}};
+          g[c.homeAway] = {{ abbr: (t.abbreviation || '').toUpperCase(), name: (t.displayName || '').toUpperCase(), score: parseFloat(c.score) }};
+        }});
+        if(g.away && g.home) finals.push(g);
+      }});
+      bySport[pair[0]] = finals;
+    }});
+    var w = base.w, l = base.l, p = base.p, pnl = base.pnl;
+    pending.forEach(function(row){{
+      var m = (row.matchup || '').toUpperCase().match(/^\\s*([A-Z0-9.\\-& ]+?)\\s*@\\s*([A-Z0-9.\\-& ]+)\\s*$/);
+      if(!m) return;
+      var aq = m[1].trim(), hq = m[2].trim();
+      var game = (bySport[row.sport] || []).find(function(g){{
+        return (aq === g.away.abbr || g.away.name.indexOf(aq) >= 0) && (hq === g.home.abbr || g.home.name.indexOf(hq) >= 0);
+      }});
+      if(!game) return;
+      var play = row.play.toUpperCase(), res = null;
+      var mtt = play.match(/\\b([A-Z0-9]+)\\s+(?:TT\\s+)?([OU])\\s*(\\d+(?:\\.\\d+)?)/);
+      var mgt = play.match(/\\b([OU])\\s*(\\d+(?:\\.\\d+)?)/);
+      if((row.market === 'FG_TT' || play.indexOf('TT') >= 0) && mtt){{
+        var ta = mtt[1], side = mtt[2], line = parseFloat(mtt[3]);
+        var val = (ta === game.away.abbr || game.away.name.indexOf(ta) >= 0) ? game.away.score : ((ta === game.home.abbr || game.home.name.indexOf(ta) >= 0) ? game.home.score : null);
+        if(val !== null) res = val === line ? 'P' : ((side === 'O' && val > line) || (side === 'U' && val < line) ? 'W' : 'L');
+      }} else if((row.market === 'FG_GAME' || row.market === 'GAME') && mgt){{
+        var tot = game.away.score + game.home.score, side = mgt[1], line = parseFloat(mgt[2]);
+        res = tot === line ? 'P' : ((side === 'O' && tot > line) || (side === 'U' && tot < line) ? 'W' : 'L');
+      }}
+      if(!res) return;
+      if(res === 'W'){{ w++; pnl += row.odds > 0 ? row.units * (row.odds / 100) : row.units * (100 / Math.abs(row.odds)); }}
+      else if(res === 'L'){{ l++; pnl -= row.units; }}
+      else {{ p++; }}
+    }});
+    var recEl = document.getElementById('today-rec'), pnlEl = document.getElementById('today-pnl');
+    if(recEl) recEl.textContent = w + '-' + l + (p ? '-' + p : '');
+    if(pnlEl){{
+      pnlEl.textContent = (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + 'U';
+      pnlEl.className = pnl >= 0 ? 'pos' : 'neg';
+    }}
+  }});
+}})();
+</script>"""
 
     def section(title, sp, plays, empty):
         body = ''.join(render_play(p) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
@@ -432,7 +510,8 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_p
   {section('College Basketball', 'CBB', slip_cbb, 'No qualifying college basketball plays today.')}
   {kill_block}
   <div class="sec"><span>Recent results</span></div>
-  <div class="panel">{recent}</div>"""
+  <div class="panel">{recent}</div>
+  {live_grade_js}"""
     return page(f"Form Allow Picks · {d.strftime('%b %-d')}", INDEX_CSS, body)
 
 
