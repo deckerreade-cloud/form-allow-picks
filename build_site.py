@@ -98,149 +98,192 @@ def line_info(p):
     return f"{fav} −{spread:g} · Total {p['tot']:.1f}"
 
 
+def unit_tier(u):
+    if u >= 2:
+        return 't2'
+    if u >= 1.5:
+        return 't15'
+    if u >= 1:
+        return 't1'
+    return 't05'
+
+
 def render_play(p):
-    u_cls = 'u2' if p['units'] >= 2 else ('u15' if p['units'] >= 1.5 else ('u1' if p['units'] >= 1 else 'u05'))
-    meta = f"Form {p['oh']}/{p['no']} · Allow {p['ah']}/{p['na']} · blend {p['blend']:.1f} (gap {p['gap']:+.1f}) · {p['h2h_note']}"
-    extras = []
+    tier = unit_tier(p['units'])
+    side_word = 'OVER' if p['side'] == 'O' else 'UNDER'
+    subject = 'Game total' if p['market'] == 'GAME' else f"{p['team_name']} team total"
+    chips = [
+        ('Form', f"{p['oh']}/{p['no']}"),
+        ('Allow', f"{p['ah']}/{p['na']}"),
+        ('Blend', f"{p['blend']:.1f}"),
+        ('Gap', f"{p['gap']:+.1f}"),
+    ]
+    chip_html = ''.join(f"<span class='chip'><b>{k}</b>{html.escape(v)}</span>" for k, v in chips)
+    notes = [f"<div class='note-row'><span class='tag'>H2H</span>{html.escape(p['h2h_note'])}</div>"]
     if p['wx']:
-        extras.append(f"<div class='sub'>WX: {html.escape(p['wx'])}</div>")
+        notes.append(f"<div class='note-row'><span class='tag'>Weather</span>{html.escape(p['wx'])}</div>")
     if p['inj']:
-        extras.append(f"<div class='sub'>INJ: {html.escape('; '.join(p['inj']))}</div>")
-    return (
-        f"<div class='card'>"
-        f"<div class='row'><span class='badge {u_cls}'>{p['units']:.1f}U</span>"
-        f"<span class='play'>{html.escape(describe_play(p))}</span></div>"
-        f"<div class='match'>{html.escape(p['aname'])} @ {html.escape(p['hname'])}</div>"
-        f"<div class='sub'>{html.escape(kickoff_et(p['iso']))} · {html.escape(line_info(p))}</div>"
-        f"<div class='meta'>{html.escape(meta)}</div>"
-        f"{''.join(extras)}</div>"
-    )
+        notes.append(f"<div class='note-row'><span class='tag'>Injuries</span>{html.escape('; '.join(p['inj']))}</div>")
+    return f"""
+    <article class="play {tier}">
+      <div class="units"><span class="num">{p['units']:g}</span><span class="u">UNITS</span></div>
+      <div class="body">
+        <div class="kicker">{html.escape(kickoff_et(p['iso']))}</div>
+        <h3>{html.escape(subject)} <span class="side side-{p['side']}">{side_word} {p['line']:.1f}</span></h3>
+        <div class="teams">{html.escape(p['aname'])} <span class="at">@</span> {html.escape(p['hname'])}</div>
+        <div class="line">{html.escape(line_info(p))}</div>
+        <div class="chips">{chip_html}</div>
+        {''.join(notes)}
+      </div>
+    </article>"""
 
 
 def build_html(date_str, updated_str, slip_nfl, slip_cbb, killed, passed_notes, stats):
-    iso = f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}"
+    d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
+    pretty_date = d.strftime('%A, %B %-d')
     total_u = sum(p['units'] for p in slip_nfl + slip_cbb)
-    cbb_u = sum(p['units'] for p in slip_cbb[:3])
+    n_plays = len(slip_nfl) + len(slip_cbb)
 
     w, l, pu = stats['w'], stats['l'], stats['p']
     win_pct = (100 * w / (w + l)) if (w + l) else 0.0
     roi = (100 * stats['pnl'] / stats['risk']) if stats['risk'] else 0.0
     pnl_cls = 'pos' if stats['pnl'] >= 0 else 'neg'
-
-    sport_rows = []
-    for sp, s in sorted(stats['by_sport'].items()):
-        sw, sl = s['w'], s['l']
-        spct = (100 * sw / (sw + sl)) if (sw + sl) else 0.0
-        sroi = (100 * s['pnl'] / s['risk']) if s['risk'] else 0.0
-        sc = 'pos' if s['pnl'] >= 0 else 'neg'
-        sport_rows.append(
-            f"<tr><td>{html.escape(sp)}</td><td>{sw}-{sl}</td><td>{spct:.1f}%</td>"
-            f"<td class='{sc}'>{s['pnl']:+.2f}U</td><td class='{sc}'>{sroi:+.1f}%</td></tr>"
-        )
-    sport_tbl = ''.join(sport_rows) or "<tr><td colspan='5' class='mut'>No graded plays yet.</td></tr>"
-
-    recent_rows = []
-    for g in stats['recent']:
-        rc = 'pos' if g['res'] == 'W' else ('neg' if g['res'] == 'L' else 'mut')
-        recent_rows.append(
-            f"<tr><td>{html.escape(g['date'])}</td><td>{html.escape(g['sport'])}</td>"
-            f"<td>{html.escape(g['play'])}</td><td>{g['units']:.1f}U</td>"
-            f"<td class='{rc}'>{g['res']} ({g['pnl']:+.2f}U)</td></tr>"
-        )
-    recent_tbl = ''.join(recent_rows) or "<tr><td colspan='5' class='mut'>No graded plays yet.</td></tr>"
+    record = f"{w}-{l}" + (f"-{pu}" if pu else '')
 
     by_units = lambda x: (-x['units'], -x['gap'])
-    nfl_html = ''.join(render_play(p) for p in sorted(slip_nfl, key=by_units)) or "<div class='empty'>No qualifying NFL plays today.</div>"
-    cbb_html = ''.join(render_play(p) for p in sorted(slip_cbb, key=by_units)) or "<div class='empty'>No qualifying CBB plays today.</div>"
-    kill_html = ''.join(f"<li>{html.escape(k)}</li>" for k in killed) or "<li>None</li>"
+
+    def section(title, plays, empty):
+        body = ''.join(render_play(p) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
+        units = sum(p['units'] for p in plays)
+        return f"""
+  <section class="sport">
+    <div class="sport-head"><h2>{title}</h2><span class="count">{len(plays)} plays · {units:g}U</span></div>
+    {body}
+  </section>"""
+
+    sport_rows = ''.join(
+        f"<div class='srow'><span class='sname'>{html.escape(sp)}</span><span>{s['w']}-{s['l']}</span>"
+        f"<span class='{'pos' if s['pnl'] >= 0 else 'neg'}'>{s['pnl']:+.2f}U</span></div>"
+        for sp, s in sorted(stats['by_sport'].items())
+    ) or "<div class='empty small'>No graded plays yet — tally started fresh.</div>"
+
+    recent = ''.join(
+        f"<div class='rrow'><span class='res res-{g['res']}'>{g['res']}</span>"
+        f"<span class='rplay'>{html.escape(g['play'])}<small>{html.escape(g['date'])} · {html.escape(g['sport'])} · {g['units']:g}U</small></span>"
+        f"<span class='{'pos' if g['pnl'] >= 0 else 'neg'}'>{g['pnl']:+.2f}U</span></div>"
+        for g in stats['recent']
+    ) or "<div class='empty small'>Graded plays will show up here.</div>"
+
+    kills = ''.join(f"<li>{html.escape(k)}</li>" for k in killed)
+    kill_block = f"<section class='panel kill'><h2>Hard kills</h2><ul>{kills}</ul></section>" if kills else ''
 
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Form Allow Picks — {iso}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110d">
+<title>Form Allow Picks · {pretty_date}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  :root {{ --bg:#0d1117; --card:#161b22; --bd:#30363d; --tx:#e6edf3; --mut:#8b949e; --g:#3fb950; --y:#d29922; --b:#58a6ff; --r:#f85149; }}
+  :root {{
+    --bg:#07110d; --bg2:#0c1a14; --card:#10211a; --line:#1f3a2e;
+    --tx:#eef6f1; --mut:#8fa99b; --acc:#2ee59d; --gold:#f5c451; --blue:#5cc8ff; --red:#ff6b6b;
+  }}
   * {{ box-sizing:border-box; }}
-  body {{ margin:0; padding:16px 16px 48px; background:var(--bg); color:var(--tx); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; max-width:740px; margin-inline:auto; }}
-  header {{ margin-bottom:16px; border-bottom:1px solid var(--bd); padding-bottom:14px; }}
-  .brand {{ font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--b); font-weight:700; }}
-  h1 {{ font-size:24px; margin:4px 0 4px; }}
-  .subhdr {{ color:var(--mut); font-size:13px; }}
-  .kpis {{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0; }}
-  .kpi {{ background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:12px; text-align:center; }}
-  .kpi .lbl {{ font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); }}
-  .kpi .val {{ font-size:20px; font-weight:800; margin-top:4px; }}
-  .pos {{ color:var(--g); }}
-  .neg {{ color:var(--r); }}
-  .mut {{ color:var(--mut); }}
-  .pills {{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }}
-  .pill {{ padding:4px 10px; border-radius:999px; background:#1f2937; color:var(--tx); font-size:12px; font-weight:600; }}
-  .note {{ margin:12px 0; padding:10px 12px; border:1px solid var(--bd); border-radius:10px; background:#11161d; color:var(--mut); font-size:12px; }}
-  h2 {{ font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:var(--mut); margin:24px 0 10px; }}
-  .card {{ background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:12px 14px; margin-bottom:10px; }}
-  .row {{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }}
-  .badge {{ padding:2px 8px; border-radius:6px; font-size:12px; font-weight:700; color:#0d1117; }}
-  .u2 {{ background:var(--g); }}
-  .u15 {{ background:var(--b); }}
-  .u1 {{ background:var(--y); }}
-  .u05 {{ background:#8b949e; }}
-  .play {{ font-size:16px; font-weight:700; }}
-  .time {{ margin-left:auto; font-size:12px; color:var(--mut); }}
-  .match {{ margin-top:6px; font-size:14px; font-weight:600; color:var(--tx); }}
-  .meta {{ margin-top:6px; font-size:13px; color:#c9d1d9; }}
-  .sub {{ margin-top:4px; font-size:12px; color:var(--mut); }}
-  .empty {{ color:var(--mut); font-size:14px; padding:8px 0; }}
-  table {{ width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--bd); border-radius:12px; overflow:hidden; font-size:13px; }}
-  th, td {{ padding:9px 10px; text-align:left; border-bottom:1px solid var(--bd); }}
-  th {{ font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); background:#11161d; }}
-  tr:last-child td {{ border-bottom:none; }}
-  ul {{ margin:6px 0 0; padding-left:18px; color:var(--r); font-size:13px; }}
-  footer {{ margin-top:28px; color:var(--mut); font-size:12px; text-align:center; }}
+  body {{ margin:0; background:radial-gradient(1200px 600px at 50% -200px,#123a2a 0%,var(--bg) 60%); color:var(--tx);
+         font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }}
+  .wrap {{ max-width:760px; margin:0 auto; padding:20px 16px 56px; }}
+  .hero {{ padding:22px 20px; border-radius:20px; border:1px solid var(--line);
+          background:linear-gradient(135deg,#0f2b20 0%,#0a1712 55%,#132a3a 100%); position:relative; overflow:hidden; }}
+  .hero:after {{ content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%;
+                background:radial-gradient(circle,rgba(46,229,157,.25),transparent 70%); }}
+  .logo {{ font-family:Oswald,Inter,sans-serif; letter-spacing:.14em; font-size:13px; color:var(--acc); text-transform:uppercase; }}
+  .hero h1 {{ font-family:Oswald,Inter,sans-serif; font-size:34px; line-height:1.05; margin:8px 0 6px; text-transform:uppercase; }}
+  .hero .sub {{ color:var(--mut); font-size:13px; }}
+  .hero-stats {{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; position:relative; z-index:1; }}
+  .pill {{ background:rgba(255,255,255,.06); border:1px solid var(--line); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:600; }}
+  .pill b {{ color:var(--acc); }}
+  .kpis {{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0 6px; }}
+  .kpi {{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 8px; text-align:center; }}
+  .kpi .l {{ font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); }}
+  .kpi .v {{ font-family:Oswald,Inter,sans-serif; font-size:22px; margin-top:4px; }}
+  .pos {{ color:var(--acc); }} .neg {{ color:var(--red); }}
+  .sport {{ margin-top:26px; }}
+  .sport-head {{ display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:12px; }}
+  .sport-head h2 {{ font-family:Oswald,Inter,sans-serif; font-size:22px; text-transform:uppercase; letter-spacing:.04em; margin:0; }}
+  .count {{ color:var(--mut); font-size:12px; font-weight:600; }}
+  .play {{ display:flex; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px; position:relative; }}
+  .play:before {{ content:""; position:absolute; left:0; top:14px; bottom:14px; width:4px; border-radius:0 4px 4px 0; background:var(--tier); }}
+  .t2 {{ --tier:var(--acc); }} .t15 {{ --tier:var(--blue); }} .t1 {{ --tier:var(--gold); }} .t05 {{ --tier:#7d8f86; }}
+  .units {{ flex:0 0 64px; height:64px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+           background:color-mix(in srgb,var(--tier) 16%,transparent); border:1px solid color-mix(in srgb,var(--tier) 45%,transparent); }}
+  .units .num {{ font-family:Oswald,Inter,sans-serif; font-size:26px; color:var(--tier); line-height:1; }}
+  .units .u {{ font-size:9px; letter-spacing:.12em; color:var(--mut); margin-top:3px; }}
+  .body {{ flex:1; min-width:0; }}
+  .kicker {{ font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mut); font-weight:600; }}
+  .play h3 {{ margin:4px 0 6px; font-size:17px; line-height:1.3; }}
+  .side {{ display:inline-block; padding:1px 8px; border-radius:6px; font-size:13px; font-weight:800; margin-left:2px; }}
+  .side-O {{ background:rgba(46,229,157,.15); color:var(--acc); }}
+  .side-U {{ background:rgba(92,200,255,.15); color:var(--blue); }}
+  .teams {{ font-size:14px; font-weight:600; }}
+  .at {{ color:var(--mut); font-weight:400; padding:0 2px; }}
+  .line {{ font-size:12px; color:var(--mut); margin-top:2px; }}
+  .chips {{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }}
+  .chip {{ font-size:12px; background:var(--bg2); border:1px solid var(--line); border-radius:8px; padding:4px 8px; }}
+  .chip b {{ color:var(--mut); font-weight:600; margin-right:5px; }}
+  .note-row {{ font-size:12px; color:#c3d6cb; margin-top:8px; display:flex; gap:8px; align-items:flex-start; }}
+  .tag {{ flex:0 0 auto; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); border:1px solid var(--line); border-radius:6px; padding:1px 6px; }}
+  .panel {{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-top:16px; }}
+  .panel h2 {{ font-family:Oswald,Inter,sans-serif; font-size:16px; text-transform:uppercase; letter-spacing:.06em; margin:0 0 10px; }}
+  .kill {{ border-color:rgba(255,107,107,.4); }}
+  .kill ul {{ margin:0; padding-left:18px; color:var(--red); font-size:13px; }}
+  .grid2 {{ display:grid; grid-template-columns:1fr 1.4fr; gap:12px; }}
+  .srow, .rrow {{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; }}
+  .srow:last-child, .rrow:last-child {{ border-bottom:none; }}
+  .sname {{ font-weight:700; }}
+  .res {{ flex:0 0 26px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; }}
+  .res-W {{ background:rgba(46,229,157,.18); color:var(--acc); }} .res-L {{ background:rgba(255,107,107,.18); color:var(--red); }} .res-P {{ background:#1d2a24; color:var(--mut); }}
+  .rplay {{ flex:1; min-width:0; }} .rplay small {{ display:block; color:var(--mut); font-size:11px; margin-top:2px; }}
+  .empty {{ color:var(--mut); font-size:14px; padding:10px 2px; }} .empty.small {{ font-size:12px; }}
+  .disclaimer {{ margin-top:22px; font-size:11px; color:var(--mut); text-align:center; line-height:1.6; }}
+  @media (max-width:560px) {{
+    .kpis {{ grid-template-columns:repeat(2,1fr); }}
+    .grid2 {{ grid-template-columns:1fr; }}
+    .hero h1 {{ font-size:28px; }}
+  }}
 </style>
 </head>
 <body>
-  <header>
-    <div class="brand">@FormAllowPicks</div>
-    <h1>Daily Card — {iso}</h1>
-    <div class="subhdr">Auto-updated {html.escape(updated_str)} · Venue-split L6 duals + blend gap + H2H</div>
-    <div class="pills">
-      <span class="pill">Today's Exposure: {total_u:.1f}U</span>
-      <span class="pill">CBB Tighter (Top 3): {cbb_u:.1f}U</span>
+<div class="wrap">
+  <header class="hero">
+    <div class="logo">@FormAllowPicks</div>
+    <h1>{pretty_date}</h1>
+    <div class="sub">Updated {html.escape(updated_str)} · Form + allow duals, sized by H2H</div>
+    <div class="hero-stats">
+      <span class="pill"><b>{n_plays}</b> plays</span>
+      <span class="pill"><b>{total_u:g}U</b> total exposure</span>
     </div>
   </header>
 
-  <section class="kpis">
-    <div class="kpi"><div class="lbl">Ledger Record</div><div class="val">{w}-{l}{f'-{pu}' if pu else ''}</div></div>
-    <div class="kpi"><div class="lbl">Running PnL</div><div class="val {pnl_cls}">{stats['pnl']:+.2f}U</div></div>
-    <div class="kpi"><div class="lbl">Win % / ROI</div><div class="val {pnl_cls}">{win_pct:.1f}% · {roi:+.1f}%</div></div>
-  </section>
+  <div class="kpis">
+    <div class="kpi"><div class="l">Record</div><div class="v">{record}</div></div>
+    <div class="kpi"><div class="l">Units</div><div class="v {pnl_cls}">{stats['pnl']:+.2f}</div></div>
+    <div class="kpi"><div class="l">Win %</div><div class="v">{win_pct:.1f}%</div></div>
+    <div class="kpi"><div class="l">ROI</div><div class="v {pnl_cls}">{roi:+.1f}%</div></div>
+  </div>
+{section('NFL', slip_nfl, 'No qualifying NFL plays today.')}
+{section('College Basketball', slip_cbb, 'No qualifying college basketball plays today.')}
+  {kill_block}
 
-  <div class="note">Shop real team totals &amp; game totals before kickoff. 18+ · Entertainment only, not financial advice.</div>
+  <div class="grid2">
+    <section class="panel"><h2>By sport</h2>{sport_rows}</section>
+    <section class="panel"><h2>Recent results</h2>{recent}</section>
+  </div>
 
-  <h2>NFL — Today's Slip (by unit size)</h2>
-  {nfl_html}
-
-  <h2>College Basketball — Today's Slip (by unit size)</h2>
-  {cbb_html}
-
-  <h2>Hard Kills</h2>
-  <ul>{kill_html}</ul>
-
-  <h2>Record by Sport</h2>
-  <table>
-    <thead><tr><th>Sport</th><th>Record</th><th>Win %</th><th>PnL</th><th>ROI</th></tr></thead>
-    <tbody>{sport_tbl}</tbody>
-  </table>
-
-  <h2>Recent Graded Plays</h2>
-  <table>
-    <thead><tr><th>Date</th><th>Sport</th><th>Play</th><th>Size</th><th>Result</th></tr></thead>
-    <tbody>{recent_tbl}</tbody>
-  </table>
-
-  <footer>Form Allow Picks · Public Ledger · Auto-published via GitHub Pages</footer>
+  <p class="disclaimer">Shop real lines before kickoff — skip a play if the number moves past the card.<br>18+ · For entertainment only · Not financial advice</p>
+</div>
 </body>
 </html>
 """
