@@ -458,7 +458,7 @@ def daily_bars(days):
 def build_history(updated_str, stats, today):
     daily = {k: v for k, v in stats['daily'].items() if k}
     days = sorted(daily.items())
-    months = sorted({(int(k[:4]), int(k[5:7])) for k in daily} | {(today.year, today.month)}, reverse=True)
+    months = sorted({(int(k[:4]), int(k[5:7])) for k in daily} | {(today.year, today.month)}, reverse=True)[:1]
     calendars = ''.join(month_calendar(y, m, daily, today) for y, m in months)
 
     win_days = sum(1 for _, r in days if r['pnl'] > 0)
@@ -487,13 +487,13 @@ def build_history(updated_str, stats, today):
     <div class="sub">Updated {html.escape(updated_str)} · Daily units won or lost</div>
   </header>
   {kpis(stats)}
-  <div class="sec"><span>Calendar</span></div>
-  {calendars}
-  <div class="legend"><span><i style="background:#a7f3d0"></i>Up day</span><span><i style="background:#fecaca"></i>Down day</span><span><i style="background:#fff;outline:2px solid #111827"></i>Today</span></div>
   <div class="sec"><span>Cumulative units</span></div>
   <div class="panel chart">{cumulative_chart(days)}</div>
   <div class="sec"><span>Daily units</span></div>
   <div class="panel chart">{daily_bars(days)}</div>
+  <div class="sec"><span>Calendar</span></div>
+  {calendars}
+  <div class="legend"><span><i style="background:#a7f3d0"></i>Up day</span><span><i style="background:#fecaca"></i>Down day</span><span><i style="background:#fff;outline:2px solid #111827"></i>Today</span></div>
   <div class="sec"><span>Summary</span></div>
   <div class="panel">{summary}</div>"""
     return page('Form Allow Picks · History', HISTORY_CSS, body)
