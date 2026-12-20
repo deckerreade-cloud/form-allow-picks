@@ -392,28 +392,14 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_p
     if today_rec and (today_rec['w'] or today_rec['l'] or today_rec['p']):
         t_rec = f"{today_rec['w']}-{today_rec['l']}" + (f"-{today_rec['p']}" if today_rec['p'] else '')
         t_cls = 'pos' if today_rec['pnl'] >= 0 else 'neg'
-        t_rows = ''.join(
-            f"<div class='row'><span class='res res-{g['res']}'>{g['res']}</span>"
-            f"<span class='rplay'>{html.escape(g['play'])}<small>{html.escape(g['sport'])} · {g['units']:g}U</small></span>"
-            f"<b class='{'pos' if g['pnl'] >= 0 else 'neg'}'>{g['pnl']:+.2f}U</b></div>"
-            for g in today_graded
-        )
         today_block = (
-            f"<div class='sec'><span>Today's results</span><span class='{t_cls}'>{t_rec} · {today_rec['pnl']:+.2f}U</span></div>"
-            f"<div class='panel'>{t_rows}</div>"
+            f"<div class='sec'><span>Today's results</span></div>"
+            f"<div class='panel'><div class='row' style='border-bottom:none'><span>Record</span><b>{t_rec}</b></div>"
+            f"<div class='row' style='border-bottom:none'><span>Units</span><b class='{t_cls}'>{today_rec['pnl']:+.2f}U</b></div></div>"
         )
-
-    def find_result(sp, p):
-        team = (p.get('team') or '').upper()
-        for g in today_graded:
-            if g['sport'] != sp:
-                continue
-            if team and team in g['play'].upper().split():
-                return g
-        return None
 
     def section(title, sp, plays, empty):
-        body = ''.join(render_play(p, find_result(sp, p)) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
+        body = ''.join(render_play(p) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
         units = sum(p['units'] for p in plays)
         return f"<div class='sec'><span>{title}</span><span>{len(plays)} plays · {units:g}U</span></div>{body}"
 
