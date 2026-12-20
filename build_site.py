@@ -489,13 +489,13 @@ def build_history(updated_str, stats, today):
   {kpis(stats)}
   <div class="sec"><span>Cumulative units</span></div>
   <div class="panel chart">{cumulative_chart(days)}</div>
-  <div class="sec"><span>Daily units</span></div>
-  <div class="panel chart">{daily_bars(days)}</div>
   <div class="sec"><span>Calendar</span></div>
   {calendars}
   <div class="legend"><span><i style="background:#a7f3d0"></i>Up day</span><span><i style="background:#fecaca"></i>Down day</span><span><i style="background:#fff;outline:2px solid #111827"></i>Today</span></div>
   <div class="sec"><span>Summary</span></div>
-  <div class="panel">{summary}</div>"""
+  <div class="panel">{summary}</div>
+  <div class="sec"><span>Daily units</span></div>
+  <div class="panel chart">{daily_bars(days)}</div>"""
     return page('Form Allow Picks · History', HISTORY_CSS, body)
 
 
