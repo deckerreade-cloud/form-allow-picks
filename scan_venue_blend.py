@@ -174,6 +174,7 @@ def run_scan(date_str):
                 'hs': hs,
                 'sp': sp,
                 't': ev['date'][11:16],
+                'iso': ev['date'],
             })
 
         ids = {g['h']['id'] for g in games} | {g['a']['id'] for g in games}
@@ -183,6 +184,13 @@ def run_scan(date_str):
         for g in games:
             h, a = g['h'], g['a']
             matchup = f"{a['abbreviation']} @ {h['abbreviation']}"
+            ginfo = {
+                'iso': g['iso'],
+                'aname': a.get('displayName') or a['abbreviation'],
+                'hname': h.get('displayName') or h['abbreviation'],
+                'tot': g['tot'],
+                'hs': g['hs'],
+            }
             if g['sp'] > 20:
                 passed_notes[sport].append(f"{matchup} (spread {g['sp']:.1f} > 20)")
                 continue
@@ -234,6 +242,8 @@ def run_scan(date_str):
                             'blend': bl,
                             'gap': gap,
                             'tag': tag,
+                            'team_name': ginfo['aname'] if tid == a['id'] else ginfo['hname'],
+                            **ginfo,
                         })
 
             # Game totals
@@ -268,6 +278,8 @@ def run_scan(date_str):
                             'blend': proj,
                             'gap': gap,
                             'tag': 'L6gt',
+                            'team_name': 'Game total',
+                            **ginfo,
                         })
 
     # Rank by gap, enrich with H2H + NFL weather/injuries/QB kill, de-nest
@@ -319,8 +331,9 @@ def run_scan(date_str):
             final_plays[sport].append(p)
 
     # Cap to preferred slip sizes: top 4 CBB, top 4 NFL
-    slip_cbb = final_plays['CBB'][:4]
-    slip_nfl = final_plays['NFL'][:4]
+    by_units = lambda x: (-x['units'], -x['gap'])
+    slip_cbb = sorted(final_plays['CBB'][:4], key=by_units)
+    slip_nfl = sorted(final_plays['NFL'][:4], key=by_units)
     return slip_nfl, slip_cbb, killed, passed_notes
 
 

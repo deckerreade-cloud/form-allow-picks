@@ -72,9 +72,35 @@ def load_ledger_stats():
     return {'w': w, 'l': l, 'p': pu, 'pnl': pnl, 'risk': risk, 'by_sport': by_sport, 'recent': graded[:25]}
 
 
+def kickoff_et(iso):
+    try:
+        dt = datetime.datetime.fromisoformat(iso.replace('Z', '+00:00'))
+        return dt.astimezone(ZoneInfo('America/New_York')).strftime('%a %-I:%M %p ET')
+    except Exception:
+        return ''
+
+
+def describe_play(p):
+    side = 'OVER' if p['side'] == 'O' else 'UNDER'
+    if p['market'] == 'GAME':
+        return f"Game total {side} {p['line']:.1f}"
+    return f"{p['team_name']} team total {side} {p['line']:.1f}"
+
+
+def line_info(p):
+    hs = p['hs']
+    if hs < 0:
+        fav, spread = p['hname'], abs(hs)
+    elif hs > 0:
+        fav, spread = p['aname'], hs
+    else:
+        return f"Pick'em · Total {p['tot']:.1f}"
+    return f"{fav} −{spread:g} · Total {p['tot']:.1f}"
+
+
 def render_play(p):
     u_cls = 'u2' if p['units'] >= 2 else ('u15' if p['units'] >= 1.5 else ('u1' if p['units'] >= 1 else 'u05'))
-    meta = f"{p['oh']}/{p['no']} + {p['ah']}/{p['na']} · blend {p['blend']:.1f} (gap {p['gap']:+.1f}) · {p['h2h_note']}"
+    meta = f"Form {p['oh']}/{p['no']} · Allow {p['ah']}/{p['na']} · blend {p['blend']:.1f} (gap {p['gap']:+.1f}) · {p['h2h_note']}"
     extras = []
     if p['wx']:
         extras.append(f"<div class='sub'>WX: {html.escape(p['wx'])}</div>")
@@ -83,8 +109,9 @@ def render_play(p):
     return (
         f"<div class='card'>"
         f"<div class='row'><span class='badge {u_cls}'>{p['units']:.1f}U</span>"
-        f"<span class='play'>{html.escape(p['play'])}</span>"
-        f"<span class='time'>{html.escape(p['matchup'])} · {html.escape(p['time'])}Z</span></div>"
+        f"<span class='play'>{html.escape(describe_play(p))}</span></div>"
+        f"<div class='match'>{html.escape(p['aname'])} @ {html.escape(p['hname'])}</div>"
+        f"<div class='sub'>{html.escape(kickoff_et(p['iso']))} · {html.escape(line_info(p))}</div>"
         f"<div class='meta'>{html.escape(meta)}</div>"
         f"{''.join(extras)}</div>"
     )
@@ -160,6 +187,7 @@ def build_html(date_str, updated_str, slip_nfl, slip_cbb, killed, passed_notes, 
   .u05 {{ background:#8b949e; }}
   .play {{ font-size:16px; font-weight:700; }}
   .time {{ margin-left:auto; font-size:12px; color:var(--mut); }}
+  .match {{ margin-top:6px; font-size:14px; font-weight:600; color:var(--tx); }}
   .meta {{ margin-top:6px; font-size:13px; color:#c9d1d9; }}
   .sub {{ margin-top:4px; font-size:12px; color:var(--mut); }}
   .empty {{ color:var(--mut); font-size:14px; padding:8px 0; }}
