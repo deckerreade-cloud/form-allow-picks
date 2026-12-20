@@ -302,7 +302,7 @@ def nav(active):
 
 
 def kpis(stats):
-    def tile(label, b):
+    def tile(label, b, tid):
         w, l, pu = b['w'], b['l'], b['p']
         rec = f"{w}-{l}" + (f"-{pu}" if pu else '')
         win_pct = (100 * w / (w + l)) if (w + l) else 0.0
@@ -310,8 +310,8 @@ def kpis(stats):
         cls = 'pos' if b['pnl'] >= 0 else 'neg'
         return (
             f"<div class='kpi'><div class='l'>{label}</div>"
-            f"<div class='v {cls}'>{b['pnl']:+.2f}U</div>"
-            f"<div class='m'>{rec} · {win_pct:.0f}% · {roi:+.1f}%</div></div>"
+            f"<div class='v {cls}' id='kpi-{tid}-v'>{b['pnl']:+.2f}U</div>"
+            f"<div class='m' id='kpi-{tid}-m'>{rec} · {win_pct:.0f}% · {roi:+.1f}%</div></div>"
         )
 
     b7_val, b7_a, b7_b = stats['best_7d']
@@ -322,12 +322,12 @@ def kpis(stats):
     avg_cls = 'pos' if avg_per_play >= 0 else 'neg'
     return f"""
   <div class="kpis">
-    {tile('Last 7 Days', stats['d7'])}
-    {tile('Last 30 Days', stats['d30'])}
-    {tile('All Time', stats)}
+    {tile('Last 7 Days', stats['d7'], 'd7')}
+    {tile('Last 30 Days', stats['d30'], 'd30')}
+    {tile('All Time', stats, 'all')}
   </div>
   <div class="highlights">
-    <div class="hi"><div><div class="l">Avg Per Play</div><div class="m">All-time units per graded play</div></div><div class="v {avg_cls}">{avg_per_play:+.2f}U</div></div>
+    <div class="hi"><div><div class="l">Avg Per Play</div><div class="m">All-time units per graded play</div></div><div class="v {avg_cls}" id="kpi-avg-v">{avg_per_play:+.2f}U</div></div>
     <div class="hi"><div><div class="l">Best 7-Day Run</div><div class="m">{b7_range}</div></div><div class="v {b7_cls}">{b7_val:+.2f}U</div></div>
   </div>"""
 
@@ -391,31 +391,13 @@ def render_live_play(p):
   </div>"""
 
 
-def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_plays=None):
-    live_plays = live_plays or []
-    d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
-    date_iso = d.isoformat()
-    total_u = sum(p['units'] for p in slip_nfl + slip_cbb) + sum(float(p.get('units') or 0) for p in live_plays)
-    n_plays = len(slip_nfl) + len(slip_cbb) + len(live_plays)
-    by_units = lambda x: (-x['units'], -x['gap'])
-
-    today_rec = stats['daily'].get(date_iso) or {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0}
-    t_rec = f"{today_rec['w']}-{today_rec['l']}" + (f"-{today_rec['p']}" if today_rec['p'] else '')
-    t_cls = 'pos' if today_rec['pnl'] >= 0 else 'neg'
-    today_block = (
-        f"<div class='sec'><span>Today's results</span></div>"
-        f"<div class='panel' id='today-results'>"
-        f"<div class='row' style='border-bottom:none'><span>Record</span><b id='today-rec'>{t_rec}</b></div>"
-        f"<div class='row' style='border-bottom:none'><span>Units</span><b id='today-pnl' class='{t_cls}'>{today_rec['pnl']:+.2f}U</b></div>"
-        f"</div>"
-    )
-
-    pending_today = []
+def load_pending_today(date_iso):
+    pending = []
     if os.path.exists(LEDGER_CSV):
         with open(LEDGER_CSV, newline='') as f:
             for r in csv.DictReader(f):
                 if (r.get('date') or '').strip() == date_iso and (r.get('result') or '').strip().upper() not in ('W', 'L', 'P'):
-                    pending_today.append({
+                    pending.append({
                         'sport': (r.get('sport') or '').strip().upper(),
                         'matchup': (r.get('matchup') or '').strip(),
                         'play': (r.get('play') or '').strip(),
@@ -423,12 +405,20 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_p
                         'units': float(r.get('units') or 1.0),
                         'odds': int(str(r.get('odds') or '-110').strip() or '-110'),
                     })
+    return pending
 
-    live_grade_js = f"""
+
+def live_refresh_script(date_str, date_iso, stats):
+    pending = load_pending_today(date_iso)
+    today_rec = stats['daily'].get(date_iso) or {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0}
+    pack = lambda b: {'w': b['w'], 'l': b['l'], 'p': b['p'], 'pnl': round(b['pnl'], 4), 'risk': round(b.get('risk', 0.0), 4)}
+    base = {'today': pack(today_rec), 'd7': pack(stats['d7']), 'd30': pack(stats['d30']), 'all': pack(stats)}
+    return f"""
 <script>
 (function(){{
-  var pending = {json.dumps(pending_today)};
-  var base = {json.dumps({'w': today_rec['w'], 'l': today_rec['l'], 'p': today_rec['p'], 'pnl': round(today_rec['pnl'], 4)})};
+  var pending = {json.dumps(pending)};
+  var base = {json.dumps(base)};
+  var dateIso = {json.dumps(date_iso)};
   if(!pending.length) return;
   var apis = {{
     NFL: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={date_str}&limit=100',
@@ -454,7 +444,7 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_p
       }});
       bySport[pair[0]] = finals;
     }});
-    var w = base.w, l = base.l, p = base.p, pnl = base.pnl;
+    var newly = [];
     pending.forEach(function(row){{
       var m = (row.matchup || '').toUpperCase().match(/^\\s*([A-Z0-9.\\-& ]+?)\\s*@\\s*([A-Z0-9.\\-& ]+)\\s*$/);
       if(!m) return;
@@ -475,19 +465,70 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_p
         res = tot === line ? 'P' : ((side === 'O' && tot > line) || (side === 'U' && tot < line) ? 'W' : 'L');
       }}
       if(!res) return;
-      if(res === 'W'){{ w++; pnl += row.odds > 0 ? row.units * (row.odds / 100) : row.units * (100 / Math.abs(row.odds)); }}
-      else if(res === 'L'){{ l++; pnl -= row.units; }}
-      else {{ p++; }}
+      var pnl = res === 'W' ? (row.odds > 0 ? row.units * (row.odds / 100) : row.units * (100 / Math.abs(row.odds))) : (res === 'L' ? -row.units : 0);
+      newly.push({{ date: dateIso, sport: row.sport, play: row.play, units: row.units, res: res, pnl: Math.round(pnl * 100) / 100 }});
+      ['today', 'd7', 'd30', 'all'].forEach(function(k){{
+        var b = base[k];
+        if(res === 'W') b.w++; else if(res === 'L') b.l++; else b.p++;
+        b.pnl += pnl;
+        if(res !== 'P') b.risk += row.units;
+      }});
     }});
-    var recEl = document.getElementById('today-rec'), pnlEl = document.getElementById('today-pnl');
-    if(recEl) recEl.textContent = w + '-' + l + (p ? '-' + p : '');
-    if(pnlEl){{
-      pnlEl.textContent = (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + 'U';
-      pnlEl.className = pnl >= 0 ? 'pos' : 'neg';
+    if(!newly.length) return;
+    function setKpi(tid, b){{
+      var v = document.getElementById('kpi-' + tid + '-v'), m = document.getElementById('kpi-' + tid + '-m');
+      if(v){{ v.textContent = (b.pnl >= 0 ? '+' : '') + b.pnl.toFixed(2) + 'U'; v.className = 'v ' + (b.pnl >= 0 ? 'pos' : 'neg'); }}
+      if(m){{
+        var rec = b.w + '-' + b.l + (b.p ? '-' + b.p : '');
+        var wp = (b.w + b.l) ? Math.round(100 * b.w / (b.w + b.l)) : 0;
+        var roi = b.risk ? (100 * b.pnl / b.risk).toFixed(1) : '0.0';
+        m.textContent = rec + ' · ' + wp + '% · ' + (parseFloat(roi) >= 0 ? '+' : '') + roi + '%';
+      }}
     }}
+    setKpi('d7', base.d7); setKpi('d30', base.d30); setKpi('all', base.all);
+    var avgEl = document.getElementById('kpi-avg-v');
+    if(avgEl){{
+      var gn = base.all.w + base.all.l + base.all.p, ap = gn ? base.all.pnl / gn : 0;
+      avgEl.textContent = (ap >= 0 ? '+' : '') + ap.toFixed(2) + 'U';
+      avgEl.className = 'v ' + (ap >= 0 ? 'pos' : 'neg');
+    }}
+    var recEl = document.getElementById('today-rec'), pnlEl = document.getElementById('today-pnl');
+    if(recEl) recEl.textContent = base.today.w + '-' + base.today.l + (base.today.p ? '-' + base.today.p : '');
+    if(pnlEl){{ pnlEl.textContent = (base.today.pnl >= 0 ? '+' : '') + base.today.pnl.toFixed(2) + 'U'; pnlEl.className = base.today.pnl >= 0 ? 'pos' : 'neg'; }}
+    var calCell = document.querySelector('.day.today');
+    if(calCell){{
+      calCell.classList.remove('win', 'loss', 'push');
+      calCell.classList.add(base.today.pnl > 0 ? 'win' : (base.today.pnl < 0 ? 'loss' : 'push'), 'has-plays');
+      calCell.setAttribute('data-date', dateIso);
+      var pEl = calCell.querySelector('.p');
+      if(pEl) pEl.textContent = (base.today.pnl >= 0 ? '+' : '') + base.today.pnl.toFixed(1);
+    }}
+    if(window.__byDate){{ window.__byDate[dateIso] = (window.__byDate[dateIso] || []).concat(newly); }}
   }});
 }})();
 </script>"""
+
+
+def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_plays=None):
+    live_plays = live_plays or []
+    d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
+    date_iso = d.isoformat()
+    total_u = sum(p['units'] for p in slip_nfl + slip_cbb) + sum(float(p.get('units') or 0) for p in live_plays)
+    n_plays = len(slip_nfl) + len(slip_cbb) + len(live_plays)
+    by_units = lambda x: (-x['units'], -x['gap'])
+
+    today_rec = stats['daily'].get(date_iso) or {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0}
+    t_rec = f"{today_rec['w']}-{today_rec['l']}" + (f"-{today_rec['p']}" if today_rec['p'] else '')
+    t_cls = 'pos' if today_rec['pnl'] >= 0 else 'neg'
+    today_block = (
+        f"<div class='sec'><span>Today's results</span></div>"
+        f"<div class='panel' id='today-results'>"
+        f"<div class='row' style='border-bottom:none'><span>Record</span><b id='today-rec'>{t_rec}</b></div>"
+        f"<div class='row' style='border-bottom:none'><span>Units</span><b id='today-pnl' class='{t_cls}'>{today_rec['pnl']:+.2f}U</b></div>"
+        f"</div>"
+    )
+
+    live_grade_js = live_refresh_script(date_str, date_iso, stats)
 
     def section(title, sp, plays, empty):
         body = ''.join(render_play(p) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
@@ -656,7 +697,8 @@ def build_history(updated_str, stats, today):
   <div class="panel chart">{daily_bars(days)}</div>
   <script>
   (function(){{
-    var byDate = {json.dumps(stats['by_date'])};
+    window.__byDate = {json.dumps(stats['by_date'])};
+    var byDate = window.__byDate;
     var panel = document.getElementById('day-detail');
     var title = document.getElementById('dd-title');
     var meta = document.getElementById('dd-meta');
@@ -696,7 +738,8 @@ def build_history(updated_str, stats, today):
       }});
     }});
   }})();
-  </script>"""
+  </script>
+  {live_refresh_script(today.strftime('%Y%m%d'), today.isoformat(), stats)}"""
     return page('Form Allow Picks · History', HISTORY_CSS, body)
 
 
