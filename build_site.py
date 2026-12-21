@@ -519,12 +519,12 @@ def live_refresh_script(date_str, date_iso, stats):
 </script>"""
 
 
-def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_plays=None):
+def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays=None):
     live_plays = live_plays or []
     d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
     date_iso = d.isoformat()
-    total_u = sum(p['units'] for p in slip_nfl + slip_cbb) + sum(float(p.get('units') or 0) for p in live_plays)
-    n_plays = len(slip_nfl) + len(slip_cbb) + len(live_plays)
+    total_u = sum(p['units'] for p in slip_nfl + slip_cbb + slip_cfb) + sum(float(p.get('units') or 0) for p in live_plays)
+    n_plays = len(slip_nfl) + len(slip_cbb) + len(slip_cfb) + len(live_plays)
     by_units = lambda x: (-x['units'], -x['gap'])
 
     today_rec = stats['daily'].get(date_iso) or {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0}
@@ -572,6 +572,7 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_p
   {live_block}
   {section('NFL', 'NFL', slip_nfl, 'No qualifying NFL plays today.')}
   {section('College Basketball', 'CBB', slip_cbb, 'No qualifying college basketball plays today.')}
+  {section('College Football', 'CFB', slip_cfb, 'No qualifying college football game totals today.')}
   {kill_block}
   <div class="sec"><span>Recent results</span></div>
   <div class="panel">{recent}</div>
@@ -769,7 +770,7 @@ def build_history(updated_str, stats, today):
 LEDGER_FIELDS = ['date', 'sport', 'matchup', 'play', 'market', 'units', 'odds', 'result', 'pnl_units', 'h2h_note', 'notes']
 
 
-def append_slip_to_ledger(date_iso, slip_nfl, slip_cbb):
+def append_slip_to_ledger(date_iso, slip_nfl, slip_cbb, slip_cfb=()):
     existing = set()
     if os.path.exists(LEDGER_CSV):
         with open(LEDGER_CSV, newline='') as f:
@@ -777,7 +778,7 @@ def append_slip_to_ledger(date_iso, slip_nfl, slip_cbb):
                 existing.add((r.get('date', ''), r.get('sport', ''), r.get('matchup', ''), r.get('play', '')))
 
     to_add = []
-    for sp, plays in (('NFL', slip_nfl), ('CBB', slip_cbb)):
+    for sp, plays in (('NFL', slip_nfl), ('CBB', slip_cbb), ('CFB', slip_cfb)):
         for p in plays:
             matchup = p.get('matchup', '')  # e.g. "TAR @ STET" (ESPN abbreviations, graded by auto_grade.py)
             if p.get('market') == 'GAME':
@@ -821,7 +822,7 @@ def main():
     date_str = args[0] if args else now.strftime('%Y%m%d')
     date_iso = f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}"
 
-    slip_nfl, slip_cbb, killed = [], [], []
+    slip_nfl, slip_cbb, slip_cfb, killed = [], [], [], []
     loaded_cache = False
     if use_cache and os.path.exists(TODAY_SLIP_JSON):
         try:
@@ -830,13 +831,14 @@ def main():
             if cached.get('date') == date_str:
                 slip_nfl = cached.get('slip_nfl', [])
                 slip_cbb = cached.get('slip_cbb', [])
+                slip_cfb = cached.get('slip_cfb', [])
                 killed = cached.get('killed', [])
                 loaded_cache = True
         except Exception:
             pass
 
     if not loaded_cache:
-        slip_nfl, slip_cbb, killed, _passed = scan.run_scan(date_str)
+        slip_nfl, slip_cbb, slip_cfb, killed, _passed = scan.run_scan(date_str)
         # Preserve already-posted plays for today if a later re-run happens after kickoff
         if os.path.exists(TODAY_SLIP_JSON):
             try:
@@ -849,22 +851,23 @@ def main():
                         return old_list + [x for x in new_list if key(x) not in seen]
                     slip_nfl = merge_plays(prev.get('slip_nfl', []), slip_nfl)
                     slip_cbb = merge_plays(prev.get('slip_cbb', []), slip_cbb)
+                    slip_cfb = merge_plays(prev.get('slip_cfb', []), slip_cfb)
                     killed = list(dict.fromkeys(prev.get('killed', []) + killed))
             except Exception:
                 pass
         os.makedirs(os.path.dirname(TODAY_SLIP_JSON), exist_ok=True)
         with open(TODAY_SLIP_JSON, 'w') as f:
-            json.dump({'date': date_str, 'slip_nfl': slip_nfl, 'slip_cbb': slip_cbb, 'killed': killed}, f)
-        append_slip_to_ledger(date_iso, slip_nfl, slip_cbb)
+            json.dump({'date': date_str, 'slip_nfl': slip_nfl, 'slip_cbb': slip_cbb, 'slip_cfb': slip_cfb, 'killed': killed}, f)
+        append_slip_to_ledger(date_iso, slip_nfl, slip_cbb, slip_cfb)
 
     live_plays = load_live_plays(date_iso)
     stats = load_ledger_stats()
     updated_str = now.strftime('%b %-d, %-I:%M %p ET')
     with open(OUT_INDEX, 'w') as f:
-        f.write(build_index(date_str, updated_str, slip_nfl, slip_cbb, killed, stats, live_plays))
+        f.write(build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays))
     with open(OUT_HISTORY, 'w') as f:
         f.write(build_history(updated_str, stats, now.date()))
-    print(f"wrote index.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
+    print(f"wrote index.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, {len(slip_cfb)} CFB, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
 
 
 if __name__ == '__main__':

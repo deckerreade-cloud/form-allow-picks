@@ -8,6 +8,8 @@ UA = {'User-Agent': 'Mozilla/5.0'}
 CFG = {
     'NFL': ('football/nfl', 1.5, 2.0, '&limit=100'),
     'CBB': ('basketball/mens-college-basketball', 2.5, 3.0, '&groups=50&limit=400'),
+    # CFB: game totals only (12/2-12/19 backtest: team totals lost, game totals won). None = no team totals.
+    'CFB': ('football/college-football', None, 3.0, '&groups=80&limit=400'),
 }
 KEY_POS = {'QB', 'RB', 'WR', 'TE', 'OT', 'G', 'C', 'DE', 'LB', 'CB', 'S', 'DT'}
 
@@ -47,6 +49,41 @@ def fetch_logs(path, tid):
         out.append({'d': ev['date'][:10], 'ha': me[0]['homeAway'], 'gf': gf, 'ga': ga})
     out.sort(key=lambda x: x['d'])
     return out
+
+
+def cfb_scoreboard_logs(path, date_str):
+    """CFB game logs built from daily scoreboards (the 2026 team schedule endpoint returns no games)."""
+    end = datetime.datetime.strptime(date_str, '%Y%m%d').date()
+    start = datetime.date(end.year if end.month >= 8 else end.year - 1, 8, 20)
+    days = [(start + datetime.timedelta(i)).strftime('%Y%m%d') for i in range((end - start).days)]
+
+    def one(d):
+        try:
+            return get(f'https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={d}&groups=80&limit=400').get('events') or []
+        except Exception:
+            return []
+
+    with ThreadPoolExecutor(16) as ex:
+        boards = list(ex.map(one, days))
+    logs = {}
+    for evs in boards:
+        for ev in evs:
+            c = ev['competitions'][0]
+            if not c['status']['type'].get('completed'):
+                continue
+            tm = {x['homeAway']: x for x in c['competitors']}
+            if 'home' not in tm or 'away' not in tm:
+                continue
+            hp, ap = sv(tm['home']), sv(tm['away'])
+            if hp is None or ap is None:
+                continue
+            hid, aid = tm['home']['team']['id'], tm['away']['team']['id']
+            d = ev['date'][:10]
+            logs.setdefault(hid, []).append({'d': d, 'ha': 'home', 'gf': hp, 'ga': ap})
+            logs.setdefault(aid, []).append({'d': d, 'ha': 'away', 'gf': ap, 'ga': hp})
+    for v in logs.values():
+        v.sort(key=lambda x: x['d'])
+    return logs
 
 
 def venue_slice(lg, ha):
@@ -149,8 +186,8 @@ def base_units(oh, ah, is_anchor):
 
 
 def run_scan(date_str):
-    all_candidates = {'NFL': [], 'CBB': []}
-    passed_notes = {'NFL': [], 'CBB': []}
+    all_candidates = {'NFL': [], 'CBB': [], 'CFB': []}
+    passed_notes = {'NFL': [], 'CBB': [], 'CFB': []}
 
     for sport, (path, tt_gap, gt_gap, extra) in CFG.items():
         sb = get(f'https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={date_str}{extra}')
@@ -178,8 +215,12 @@ def run_scan(date_str):
             })
 
         ids = {g['h']['id'] for g in games} | {g['a']['id'] for g in games}
-        with ThreadPoolExecutor(12) as ex:
-            logs_map = dict(zip(ids, ex.map(lambda i: fetch_logs(path, i), ids)))
+        if sport == 'CFB':
+            sb_logs = cfb_scoreboard_logs(path, date_str) if games else {}
+            logs_map = {i: sb_logs.get(i, []) for i in ids}
+        else:
+            with ThreadPoolExecutor(12) as ex:
+                logs_map = dict(zip(ids, ex.map(lambda i: fetch_logs(path, i), ids)))
 
         for g in games:
             h, a = g['h'], g['a']
@@ -218,7 +259,7 @@ def run_scan(date_str):
                 for side in ('O', 'U'):
                     oh, ah = hits(own, tt, side), hits(allow, tt, side)
                     gap = (bl - tt) if side == 'O' else (tt - bl)
-                    if oh >= need_hits(own) and ah >= need_hits(allow) and gap >= tt_gap:
+                    if tt_gap is not None and oh >= need_hits(own) and ah >= need_hits(allow) and gap >= tt_gap:
                         all_candidates[sport].append({
                             'sport': sport,
                             'path': path,
@@ -283,11 +324,11 @@ def run_scan(date_str):
                         })
 
     # Rank by gap, enrich with H2H + NFL weather/injuries/QB kill, de-nest
-    final_plays = {'NFL': [], 'CBB': []}
+    final_plays = {'NFL': [], 'CBB': [], 'CFB': []}
     killed = []
 
     nfl_ctx_cache = {}
-    for sport in ('NFL', 'CBB'):
+    for sport in ('NFL', 'CBB', 'CFB'):
         cands = sorted(all_candidates[sport], key=lambda x: -x['gap'])
         used_games = set()
         anchor_assigned = False
@@ -334,15 +375,16 @@ def run_scan(date_str):
     by_units = lambda x: (-x['units'], -x['gap'])
     slip_cbb = sorted(final_plays['CBB'][:4], key=by_units)
     slip_nfl = sorted(final_plays['NFL'][:4], key=by_units)
-    return slip_nfl, slip_cbb, killed, passed_notes
+    slip_cfb = sorted(final_plays['CFB'][:4], key=by_units)
+    return slip_nfl, slip_cbb, slip_cfb, killed, passed_notes
 
 
-def format_card(date_str, slip_nfl, slip_cbb, killed, passed_notes):
+def format_card(date_str, slip_nfl, slip_cbb, slip_cfb, killed, passed_notes):
     lines = [f"Form Allow Daily Card — {date_str[:4]}-{date_str[4:6]}-{date_str[6:]}",
              "Venue-split L6 duals + blend gap + H2H sizing + weather/injuries/QB kill",
              "=" * 68]
 
-    for sport, plays in (('NFL', slip_nfl), ('CBB', slip_cbb)):
+    for sport, plays in (('NFL', slip_nfl), ('CBB', slip_cbb), ('CFB', slip_cfb)):
         lines.append(f"\n[{sport}]")
         if not plays:
             lines.append("  No qualifying plays.")
@@ -357,8 +399,8 @@ def format_card(date_str, slip_nfl, slip_cbb, killed, passed_notes):
             if p['inj']:
                 lines.append(f"     INJ: {'; '.join(p['inj'])}")
 
-    total_u = sum(p['units'] for p in slip_nfl + slip_cbb)
-    lines.append(f"\nTotal NFL+CBB exposure: {total_u:.1f}U")
+    total_u = sum(p['units'] for p in slip_nfl + slip_cbb + slip_cfb)
+    lines.append(f"\nTotal exposure: {total_u:.1f}U")
     if slip_cbb:
         cbb_u = sum(p['units'] for p in slip_cbb[:3])
         lines.append(f"CBB-only tighter slip: top {min(3, len(slip_cbb))} ({cbb_u:.1f}U)")
@@ -368,7 +410,7 @@ def format_card(date_str, slip_nfl, slip_cbb, killed, passed_notes):
         for k in killed:
             lines.append(f"  - {k}")
 
-    passes = passed_notes['NFL'] + passed_notes['CBB']
+    passes = passed_notes['NFL'] + passed_notes['CBB'] + passed_notes['CFB']
     if passes:
         lines.append("\n[PASSED]")
         for note in passes[:10]:
@@ -379,5 +421,5 @@ def format_card(date_str, slip_nfl, slip_cbb, killed, passed_notes):
 
 if __name__ == '__main__':
     date_str = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else datetime.datetime.utcnow().strftime('%Y%m%d')
-    slip_nfl, slip_cbb, killed, passed_notes = run_scan(date_str)
-    print(format_card(date_str, slip_nfl, slip_cbb, killed, passed_notes))
+    slip_nfl, slip_cbb, slip_cfb, killed, passed_notes = run_scan(date_str)
+    print(format_card(date_str, slip_nfl, slip_cbb, slip_cfb, killed, passed_notes))
