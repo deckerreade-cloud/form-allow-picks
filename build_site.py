@@ -779,9 +779,9 @@ def append_slip_to_ledger(date_iso, slip_nfl, slip_cbb):
     to_add = []
     for sp, plays in (('NFL', slip_nfl), ('CBB', slip_cbb)):
         for p in plays:
-            matchup = p.get('game', '')
+            matchup = p.get('matchup', '')  # e.g. "TAR @ STET" (ESPN abbreviations, graded by auto_grade.py)
             if p.get('market') == 'GAME':
-                play = f"{matchup.replace(' @ ', '/')} {p['side']}{p['line']:.1f}"
+                play = f"{matchup} {p['side']}{p['line']:g}"
                 market = 'FG_GAME'
             else:
                 play = f"{p['team']} TT {p['side']}{p['line']:.1f}"
