@@ -2,8 +2,8 @@ name: Live Grade Results
 
 on:
   schedule:
-    # Every 15 minutes from 11:00 AM ET to 12:45 AM ET
-    - cron: '*/15 16-23,0-5 * * *'
+    # Off-peak minutes every 15 min from 11:07 AM ET to 12:52 AM ET
+    - cron: '7,22,37,52 16-23,0-5 * * *'
   workflow_dispatch:
 
 permissions:

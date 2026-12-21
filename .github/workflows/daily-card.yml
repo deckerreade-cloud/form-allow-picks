@@ -2,8 +2,11 @@ name: Daily Form Allow Card
 
 on:
   schedule:
-    # 9:00 AM ET (14:00 UTC during EST; change to 13:00 UTC during EDT)
-    - cron: '0 14 * * *'
+    # Off-peak minutes with 3 morning retry windows (8:17, 9:23, 10:37 AM ET during EST)
+    # First run builds today's card; later slots exit immediately if today's card is already built.
+    - cron: '17 13 * * *'
+    - cron: '23 14 * * *'
+    - cron: '37 15 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,13 +24,38 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Check if today's card is already built
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 - << 'PY'
+          import datetime, json, os
+          from zoneinfo import ZoneInfo
+          today = datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y%m%d')
+          done = False
+          if os.path.exists('data/today-slip.json'):
+              try:
+                  done = json.load(open('data/today-slip.json')).get('date') == today
+              except Exception:
+                  pass
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f"run={'false' if done else 'true'}\n")
+          print(f"today={today} already_built={done}")
+          PY
+
       - name: Auto-grade completed pending plays
+        if: steps.check.outputs.run == 'true'
         run: python3 auto_grade.py
 
       - name: Build daily card page
+        if: steps.check.outputs.run == 'true'
         run: python3 build_site.py
 
-      - name: Commit and push updated index.html
+      - name: Commit and push updated card
+        if: steps.check.outputs.run == 'true'
         run: |
           git config user.name "Form Allow Bot"
           git config user.email "bot@formallowpicks.local"
