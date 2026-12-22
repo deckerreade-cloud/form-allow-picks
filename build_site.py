@@ -556,7 +556,7 @@ def build_tomorrow(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, 
     return page(f"Form Allow Picks · Tomorrow ({d.strftime('%b %-d')})", INDEX_CSS, body)
 
 
-def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays=None):
+def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays=None, pending=False):
     live_plays = live_plays or []
     d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
     date_iso = d.isoformat()
@@ -598,6 +598,16 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, sta
         for g in stats['recent'][:10]
     ) or "<div class='empty'>Graded plays will show up here.</div>"
 
+    if pending:
+        sections_block = "<div class='panel'><div class='empty'>Today's card locks at 9:00 AM ET. Live plays and results post here as they come in.</div></div>"
+    else:
+        sections_block = (
+            section('NFL', 'NFL', slip_nfl, 'No qualifying NFL plays today.')
+            + section('College Basketball', 'CBB', slip_cbb, 'No qualifying college basketball plays today.')
+            + section('College Football', 'CFB', slip_cfb, 'No qualifying college football game totals today.')
+            + kill_block
+        )
+
     body = f"""
   {nav('today')}
   <header class="hdr">
@@ -607,10 +617,7 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, sta
   {kpis(stats)}
   {today_block}
   {live_block}
-  {section('NFL', 'NFL', slip_nfl, 'No qualifying NFL plays today.')}
-  {section('College Basketball', 'CBB', slip_cbb, 'No qualifying college basketball plays today.')}
-  {section('College Football', 'CFB', slip_cfb, 'No qualifying college football game totals today.')}
-  {kill_block}
+  {sections_block}
   <div class="sec"><span>Recent results</span></div>
   <div class="panel">{recent}</div>
   {live_grade_js}"""
@@ -888,7 +895,10 @@ def main():
         except Exception:
             pass
 
-    if not loaded_cache:
+    # Grading jobs run --cached with no date. If the locked card isn't for today yet, never re-scan here:
+    # the page shows the "locks at 9 AM" placeholder until the daily job writes today's card.
+    pending_today = use_cache and not loaded_cache
+    if not loaded_cache and not pending_today:
         slip_nfl, slip_cbb, slip_cfb, killed, _passed = scan.run_scan(date_str)
         # Preserve already-posted plays for today if a later re-run happens after kickoff
         if os.path.exists(TODAY_SLIP_JSON):
@@ -914,7 +924,7 @@ def main():
     live_plays = load_live_plays(date_iso)
     stats = load_ledger_stats()
     with open(OUT_INDEX, 'w') as f:
-        f.write(build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays))
+        f.write(build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays, pending=pending_today))
     with open(OUT_HISTORY, 'w') as f:
         f.write(build_history(updated_str, stats, now.date()))
 
