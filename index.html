@@ -82,6 +82,17 @@
   .res { width:24px; height:24px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; flex:0 0 24px; }
   .res-W { background:var(--win-bg); color:var(--win-tx); } .res-L { background:var(--loss-bg); color:var(--loss-tx); } .res-P { background:var(--chip-bg); color:var(--muted); }
   .rplay { flex:1; min-width:0; } .rplay small { display:block; color:var(--muted); font-size:11px; }
+  .live-btn { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:5px 10px; font-size:11px; font-weight:800; cursor:pointer; }
+  .live-form { display:none; }
+  .live-form.open { display:block; }
+  .lf-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .lf-grid .full { grid-column:1 / -1; }
+  .live-form label { display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:3px; }
+  .live-form input, .live-form select { width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:13px; font-family:inherit; }
+  .lf-actions { display:flex; gap:8px; align-items:center; margin-top:10px; }
+  .lf-submit { background:#059669; color:#fff; border:none; border-radius:8px; padding:9px 14px; font-size:12px; font-weight:800; cursor:pointer; }
+  .lf-cancel { background:var(--chip-bg); color:var(--muted); border:none; border-radius:8px; padding:9px 12px; font-size:12px; font-weight:700; cursor:pointer; }
+  .lf-msg { font-size:12px; color:var(--muted); margin-top:8px; }
 </style>
 </head>
 <body>
@@ -90,7 +101,7 @@
   <div class='topbar'><nav class='nav'><a href='index.html' class='on'>Today</a><a href='tomorrow.html' class=''>Tomorrow</a><a href='history.html' class=''>History</a></nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>
   <header class="hdr">
     <h1>Tuesday, December 22</h1>
-    <div class="sub">Updated Dec 22, 3:05 PM ET · 4 plays · 5.5U total exposure</div>
+    <div class="sub">Updated Dec 22, 3:10 PM ET · 4 plays · 5.5U total exposure</div>
   </header>
   
   <div class="kpis">
@@ -104,6 +115,83 @@
   </div>
   <div class='sec'><span>Today's results</span></div><div class='panel' id='today-results'><div class='row' style='border-bottom:none'><span>Record</span><b id='today-rec'>0-1</b></div><div class='row' style='border-bottom:none'><span>Units</span><b id='today-pnl' class='neg'>-1.10U</b></div></div>
   
+  <div class='sec'><span>Live Plays </span><button type='button' class='live-btn' id='open-live-form'>+ Add Live Play</button></div>
+  <div class='panel live-form' id='live-form'>
+    <form id='lf-form'>
+      <div class='lf-grid'>
+        <div><label>Sport</label><select id='lf-sport'><option>NFL</option><option>CBB</option><option>CFB</option><option>SOCCER</option><option>OTHER</option></select></div>
+        <div><label>Units</label><input id='lf-units' type='text' value='1.0' required></div>
+        <div class='full'><label>Play</label><input id='lf-play' type='text' placeholder='e.g. PIT +7 -108 or BUF o24.5' required></div>
+        <div><label>Matchup (optional)</label><input id='lf-matchup' type='text' placeholder='e.g. BAL @ PIT'></div>
+        <div><label>Odds</label><input id='lf-odds' type='text' value='-110'></div>
+        <div class='full'><label>Note (optional)</label><input id='lf-note' type='text' placeholder='Optional note'></div>
+        <div class='full'><label>GitHub Token (saved in this browser only)</label><input id='lf-token' type='password' placeholder='Paste fine-grained token once'></div>
+      </div>
+      <div class='lf-actions'>
+        <button type='submit' class='lf-submit' id='lf-submit'>Post Live Play</button>
+        <button type='button' class='lf-cancel' id='lf-cancel'>Cancel</button>
+      </div>
+      <div class='lf-msg' id='lf-msg'></div>
+    </form>
+  </div>
+  <div id='live-list'></div>
+  <script>
+  (function(){
+    var openBtn = document.getElementById('open-live-form');
+    var box = document.getElementById('live-form');
+    var form = document.getElementById('lf-form');
+    var cancelBtn = document.getElementById('lf-cancel');
+    var tokInput = document.getElementById('lf-token');
+    var msg = document.getElementById('lf-msg');
+    var submitBtn = document.getElementById('lf-submit');
+    if(!openBtn || !box || !form) return;
+    var saved = localStorage.getItem('fap-gh-token') || '';
+    if(saved) tokInput.value = saved;
+    openBtn.addEventListener('click', function(){ box.classList.toggle('open'); });
+    cancelBtn.addEventListener('click', function(){ box.classList.remove('open'); });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var tok = tokInput.value.trim();
+      if(!tok){ msg.textContent = 'Enter your GitHub token first (Actions: Read & Write permission).'; return; }
+      localStorage.setItem('fap-gh-token', tok);
+      var payload = {
+        ref: 'main',
+        inputs: {
+          sport: document.getElementById('lf-sport').value,
+          play: document.getElementById('lf-play').value.trim(),
+          matchup: document.getElementById('lf-matchup').value.trim(),
+          units: document.getElementById('lf-units').value.trim() || '1.0',
+          odds: document.getElementById('lf-odds').value.trim() || '-110',
+          note: document.getElementById('lf-note').value.trim()
+        }
+      };
+      submitBtn.disabled = true;
+      msg.textContent = 'Posting live play...';
+      fetch('https://api.github.com/repos/deckerreade-cloud/form-allow-picks/actions/workflows/live-play.yml/dispatches', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + tok,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      }).then(function(r){
+        if(r.status === 204){
+          msg.textContent = 'Posted! Publishing to the site (~30s)...';
+          document.getElementById('lf-play').value = '';
+          document.getElementById('lf-matchup').value = '';
+          document.getElementById('lf-note').value = '';
+        } else {
+          return r.json().then(function(d){ throw new Error(d.message || ('HTTP ' + r.status)); });
+        }
+      }).catch(function(err){
+        msg.textContent = 'Error: ' + err.message;
+      }).finally(function(){
+        submitBtn.disabled = false;
+      });
+    });
+  })();
+  </script>
   <div class='sec'><span>NFL</span><span>0 plays · 0U</span></div><div class='empty'>No qualifying NFL plays today.</div><div class='sec'><span>College Basketball</span><span>4 plays · 5.5U</span></div>
   <div class="card t2">
     <div class="u">2U<small>UNITS</small></div>
