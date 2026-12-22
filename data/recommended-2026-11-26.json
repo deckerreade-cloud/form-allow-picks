@@ -1,0 +1,132 @@
+{
+  "date": "2026-11-26",
+  "savedAt": "2026-11-27T02:21:11.956261+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-11-26",
+      "gameId": "401873081",
+      "game": "Bears at Lions",
+      "start": "2026-11-26T18:00Z",
+      "team": "Lions",
+      "opponent": "Bears",
+      "betType": "Over",
+      "bet": "Over 55.5 (-104)",
+      "price": "-104",
+      "total": 55.5,
+      "spread": 1,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.5,
+      "weightedRoi": 42.3,
+      "systems": [
+        {
+          "id": "vXywiucBxiEAVmoBuOEw",
+          "name": "Lions Early PM Home Overs since 2001",
+          "record": "41-14-0",
+          "games": 55,
+          "winRate": 74.5,
+          "roi": 42.3,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is the Lions.",
+            "The game starts at 1:00 PM EST.",
+            "The team is at home.",
+            "The team's spread is <= 9.5",
+            "The O/U total is set at >= 39.5."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-11-26",
+      "gameId": "401873081",
+      "game": "Bears at Lions",
+      "start": "2026-11-26T18:00Z",
+      "team": "Bears",
+      "opponent": "Lions",
+      "betType": "Under",
+      "bet": "Under 55.5 (-115)",
+      "price": "-115",
+      "total": 55.5,
+      "spread": -1,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.5,
+      "weightedRoi": 42.2,
+      "systems": [
+        {
+          "id": "LeI9rWNJ3nlCtLjYZnau",
+          "name": "Bounce back vs division rivals going under high total",
+          "record": "38-13-1",
+          "games": 52,
+          "winRate": 74.5,
+          "roi": 42.2,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is playing against an opponent in the same division.",
+            "The team is favored to win.",
+            "The team was a favorite in their previous matchup against this opponent.",
+            "The team lost their previous matchup against this opponent.",
+            "The opponent's previous game was at home.",
+            "The season is >= 2012.",
+            "The O/U total is set at >= 47."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-11-26",
+      "gameId": "401873082",
+      "game": "Chiefs at Bills",
+      "start": "2026-11-27T01:20Z",
+      "team": "Bills",
+      "opponent": "Chiefs",
+      "betType": "Spread",
+      "bet": "Bills -3 (-107)",
+      "price": "-107",
+      "total": 46,
+      "spread": -3.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.5,
+      "weightedRoi": 44.2,
+      "systems": [
+        {
+          "id": "UH7ndiruGyVwvgTsksPm",
+          "name": "High-powered home teams clash in shootout showdown \ud83d\udd25",
+          "record": "37-12-2",
+          "games": 51,
+          "winRate": 75.5,
+          "roi": 44.2,
+          "last10record": "7-2-1",
+          "last10profit": 4.8,
+          "conditions": [
+            "The team's spread is < -1.5",
+            "The team is at home.",
+            "The team is playing against an opponent in another division.",
+            "The opponent's win percentage is >= 80 for the season at the time of the game.",
+            "The team's win percentage is >= 80 for the season at the time of the game.",
+            "The O/U total is set at > 45."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

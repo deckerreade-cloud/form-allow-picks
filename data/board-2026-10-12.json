@@ -1,0 +1,4248 @@
+{
+  "date": "2026-10-12",
+  "label": "Monday, October 12",
+  "builtAt": "2026-10-12T19:40:43.197400+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 3 units when that system's ROI is 45% to 55%, otherwise 1",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 11,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": "401872994",
+      "game": "Bills at Rams",
+      "start": "2026-10-13T00:15Z",
+      "team": "Bills",
+      "opponent": "Rams",
+      "betType": "Spread",
+      "bet": "Bills 3 (-115)",
+      "price": "-115",
+      "total": 54.5,
+      "spread": 3.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.7,
+      "weightedRoi": 43.3,
+      "systems": [
+        {
+          "id": "2isSdFpGmGZl2SQpS03E",
+          "name": "Week 2-6 away team -1.5 to +5; lost as favorite prev game",
+          "record": "56-18-2",
+          "games": 76,
+          "winRate": 75.7,
+          "roi": 43.3,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is away.",
+            "The week of the season is < 7.",
+            "The season is > 2003.",
+            "The season is > 2004.",
+            "The team's spread is > -2.0",
+            "The O/U total is set at < 57.0.",
+            "The O/U total is set at > 37.0.",
+            "The team's spread is <= 5.5",
+            "The team lost their previous game.",
+            "The team's previous game's spread is <= -3.0.",
+            "The team failed to cover their previous game's spread by greater than 7.0."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908023",
+      "game": "Guardians at Rays",
+      "start": "2026-10-13T00:00Z",
+      "team": "Rays",
+      "opponent": "Guardians",
+      "betType": "Money line",
+      "bet": "Rays ML (-175)",
+      "price": "-175",
+      "total": 7,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 78.3,
+      "weightedRoi": 43.5,
+      "systems": [
+        {
+          "id": "PXgenSLT1CcaKmdLTj8f",
+          "name": "MLB Championship Series: Home Teams After Low-Scoring Win",
+          "record": "36-10-0",
+          "games": 46,
+          "winRate": 78.3,
+          "roi": 43.5,
+          "last10record": "8-2-0",
+          "last10profit": 5.68,
+          "conditions": [
+            "The team is at home.",
+            "The game is in the playoffs.",
+            "The team won their previous game.",
+            "The team's previous runs scored <= 4.",
+            "The game is in the Championship Series of the playoffs."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908031",
+      "game": "Dodgers at Brewers",
+      "start": "2026-10-12T21:00Z",
+      "team": "Brewers",
+      "opponent": "Dodgers",
+      "betType": "Money line",
+      "bet": "Brewers ML (+111)",
+      "price": "+111",
+      "total": 7,
+      "spread": 1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 78.7,
+      "weightedRoi": 44.4,
+      "systems": [
+        {
+          "id": "PXgenSLT1CcaKmdLTj8f",
+          "name": "MLB Championship Series: Home Teams After Low-Scoring Win",
+          "record": "37-10-0",
+          "games": 47,
+          "winRate": 78.7,
+          "roi": 44.4,
+          "last10record": "8-2-0",
+          "last10profit": 5.68,
+          "conditions": [
+            "The team is at home.",
+            "The game is in the playoffs.",
+            "The team won their previous game.",
+            "The team's previous runs scored <= 4.",
+            "The game is in the Championship Series of the playoffs."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908031",
+      "game": "Dodgers at Brewers",
+      "start": "2026-10-12T21:00Z",
+      "team": "Brewers",
+      "opponent": "Dodgers",
+      "betType": "Money line",
+      "bet": "Brewers ML (+111)",
+      "price": "+111",
+      "total": 7,
+      "spread": 1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 3,
+      "angles": 3,
+      "weightedWinRate": 64.9,
+      "weightedRoi": 26.6,
+      "systems": [
+        {
+          "id": "cDjkiuYlj9qCJ45KgRfz",
+          "name": "Playoffs: Fade tms Who Lost the Prev game & score <=3 Runs",
+          "record": "64-42-0",
+          "games": 106,
+          "winRate": 60.4,
+          "roi": 30.4,
+          "last10record": "3-7-0",
+          "last10profit": -3.44,
+          "conditions": [
+            "The team is playing against an opponent in the same league.",
+            "The season is >= 2014.",
+            "The team's money line is <= 210",
+            "The O/U total is set at <= 9.5.",
+            "The team's money line is >= -120",
+            "The team won their previous game.",
+            "The game is in the playoffs.",
+            "The game number of the series is > 1.",
+            "The opponent's previous runs scored <= 3.",
+            "The opponent's previous runs scored >= 1."
+          ]
+        },
+        {
+          "id": "hAZM3jn6o2dS2m4zULdH",
+          "name": "Playoffs after allowing 1-2 runs in win",
+          "record": "67-36-0",
+          "games": 103,
+          "winRate": 65.0,
+          "roi": 27.4,
+          "last10record": "7-3-0",
+          "last10profit": 4.5,
+          "conditions": [
+            "The team is playing against an opponent in the same league.",
+            "The team won their previous game.",
+            "The team's previous runs allowed > 0.",
+            "The team's previous runs allowed < 3.",
+            "The game is in the playoffs.",
+            "The game number of the series is > 1.",
+            "The season is >= 2016.",
+            "The team's money line is <= 200",
+            "The O/U total is set at >= 6.5.",
+            "The team's money line is > -190"
+          ]
+        },
+        {
+          "id": "YK0WqyqKNcqId8aAwFgf",
+          "name": "MLB Playoffs: Home Team Wins with \u22644 Runs in Last Game",
+          "record": "100-47-0",
+          "games": 147,
+          "winRate": 68.0,
+          "roi": 23.4,
+          "last10record": "6-4-0",
+          "last10profit": 1.97,
+          "conditions": [
+            "The team is at home.",
+            "The game is in the playoffs.",
+            "The team won their previous game.",
+            "The team's previous runs scored <= 4."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": "401872994",
+      "game": "Bills at Rams",
+      "start": "2026-10-13T00:15Z",
+      "team": "Bills",
+      "opponent": "Rams",
+      "betType": "Spread",
+      "bet": "Bills 3.5 (-118)",
+      "price": "-118",
+      "total": 54.5,
+      "spread": 3.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 69.0,
+      "weightedRoi": 31.1,
+      "systems": [
+        {
+          "id": "tuocI1vbxtMFm2PnnvzA",
+          "name": "Early Season NFL Away Teams Rebounding Under Tight Spreads",
+          "record": "80-36-2",
+          "games": 118,
+          "winRate": 69.0,
+          "roi": 31.1,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is away.",
+            "The week of the season is < 7.",
+            "The team's spread is > -2.0",
+            "The O/U total is set at < 57.0.",
+            "The O/U total is set at > 37.0.",
+            "The team's spread is <= 5.5",
+            "The team lost their previous game.",
+            "The team's previous game's spread is <= -3.0.",
+            "The team failed to cover their previous game's spread by greater than 7.0."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908031",
+      "game": "Dodgers at Brewers",
+      "start": "2026-10-12T21:00Z",
+      "team": "Dodgers",
+      "opponent": "Brewers",
+      "betType": "Under",
+      "bet": "Under 7 (-119)",
+      "price": "-119",
+      "total": 7.0,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.1,
+      "weightedRoi": 28.6,
+      "systems": [
+        {
+          "id": "J97P8TGp7SeqEUSDaDA7",
+          "name": "MLB Low-Scoring Game with Elite Starting Pitchers",
+          "record": "77-36-6",
+          "games": 119,
+          "winRate": 68.1,
+          "roi": 28.6,
+          "last10record": "6-1-3",
+          "last10profit": 4.9,
+          "conditions": [
+            "The season is >= 2025.",
+            "The team's money line is >= -200",
+            "The O/U total is set at <= 9.",
+            "The team's previous runs allowed <= 4.",
+            "The opponent's previous runs allowed <= 4.",
+            "The starter's ERA is <= 3.5.",
+            "The opponent's starter's ERA is <= 3.5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908023",
+      "game": "Guardians at Rays",
+      "start": "2026-10-13T00:00Z",
+      "team": "Rays",
+      "opponent": "Guardians",
+      "betType": "Money line",
+      "bet": "Rays ML (-175)",
+      "price": "-175",
+      "total": 6.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.0,
+      "weightedRoi": 23.4,
+      "systems": [
+        {
+          "id": "YK0WqyqKNcqId8aAwFgf",
+          "name": "MLB Playoffs: Home Team Wins with \u22644 Runs in Last Game",
+          "record": "100-47-0",
+          "games": 147,
+          "winRate": 68.0,
+          "roi": 23.4,
+          "last10record": "6-4-0",
+          "last10profit": 1.97,
+          "conditions": [
+            "The team is at home.",
+            "The game is in the playoffs.",
+            "The team won their previous game.",
+            "The team's previous runs scored <= 4."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908031",
+      "game": "Dodgers at Brewers",
+      "start": "2026-10-12T21:00:00.000+00:00",
+      "player": "Jackson Chourio",
+      "playerId": "4d905c26-8d5e-4659-8b73-09f849b42cc9",
+      "team": "MIL",
+      "opponent": "LAD",
+      "market": "HITTER_HITS_PLUS_RUNS_PLUS_RUNS_BATTED_IN",
+      "side": "over",
+      "bet": "Jackson Chourio Over 1.5 Hits + Runs + RBIs (-110)",
+      "prop": "Over 1.5 Hits + Runs + RBIs",
+      "line": 1.5,
+      "price": "-110",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHMHHHHHHM",
+      "last10Log": [
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-23",
+          "opponent": "PHI"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-09-24",
+          "opponent": "PHI"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-25",
+          "opponent": "STL"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-09-26",
+          "opponent": "STL"
+        },
+        {
+          "result": "W",
+          "margin": 5.5,
+          "date": "2026-09-27",
+          "opponent": "STL"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-10-03",
+          "opponent": "SD"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-10-04",
+          "opponent": "SD"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-10-06",
+          "opponent": "SD"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-07",
+          "opponent": "SD"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-11",
+          "opponent": "LAD"
+        }
+      ],
+      "hitRate": 88.9,
+      "hits": 8,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "runsPerGame",
+          "value": 5.14,
+          "rank": 2,
+          "of": 30,
+          "team": "MIL"
+        },
+        "defense": {
+          "stat": "runsAllowedPerGame",
+          "value": 3.7,
+          "rank": 1,
+          "of": 30,
+          "team": "LAD"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908023",
+      "game": "Guardians at Rays",
+      "start": "2026-10-13T00:00:00.000+00:00",
+      "player": "Foster Griffin",
+      "playerId": "2881c503-4aaa-4a5e-b20a-995dd6fd32ca",
+      "team": "CLE",
+      "opponent": "TB",
+      "market": "PITCHER_STRIKEOUTS",
+      "side": "over",
+      "bet": "Foster Griffin Over 3.5 Strikeouts (-104)",
+      "prop": "Over 3.5 Strikeouts",
+      "line": 3.5,
+      "price": "-104",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHHHMHHHMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-08-06",
+          "opponent": "NYM"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-08-12",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-08-18",
+          "opponent": "SF"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-08-23",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-08-29",
+          "opponent": "KC"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-04",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-09",
+          "opponent": "BAL"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-15",
+          "opponent": "CWS"
+        },
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2026-09-23",
+          "opponent": "BOS"
+        },
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2026-10-07",
+          "opponent": "CWS"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 8,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "k9",
+          "value": 9.58,
+          "rank": 3,
+          "of": 30,
+          "team": "CLE"
+        },
+        "defense": {
+          "stat": "hitsPerGameOpp",
+          "value": 8.67,
+          "rank": 2,
+          "of": 30,
+          "team": "TB"
+        },
+        "note": "Pitcher K/9 (1 is most). Opponent hits per game."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908023",
+      "game": "Guardians at Rays",
+      "start": "2026-10-13T00:00:00.000+00:00",
+      "player": "Liam Hicks",
+      "playerId": "18da787b-f6b9-422f-b0de-faa6a0cdd378",
+      "team": "TB",
+      "opponent": "CLE",
+      "market": "HITTER_SINGLES",
+      "side": "under",
+      "bet": "Liam Hicks Under 0.5 Singles (-120)",
+      "prop": "Under 0.5 Singles",
+      "line": 0.5,
+      "price": "-120",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHHHMHHHMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-18",
+          "opponent": "BOS"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-09-19",
+          "opponent": "BOS"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-22",
+          "opponent": "NYY"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-23",
+          "opponent": "NYY"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-24",
+          "opponent": "NYY"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-09-26",
+          "opponent": "PHI"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-27",
+          "opponent": "PHI"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-03",
+          "opponent": "NYY"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-05",
+          "opponent": "NYY"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-07",
+          "opponent": "NYY"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 8,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": 8.67,
+          "rank": 2,
+          "of": 30,
+          "team": "TB"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 7.94,
+          "rank": 10,
+          "of": 30,
+          "team": "CLE"
+        },
+        "note": "Hits, not singles."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "@ LA",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Dalton Kincaid",
+      "playerId": "bd714553-620c-4e6f-a89b-9facbd035d8a",
+      "team": "BUF",
+      "opponent": "LA",
+      "market": "RECEIVING_YARDS_1Q",
+      "side": "under",
+      "bet": "Dalton Kincaid Under 9.5 1Q Rec Yards (-117)",
+      "prop": "Under 9.5 1Q Rec Yards",
+      "line": 9.5,
+      "price": "-117",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMHHHMHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 9.5,
+          "date": "2025-12-07",
+          "opponent": "CIN"
+        },
+        {
+          "result": "W",
+          "margin": 9.5,
+          "date": "2025-12-14",
+          "opponent": "NE"
+        },
+        {
+          "result": "W",
+          "margin": 9.5,
+          "date": "2025-12-21",
+          "opponent": "CLE"
+        },
+        {
+          "result": "L",
+          "margin": -38.5,
+          "date": "2026-01-04",
+          "opponent": "NYJ"
+        },
+        {
+          "result": "W",
+          "margin": 9.5,
+          "date": "2026-01-11",
+          "opponent": "JAX"
+        },
+        {
+          "result": "W",
+          "margin": 9.5,
+          "date": "2026-01-17",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 9.5,
+          "date": "2026-09-13",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -15.5,
+          "date": "2026-09-17",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 9.5,
+          "date": "2026-09-27",
+          "opponent": "LAC"
+        },
+        {
+          "result": "W",
+          "margin": 9.5,
+          "date": "2026-10-04",
+          "opponent": "NE"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 8,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": 64.94,
+          "rank": 8,
+          "of": 32,
+          "team": "BUF"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "note": "Team pass split, not a quarter split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "vs BUF",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Puka Nacua",
+      "playerId": "79e891ba-c53f-4760-8307-91cf276f1426",
+      "team": "LA",
+      "opponent": "BUF",
+      "market": "RECEIVING_YARDS_1Q",
+      "side": "over",
+      "bet": "Puka Nacua Over 15.5 1Q Rec Yards (-114)",
+      "prop": "Over 15.5 1Q Rec Yards",
+      "line": 15.5,
+      "price": "-114",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHHHHMMHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 34.5,
+          "date": "2025-12-07",
+          "opponent": "ARI"
+        },
+        {
+          "result": "W",
+          "margin": 10.5,
+          "date": "2025-12-14",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 58.5,
+          "date": "2025-12-18",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -5.5,
+          "date": "2025-12-29",
+          "opponent": "ATL"
+        },
+        {
+          "result": "L",
+          "margin": -11.5,
+          "date": "2026-01-04",
+          "opponent": "ARI"
+        },
+        {
+          "result": "W",
+          "margin": 36.5,
+          "date": "2026-01-10",
+          "opponent": "CAR"
+        },
+        {
+          "result": "W",
+          "margin": 4.5,
+          "date": "2026-01-18",
+          "opponent": "CHI"
+        },
+        {
+          "result": "W",
+          "margin": 31.5,
+          "date": "2026-01-25",
+          "opponent": "SEA"
+        },
+        {
+          "result": "W",
+          "margin": 29.5,
+          "date": "2026-09-10",
+          "opponent": "SF"
+        },
+        {
+          "result": "W",
+          "margin": 12.5,
+          "date": "2026-10-04",
+          "opponent": "PHI"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 8,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": 68.5,
+          "rank": 27,
+          "of": 32,
+          "team": "BUF"
+        },
+        "note": "Team pass split, not a quarter split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "@ LA",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Ty Johnson",
+      "playerId": "848e8ab5-6032-495c-bb4c-231d4771d9b3",
+      "team": "BUF",
+      "opponent": "LA",
+      "market": "RECEIVING_YARDS",
+      "side": "over",
+      "bet": "Ty Johnson Over 11.5 Rec Yards (-120)",
+      "prop": "Over 11.5 Rec Yards",
+      "line": 11.5,
+      "price": "-120",
+      "book": "bet99",
+      "units": 0.5,
+      "last10": "MHHHMHHHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 49.5,
+          "date": "2025-11-16",
+          "opponent": "TB"
+        },
+        {
+          "result": "W",
+          "margin": 33.5,
+          "date": "2025-11-20",
+          "opponent": "HOU"
+        },
+        {
+          "result": "W",
+          "margin": 8.5,
+          "date": "2025-11-30",
+          "opponent": "PIT"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2025-12-07",
+          "opponent": "CIN"
+        },
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2025-12-14",
+          "opponent": "NE"
+        },
+        {
+          "result": "L",
+          "margin": -11.5,
+          "date": "2025-12-21",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 21.5,
+          "date": "2025-12-28",
+          "opponent": "PHI"
+        },
+        {
+          "result": "W",
+          "margin": 8.5,
+          "date": "2026-01-04",
+          "opponent": "NYJ"
+        },
+        {
+          "result": "W",
+          "margin": 38.5,
+          "date": "2026-09-27",
+          "opponent": "LAC"
+        },
+        {
+          "result": "L",
+          "margin": -2.5,
+          "date": "2026-10-04",
+          "opponent": "NE"
+        }
+      ],
+      "hitRate": 83.3,
+      "hits": 8,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "bounce"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": 64.94,
+          "rank": 8,
+          "of": 32,
+          "team": "BUF"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "note": "Team pass split, not a WR/TE/RB split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "@ LA",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Ty Johnson",
+      "playerId": "848e8ab5-6032-495c-bb4c-231d4771d9b3",
+      "team": "BUF",
+      "opponent": "LA",
+      "market": "RUSHING_PLUS_RECEIVING_YARDS",
+      "side": "over",
+      "bet": "Ty Johnson Over 24.5 Rush + Rec Yards (-110)",
+      "prop": "Over 24.5 Rush + Rec Yards",
+      "line": 24.5,
+      "price": "-110",
+      "book": "hardrock",
+      "units": 0.5,
+      "last10": "MHHHMHHHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 45.5,
+          "date": "2025-11-16",
+          "opponent": "TB"
+        },
+        {
+          "result": "W",
+          "margin": 27.5,
+          "date": "2025-11-20",
+          "opponent": "HOU"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2025-11-30",
+          "opponent": "PIT"
+        },
+        {
+          "result": "W",
+          "margin": 14.5,
+          "date": "2025-12-07",
+          "opponent": "CIN"
+        },
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2025-12-14",
+          "opponent": "NE"
+        },
+        {
+          "result": "L",
+          "margin": -8.5,
+          "date": "2025-12-21",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 23.5,
+          "date": "2025-12-28",
+          "opponent": "PHI"
+        },
+        {
+          "result": "W",
+          "margin": 31.5,
+          "date": "2026-01-04",
+          "opponent": "NYJ"
+        },
+        {
+          "result": "W",
+          "margin": 25.5,
+          "date": "2026-09-27",
+          "opponent": "LAC"
+        },
+        {
+          "result": "L",
+          "margin": -12.5,
+          "date": "2026-10-04",
+          "opponent": "NE"
+        }
+      ],
+      "hitRate": 81.8,
+      "hits": 8,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "bounce"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "rushYardsPerGame",
+          "value": 34.75,
+          "rank": 5,
+          "of": 32,
+          "team": "BUF"
+        },
+        "defense": {
+          "stat": "rushYardsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "note": "Team rush split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908031",
+      "game": "Dodgers at Brewers",
+      "start": "2026-10-12T21:00:00.000+00:00",
+      "player": "Jackson Chourio",
+      "playerId": "4d905c26-8d5e-4659-8b73-09f849b42cc9",
+      "team": "MIL",
+      "opponent": "LAD",
+      "market": "HITTER_SINGLES",
+      "side": "over",
+      "bet": "Jackson Chourio Over 0.5 Singles (-115)",
+      "prop": "Over 0.5 Singles",
+      "line": 0.5,
+      "price": "-115",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHMHMHHHMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-23",
+          "opponent": "PHI"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-24",
+          "opponent": "PHI"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-25",
+          "opponent": "STL"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-26",
+          "opponent": "STL"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-09-27",
+          "opponent": "STL"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-10-03",
+          "opponent": "SD"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-04",
+          "opponent": "SD"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-10-06",
+          "opponent": "SD"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-07",
+          "opponent": "SD"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-10-11",
+          "opponent": "LAD"
+        }
+      ],
+      "hitRate": 75.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": 8.78,
+          "rank": 1,
+          "of": 30,
+          "team": "MIL"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 7.15,
+          "rank": 1,
+          "of": 30,
+          "team": "LAD"
+        },
+        "note": "Hits, not singles."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908031",
+      "game": "Dodgers at Brewers",
+      "start": "2026-10-12T21:00:00.000+00:00",
+      "player": "Logan Henderson",
+      "playerId": "a33a39c8-5773-49d2-b06d-16d12713ac24",
+      "team": "MIL",
+      "opponent": "LAD",
+      "market": "PITCHER_STRIKEOUTS",
+      "side": "over",
+      "bet": "Logan Henderson Over 5.5 Strikeouts (-102)",
+      "prop": "Over 5.5 Strikeouts",
+      "line": 5.5,
+      "price": "-102",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "MMHHHHMHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-08-04",
+          "opponent": "PIT"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-08-10",
+          "opponent": "SD"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-08-16",
+          "opponent": "LAD"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-08-22",
+          "opponent": "ATL"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-08-28",
+          "opponent": "TEX"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-03",
+          "opponent": "CHC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-09",
+          "opponent": "CHC"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-09-16",
+          "opponent": "PIT"
+        },
+        {
+          "result": "L",
+          "margin": -2.5,
+          "date": "2026-09-23",
+          "opponent": "PHI"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-10-04",
+          "opponent": "SD"
+        }
+      ],
+      "hitRate": 75.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "bounce"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "k9",
+          "value": 9.61,
+          "rank": 2,
+          "of": 30,
+          "team": "MIL"
+        },
+        "defense": {
+          "stat": "hitsPerGameOpp",
+          "value": 8.64,
+          "rank": 4,
+          "of": 30,
+          "team": "LAD"
+        },
+        "note": "Pitcher K/9 (1 is most). Opponent hits per game."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908031",
+      "game": "Dodgers at Brewers",
+      "start": "2026-10-12T21:00:00.000+00:00",
+      "player": "Mookie Betts",
+      "playerId": "0c2e9456-b54d-4bd3-9e2f-41339fade596",
+      "team": "LAD",
+      "opponent": "MIL",
+      "market": "HITTER_HITS_PLUS_RUNS_PLUS_RUNS_BATTED_IN",
+      "side": "under",
+      "bet": "Mookie Betts Under 1.5 Hits + Runs + RBIs (-120)",
+      "prop": "Under 1.5 Hits + Runs + RBIs",
+      "line": 1.5,
+      "price": "-120",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMHHHMHMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-23",
+          "opponent": "SD"
+        },
+        {
+          "result": "L",
+          "margin": -2.5,
+          "date": "2026-09-24",
+          "opponent": "SD"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-25",
+          "opponent": "SF"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-09-26",
+          "opponent": "SF"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-27",
+          "opponent": "SF"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-03",
+          "opponent": "ATL"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-10-04",
+          "opponent": "ATL"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-10-06",
+          "opponent": "ATL"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-10-07",
+          "opponent": "ATL"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-11",
+          "opponent": "MIL"
+        }
+      ],
+      "hitRate": 83.3,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "runsPerGame",
+          "value": 4.94,
+          "rank": 4,
+          "of": 30,
+          "team": "LAD"
+        },
+        "defense": {
+          "stat": "runsAllowedPerGame",
+          "value": 3.81,
+          "rank": 4,
+          "of": 30,
+          "team": "MIL"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908023",
+      "game": "Guardians at Rays",
+      "start": "2026-10-13T00:00:00.000+00:00",
+      "player": "Angel Martinez",
+      "playerId": "085b12b9-c543-4788-8174-534668ffc479",
+      "team": "CLE",
+      "opponent": "TB",
+      "market": "HITTER_TOTAL_BASES",
+      "side": "under",
+      "bet": "Angel Martinez Under 0.5 Total Bases (-110)",
+      "prop": "Under 0.5 Total Bases",
+      "line": 0.5,
+      "price": "-110",
+      "book": "betmgm",
+      "units": 0.5,
+      "last10": "HHHHHHMMHM",
+      "last10Log": [
+        {
+          "result": "L",
+          "margin": -3.5,
+          "date": "2026-09-22",
+          "opponent": "BOS"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-23",
+          "opponent": "BOS"
+        },
+        {
+          "result": "L",
+          "margin": -3.5,
+          "date": "2026-09-24",
+          "opponent": "BOS"
+        },
+        {
+          "result": "L",
+          "margin": -2.5,
+          "date": "2026-09-25",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-26",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-27",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-03",
+          "opponent": "CWS"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-05",
+          "opponent": "CWS"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-07",
+          "opponent": "CWS"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-08",
+          "opponent": "CWS"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "runsPerGame",
+          "value": 4.19,
+          "rank": 24,
+          "of": 30,
+          "team": "CLE"
+        },
+        "defense": {
+          "stat": "runsAllowedPerGame",
+          "value": 4.01,
+          "rank": 6,
+          "of": 30,
+          "team": "TB"
+        },
+        "note": "Runs, the closest team line."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908023",
+      "game": "Guardians at Rays",
+      "start": "2026-10-13T00:00:00.000+00:00",
+      "player": "Drew Rasmussen",
+      "playerId": "579d0bcc-d7c0-4acd-a264-37f3f5df2640",
+      "team": "TB",
+      "opponent": "CLE",
+      "market": "PITCHER_EARNED_RUNS",
+      "side": "under",
+      "bet": "Drew Rasmussen Under 1.5 Earned Runs (-120)",
+      "prop": "Under 1.5 Earned Runs",
+      "line": 1.5,
+      "price": "-120",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHHHHMHMMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-08-07",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-08-12",
+          "opponent": "ATH"
+        },
+        {
+          "result": "L",
+          "margin": -3.5,
+          "date": "2026-08-19",
+          "opponent": "TOR"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-08-24",
+          "opponent": "DET"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-08-30",
+          "opponent": "SD"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-05",
+          "opponent": "TEX"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-11",
+          "opponent": "HOU"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-17",
+          "opponent": "ATH"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-22",
+          "opponent": "NYY"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-10-03",
+          "opponent": "NYY"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "era",
+          "value": 3.7,
+          "rank": 7,
+          "of": 30,
+          "team": "TB"
+        },
+        "defense": {
+          "stat": "runsPerGameOpp",
+          "value": 4.19,
+          "rank": 24,
+          "of": 30,
+          "team": "CLE"
+        },
+        "note": "Pitcher ERA (1 is lowest). Opponent runs per game (1 is most)."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908023",
+      "game": "Guardians at Rays",
+      "start": "2026-10-13T00:00:00.000+00:00",
+      "player": "Drew Rasmussen",
+      "playerId": "579d0bcc-d7c0-4acd-a264-37f3f5df2640",
+      "team": "TB",
+      "opponent": "CLE",
+      "market": "PITCHER_OUTS",
+      "side": "over",
+      "bet": "Drew Rasmussen Over 17.5 Outs (-110)",
+      "prop": "Over 17.5 Outs",
+      "line": 17.5,
+      "price": "-110",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHMHHHHMMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2026-08-07",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -2.5,
+          "date": "2026-08-12",
+          "opponent": "ATH"
+        },
+        {
+          "result": "L",
+          "margin": -2.5,
+          "date": "2026-08-19",
+          "opponent": "TOR"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-08-24",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-08-30",
+          "opponent": "SD"
+        },
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2026-09-05",
+          "opponent": "TEX"
+        },
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2026-09-11",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -2.5,
+          "date": "2026-09-17",
+          "opponent": "ATH"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-09-22",
+          "opponent": "NYY"
+        },
+        {
+          "result": "W",
+          "margin": 6.5,
+          "date": "2026-10-03",
+          "opponent": "NYY"
+        }
+      ],
+      "hitRate": 85.7,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "era",
+          "value": 3.7,
+          "rank": 7,
+          "of": 30,
+          "team": "TB"
+        },
+        "defense": {
+          "stat": "runsPerGameOpp",
+          "value": 4.19,
+          "rank": 24,
+          "of": 30,
+          "team": "CLE"
+        },
+        "note": "Pitcher ERA (1 is lowest). Opponent runs per game (1 is most)."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "vs BUF",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Blake Corum",
+      "playerId": "0e6b9acd-e710-42da-aabc-e64738ce7532",
+      "team": "LA",
+      "opponent": "BUF",
+      "market": "RUSHING_YARDS_1Q",
+      "side": "over",
+      "bet": "Blake Corum Over 5.5 Rushing Yards 1Q (-109)",
+      "prop": "Over 5.5 Rushing Yards 1Q",
+      "line": 5.5,
+      "price": "-109",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHHHMMHMHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2025-12-18",
+          "opponent": "SEA"
+        },
+        {
+          "result": "W",
+          "margin": 6.5,
+          "date": "2025-12-29",
+          "opponent": "ATL"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-01-04",
+          "opponent": "ARI"
+        },
+        {
+          "result": "W",
+          "margin": 6.5,
+          "date": "2026-01-10",
+          "opponent": "CAR"
+        },
+        {
+          "result": "L",
+          "margin": -5.5,
+          "date": "2026-01-18",
+          "opponent": "CHI"
+        },
+        {
+          "result": "L",
+          "margin": -2.5,
+          "date": "2026-01-25",
+          "opponent": "SEA"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-09-10",
+          "opponent": "SF"
+        },
+        {
+          "result": "W",
+          "margin": 13.5,
+          "date": "2026-09-21",
+          "opponent": "NYG"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-27",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2026-10-04",
+          "opponent": "PHI"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "rushYardsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "defense": {
+          "stat": "rushYardsAllowedPerGame",
+          "value": 29.0,
+          "rank": 19,
+          "of": 32,
+          "team": "BUF"
+        },
+        "note": "Team rush split, not a quarter split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "@ LA",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Dalton Kincaid",
+      "playerId": "bd714553-620c-4e6f-a89b-9facbd035d8a",
+      "team": "BUF",
+      "opponent": "LA",
+      "market": "RECEIVING_YARDS",
+      "side": "under",
+      "bet": "Dalton Kincaid Under 54.5 Rec Yards (-110)",
+      "prop": "Under 54.5 Rec Yards",
+      "line": 54.5,
+      "price": "-110",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMMMHHHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 13.5,
+          "date": "2025-12-07",
+          "opponent": "CIN"
+        },
+        {
+          "result": "W",
+          "margin": 20.5,
+          "date": "2025-12-14",
+          "opponent": "NE"
+        },
+        {
+          "result": "W",
+          "margin": 54.5,
+          "date": "2025-12-21",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 6.5,
+          "date": "2026-01-04",
+          "opponent": "NYJ"
+        },
+        {
+          "result": "W",
+          "margin": 26.5,
+          "date": "2026-01-11",
+          "opponent": "JAX"
+        },
+        {
+          "result": "L",
+          "margin": -28.5,
+          "date": "2026-01-17",
+          "opponent": "DEN"
+        },
+        {
+          "result": "L",
+          "margin": -75.5,
+          "date": "2026-09-13",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -40.5,
+          "date": "2026-09-17",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 16.5,
+          "date": "2026-09-27",
+          "opponent": "LAC"
+        },
+        {
+          "result": "W",
+          "margin": 47.5,
+          "date": "2026-10-04",
+          "opponent": "NE"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": 64.94,
+          "rank": 8,
+          "of": 32,
+          "team": "BUF"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "note": "Team pass split, not a WR/TE/RB split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "@ LA",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "James Cook",
+      "playerId": "ec5e5d6e-28cb-4bde-b6ee-3a3bc71e7e4b",
+      "team": "BUF",
+      "opponent": "LA",
+      "market": "RECEIVING_YARDS",
+      "side": "under",
+      "bet": "James Cook Under 11.5 Rec Yards (-113)",
+      "prop": "Under 11.5 Rec Yards",
+      "line": 11.5,
+      "price": "-113",
+      "book": "betrivers",
+      "units": 0.5,
+      "last10": "HHHMMHHHMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 7.5,
+          "date": "2025-12-14",
+          "opponent": "NE"
+        },
+        {
+          "result": "L",
+          "margin": -5.5,
+          "date": "2025-12-21",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 8.5,
+          "date": "2025-12-28",
+          "opponent": "PHI"
+        },
+        {
+          "result": "W",
+          "margin": 11.5,
+          "date": "2026-01-04",
+          "opponent": "NYJ"
+        },
+        {
+          "result": "W",
+          "margin": 6.5,
+          "date": "2026-01-11",
+          "opponent": "JAX"
+        },
+        {
+          "result": "L",
+          "margin": -12.5,
+          "date": "2026-01-17",
+          "opponent": "DEN"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-13",
+          "opponent": "HOU"
+        },
+        {
+          "result": "W",
+          "margin": 7.5,
+          "date": "2026-09-17",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 11.5,
+          "date": "2026-09-27",
+          "opponent": "LAC"
+        },
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2026-10-04",
+          "opponent": "NE"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": 64.94,
+          "rank": 8,
+          "of": 32,
+          "team": "BUF"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "note": "Team pass split, not a WR/TE/RB split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "@ LA",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Josh Allen",
+      "playerId": "c10c0394-b725-4f47-998f-2a3907043452",
+      "team": "BUF",
+      "opponent": "LA",
+      "market": "INTERCEPTIONS",
+      "side": "under",
+      "bet": "Josh Allen Under 0.5 Interceptions (-113)",
+      "prop": "Under 0.5 Interceptions",
+      "line": 0.5,
+      "price": "-113",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "MMHHMHHHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2025-12-07",
+          "opponent": "CIN"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2025-12-14",
+          "opponent": "NE"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2025-12-21",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2025-12-28",
+          "opponent": "PHI"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-01-11",
+          "opponent": "JAX"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-01-17",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-13",
+          "opponent": "HOU"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-17",
+          "opponent": "DET"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-09-27",
+          "opponent": "LAC"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-10-04",
+          "opponent": "NE"
+        }
+      ],
+      "hitRate": 70.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "bounce"
+      ],
+      "matchupRanks": null,
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "@ LA",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Josh Allen",
+      "playerId": "c10c0394-b725-4f47-998f-2a3907043452",
+      "team": "BUF",
+      "opponent": "LA",
+      "market": "PASSING_YARDS",
+      "side": "over",
+      "bet": "Josh Allen Over 245.5 Pass Yards (-110)",
+      "prop": "Over 245.5 Pass Yards",
+      "line": 245.5,
+      "price": "-110",
+      "book": "fanatics",
+      "units": 0.5,
+      "last10": "HMHHHHHMMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 5.5,
+          "date": "2025-12-07",
+          "opponent": "CIN"
+        },
+        {
+          "result": "L",
+          "margin": -52.5,
+          "date": "2025-12-14",
+          "opponent": "NE"
+        },
+        {
+          "result": "L",
+          "margin": -115.5,
+          "date": "2025-12-21",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 16.5,
+          "date": "2025-12-28",
+          "opponent": "PHI"
+        },
+        {
+          "result": "W",
+          "margin": 27.5,
+          "date": "2026-01-11",
+          "opponent": "JAX"
+        },
+        {
+          "result": "W",
+          "margin": 37.5,
+          "date": "2026-01-17",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 88.5,
+          "date": "2026-09-13",
+          "opponent": "HOU"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-09-17",
+          "opponent": "DET"
+        },
+        {
+          "result": "L",
+          "margin": -41.5,
+          "date": "2026-09-27",
+          "opponent": "LAC"
+        },
+        {
+          "result": "W",
+          "margin": 7.5,
+          "date": "2026-10-04",
+          "opponent": "NE"
+        }
+      ],
+      "hitRate": 85.7,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": 64.94,
+          "rank": 8,
+          "of": 32,
+          "team": "BUF"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "@ LA",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Keon Coleman",
+      "playerId": "a6fa29a0-b1cc-4fa2-b284-3b2c5a5c51d0",
+      "team": "BUF",
+      "opponent": "LA",
+      "market": "RECEIVING_YARDS",
+      "side": "under",
+      "bet": "Keon Coleman Under 37.5 Rec Yards (-111)",
+      "prop": "Under 37.5 Rec Yards",
+      "line": 37.5,
+      "price": "-111",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "MHMHHHMHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 28.5,
+          "date": "2025-11-30",
+          "opponent": "PIT"
+        },
+        {
+          "result": "W",
+          "margin": 21.5,
+          "date": "2025-12-07",
+          "opponent": "CIN"
+        },
+        {
+          "result": "W",
+          "margin": 37.5,
+          "date": "2025-12-14",
+          "opponent": "NE"
+        },
+        {
+          "result": "L",
+          "margin": -11.5,
+          "date": "2026-01-04",
+          "opponent": "NYJ"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-01-11",
+          "opponent": "JAX"
+        },
+        {
+          "result": "W",
+          "margin": 27.5,
+          "date": "2026-01-17",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 36.5,
+          "date": "2026-09-13",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -25.5,
+          "date": "2026-09-17",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-27",
+          "opponent": "LAC"
+        },
+        {
+          "result": "L",
+          "margin": -78.5,
+          "date": "2026-10-04",
+          "opponent": "NE"
+        }
+      ],
+      "hitRate": 73.3,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "bounce",
+        "flip"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": 64.94,
+          "rank": 8,
+          "of": 32,
+          "team": "BUF"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "note": "Team pass split, not a WR/TE/RB split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "@ LA",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Keon Coleman",
+      "playerId": "a6fa29a0-b1cc-4fa2-b284-3b2c5a5c51d0",
+      "team": "BUF",
+      "opponent": "LA",
+      "market": "RUSHING_PLUS_RECEIVING_YARDS",
+      "side": "under",
+      "bet": "Keon Coleman Under 43.5 Rush + Rec Yards (-118)",
+      "prop": "Under 43.5 Rush + Rec Yards",
+      "line": 43.5,
+      "price": "-118",
+      "book": "betano",
+      "units": 0.5,
+      "last10": "MHMHHHMHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 34.5,
+          "date": "2025-11-30",
+          "opponent": "PIT"
+        },
+        {
+          "result": "W",
+          "margin": 27.5,
+          "date": "2025-12-07",
+          "opponent": "CIN"
+        },
+        {
+          "result": "W",
+          "margin": 43.5,
+          "date": "2025-12-14",
+          "opponent": "NE"
+        },
+        {
+          "result": "L",
+          "margin": -5.5,
+          "date": "2026-01-04",
+          "opponent": "NYJ"
+        },
+        {
+          "result": "W",
+          "margin": 7.5,
+          "date": "2026-01-11",
+          "opponent": "JAX"
+        },
+        {
+          "result": "W",
+          "margin": 33.5,
+          "date": "2026-01-17",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 42.5,
+          "date": "2026-09-13",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -19.5,
+          "date": "2026-09-17",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 6.5,
+          "date": "2026-09-27",
+          "opponent": "LAC"
+        },
+        {
+          "result": "L",
+          "margin": -72.5,
+          "date": "2026-10-04",
+          "opponent": "NE"
+        }
+      ],
+      "hitRate": 73.3,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "bounce",
+        "flip"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "rushYardsPerGame",
+          "value": 34.75,
+          "rank": 5,
+          "of": 32,
+          "team": "BUF"
+        },
+        "defense": {
+          "stat": "rushYardsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "note": "Team rush split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "vs BUF",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Konata Mumpfield",
+      "playerId": "c0e17b49-ccdb-4878-8f92-89ba95d03682",
+      "team": "LA",
+      "opponent": "BUF",
+      "market": "RECEIVING_YARDS",
+      "side": "over",
+      "bet": "Konata Mumpfield Over 6.5 Rec Yards (-113)",
+      "prop": "Over 6.5 Rec Yards",
+      "line": 6.5,
+      "price": "-113",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHHMMHHMHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 33.5,
+          "date": "2025-12-18",
+          "opponent": "SEA"
+        },
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2025-12-29",
+          "opponent": "ATL"
+        },
+        {
+          "result": "L",
+          "margin": -6.5,
+          "date": "2026-01-04",
+          "opponent": "ARI"
+        },
+        {
+          "result": "W",
+          "margin": 4.5,
+          "date": "2026-01-10",
+          "opponent": "CAR"
+        },
+        {
+          "result": "W",
+          "margin": 4.5,
+          "date": "2026-01-18",
+          "opponent": "CHI"
+        },
+        {
+          "result": "L",
+          "margin": -6.5,
+          "date": "2026-01-25",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -6.5,
+          "date": "2026-09-10",
+          "opponent": "SF"
+        },
+        {
+          "result": "W",
+          "margin": 5.5,
+          "date": "2026-09-21",
+          "opponent": "NYG"
+        },
+        {
+          "result": "W",
+          "margin": 86.5,
+          "date": "2026-09-27",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-04",
+          "opponent": "PHI"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": 68.5,
+          "rank": 27,
+          "of": 32,
+          "team": "BUF"
+        },
+        "note": "Team pass split, not a WR/TE/RB split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "vs BUF",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Konata Mumpfield",
+      "playerId": "c0e17b49-ccdb-4878-8f92-89ba95d03682",
+      "team": "LA",
+      "opponent": "BUF",
+      "market": "RUSHING_PLUS_RECEIVING_YARDS",
+      "side": "over",
+      "bet": "Konata Mumpfield Over 6.5 Rush + Rec Yards (-118)",
+      "prop": "Over 6.5 Rush + Rec Yards",
+      "line": 6.5,
+      "price": "-118",
+      "book": "betano",
+      "units": 0.5,
+      "last10": "HHHMMHHMHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 33.5,
+          "date": "2025-12-18",
+          "opponent": "SEA"
+        },
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2025-12-29",
+          "opponent": "ATL"
+        },
+        {
+          "result": "L",
+          "margin": -6.5,
+          "date": "2026-01-04",
+          "opponent": "ARI"
+        },
+        {
+          "result": "W",
+          "margin": 4.5,
+          "date": "2026-01-10",
+          "opponent": "CAR"
+        },
+        {
+          "result": "W",
+          "margin": 4.5,
+          "date": "2026-01-18",
+          "opponent": "CHI"
+        },
+        {
+          "result": "L",
+          "margin": -6.5,
+          "date": "2026-01-25",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -6.5,
+          "date": "2026-09-10",
+          "opponent": "SF"
+        },
+        {
+          "result": "W",
+          "margin": 5.5,
+          "date": "2026-09-21",
+          "opponent": "NYG"
+        },
+        {
+          "result": "W",
+          "margin": 86.5,
+          "date": "2026-09-27",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-04",
+          "opponent": "PHI"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "rushYardsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "defense": {
+          "stat": "rushYardsAllowedPerGame",
+          "value": 29.0,
+          "rank": 19,
+          "of": 32,
+          "team": "BUF"
+        },
+        "note": "Team rush split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "vs BUF",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Kyren Williams",
+      "playerId": "68ba6051-b886-4099-9173-a93f2fc8ff81",
+      "team": "LA",
+      "opponent": "BUF",
+      "market": "RUSHING_YARDS_1Q",
+      "side": "over",
+      "bet": "Kyren Williams Over 16.5 Rushing Yards 1Q (-108)",
+      "prop": "Over 16.5 Rushing Yards 1Q",
+      "line": 16.5,
+      "price": "-108",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHMHHHMHMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 10.5,
+          "date": "2025-12-18",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -15.5,
+          "date": "2025-12-29",
+          "opponent": "ATL"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-01-04",
+          "opponent": "ARI"
+        },
+        {
+          "result": "L",
+          "margin": -3.5,
+          "date": "2026-01-10",
+          "opponent": "CAR"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-01-18",
+          "opponent": "CHI"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-01-25",
+          "opponent": "SEA"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-09-10",
+          "opponent": "SF"
+        },
+        {
+          "result": "L",
+          "margin": -13.5,
+          "date": "2026-09-21",
+          "opponent": "NYG"
+        },
+        {
+          "result": "W",
+          "margin": 28.5,
+          "date": "2026-09-27",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-04",
+          "opponent": "PHI"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "rushYardsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "defense": {
+          "stat": "rushYardsAllowedPerGame",
+          "value": 29.0,
+          "rank": 19,
+          "of": 32,
+          "team": "BUF"
+        },
+        "note": "Team rush split, not a quarter split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "vs BUF",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Matthew Stafford",
+      "playerId": "be4295ef-02dc-4d5f-a975-42c9cc0570d5",
+      "team": "LA",
+      "opponent": "BUF",
+      "market": "PASSING_ATTEMPTS",
+      "side": "over",
+      "bet": "Matthew Stafford Over 37.5 Pass Att (-104)",
+      "prop": "Over 37.5 Pass Att",
+      "line": 37.5,
+      "price": "-104",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMMMHHHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 11.5,
+          "date": "2025-12-18",
+          "opponent": "SEA"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2025-12-29",
+          "opponent": "ATL"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-01-04",
+          "opponent": "ARI"
+        },
+        {
+          "result": "W",
+          "margin": 4.5,
+          "date": "2026-01-10",
+          "opponent": "CAR"
+        },
+        {
+          "result": "W",
+          "margin": 4.5,
+          "date": "2026-01-18",
+          "opponent": "CHI"
+        },
+        {
+          "result": "L",
+          "margin": -2.5,
+          "date": "2026-01-25",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -12.5,
+          "date": "2026-09-10",
+          "opponent": "SF"
+        },
+        {
+          "result": "L",
+          "margin": -6.5,
+          "date": "2026-09-21",
+          "opponent": "NYG"
+        },
+        {
+          "result": "W",
+          "margin": 17.5,
+          "date": "2026-09-27",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 13.5,
+          "date": "2026-10-04",
+          "opponent": "PHI"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": 68.5,
+          "rank": 27,
+          "of": 32,
+          "team": "BUF"
+        },
+        "note": "Team pass yards."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "vs BUF",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Puka Nacua",
+      "playerId": "79e891ba-c53f-4760-8307-91cf276f1426",
+      "team": "LA",
+      "opponent": "BUF",
+      "market": "RUSHING_PLUS_RECEIVING_YARDS",
+      "side": "over",
+      "bet": "Puka Nacua Over 98.5 Rush + Rec Yards (-113)",
+      "prop": "Over 98.5 Rush + Rec Yards",
+      "line": 98.5,
+      "price": "-113",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HMHMHHMHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 68.5,
+          "date": "2025-12-07",
+          "opponent": "ARI"
+        },
+        {
+          "result": "W",
+          "margin": 90.5,
+          "date": "2025-12-14",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 126.5,
+          "date": "2025-12-18",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -51.5,
+          "date": "2025-12-29",
+          "opponent": "ATL"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-01-04",
+          "opponent": "ARI"
+        },
+        {
+          "result": "W",
+          "margin": 26.5,
+          "date": "2026-01-10",
+          "opponent": "CAR"
+        },
+        {
+          "result": "L",
+          "margin": -36.5,
+          "date": "2026-01-18",
+          "opponent": "CHI"
+        },
+        {
+          "result": "W",
+          "margin": 70.5,
+          "date": "2026-01-25",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -24.5,
+          "date": "2026-09-10",
+          "opponent": "SF"
+        },
+        {
+          "result": "W",
+          "margin": 28.5,
+          "date": "2026-10-04",
+          "opponent": "PHI"
+        }
+      ],
+      "hitRate": 70.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "flip"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "rushYardsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "defense": {
+          "stat": "rushYardsAllowedPerGame",
+          "value": 29.0,
+          "rank": 19,
+          "of": 32,
+          "team": "BUF"
+        },
+        "note": "Team rush split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "@ LA",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Ty Johnson",
+      "playerId": "848e8ab5-6032-495c-bb4c-231d4771d9b3",
+      "team": "BUF",
+      "opponent": "LA",
+      "market": "RUSHING_YARDS",
+      "side": "over",
+      "bet": "Ty Johnson Over 6.5 Rush Yards (-109)",
+      "prop": "Over 6.5 Rush Yards",
+      "line": 6.5,
+      "price": "-109",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "MMHHHHHMHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2025-11-16",
+          "opponent": "TB"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2025-11-20",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2025-11-30",
+          "opponent": "PIT"
+        },
+        {
+          "result": "W",
+          "margin": 18.5,
+          "date": "2025-12-07",
+          "opponent": "CIN"
+        },
+        {
+          "result": "W",
+          "margin": 6.5,
+          "date": "2025-12-14",
+          "opponent": "NE"
+        },
+        {
+          "result": "W",
+          "margin": 9.5,
+          "date": "2025-12-21",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 8.5,
+          "date": "2025-12-28",
+          "opponent": "PHI"
+        },
+        {
+          "result": "W",
+          "margin": 29.5,
+          "date": "2026-01-04",
+          "opponent": "NYJ"
+        },
+        {
+          "result": "L",
+          "margin": -6.5,
+          "date": "2026-09-27",
+          "opponent": "LAC"
+        },
+        {
+          "result": "L",
+          "margin": -3.5,
+          "date": "2026-10-04",
+          "opponent": "NE"
+        }
+      ],
+      "hitRate": 71.4,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "bounce"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "rushYardsPerGame",
+          "value": 34.75,
+          "rank": 5,
+          "of": 32,
+          "team": "BUF"
+        },
+        "defense": {
+          "stat": "rushYardsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "note": "Team rush split, not an RB split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "vs BUF",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Davante Adams",
+      "playerId": "2cbb69cc-5613-4eb0-b606-0e3edde5e2c3",
+      "team": "LA",
+      "opponent": "BUF",
+      "market": "RECEPTIONS",
+      "side": "over",
+      "bet": "Davante Adams Over 4 Receptions (-118)",
+      "prop": "Over 4 Receptions",
+      "line": 4.0,
+      "price": "-118",
+      "book": "betrpicks",
+      "units": 0.5,
+      "last10": "PHHMPMHPPP",
+      "last10Log": [
+        {
+          "result": "P",
+          "margin": 0.0,
+          "date": "2025-11-30",
+          "opponent": "CAR"
+        },
+        {
+          "result": "P",
+          "margin": 0.0,
+          "date": "2025-12-07",
+          "opponent": "ARI"
+        },
+        {
+          "result": "P",
+          "margin": 0.0,
+          "date": "2025-12-14",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 1.0,
+          "date": "2026-01-10",
+          "opponent": "CAR"
+        },
+        {
+          "result": "L",
+          "margin": -2.0,
+          "date": "2026-01-18",
+          "opponent": "CHI"
+        },
+        {
+          "result": "P",
+          "margin": 0.0,
+          "date": "2026-01-25",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -1.0,
+          "date": "2026-09-10",
+          "opponent": "SF"
+        },
+        {
+          "result": "W",
+          "margin": 4.0,
+          "date": "2026-09-21",
+          "opponent": "NYG"
+        },
+        {
+          "result": "W",
+          "margin": 3.0,
+          "date": "2026-09-27",
+          "opponent": "DEN"
+        },
+        {
+          "result": "P",
+          "margin": 0.0,
+          "date": "2026-10-04",
+          "opponent": "PHI"
+        }
+      ],
+      "hitRate": 66.7,
+      "hits": 3,
+      "decided": 5,
+      "formEdge": 1.5,
+      "formAvg": 5.5,
+      "formGames": 4,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": 68.5,
+          "rank": 27,
+          "of": 32,
+          "team": "BUF"
+        },
+        "note": "Team pass split, not a WR/TE/RB split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "@ LA",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "James Cook",
+      "playerId": "ec5e5d6e-28cb-4bde-b6ee-3a3bc71e7e4b",
+      "team": "BUF",
+      "opponent": "LA",
+      "market": "RUSHING_ATTEMPTS",
+      "side": "over",
+      "bet": "James Cook Over 16.5 Rush Att (-117)",
+      "prop": "Over 16.5 Rush Att",
+      "line": 16.5,
+      "price": "-117",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "MHHMHMMHMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 5.5,
+          "date": "2025-12-14",
+          "opponent": "NE"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2025-12-21",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2025-12-28",
+          "opponent": "PHI"
+        },
+        {
+          "result": "L",
+          "margin": -14.5,
+          "date": "2026-01-04",
+          "opponent": "NYJ"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-01-11",
+          "opponent": "JAX"
+        },
+        {
+          "result": "W",
+          "margin": 7.5,
+          "date": "2026-01-17",
+          "opponent": "DEN"
+        },
+        {
+          "result": "L",
+          "margin": -3.5,
+          "date": "2026-09-13",
+          "opponent": "HOU"
+        },
+        {
+          "result": "W",
+          "margin": 4.5,
+          "date": "2026-09-17",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 7.5,
+          "date": "2026-09-27",
+          "opponent": "LAC"
+        },
+        {
+          "result": "L",
+          "margin": -4.5,
+          "date": "2026-10-04",
+          "opponent": "NE"
+        }
+      ],
+      "hitRate": 66.7,
+      "hits": 5,
+      "decided": 10,
+      "formEdge": 1.0,
+      "formAvg": 17.5,
+      "formGames": 4,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "rushYardsPerGame",
+          "value": 34.75,
+          "rank": 5,
+          "of": 32,
+          "team": "BUF"
+        },
+        "defense": {
+          "stat": "rushYardsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "note": "Team rush split, not an RB split."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "vs BUF",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Matthew Stafford",
+      "playerId": "be4295ef-02dc-4d5f-a975-42c9cc0570d5",
+      "team": "LA",
+      "opponent": "BUF",
+      "market": "PASSING_COMPLETIONS",
+      "side": "over",
+      "bet": "Matthew Stafford Over 23.5 Pass Compl (-120)",
+      "prop": "Over 23.5 Pass Compl",
+      "line": 23.5,
+      "price": "-120",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMMMMHHMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 5.5,
+          "date": "2025-12-18",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2025-12-29",
+          "opponent": "ATL"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-01-04",
+          "opponent": "ARI"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-01-10",
+          "opponent": "CAR"
+        },
+        {
+          "result": "L",
+          "margin": -3.5,
+          "date": "2026-01-18",
+          "opponent": "CHI"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-01-25",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -8.5,
+          "date": "2026-09-10",
+          "opponent": "SF"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-09-21",
+          "opponent": "NYG"
+        },
+        {
+          "result": "W",
+          "margin": 6.5,
+          "date": "2026-09-27",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 8.5,
+          "date": "2026-10-04",
+          "opponent": "PHI"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 5,
+      "decided": 10,
+      "formEdge": 1.25,
+      "formAvg": 24.8,
+      "formGames": 4,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": 68.5,
+          "rank": 27,
+          "of": 32,
+          "team": "BUF"
+        },
+        "note": "Team pass yards."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": null,
+      "game": "vs BUF",
+      "start": "2026-10-13T00:15:00.000+00:00",
+      "player": "Tyler Higbee",
+      "playerId": "27b26f8c-0db9-46cd-959e-6bf77c5646d3",
+      "team": "LA",
+      "opponent": "BUF",
+      "market": "RECEPTIONS",
+      "side": "over",
+      "bet": "Tyler Higbee Over 2.5 Receptions (-114)",
+      "prop": "Over 2.5 Receptions",
+      "line": 2.5,
+      "price": "-114",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHMMMMHMHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2025-11-02",
+          "opponent": "NO"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2025-11-09",
+          "opponent": "SF"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2025-11-16",
+          "opponent": "SEA"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-01-04",
+          "opponent": "ARI"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-01-10",
+          "opponent": "CAR"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-01-18",
+          "opponent": "CHI"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-01-25",
+          "opponent": "SEA"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-10",
+          "opponent": "SF"
+        },
+        {
+          "result": "W",
+          "margin": 5.5,
+          "date": "2026-09-27",
+          "opponent": "DEN"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-10-04",
+          "opponent": "PHI"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 5,
+      "decided": 10,
+      "formEdge": 2.5,
+      "formAvg": 5.0,
+      "formGames": 3,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "passYardsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "LA"
+        },
+        "defense": {
+          "stat": "passYardsAllowedPerGame",
+          "value": 68.5,
+          "rank": 27,
+          "of": 32,
+          "team": "BUF"
+        },
+        "note": "Team pass split, not a WR/TE/RB split."
+      },
+      "onCard": false
+    }
+  ],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "gameId": "401872994",
+      "game": "Bills at Rams",
+      "start": "2026-10-13T00:15Z",
+      "team": "Bills",
+      "opponent": "Rams",
+      "betType": "Spread",
+      "bet": "Bills 3.5 (-118)",
+      "price": "-118",
+      "total": 54.5,
+      "spread": 3.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 69.0,
+      "weightedRoi": 31.1,
+      "systems": [
+        {
+          "id": "tuocI1vbxtMFm2PnnvzA",
+          "name": "Early Season NFL Away Teams Rebounding Under Tight Spreads",
+          "record": "80-36-2",
+          "games": 118,
+          "winRate": 69.0,
+          "roi": 31.1,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is away.",
+            "The week of the season is < 7.",
+            "The team's spread is > -2.0",
+            "The O/U total is set at < 57.0.",
+            "The O/U total is set at > 37.0.",
+            "The team's spread is <= 5.5",
+            "The team lost their previous game.",
+            "The team's previous game's spread is <= -3.0.",
+            "The team failed to cover their previous game's spread by greater than 7.0."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908031",
+      "game": "Dodgers at Brewers",
+      "start": "2026-10-12T21:00Z",
+      "team": "Dodgers",
+      "opponent": "Brewers",
+      "betType": "Under",
+      "bet": "Under 7 (-119)",
+      "price": "-119",
+      "total": 7.0,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.1,
+      "weightedRoi": 28.6,
+      "systems": [
+        {
+          "id": "J97P8TGp7SeqEUSDaDA7",
+          "name": "MLB Low-Scoring Game with Elite Starting Pitchers",
+          "record": "77-36-6",
+          "games": 119,
+          "winRate": 68.1,
+          "roi": 28.6,
+          "last10record": "6-1-3",
+          "last10profit": 4.9,
+          "conditions": [
+            "The season is >= 2025.",
+            "The team's money line is >= -200",
+            "The O/U total is set at <= 9.",
+            "The team's previous runs allowed <= 4.",
+            "The opponent's previous runs allowed <= 4.",
+            "The starter's ERA is <= 3.5.",
+            "The opponent's starter's ERA is <= 3.5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-12",
+      "gameId": "401908023",
+      "game": "Guardians at Rays",
+      "start": "2026-10-13T00:00Z",
+      "team": "Rays",
+      "opponent": "Guardians",
+      "betType": "Money line",
+      "bet": "Rays ML (-175)",
+      "price": "-175",
+      "total": 6.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.0,
+      "weightedRoi": 23.4,
+      "systems": [
+        {
+          "id": "YK0WqyqKNcqId8aAwFgf",
+          "name": "MLB Playoffs: Home Team Wins with \u22644 Runs in Last Game",
+          "record": "100-47-0",
+          "games": 147,
+          "winRate": 68.0,
+          "roi": 23.4,
+          "last10record": "6-4-0",
+          "last10profit": 1.97,
+          "conditions": [
+            "The team is at home.",
+            "The game is in the playoffs.",
+            "The team won their previous game.",
+            "The team's previous runs scored <= 4."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 3.0,
+  "games": [
+    {
+      "id": "401908031",
+      "sport": "MLB",
+      "start": "2026-10-12T21:00Z",
+      "name": "Los Angeles Dodgers at Milwaukee Brewers",
+      "home": {
+        "id": "8",
+        "abbr": "MIL",
+        "name": "Milwaukee Brewers",
+        "short": "Brewers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "19",
+        "abbr": "LAD",
+        "name": "Los Angeles Dodgers",
+        "short": "Dodgers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.0,
+        "mlHome": "+111",
+        "mlAway": "-134",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-164"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+135"
+        },
+        "over": {
+          "line": "o7",
+          "odds": "-101"
+        },
+        "under": {
+          "line": "u7",
+          "odds": "-119"
+        },
+        "spreadHomeNum": 134.0
+      }
+    },
+    {
+      "id": "401908023",
+      "sport": "MLB",
+      "start": "2026-10-13T00:00Z",
+      "name": "Cleveland Guardians at Tampa Bay Rays",
+      "home": {
+        "id": "30",
+        "abbr": "TB",
+        "name": "Tampa Bay Rays",
+        "short": "Rays",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "5",
+        "abbr": "CLE",
+        "name": "Cleveland Guardians",
+        "short": "Guardians",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.0,
+        "mlHome": "-175",
+        "mlAway": "+144",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+129"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-156"
+        },
+        "over": {
+          "line": "o7",
+          "odds": "+102"
+        },
+        "under": {
+          "line": "u7",
+          "odds": "-122"
+        },
+        "spreadHomeNum": -175.0
+      }
+    },
+    {
+      "id": "401872994",
+      "sport": "NFL",
+      "start": "2026-10-13T00:15Z",
+      "name": "Buffalo Bills at Los Angeles Rams",
+      "home": {
+        "id": "14",
+        "abbr": "LAR",
+        "name": "Los Angeles Rams",
+        "short": "Rams",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "2",
+        "abbr": "BUF",
+        "name": "Buffalo Bills",
+        "short": "Bills",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 54.5,
+        "mlHome": "-175",
+        "mlAway": "+145",
+        "spreadHome": {
+          "line": "-3.5",
+          "odds": "-102"
+        },
+        "spreadAway": {
+          "line": "+3.5",
+          "odds": "-118"
+        },
+        "over": {
+          "line": "o54.5",
+          "odds": "-118"
+        },
+        "under": {
+          "line": "u54.5",
+          "odds": "-102"
+        },
+        "spreadHomeNum": -3.5
+      }
+    },
+    {
+      "id": "401914130",
+      "sport": "NBA",
+      "start": "2026-10-12T20:00Z",
+      "name": "London Lions at Portland Trail Blazers",
+      "home": {
+        "id": "22",
+        "abbr": "POR",
+        "name": "Portland Trail Blazers",
+        "short": "Trail Blazers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "134478",
+        "abbr": "LON",
+        "name": "London Lions",
+        "short": "Lions",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 212.5,
+        "mlHome": "OFF",
+        "mlAway": "OFF",
+        "spreadHome": {
+          "line": "-36.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+36.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o212.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u212.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -36.5
+      }
+    },
+    {
+      "id": "401898402",
+      "sport": "NBA",
+      "start": "2026-10-12T23:00Z",
+      "name": "Oklahoma City Thunder at Atlanta Hawks",
+      "home": {
+        "id": "1",
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "short": "Hawks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "25",
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "short": "Thunder",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 222.5,
+        "mlHome": "-198",
+        "mlAway": "+164",
+        "spreadHome": {
+          "line": "-5.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+5.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o222.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u222.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -5.5
+      }
+    },
+    {
+      "id": "401901824",
+      "sport": "NBA",
+      "start": "2026-10-12T23:00Z",
+      "name": "Brooklyn Nets at Washington Wizards",
+      "home": {
+        "id": "27",
+        "abbr": "WSH",
+        "name": "Washington Wizards",
+        "short": "Wizards",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "17",
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "short": "Nets",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 222.5,
+        "mlHome": "-148",
+        "mlAway": "+124",
+        "spreadHome": {
+          "line": "-3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o222.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u222.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -3.5
+      }
+    },
+    {
+      "id": "401914124",
+      "sport": "NBA",
+      "start": "2026-10-12T23:30Z",
+      "name": "Minnesota Timberwolves at New York Knicks",
+      "home": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "short": "Knicks",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "16",
+        "abbr": "MIN",
+        "name": "Minnesota Timberwolves",
+        "short": "Timberwolves",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 227.5,
+        "mlHome": "-115",
+        "mlAway": "-105",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o227.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u227.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      }
+    },
+    {
+      "id": "401898721",
+      "sport": "NBA",
+      "start": "2026-10-13T01:00Z",
+      "name": "San Antonio Spurs at Utah Jazz",
+      "home": {
+        "id": "26",
+        "abbr": "UTAH",
+        "name": "Utah Jazz",
+        "short": "Jazz",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "short": "Spurs",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 226.5,
+        "mlHome": "-192",
+        "mlAway": "+160",
+        "spreadHome": {
+          "line": "-4.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "+4.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o226.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u226.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -4.5
+      }
+    },
+    {
+      "id": "401892485",
+      "sport": "NHL",
+      "start": "2026-10-12T17:00Z",
+      "name": "Florida Panthers at Buffalo Sabres",
+      "home": {
+        "id": "2",
+        "abbr": "BUF",
+        "name": "Buffalo Sabres",
+        "short": "Sabres",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "26",
+        "abbr": "FLA",
+        "name": "Florida Panthers",
+        "short": "Panthers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-115",
+        "mlAway": "-105",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+220"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-270"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-130"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+110"
+        }
+      }
+    },
+    {
+      "id": "401892486",
+      "sport": "NHL",
+      "start": "2026-10-12T23:00Z",
+      "name": "Ottawa Senators at New Jersey Devils",
+      "home": {
+        "id": "11",
+        "abbr": "NJ",
+        "name": "New Jersey Devils",
+        "short": "Devils",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "14",
+        "abbr": "OTT",
+        "name": "Ottawa Senators",
+        "short": "Senators",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-122",
+        "mlAway": "+102",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+200"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-245"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-130"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+110"
+        },
+        "spreadHomeNum": -122.0
+      }
+    },
+    {
+      "id": "401892487",
+      "sport": "NHL",
+      "start": "2026-10-13T00:00Z",
+      "name": "Vegas Golden Knights at Minnesota Wild",
+      "home": {
+        "id": "30",
+        "abbr": "MIN",
+        "name": "Minnesota Wild",
+        "short": "Wild",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "37",
+        "abbr": "VGK",
+        "name": "Vegas Golden Knights",
+        "short": "Golden Knights",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-112",
+        "mlAway": "-108",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+220"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-270"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-135"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+114"
+        },
+        "spreadHomeNum": -112.0
+      }
+    }
+  ]
+}

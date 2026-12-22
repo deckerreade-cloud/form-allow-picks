@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-04",
+  "savedAt": "2026-12-05T06:54:20.289245+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-04",
+      "gameId": "401869533",
+      "game": "Texas Tech at Utah",
+      "start": "2026-12-05T01:00Z",
+      "team": "UTAH",
+      "opponent": "TXT",
+      "betType": "Spread",
+      "bet": "UTAH -2.5 (-118)",
+      "price": "-118",
+      "total": 61.5,
+      "spread": -2.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 81.8,
+      "weightedRoi": 56.2,
+      "systems": [
+        {
+          "id": "nBr25GSZVPxexIJcjSkO",
+          "name": "Ranked Home Favorite in Low Scoring Ranked Matchup",
+          "record": "45-10-1",
+          "games": 56,
+          "winRate": 81.8,
+          "roi": 56.2,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -1.5",
+            "The team's spread is >= -9.0",
+            "The O/U total is set at <= 62.0.",
+            "The team is ranked.",
+            "The opponent is ranked.",
+            "The team is at home.",
+            "The O/U total is set at > 57."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

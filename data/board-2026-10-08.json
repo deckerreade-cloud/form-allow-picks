@@ -1,0 +1,2436 @@
+{
+  "date": "2026-10-08",
+  "label": "Thursday, October 8",
+  "builtAt": "2026-10-09T00:07:21.230683+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 3 units when that system's ROI is 45% to 55%, otherwise 1",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 22,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-08",
+      "gameId": "401872980",
+      "game": "Buccaneers at Cowboys",
+      "start": "2026-10-09T00:15Z",
+      "team": "Cowboys",
+      "opponent": "Buccaneers",
+      "betType": "Under",
+      "bet": "Under 48.5 (-108)",
+      "price": "-108",
+      "total": 48.5,
+      "spread": -8.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 73.8,
+      "weightedRoi": 40.3,
+      "systems": [
+        {
+          "id": "YoKHcONc82NEJmjHyjqV",
+          "name": "NFL Teams Scoring High Against Conference Rivals",
+          "record": "59-21-1",
+          "games": 81,
+          "winRate": 73.8,
+          "roi": 40.3,
+          "last10record": "8-2-0",
+          "last10profit": 5.8
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-08",
+      "gameId": "401907993",
+      "game": "Guardians at White Sox",
+      "start": "2026-10-09T00:00Z",
+      "team": "Guardians",
+      "opponent": "White Sox",
+      "betType": "Money line",
+      "bet": "Guardians ML (-118)",
+      "price": "-118",
+      "total": 7.5,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.1,
+      "weightedRoi": 40.0,
+      "systems": [
+        {
+          "id": "kn9VPrfkLkoqR3JcwykU",
+          "name": "Playoffs: Div Ser Teams Who Won the Prev Game And Score >6 ",
+          "record": "49-23-0",
+          "games": 72,
+          "winRate": 68.1,
+          "roi": 40.0,
+          "last10record": "4-6-0",
+          "last10profit": -2.36
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-08",
+      "gameId": "401872980",
+      "game": "Buccaneers at Cowboys",
+      "start": "2026-10-09T00:15Z",
+      "team": "Buccaneers",
+      "opponent": "Cowboys",
+      "betType": "Spread",
+      "bet": "Buccaneers 9.5 (-112)",
+      "price": "-112",
+      "total": 48.5,
+      "spread": 9.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 3,
+      "angles": 3,
+      "weightedWinRate": 64.7,
+      "weightedRoi": 23.3,
+      "systems": [
+        {
+          "id": "r6vXBTJO2DtjkLj90Gz9",
+          "name": "Winless Teams on The Road Games 3-6",
+          "record": "71-32-2",
+          "games": 105,
+          "winRate": 68.9,
+          "roi": 31.0,
+          "last10record": "7-3-0",
+          "last10profit": 3.7
+        },
+        {
+          "id": "Ne6DgJ7hhTTzhxvkjnIn",
+          "name": "Winless Underdog on the Road",
+          "record": "234-131-5",
+          "games": 370,
+          "winRate": 64.1,
+          "roi": 22.1,
+          "last10record": "6-4-0",
+          "last10profit": 1.6
+        },
+        {
+          "id": "p79AYOIhisRUglYOTs16",
+          "name": "Nausea Locks \ud83e\udd2e\ud83d\udd12 (Winless Road Team Off Home Loss)",
+          "record": "97-56-1",
+          "games": 154,
+          "winRate": 63.4,
+          "roi": 20.9,
+          "last10record": "6-4-0",
+          "last10profit": 1.6
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-08",
+      "gameId": "401872980",
+      "game": "Buccaneers at Cowboys",
+      "start": "2026-10-09T00:15Z",
+      "team": "Cowboys",
+      "opponent": "Buccaneers",
+      "betType": "Under",
+      "bet": "Under 49.5 (-110)",
+      "price": "-110",
+      "total": 49.5,
+      "spread": -9,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 71.4,
+      "weightedRoi": 36.0,
+      "systems": [
+        {
+          "id": "tl41eHfh9zaxiKwH0OGt",
+          "name": "NFL Week 3+, High-Scoring Teams Face Conference Rivals",
+          "record": "80-32-1",
+          "games": 113,
+          "winRate": 71.4,
+          "roi": 36.0,
+          "last10record": "6-4-0",
+          "last10profit": 1.6
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-08",
+      "gameId": "401907993",
+      "game": "Guardians at White Sox",
+      "start": "2026-10-09T00:00Z",
+      "team": "Guardians",
+      "opponent": "White Sox",
+      "betType": "Money line",
+      "bet": "Guardians ML (-118)",
+      "price": "-118",
+      "total": 7,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 60.0,
+      "weightedRoi": 29.8,
+      "systems": [
+        {
+          "id": "cDjkiuYlj9qCJ45KgRfz",
+          "name": "Playoffs: Fade tms Who Lost the Prev game & score <=3 Runs",
+          "record": "63-42-0",
+          "games": 105,
+          "winRate": 60.0,
+          "roi": 29.8,
+          "last10record": "3-7-0",
+          "last10profit": -3.44
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-08",
+      "gameId": null,
+      "game": "SHST vs LIB",
+      "start": null,
+      "team": "SHST",
+      "opponent": "LIB",
+      "betType": "Under",
+      "bet": "Under 52.5 (+425)",
+      "price": "+425",
+      "total": 52.5,
+      "spread": 13.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 4,
+      "angles": 4,
+      "weightedWinRate": 68.1,
+      "weightedRoi": 29.6,
+      "systems": [
+        {
+          "id": "KuMxD2ZXbEFbnByxCBp0",
+          "name": "Thursday High Road Dog with High Totals Under\u2019s ",
+          "record": "84-35-2",
+          "games": 121,
+          "winRate": 70.6,
+          "roi": 34.2,
+          "last10record": "6-4-0",
+          "last10profit": 1.6
+        },
+        {
+          "id": "MhEatWpLdA8PAvZRKUzV",
+          "name": "Underdog Rebounds on Road After Heavy Loss",
+          "record": "233-107-5",
+          "games": 345,
+          "winRate": 68.5,
+          "roi": 30.4,
+          "last10record": "8-2-0",
+          "last10profit": 5.8
+        },
+        {
+          "id": "Yget7hGJ5Ke0kS94iUnG",
+          "name": "Conference USA Primetime Home Under\u2019s (O/U: 49-58)",
+          "record": "88-44-4",
+          "games": 136,
+          "winRate": 66.7,
+          "roi": 26.5,
+          "last10record": "5-4-1",
+          "last10profit": 0.6
+        },
+        {
+          "id": "yVSBcP6GlEKllKLTaNe6",
+          "name": "Underdogs Rebound on the Road after Rout",
+          "record": "92-47-0",
+          "games": 139,
+          "winRate": 66.2,
+          "roi": 26.4,
+          "last10record": "5-5-0",
+          "last10profit": -0.5
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-08",
+      "gameId": "401872980",
+      "game": "Buccaneers at Cowboys",
+      "start": "2026-10-09T00:15Z",
+      "team": "Cowboys",
+      "opponent": "Buccaneers",
+      "betType": "Over",
+      "bet": "Over 49.5 (-110)",
+      "price": "-110",
+      "total": 49.5,
+      "spread": -9,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.8,
+      "weightedRoi": 29.1,
+      "systems": [
+        {
+          "id": "d8vgmL00A6LW4X9WueCH",
+          "name": "\u2b50\ufe0f Cowboys Conference Home Overs After Win",
+          "record": "82-39-1",
+          "games": 122,
+          "winRate": 67.8,
+          "roi": 29.1,
+          "last10record": "8-2-0",
+          "last10profit": 5.8
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-08",
+      "gameId": null,
+      "game": "SALA vs AKST",
+      "start": null,
+      "team": "SALA",
+      "opponent": "AKST",
+      "betType": "Under",
+      "bet": "Under 59.5 (+128)",
+      "price": "+128",
+      "total": 59.5,
+      "spread": 3,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.1,
+      "weightedRoi": 27.7,
+      "systems": [
+        {
+          "id": "spYss5yz9zkHsgG4Dswf",
+          "name": "Conference Road Dog Under\u2019s After Over since 2023",
+          "record": "110-54-2",
+          "games": 166,
+          "winRate": 67.1,
+          "roi": 27.7,
+          "last10record": "7-3-0",
+          "last10profit": 3.7
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-08",
+      "gameId": null,
+      "game": "WKY vs MZST",
+      "start": null,
+      "team": "WKY",
+      "opponent": "MZST",
+      "betType": "Under",
+      "bet": "Under 56 (+100)",
+      "price": "+100",
+      "total": 56,
+      "spread": 1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 26.5,
+      "systems": [
+        {
+          "id": "Yget7hGJ5Ke0kS94iUnG",
+          "name": "Conference USA Primetime Home Under\u2019s (O/U: 49-58)",
+          "record": "88-44-4",
+          "games": 136,
+          "winRate": 66.7,
+          "roi": 26.5,
+          "last10record": "5-4-1",
+          "last10profit": 0.6
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-08",
+      "gameId": null,
+      "game": "SHST vs LIB",
+      "start": null,
+      "team": "SHST",
+      "opponent": "LIB",
+      "betType": "Spread",
+      "bet": "SHST 13.5 (+425)",
+      "price": "+425",
+      "total": 53.5,
+      "spread": 13.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 65.0,
+      "weightedRoi": 23.8,
+      "systems": [
+        {
+          "id": "i0N7Nes2iP1wzl3INOit",
+          "name": "Rest Adv on the Road didnt cover vs Conf Opp Both unranked",
+          "record": "144-75-4",
+          "games": 223,
+          "winRate": 65.8,
+          "roi": 25.1,
+          "last10record": "5-5-0",
+          "last10profit": -0.5
+        },
+        {
+          "id": "SCWbplZ5msAXMchtmdBZ",
+          "name": "NCAAF Rest Advantage on the Road No Cover",
+          "record": "200-110-4",
+          "games": 314,
+          "winRate": 64.5,
+          "roi": 22.9,
+          "last10record": "6-4-0",
+          "last10profit": 1.6
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-08",
+      "gameId": "401907993",
+      "game": "Guardians at White Sox",
+      "start": "2026-10-09T00:00:00.000+00:00",
+      "player": "Chase Meidroth",
+      "playerId": "69dee72e-3f11-4737-b9af-90b2b2c34d9e",
+      "team": "CWS",
+      "opponent": "CLE",
+      "market": "HITTER_HITS_PLUS_RUNS_PLUS_RUNS_BATTED_IN",
+      "side": "over",
+      "bet": "Chase Meidroth Over 1.5 Hits + Runs + RBIs (-101)",
+      "prop": "Over 1.5 Hits + Runs + RBIs",
+      "line": 1.5,
+      "price": "-101",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMHHMHHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 3.5,
+          "date": "2026-09-20",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 8.5,
+          "date": "2026-09-22",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-23",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-24",
+          "opponent": "KC"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-26",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-09-29",
+          "opponent": "HOU"
+        },
+        {
+          "result": "W",
+          "margin": 4.5,
+          "date": "2026-09-30",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-10-03",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-10-05",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-07",
+          "opponent": "CLE"
+        }
+      ],
+      "hitRate": 80.0,
+      "hits": 8,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "runsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "defense": {
+          "stat": "runsAllowedPerGame",
+          "value": 4.12,
+          "rank": 8,
+          "of": 30,
+          "team": "CLE"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-08",
+      "gameId": "401907993",
+      "game": "Guardians at White Sox",
+      "start": "2026-10-09T00:00:00.000+00:00",
+      "player": "Colson Montgomery",
+      "playerId": "fa5fbc80-7a57-46c4-9c96-09d7f795f7ad",
+      "team": "CWS",
+      "opponent": "CLE",
+      "market": "HITTER_HITS_PLUS_RUNS_PLUS_RUNS_BATTED_IN",
+      "side": "under",
+      "bet": "Colson Montgomery Under 0.5 Hits + Runs + RBIs (-110)",
+      "prop": "Under 0.5 Hits + Runs + RBIs",
+      "line": 0.5,
+      "price": "-110",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMHMHHHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-23",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-24",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-25",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-26",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-27",
+          "opponent": "COL"
+        },
+        {
+          "result": "L",
+          "margin": -2.5,
+          "date": "2026-09-29",
+          "opponent": "HOU"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-30",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -2.5,
+          "date": "2026-10-03",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-05",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-07",
+          "opponent": "CLE"
+        }
+      ],
+      "hitRate": 81.8,
+      "hits": 8,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "runsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "defense": {
+          "stat": "runsAllowedPerGame",
+          "value": 4.12,
+          "rank": 8,
+          "of": 30,
+          "team": "CLE"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-08",
+      "gameId": "401907993",
+      "game": "Guardians at White Sox",
+      "start": "2026-10-09T00:00:00.000+00:00",
+      "player": "Kyle Teel",
+      "playerId": "d544c2a6-30a8-4f40-a715-86b04f64475a",
+      "team": "CWS",
+      "opponent": "CLE",
+      "market": "HITTER_TOTAL_BASES",
+      "side": "over",
+      "bet": "Kyle Teel Over 0.5 Total Bases (-110)",
+      "prop": "Over 0.5 Total Bases",
+      "line": 0.5,
+      "price": "-110",
+      "book": "betmgm",
+      "units": 0.5,
+      "last10": "HHMHHHHHHM",
+      "last10Log": [
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-22",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-23",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 4.5,
+          "date": "2026-09-24",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-25",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-26",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-29",
+          "opponent": "HOU"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-30",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-10-03",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-05",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-10-07",
+          "opponent": "CLE"
+        }
+      ],
+      "hitRate": 88.9,
+      "hits": 8,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "runsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "defense": {
+          "stat": "runsAllowedPerGame",
+          "value": 4.12,
+          "rank": 8,
+          "of": 30,
+          "team": "CLE"
+        },
+        "note": "Runs, the closest team line."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-08",
+      "gameId": "401907993",
+      "game": "Guardians at White Sox",
+      "start": "2026-10-09T00:00:00.000+00:00",
+      "player": "Kyle Teel",
+      "playerId": "d544c2a6-30a8-4f40-a715-86b04f64475a",
+      "team": "CWS",
+      "opponent": "CLE",
+      "market": "HITTER_HITS",
+      "side": "over",
+      "bet": "Kyle Teel Over 0.5 Hits (-110)",
+      "prop": "Over 0.5 Hits",
+      "line": 0.5,
+      "price": "-110",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHMHHHHHHM",
+      "last10Log": [
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-22",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-23",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-24",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-25",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-26",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-29",
+          "opponent": "HOU"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-30",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-10-03",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-05",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-07",
+          "opponent": "CLE"
+        }
+      ],
+      "hitRate": 88.9,
+      "hits": 8,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 7.94,
+          "rank": 10,
+          "of": 30,
+          "team": "CLE"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-08",
+      "gameId": "401907993",
+      "game": "Guardians at White Sox",
+      "start": "2026-10-09T00:00:00.000+00:00",
+      "player": "Brenton Doyle",
+      "playerId": "40d01428-00b0-45df-a9a1-3e0424345cbf",
+      "team": "CWS",
+      "opponent": "CLE",
+      "market": "HITTER_HITS",
+      "side": "over",
+      "bet": "Brenton Doyle Over 0.5 Hits (-120)",
+      "prop": "Over 0.5 Hits",
+      "line": 0.5,
+      "price": "-120",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "MMHHHMHHHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-18",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-19",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-20",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-22",
+          "opponent": "KC"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-24",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-26",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-27",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-30",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-10-03",
+          "opponent": "CLE"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-10-05",
+          "opponent": "CLE"
+        }
+      ],
+      "hitRate": 25.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 7.94,
+          "rank": 10,
+          "of": 30,
+          "team": "CLE"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-08",
+      "gameId": "401907993",
+      "game": "Guardians at White Sox",
+      "start": "2026-10-09T00:00:00.000+00:00",
+      "player": "Steven Kwan",
+      "playerId": "b4d1d823-6549-47b1-a013-b19cd95d1dff",
+      "team": "CLE",
+      "opponent": "CWS",
+      "market": "HITTER_HITS_PLUS_RUNS_PLUS_RUNS_BATTED_IN",
+      "side": "over",
+      "bet": "Steven Kwan Over 1.5 Hits + Runs + RBIs (-108)",
+      "prop": "Over 1.5 Hits + Runs + RBIs",
+      "line": 1.5,
+      "price": "-108",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMHHMHMHH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-09-19",
+          "opponent": "ATH"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-09-20",
+          "opponent": "ATH"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-22",
+          "opponent": "BOS"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-23",
+          "opponent": "BOS"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-09-24",
+          "opponent": "BOS"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-25",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 2.5,
+          "date": "2026-09-26",
+          "opponent": "KC"
+        },
+        {
+          "result": "L",
+          "margin": -1.5,
+          "date": "2026-10-03",
+          "opponent": "CWS"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-05",
+          "opponent": "CWS"
+        },
+        {
+          "result": "W",
+          "margin": 1.5,
+          "date": "2026-10-07",
+          "opponent": "CWS"
+        }
+      ],
+      "hitRate": 80.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "runsPerGame",
+          "value": 4.19,
+          "rank": 24,
+          "of": 30,
+          "team": "CLE"
+        },
+        "defense": {
+          "stat": "runsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-10-08",
+      "gameId": "401907993",
+      "game": "Guardians at White Sox",
+      "start": "2026-10-09T00:00:00.000+00:00",
+      "player": "Tommy Pham",
+      "playerId": "5dc578a4-cd92-4d0d-ab99-8724cf7f99e0",
+      "team": "CWS",
+      "opponent": "CLE",
+      "market": "HITTER_TOTAL_BASES",
+      "side": "under",
+      "bet": "Tommy Pham Under 0.5 Total Bases (-120)",
+      "prop": "Under 0.5 Total Bases",
+      "line": 0.5,
+      "price": "-120",
+      "book": "betmgm",
+      "units": 0.5,
+      "last10": "HHHHHMMHMH",
+      "last10Log": [
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-02",
+          "opponent": "HOU"
+        },
+        {
+          "result": "L",
+          "margin": -3.5,
+          "date": "2026-09-16",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-17",
+          "opponent": "DET"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-18",
+          "opponent": "DET"
+        },
+        {
+          "result": "L",
+          "margin": -0.5,
+          "date": "2026-09-20",
+          "opponent": "DET"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-22",
+          "opponent": "KC"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-26",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-09-27",
+          "opponent": "COL"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-03",
+          "opponent": "CLE"
+        },
+        {
+          "result": "W",
+          "margin": 0.5,
+          "date": "2026-10-05",
+          "opponent": "CLE"
+        }
+      ],
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "formEdge": null,
+      "formAvg": null,
+      "formGames": null,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "runsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "defense": {
+          "stat": "runsAllowedPerGame",
+          "value": 4.12,
+          "rank": 8,
+          "of": 30,
+          "team": "CLE"
+        },
+        "note": "Runs, the closest team line."
+      },
+      "onCard": false
+    }
+  ],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-08",
+      "gameId": "401872980",
+      "game": "Buccaneers at Cowboys",
+      "start": "2026-10-09T00:15Z",
+      "team": "Cowboys",
+      "opponent": "Buccaneers",
+      "betType": "Under",
+      "bet": "Under 49.5 (-110)",
+      "price": "-110",
+      "total": 49.5,
+      "spread": -9,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 71.4,
+      "weightedRoi": 36.0,
+      "systems": [
+        {
+          "id": "tl41eHfh9zaxiKwH0OGt",
+          "name": "NFL Week 3+, High-Scoring Teams Face Conference Rivals",
+          "record": "80-32-1",
+          "games": 113,
+          "winRate": 71.4,
+          "roi": 36.0,
+          "last10record": "6-4-0",
+          "last10profit": 1.6
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-08",
+      "gameId": "401907993",
+      "game": "Guardians at White Sox",
+      "start": "2026-10-09T00:00Z",
+      "team": "Guardians",
+      "opponent": "White Sox",
+      "betType": "Money line",
+      "bet": "Guardians ML (-118)",
+      "price": "-118",
+      "total": 7,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 60.0,
+      "weightedRoi": 29.8,
+      "systems": [
+        {
+          "id": "cDjkiuYlj9qCJ45KgRfz",
+          "name": "Playoffs: Fade tms Who Lost the Prev game & score <=3 Runs",
+          "record": "63-42-0",
+          "games": 105,
+          "winRate": 60.0,
+          "roi": 29.8,
+          "last10record": "3-7-0",
+          "last10profit": -3.44
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-08",
+      "gameId": null,
+      "game": "SHST vs LIB",
+      "start": null,
+      "team": "SHST",
+      "opponent": "LIB",
+      "betType": "Under",
+      "bet": "Under 52.5 (+425)",
+      "price": "+425",
+      "total": 52.5,
+      "spread": 13.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 4,
+      "angles": 4,
+      "weightedWinRate": 68.1,
+      "weightedRoi": 29.6,
+      "systems": [
+        {
+          "id": "KuMxD2ZXbEFbnByxCBp0",
+          "name": "Thursday High Road Dog with High Totals Under\u2019s ",
+          "record": "84-35-2",
+          "games": 121,
+          "winRate": 70.6,
+          "roi": 34.2,
+          "last10record": "6-4-0",
+          "last10profit": 1.6
+        },
+        {
+          "id": "MhEatWpLdA8PAvZRKUzV",
+          "name": "Underdog Rebounds on Road After Heavy Loss",
+          "record": "233-107-5",
+          "games": 345,
+          "winRate": 68.5,
+          "roi": 30.4,
+          "last10record": "8-2-0",
+          "last10profit": 5.8
+        },
+        {
+          "id": "Yget7hGJ5Ke0kS94iUnG",
+          "name": "Conference USA Primetime Home Under\u2019s (O/U: 49-58)",
+          "record": "88-44-4",
+          "games": 136,
+          "winRate": 66.7,
+          "roi": 26.5,
+          "last10record": "5-4-1",
+          "last10profit": 0.6
+        },
+        {
+          "id": "yVSBcP6GlEKllKLTaNe6",
+          "name": "Underdogs Rebound on the Road after Rout",
+          "record": "92-47-0",
+          "games": 139,
+          "winRate": 66.2,
+          "roi": 26.4,
+          "last10record": "5-5-0",
+          "last10profit": -0.5
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-08",
+      "gameId": "401872980",
+      "game": "Buccaneers at Cowboys",
+      "start": "2026-10-09T00:15Z",
+      "team": "Cowboys",
+      "opponent": "Buccaneers",
+      "betType": "Over",
+      "bet": "Over 49.5 (-110)",
+      "price": "-110",
+      "total": 49.5,
+      "spread": -9,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.8,
+      "weightedRoi": 29.1,
+      "systems": [
+        {
+          "id": "d8vgmL00A6LW4X9WueCH",
+          "name": "\u2b50\ufe0f Cowboys Conference Home Overs After Win",
+          "record": "82-39-1",
+          "games": 122,
+          "winRate": 67.8,
+          "roi": 29.1,
+          "last10record": "8-2-0",
+          "last10profit": 5.8
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-08",
+      "gameId": null,
+      "game": "SALA vs AKST",
+      "start": null,
+      "team": "SALA",
+      "opponent": "AKST",
+      "betType": "Under",
+      "bet": "Under 59.5 (+128)",
+      "price": "+128",
+      "total": 59.5,
+      "spread": 3,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.1,
+      "weightedRoi": 27.7,
+      "systems": [
+        {
+          "id": "spYss5yz9zkHsgG4Dswf",
+          "name": "Conference Road Dog Under\u2019s After Over since 2023",
+          "record": "110-54-2",
+          "games": 166,
+          "winRate": 67.1,
+          "roi": 27.7,
+          "last10record": "7-3-0",
+          "last10profit": 3.7
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-08",
+      "gameId": null,
+      "game": "WKY vs MZST",
+      "start": null,
+      "team": "WKY",
+      "opponent": "MZST",
+      "betType": "Under",
+      "bet": "Under 56 (+100)",
+      "price": "+100",
+      "total": 56,
+      "spread": 1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 26.5,
+      "systems": [
+        {
+          "id": "Yget7hGJ5Ke0kS94iUnG",
+          "name": "Conference USA Primetime Home Under\u2019s (O/U: 49-58)",
+          "record": "88-44-4",
+          "games": 136,
+          "winRate": 66.7,
+          "roi": 26.5,
+          "last10record": "5-4-1",
+          "last10profit": 0.6
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-08",
+      "gameId": null,
+      "game": "SHST vs LIB",
+      "start": null,
+      "team": "SHST",
+      "opponent": "LIB",
+      "betType": "Spread",
+      "bet": "SHST 13.5 (+425)",
+      "price": "+425",
+      "total": 53.5,
+      "spread": 13.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 65.0,
+      "weightedRoi": 23.8,
+      "systems": [
+        {
+          "id": "i0N7Nes2iP1wzl3INOit",
+          "name": "Rest Adv on the Road didnt cover vs Conf Opp Both unranked",
+          "record": "144-75-4",
+          "games": 223,
+          "winRate": 65.8,
+          "roi": 25.1,
+          "last10record": "5-5-0",
+          "last10profit": -0.5
+        },
+        {
+          "id": "SCWbplZ5msAXMchtmdBZ",
+          "name": "NCAAF Rest Advantage on the Road No Cover",
+          "record": "200-110-4",
+          "games": 314,
+          "winRate": 64.5,
+          "roi": 22.9,
+          "last10record": "6-4-0",
+          "last10profit": 1.6
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 2.0,
+  "games": [
+    {
+      "id": "401907993",
+      "sport": "MLB",
+      "start": "2026-10-09T00:00Z",
+      "name": "Cleveland Guardians at Chicago White Sox",
+      "home": {
+        "id": "4",
+        "abbr": "CHW",
+        "name": "Chicago White Sox",
+        "short": "White Sox",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "5",
+        "abbr": "CLE",
+        "name": "Cleveland Guardians",
+        "short": "Guardians",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.0,
+        "mlHome": "-102",
+        "mlAway": "-118",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-184"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+151"
+        },
+        "over": {
+          "line": "o7",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u7",
+          "odds": "-112"
+        },
+        "spreadHomeNum": 118.0
+      }
+    },
+    {
+      "id": "401870766",
+      "sport": "NCAAF",
+      "start": "2026-10-08T23:00Z",
+      "name": "Sam Houston Bearkats at Liberty Flames",
+      "home": {
+        "id": "2335",
+        "abbr": "LIB",
+        "name": "Liberty Flames",
+        "short": "Liberty",
+        "rank": null,
+        "conf": "12"
+      },
+      "away": {
+        "id": "2534",
+        "abbr": "SHSU",
+        "name": "Sam Houston Bearkats",
+        "short": "Sam Houston",
+        "rank": null,
+        "conf": "12"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 52.5,
+        "mlHome": "-575",
+        "mlAway": "+425",
+        "spreadHome": {
+          "line": "-13.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+13.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o52.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u52.5",
+          "odds": "-112"
+        }
+      }
+    },
+    {
+      "id": "401871052",
+      "sport": "NCAAF",
+      "start": "2026-10-08T23:00Z",
+      "name": "Missouri State Bears at Western Kentucky Hilltoppers",
+      "home": {
+        "id": "98",
+        "abbr": "WKU",
+        "name": "Western Kentucky Hilltoppers",
+        "short": "Western KY",
+        "rank": null,
+        "conf": "12"
+      },
+      "away": {
+        "id": "2623",
+        "abbr": "MOST",
+        "name": "Missouri State Bears",
+        "short": "Missouri St",
+        "rank": null,
+        "conf": "12"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 56.5,
+        "mlHome": "-102",
+        "mlAway": "-118",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o56.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u56.5",
+          "odds": "-112"
+        }
+      }
+    },
+    {
+      "id": "401862794",
+      "sport": "NCAAF",
+      "start": "2026-10-08T23:30Z",
+      "name": "South Florida Bulls at UTSA Roadrunners",
+      "home": {
+        "id": "2636",
+        "abbr": "UTSA",
+        "name": "UTSA Roadrunners",
+        "short": "UTSA",
+        "rank": null,
+        "conf": "151"
+      },
+      "away": {
+        "id": "58",
+        "abbr": "USF",
+        "name": "South Florida Bulls",
+        "short": "South Florida",
+        "rank": null,
+        "conf": "151"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 49.5,
+        "mlHome": "-230",
+        "mlAway": "+190",
+        "spreadHome": {
+          "line": "-5.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+5.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o49.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u49.5",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401869933",
+      "sport": "NCAAF",
+      "start": "2026-10-08T23:30Z",
+      "name": "South Alabama Jaguars at Arkansas State Red Wolves",
+      "home": {
+        "id": "2032",
+        "abbr": "ARST",
+        "name": "Arkansas State Red Wolves",
+        "short": "Arkansas St",
+        "rank": null,
+        "conf": "37"
+      },
+      "away": {
+        "id": "6",
+        "abbr": "USA",
+        "name": "South Alabama Jaguars",
+        "short": "South Alabama",
+        "rank": null,
+        "conf": "37"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 60.5,
+        "mlHome": "-162",
+        "mlAway": "+136",
+        "spreadHome": {
+          "line": "-3",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "+3",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o60.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u60.5",
+          "odds": "-112"
+        }
+      }
+    },
+    {
+      "id": "401872980",
+      "sport": "NFL",
+      "start": "2026-10-09T00:15Z",
+      "name": "Tampa Bay Buccaneers at Dallas Cowboys",
+      "home": {
+        "id": "6",
+        "abbr": "DAL",
+        "name": "Dallas Cowboys",
+        "short": "Cowboys",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "27",
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers",
+        "short": "Buccaneers",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 49.5,
+        "mlHome": "-535",
+        "mlAway": "+400",
+        "spreadHome": {
+          "line": "-9.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+9.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o49.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u49.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -9.5
+      }
+    },
+    {
+      "id": "401898392",
+      "sport": "NBA",
+      "start": "2026-10-08T23:00Z",
+      "name": "Boston Celtics at Cleveland Cavaliers",
+      "home": {
+        "id": "5",
+        "abbr": "CLE",
+        "name": "Cleveland Cavaliers",
+        "short": "Cavaliers",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "2",
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "short": "Celtics",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 222.5,
+        "mlHome": "-162",
+        "mlAway": "+136",
+        "spreadHome": {
+          "line": "-3.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+3.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o222.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u222.5",
+          "odds": "-110"
+        }
+      }
+    },
+    {
+      "id": "401898393",
+      "sport": "NBA",
+      "start": "2026-10-08T23:30Z",
+      "name": "New Orleans Pelicans at Miami Heat",
+      "home": {
+        "id": "14",
+        "abbr": "MIA",
+        "name": "Miami Heat",
+        "short": "Heat",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "3",
+        "abbr": "NO",
+        "name": "New Orleans Pelicans",
+        "short": "Pelicans",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 234.5,
+        "mlHome": "-285",
+        "mlAway": "+230",
+        "spreadHome": {
+          "line": "-7.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+7.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o234.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u234.5",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401901823",
+      "sport": "NBA",
+      "start": "2026-10-08T23:30Z",
+      "name": "Philadelphia 76ers at Brooklyn Nets",
+      "home": {
+        "id": "17",
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "short": "Nets",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "20",
+        "abbr": "PHI",
+        "name": "Philadelphia 76ers",
+        "short": "76ers",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 220.5,
+        "mlHome": "+240",
+        "mlAway": "-298",
+        "spreadHome": {
+          "line": "+8.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-8.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o220.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u220.5",
+          "odds": "-105"
+        }
+      }
+    },
+    {
+      "id": "401906508",
+      "sport": "NBA",
+      "start": "2026-10-08T23:30Z",
+      "name": "Washington Wizards at New York Knicks",
+      "home": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "short": "Knicks",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "27",
+        "abbr": "WSH",
+        "name": "Washington Wizards",
+        "short": "Wizards",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 227.5,
+        "mlHome": "-230",
+        "mlAway": "+190",
+        "spreadHome": {
+          "line": "-6.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+6.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o227.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u227.5",
+          "odds": "-110"
+        }
+      }
+    },
+    {
+      "id": "401898394",
+      "sport": "NBA",
+      "start": "2026-10-09T00:00Z",
+      "name": "Atlanta Hawks at San Antonio Spurs",
+      "home": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "short": "Spurs",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "1",
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "short": "Hawks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 227.5,
+        "mlHome": "-270",
+        "mlAway": "+220",
+        "spreadHome": {
+          "line": "-8.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+8.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o227.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u227.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": -8.5
+      }
+    },
+    {
+      "id": "401898717",
+      "sport": "NBA",
+      "start": "2026-10-09T02:30Z",
+      "name": "Sacramento Kings at Los Angeles Lakers",
+      "home": {
+        "id": "13",
+        "abbr": "LAL",
+        "name": "Los Angeles Lakers",
+        "short": "Lakers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "23",
+        "abbr": "SAC",
+        "name": "Sacramento Kings",
+        "short": "Kings",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 229.5,
+        "mlHome": "-380",
+        "mlAway": "+300",
+        "spreadHome": {
+          "line": "-10.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+10.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o229.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u229.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": -10.5
+      }
+    },
+    {
+      "id": "401891820",
+      "sport": "NHL",
+      "start": "2026-10-08T23:00Z",
+      "name": "Philadelphia Flyers at Ottawa Senators",
+      "home": {
+        "id": "14",
+        "abbr": "OTT",
+        "name": "Ottawa Senators",
+        "short": "Senators",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "15",
+        "abbr": "PHI",
+        "name": "Philadelphia Flyers",
+        "short": "Flyers",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-180",
+        "mlAway": "+150",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+154"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-185"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "-105"
+        }
+      }
+    },
+    {
+      "id": "401892457",
+      "sport": "NHL",
+      "start": "2026-10-08T23:00Z",
+      "name": "Utah Mammoth at Boston Bruins",
+      "home": {
+        "id": "1",
+        "abbr": "BOS",
+        "name": "Boston Bruins",
+        "short": "Bruins",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "129764",
+        "abbr": "UTA",
+        "name": "Utah Mammoth",
+        "short": "Mammoth",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+120",
+        "mlAway": "-142",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-230"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+190"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+114"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-135"
+        }
+      }
+    },
+    {
+      "id": "401892458",
+      "sport": "NHL",
+      "start": "2026-10-08T23:00Z",
+      "name": "Dallas Stars at Buffalo Sabres",
+      "home": {
+        "id": "2",
+        "abbr": "BUF",
+        "name": "Buffalo Sabres",
+        "short": "Sabres",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "9",
+        "abbr": "DAL",
+        "name": "Dallas Stars",
+        "short": "Stars",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+102",
+        "mlAway": "-122",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-245"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+200"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+110"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-130"
+        }
+      }
+    },
+    {
+      "id": "401892459",
+      "sport": "NHL",
+      "start": "2026-10-08T23:00Z",
+      "name": "Nashville Predators at Montreal Canadiens",
+      "home": {
+        "id": "10",
+        "abbr": "MTL",
+        "name": "Montreal Canadiens",
+        "short": "Canadiens",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "27",
+        "abbr": "NSH",
+        "name": "Nashville Predators",
+        "short": "Predators",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-166",
+        "mlAway": "+140",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+150"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-180"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+105"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-125"
+        }
+      }
+    },
+    {
+      "id": "401892460",
+      "sport": "NHL",
+      "start": "2026-10-08T23:00Z",
+      "name": "Minnesota Wild at Tampa Bay Lightning",
+      "home": {
+        "id": "20",
+        "abbr": "TB",
+        "name": "Tampa Bay Lightning",
+        "short": "Lightning",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "30",
+        "abbr": "MIN",
+        "name": "Minnesota Wild",
+        "short": "Wild",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-142",
+        "mlAway": "+120",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+170"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-205"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+110"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-130"
+        }
+      }
+    },
+    {
+      "id": "401892461",
+      "sport": "NHL",
+      "start": "2026-10-08T23:00Z",
+      "name": "Vancouver Canucks at Carolina Hurricanes",
+      "home": {
+        "id": "7",
+        "abbr": "CAR",
+        "name": "Carolina Hurricanes",
+        "short": "Hurricanes",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "22",
+        "abbr": "VAN",
+        "name": "Vancouver Canucks",
+        "short": "Canucks",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-380",
+        "mlAway": "+300",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-148"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "+124"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-102"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-118"
+        }
+      }
+    },
+    {
+      "id": "401892462",
+      "sport": "NHL",
+      "start": "2026-10-08T23:30Z",
+      "name": "Chicago Blackhawks at New York Islanders",
+      "home": {
+        "id": "12",
+        "abbr": "NYI",
+        "name": "New York Islanders",
+        "short": "Islanders",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHI",
+        "name": "Chicago Blackhawks",
+        "short": "Blackhawks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-185",
+        "mlAway": "+154",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+140"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-166"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-125"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+105"
+        }
+      }
+    },
+    {
+      "id": "401891825",
+      "sport": "NHL",
+      "start": "2026-10-09T00:00Z",
+      "name": "San Jose Sharks at St. Louis Blues",
+      "home": {
+        "id": "19",
+        "abbr": "STL",
+        "name": "St. Louis Blues",
+        "short": "Blues",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "18",
+        "abbr": "SJ",
+        "name": "San Jose Sharks",
+        "short": "Sharks",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-162",
+        "mlAway": "+136",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+160"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-192"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-125"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+105"
+        },
+        "spreadHomeNum": -162.0
+      }
+    },
+    {
+      "id": "401892463",
+      "sport": "NHL",
+      "start": "2026-10-09T01:00Z",
+      "name": "Colorado Avalanche at Calgary Flames",
+      "home": {
+        "id": "3",
+        "abbr": "CGY",
+        "name": "Calgary Flames",
+        "short": "Flames",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "17",
+        "abbr": "COL",
+        "name": "Colorado Avalanche",
+        "short": "Avalanche",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+195",
+        "mlAway": "-238",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-125"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+105"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+110"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-130"
+        },
+        "spreadHomeNum": 238.0
+      }
+    },
+    {
+      "id": "401892464",
+      "sport": "NHL",
+      "start": "2026-10-09T02:00Z",
+      "name": "Toronto Maple Leafs at Vegas Golden Knights",
+      "home": {
+        "id": "37",
+        "abbr": "VGK",
+        "name": "Vegas Golden Knights",
+        "short": "Golden Knights",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "21",
+        "abbr": "TOR",
+        "name": "Toronto Maple Leafs",
+        "short": "Maple Leafs",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-170",
+        "mlAway": "+142",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+150"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-180"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": -170.0
+      }
+    }
+  ]
+}

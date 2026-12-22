@@ -1,0 +1,2072 @@
+{
+  "date": "2026-10-30",
+  "label": "Friday, October 30",
+  "builtAt": "2026-10-30T19:22:51.227674+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 1 unit per play",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 16,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909283",
+      "game": "Rockets at Mavericks",
+      "start": "2026-10-31T00:00Z",
+      "team": "Mavericks",
+      "opponent": "Rockets",
+      "betType": "Under",
+      "bet": "Under 227.5 (-110)",
+      "price": "-110",
+      "total": 227.5,
+      "spread": 5.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 78.3,
+      "weightedRoi": 48.7,
+      "systems": [
+        {
+          "id": "kP5aTc7v79JHlF0RpsDO",
+          "name": "NBA Division Rivals, Same Rest, Recent Under Hit",
+          "record": "47-13-1",
+          "games": 61,
+          "winRate": 78.3,
+          "roi": 48.7,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The previous game went under the point total.",
+            "The team's spread is > -9",
+            "The team's spread is > -8",
+            "The team's previous game was at home.",
+            "The team's spread was higher or equal in their previous matchup against this opponent.",
+            "The team's previous matchup against this opponent was away.",
+            "The team's winning percentage is greater than 50%.",
+            "The season is > 2004.",
+            "The team has the same number of days of rest as their opponent.",
+            "The team is playing against an opponent in the same division.",
+            "The team won their previous game.",
+            "The team failed to cover the spread in their previous matchup against this opponent."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909278",
+      "game": "Bulls at Celtics",
+      "start": "2026-10-30T23:30Z",
+      "team": "Celtics",
+      "opponent": "Bulls",
+      "betType": "Under",
+      "bet": "Under 230.5 (-110)",
+      "price": "-110",
+      "total": 230.5,
+      "spread": -15.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.0,
+      "weightedRoi": 41.9,
+      "systems": [
+        {
+          "id": "1pjxuPJj44AQDPX2igaD",
+          "name": "Celtics Under Trend After Low-Scoring Wins Post-2024",
+          "record": "48-16-2",
+          "games": 66,
+          "winRate": 75.0,
+          "roi": 41.9,
+          "last10record": "7-2-1",
+          "last10profit": 4.8,
+          "conditions": [
+            "The team is the Celtics.",
+            "The team's previous game's over/under is <= 225.",
+            "The team won their previous game.",
+            "The season is >= 2024."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909277",
+      "game": "Hornets at Wizards",
+      "start": "2026-10-30T23:00Z",
+      "team": "Wizards",
+      "opponent": "Hornets",
+      "betType": "Spread",
+      "bet": "Wizards 1.5 (-112)",
+      "price": "-112",
+      "total": 219.5,
+      "spread": 1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 69.4,
+      "weightedRoi": 31.7,
+      "systems": [
+        {
+          "id": "NKLkzazm4TgjIp93CNr7",
+          "name": "Early season home with 2 basket spread ",
+          "record": "75-30-3",
+          "games": 108,
+          "winRate": 71.4,
+          "roi": 35.4,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The game number of the season is < 20.",
+            "The team is at home.",
+            "The team's ATS win percentage is <= 50 for the season at the time of the game.",
+            "The opponent's ATS win percentage is >= 50 for the season at the time of the game.",
+            "The O/U total is set at > 194.5.",
+            "The opponent's average ATS Margin is < 0 for the season at the time of the game.",
+            "The team's spread is < 4.5",
+            "The season is > 2000.",
+            "The game number of the season is > 3.",
+            "The O/U total is set at < 244.",
+            "The team's spread is > -4",
+            "The opponent's winning streak is < 4 at the time of the game."
+          ]
+        },
+        {
+          "id": "7C2rEY9lz7uSKo7wG0qb",
+          "name": "Home dogs facing cold opponents in high-scoring games",
+          "record": "77-37-3",
+          "games": 117,
+          "winRate": 67.5,
+          "roi": 28.2,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The game number of the season is < 20.",
+            "The team is at home.",
+            "The team's ATS win percentage is <= 50 for the season at the time of the game.",
+            "The opponent's ATS win percentage is >= 50 for the season at the time of the game.",
+            "The O/U total is set at > 194.5.",
+            "The opponent's average ATS Margin is < 0 for the season at the time of the game.",
+            "The team's spread is < 4.5",
+            "The game number of the season is > 3.",
+            "The O/U total is set at < 244.",
+            "The team's spread is > -4",
+            "The opponent's winning streak is < 4 at the time of the game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909284",
+      "game": "Clippers at Timberwolves",
+      "start": "2026-10-31T00:00Z",
+      "team": "Clippers",
+      "opponent": "Timberwolves",
+      "betType": "Over",
+      "bet": "Over 223.5 (-112)",
+      "price": "-112",
+      "total": 223.5,
+      "spread": 7,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 67.7,
+      "weightedRoi": 28.9,
+      "systems": [
+        {
+          "id": "mGVmudjnKEXwnrWG3T7Z",
+          "name": "NBA Underdog Plays Over in Tight Total Rangee",
+          "record": "85-36-2",
+          "games": 123,
+          "winRate": 70.2,
+          "roi": 33.6,
+          "last10record": "6-3-1",
+          "last10profit": 2.7,
+          "conditions": [
+            "The game is in the regular season.",
+            "The O/U total is set at <= 223.5.",
+            "The season is >= 2021.",
+            "The team's previous game was at home.",
+            "The team is the underdog.",
+            "The O/U total is set at >= 223."
+          ]
+        },
+        {
+          "id": "xeVQHFsdX5ycBh5bplp6",
+          "name": "NBA Regular Season: High-Scoring Favorites vs Home-Standing ",
+          "record": "104-54-2",
+          "games": 160,
+          "winRate": 65.8,
+          "roi": 25.3,
+          "last10record": "5-4-1",
+          "last10profit": 0.6,
+          "conditions": [
+            "The game is in the regular season.",
+            "The O/U total is set at >= 223.",
+            "The O/U total is set at <= 223.5.",
+            "The team's winning percentage is greater than 50%.",
+            "The opponent's previous game was at home.",
+            "The team is favored to win."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909286",
+      "game": "Nuggets at Suns",
+      "start": "2026-10-31T02:00Z",
+      "team": "Suns",
+      "opponent": "Nuggets",
+      "betType": "Spread",
+      "bet": "Suns 3.5 (-105)",
+      "price": "-105",
+      "total": 231.5,
+      "spread": 3.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 3,
+      "angles": 3,
+      "weightedWinRate": 67.7,
+      "weightedRoi": 28.7,
+      "systems": [
+        {
+          "id": "S5gGGGfXrO12MmXjVnni",
+          "name": "Underdogs Early Season Surprise Against Winners (Refined)",
+          "record": "77-33-2",
+          "games": 112,
+          "winRate": 70.0,
+          "roi": 33.0,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The season is > 2016.",
+            "The game number of the season is < 5.",
+            "The O/U total is set at >= 212.5.",
+            "The team's spread is >= -6.5"
+          ]
+        },
+        {
+          "id": "joNpYndqxFJyuZ8Tpz6z",
+          "name": "F5",
+          "record": "79-38-2",
+          "games": 119,
+          "winRate": 67.5,
+          "roi": 28.4,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The game number of the season is < 5.",
+            "The O/U total is set at >= 212.5.",
+            "The team's spread is >= -6.5"
+          ]
+        },
+        {
+          "id": "4pDN0THxPClck6SfwURT",
+          "name": "Underdogs Early Season, Playoff Teams Prevail",
+          "record": "81-42-3",
+          "games": 126,
+          "winRate": 65.8,
+          "roi": 25.1,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The season is > 2016.",
+            "The game number of the season is < 5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909281",
+      "game": "Magic at Raptors",
+      "start": "2026-10-30T23:30Z",
+      "team": "Raptors",
+      "opponent": "Magic",
+      "betType": "Spread",
+      "bet": "Raptors -5.5 (-115)",
+      "price": "-115",
+      "total": 227.5,
+      "spread": -5.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 4,
+      "angles": 4,
+      "weightedWinRate": 67.1,
+      "weightedRoi": 27.3,
+      "systems": [
+        {
+          "id": "pJifGOYl5DYFfTW4w19Y",
+          "name": "20 points win 20 points loss vs same opponent ",
+          "record": "69-31-3",
+          "games": 103,
+          "winRate": 69.0,
+          "roi": 30.8,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team's win percentage is >= 42.0 for the season at the time of the game.",
+            "The opponent was an underdog in their previous game.",
+            "The opponent lost their previous game by greater or equal to than 20.",
+            "The team played against the same opponent in their previous game.",
+            "The team won their previous game by greater than or equal to 20.",
+            "The season is >= 2009.",
+            "The team is favored to win.",
+            "The team's spread is >= -10.0",
+            "The O/U total is set at > 181.0.",
+            "The O/U total is set at <= 231.0.",
+            "The opponent's win percentage is <= 67.0 for the season at the time of the game.",
+            "The team has the same number of days of rest as their opponent.",
+            "The team is on <= 2 days rest."
+          ]
+        },
+        {
+          "id": "blX2NYXxcrCCHOMnc2OS",
+          "name": "20+ pt win vs 20+ pt loss",
+          "record": "100-48-5",
+          "games": 153,
+          "winRate": 67.6,
+          "roi": 28.1,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The season is >= 2009.",
+            "The team's win percentage is >= 42.0 for the season at the time of the game.",
+            "The opponent was an underdog in their previous game.",
+            "The opponent lost their previous game by greater or equal to than 20.",
+            "The team won their previous game by greater than or equal to 20.",
+            "The opponent's win percentage is <= 67.0 for the season at the time of the game.",
+            "The team is favored to win.",
+            "The team's spread is >= -10.0",
+            "The O/U total is set at > 181.0.",
+            "The O/U total is set at <= 231.0.",
+            "The team has the same number of days of rest as their opponent.",
+            "The team is on <= 2 days rest."
+          ]
+        },
+        {
+          "id": "WMA5xxrnFBq0reolHHuH",
+          "name": "Home Dominators Rested Against Weaker Foes",
+          "record": "124-63-4",
+          "games": 191,
+          "winRate": 66.3,
+          "roi": 26.0,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is at home.",
+            "The team's ATS win percentage is >= 60.0 for the season at the time of the game.",
+            "The opponent's ATS win percentage is <= 45 for the season at the time of the game.",
+            "The team allows less points per game than the league average for the season at the time of the game.",
+            "The team is on >= 1 days rest.",
+            "The season is >= 2021."
+          ]
+        },
+        {
+          "id": "HUeSmLotDwsgfnzM3Qun",
+          "name": "Team who won by >=20 VS team who Lost by >=20nex gm rematch",
+          "record": "96-49-4",
+          "games": 149,
+          "winRate": 66.2,
+          "roi": 25.7,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team played against the same opponent in their previous game.",
+            "The team was a favorite in their previous game.",
+            "The team won their previous game by greater than or equal to 20.",
+            "The team's win percentage is >= 42.0 for the season at the time of the game.",
+            "The team is on <= 2 days rest.",
+            "The team is favored to win.",
+            "The team's spread is >= -9.5",
+            "The O/U total is set at >= 181.0.",
+            "The opponent's win percentage is <= 67.0 for the season at the time of the game.",
+            "The opponent was an underdog in their previous game.",
+            "The opponent lost their previous game by greater or equal to than 20."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909281",
+      "game": "Magic at Raptors",
+      "start": "2026-10-30T23:30Z",
+      "team": "Magic",
+      "opponent": "Raptors",
+      "betType": "Spread",
+      "bet": "Magic 5.5 (-105)",
+      "price": "-105",
+      "total": 227.5,
+      "spread": 5.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 3,
+      "angles": 3,
+      "weightedWinRate": 64.5,
+      "weightedRoi": 22.9,
+      "systems": [
+        {
+          "id": "FNQXFeUXxB08g4Omd3VE",
+          "name": "Fade Teams Who Won prev. Game by >21 points",
+          "record": "164-78-3",
+          "games": 245,
+          "winRate": 67.8,
+          "roi": 29.0,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The opponent's win percentage is <= 76.0 for the season at the time of the game.",
+            "The opponent's win percentage is >= 42.0 for the season at the time of the game.",
+            "The opponent won their previous game by more than 21.",
+            "The opponent won their previous game by less than or equal to 40.",
+            "The opponent's previous game's spread is >= -12.0.",
+            "The team is away.",
+            "The team's winning percentage is less than their opponent's.",
+            "The team's win percentage is <= 62.0 for the season at the time of the game.",
+            "The team's winning streak is <= 2 at the time of the game.",
+            "The team's losing streak is <= 4 at the time of the game.",
+            "The team is playing against an opponent in another division.",
+            "The team is the underdog.",
+            "The O/U total is set at >= 204.0.",
+            "The team's spread is <= 13.0",
+            "The team's spread is >= 2.0",
+            "The O/U total is set at <= 233.5."
+          ]
+        },
+        {
+          "id": "JIuccR4mO7Y4Q1YlZsZM",
+          "name": "Eastern Conference Underdogs Struggle on Road",
+          "record": "197-111-3",
+          "games": 311,
+          "winRate": 64.0,
+          "roi": 21.9,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The team's spread is <= 7.0",
+            "The opponent's ATS win percentage is > 21.0 for the season at the time of the game.",
+            "The team is away.",
+            "The season is > 1995.",
+            "The team's winning percentage is less than 50%.",
+            "The team failed to cover the spread in their previous game.",
+            "The team has played their last <= 3 games away.",
+            "The team's ATS win percentage is < 34.0 for the season at the time of the game.",
+            "The O/U total is set at >= 179.",
+            "The O/U total is set at <= 237.",
+            "The team is in the Eastern Conference."
+          ]
+        },
+        {
+          "id": "4BW4Nm5Urt0VAZtuzmxe",
+          "name": "NBA Underdog Away Teams with Low ATS After Non-Cover",
+          "record": "340-196-11",
+          "games": 547,
+          "winRate": 63.4,
+          "roi": 20.7,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team's spread is <= 7.0",
+            "The opponent's ATS win percentage is > 21.0 for the season at the time of the game.",
+            "The team is away.",
+            "The season is > 1995.",
+            "The team's winning percentage is less than 50%.",
+            "The team failed to cover the spread in their previous game.",
+            "The team has played their last <= 3 games away.",
+            "The team's ATS win percentage is < 34.0 for the season at the time of the game.",
+            "The O/U total is set at >= 179.",
+            "The O/U total is set at <= 237."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909278",
+      "game": "Bulls at Celtics",
+      "start": "2026-10-30T23:30Z",
+      "team": "Celtics",
+      "opponent": "Bulls",
+      "betType": "Spread",
+      "bet": "Celtics -15.5 (-105)",
+      "price": "-105",
+      "total": 235.5,
+      "spread": -15.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 71.0,
+      "weightedRoi": 35.2,
+      "systems": [
+        {
+          "id": "JJCTrWOdPH8FduOWZb3x",
+          "name": "Eastern conference heavy favorite ",
+          "record": "88-36-1",
+          "games": 125,
+          "winRate": 71.0,
+          "roi": 35.2,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team made the playoffs in their previous season.",
+            "The opponent missed the playoffs in their previous season.",
+            "The team won > 2 playoff games in their previous season.",
+            "The team won < 16 playoff games in their previous season.",
+            "The team is playing against an opponent in the same conference.",
+            "The team is in the Eastern Conference.",
+            "The team won their previous game by less than 37.",
+            "The team's previous points allowed > 73.",
+            "The team's previous game's spread is < 8.0.",
+            "The team's spread is < -11.0",
+            "The team's spread is > -16.0",
+            "The O/U total is set at < 236.0.",
+            "The O/U total is set at > 194.5.",
+            "The team is at home.",
+            "The opponent lost their previous game by less than 25.",
+            "The team is on > 0 days rest."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909282",
+      "game": "Pacers at Heat",
+      "start": "2026-10-31T00:00Z",
+      "team": "Pacers",
+      "opponent": "Heat",
+      "betType": "Spread",
+      "bet": "Pacers 8.5 (-105)",
+      "price": "-105",
+      "total": 237.5,
+      "spread": 8.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.3,
+      "weightedRoi": 28.1,
+      "systems": [
+        {
+          "id": "xFUqzjZHrAxyKnH0riKE",
+          "name": "Underdog Away vs Leaky Eastern Defense",
+          "record": "107-52-2",
+          "games": 161,
+          "winRate": 67.3,
+          "roi": 28.1,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The opponent is in the Eastern Conference.",
+            "The opponent allows more points per game than the league average for the season at the time of the game.",
+            "The team is away.",
+            "The team is the underdog.",
+            "The opponent's previous game was away.",
+            "The opponent's previous game went over the point total.",
+            "The game number of the season is <= 50.",
+            "The season is >= 2015.",
+            "The O/U total is set at > 212.",
+            "The team's spread is > 1"
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-30",
+      "gameId": null,
+      "game": "CSAC vs KEST",
+      "start": null,
+      "team": "CSAC",
+      "opponent": "KEST",
+      "betType": "Spread",
+      "bet": "CSAC 7.5 (+230)",
+      "price": "+230",
+      "total": 46.5,
+      "spread": 7.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 66.9,
+      "weightedRoi": 27.0,
+      "systems": [
+        {
+          "id": "Cgyk6BV2fW4JNgShpye4",
+          "name": "Friday Night Lights, Road Team Returns Home ",
+          "record": "102-49-4",
+          "games": 155,
+          "winRate": 67.5,
+          "roi": 28.2,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The game is played on Friday.",
+            "The team is at home.",
+            "The team's previous game was away.",
+            "The opponent covered the spread in their previous game.",
+            "The team's spread is <= 27",
+            "The O/U total is set at <= 76.5.",
+            "The season is >= 2015.",
+            "The O/U total is set at >= 41.",
+            "The team's spread is >= -26",
+            "The team's spread is <= 18"
+          ]
+        },
+        {
+          "id": "3dX12ktBuTe6SaVYHlVq",
+          "name": "Friday NCAAF Home Games After Away Match-Up",
+          "record": "64-33-3",
+          "games": 100,
+          "winRate": 66.0,
+          "roi": 25.2,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The game is played on Friday.",
+            "The team is at home.",
+            "The season is >= 2021.",
+            "The team's previous game was away.",
+            "The opponent covered the spread in their previous game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": null,
+      "game": "Seventysixers vs Knicks",
+      "start": null,
+      "team": "Seventysixers",
+      "opponent": "Knicks",
+      "betType": "Money line",
+      "bet": "Seventysixers ML (+105)",
+      "price": "+105",
+      "total": 227.5,
+      "spread": 1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 60.9,
+      "weightedRoi": 26.8,
+      "systems": [
+        {
+          "id": "pZZ8nui31K6KTLIYWx3F",
+          "name": "Atlantic teams under tight odds on the road \u2708\ufe0f",
+          "record": "70-45-0",
+          "games": 115,
+          "winRate": 60.9,
+          "roi": 26.8,
+          "last10record": "7-3-0",
+          "last10profit": 4.17,
+          "conditions": [
+            "The game is in the regular season.",
+            "The team's spread is = 1.5",
+            "The team's money line is >= 100",
+            "The team's money line is <= 150",
+            "The team is in the Atlantic Division."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909277",
+      "game": "Hornets at Wizards",
+      "start": "2026-10-30T23:00Z",
+      "team": "Hornets",
+      "opponent": "Wizards",
+      "betType": "Spread",
+      "bet": "Hornets -1.5 (-108)",
+      "price": "-108",
+      "total": 219.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 65.7,
+      "weightedRoi": 24.9,
+      "systems": [
+        {
+          "id": "yBimnwgjDj3BjGHDZcE5",
+          "name": "Teams Bounce Back vs Low Scoring Wizards After a Loss",
+          "record": "109-57-3",
+          "games": 169,
+          "winRate": 65.7,
+          "roi": 24.9,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The season is >= 2021.",
+            "The team lost their previous game.",
+            "The opponent is the Wizards.",
+            "The opponent scores less points per game than the league average for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909283",
+      "game": "Rockets at Mavericks",
+      "start": "2026-10-31T00:00Z",
+      "team": "Mavericks",
+      "opponent": "Rockets",
+      "betType": "Under",
+      "bet": "Under 223.5 (-115)",
+      "price": "-115",
+      "total": 223.5,
+      "spread": 6.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 65.2,
+      "weightedRoi": 24.1,
+      "systems": [
+        {
+          "id": "pFtCElUz78HwAzOEW1CM",
+          "name": "NBA Home Teams Versus Same-Conference Rivals After Big Wins",
+          "record": "88-47-2",
+          "games": 137,
+          "winRate": 65.2,
+          "roi": 24.1,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is at home.",
+            "The opponent's previous game's margin of victory >= 20",
+            "The team's previous game's margin of victory >= 20",
+            "The team is playing against an opponent in the same conference."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": null,
+      "game": "Knicks vs Seventysixers",
+      "start": null,
+      "team": "Knicks",
+      "opponent": "Seventysixers",
+      "betType": "Spread",
+      "bet": "Knicks -1.5 (-125)",
+      "price": "-125",
+      "total": 227.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 3,
+      "angles": 3,
+      "weightedWinRate": 63.7,
+      "weightedRoi": 21.4,
+      "systems": [
+        {
+          "id": "Jlz4LhZItyd3mcZaLUpA",
+          "name": "NBA Underdog Favored Against More-Win Teams Early Season",
+          "record": "175-98-3",
+          "games": 276,
+          "winRate": 64.1,
+          "roi": 22.1,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The team's win percentage is < 47.0 for the season at the time of the game.",
+            "The opponent's win percentage is >= 60.0 for the season at the time of the game.",
+            "The opponent's winning streak is <= 4 at the time of the game.",
+            "The game number of the season is <= 75.",
+            "The team is favored to win.",
+            "The team's spread is >= -7.0",
+            "The O/U total is set at >= 188.5.",
+            "The season is >= 2008."
+          ]
+        },
+        {
+          "id": "JIuccR4mO7Y4Q1YlZsZM",
+          "name": "Eastern Conference Underdogs Struggle on Road",
+          "record": "197-111-3",
+          "games": 311,
+          "winRate": 64.0,
+          "roi": 21.9,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The team's spread is <= 7.0",
+            "The opponent's ATS win percentage is > 21.0 for the season at the time of the game.",
+            "The team is away.",
+            "The season is > 1995.",
+            "The team's winning percentage is less than 50%.",
+            "The team failed to cover the spread in their previous game.",
+            "The team has played their last <= 3 games away.",
+            "The team's ATS win percentage is < 34.0 for the season at the time of the game.",
+            "The O/U total is set at >= 179.",
+            "The O/U total is set at <= 237.",
+            "The team is in the Eastern Conference."
+          ]
+        },
+        {
+          "id": "4BW4Nm5Urt0VAZtuzmxe",
+          "name": "NBA Underdog Away Teams with Low ATS After Non-Cover",
+          "record": "340-196-11",
+          "games": 547,
+          "winRate": 63.4,
+          "roi": 20.7,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team's spread is <= 7.0",
+            "The opponent's ATS win percentage is > 21.0 for the season at the time of the game.",
+            "The team is away.",
+            "The season is > 1995.",
+            "The team's winning percentage is less than 50%.",
+            "The team failed to cover the spread in their previous game.",
+            "The team has played their last <= 3 games away.",
+            "The team's ATS win percentage is < 34.0 for the season at the time of the game.",
+            "The O/U total is set at >= 179.",
+            "The O/U total is set at <= 237."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909277",
+      "game": "Hornets at Wizards",
+      "start": "2026-10-30T23:00Z",
+      "team": "Wizards",
+      "opponent": "Hornets",
+      "betType": "Over",
+      "bet": "Over 218.5 (-112)",
+      "price": "-112",
+      "total": 218.5,
+      "spread": 1,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 63.6,
+      "weightedRoi": 21.1,
+      "systems": [
+        {
+          "id": "LqHEeTDJ1f3se5u7ypv2",
+          "name": "Wizards Over Trend After Extended Road Games",
+          "record": "152-87-3",
+          "games": 242,
+          "winRate": 63.6,
+          "roi": 21.1,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The season is >= 2015.",
+            "The team is the Wizards.",
+            "The team has played their last >= 2 games away."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909278",
+      "game": "Bulls at Celtics",
+      "start": "2026-10-30T23:30Z",
+      "team": "Celtics",
+      "opponent": "Bulls",
+      "betType": "Spread",
+      "bet": "Celtics -15.5 (-105)",
+      "price": "-105",
+      "total": 235.5,
+      "spread": -15.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 71.0,
+      "weightedRoi": 35.2,
+      "systems": [
+        {
+          "id": "JJCTrWOdPH8FduOWZb3x",
+          "name": "Eastern conference heavy favorite ",
+          "record": "88-36-1",
+          "games": 125,
+          "winRate": 71.0,
+          "roi": 35.2,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team made the playoffs in their previous season.",
+            "The opponent missed the playoffs in their previous season.",
+            "The team won > 2 playoff games in their previous season.",
+            "The team won < 16 playoff games in their previous season.",
+            "The team is playing against an opponent in the same conference.",
+            "The team is in the Eastern Conference.",
+            "The team won their previous game by less than 37.",
+            "The team's previous points allowed > 73.",
+            "The team's previous game's spread is < 8.0.",
+            "The team's spread is < -11.0",
+            "The team's spread is > -16.0",
+            "The O/U total is set at < 236.0.",
+            "The O/U total is set at > 194.5.",
+            "The team is at home.",
+            "The opponent lost their previous game by less than 25.",
+            "The team is on > 0 days rest."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909282",
+      "game": "Pacers at Heat",
+      "start": "2026-10-31T00:00Z",
+      "team": "Pacers",
+      "opponent": "Heat",
+      "betType": "Spread",
+      "bet": "Pacers 8.5 (-105)",
+      "price": "-105",
+      "total": 237.5,
+      "spread": 8.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.3,
+      "weightedRoi": 28.1,
+      "systems": [
+        {
+          "id": "xFUqzjZHrAxyKnH0riKE",
+          "name": "Underdog Away vs Leaky Eastern Defense",
+          "record": "107-52-2",
+          "games": 161,
+          "winRate": 67.3,
+          "roi": 28.1,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The opponent is in the Eastern Conference.",
+            "The opponent allows more points per game than the league average for the season at the time of the game.",
+            "The team is away.",
+            "The team is the underdog.",
+            "The opponent's previous game was away.",
+            "The opponent's previous game went over the point total.",
+            "The game number of the season is <= 50.",
+            "The season is >= 2015.",
+            "The O/U total is set at > 212.",
+            "The team's spread is > 1"
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-30",
+      "gameId": null,
+      "game": "CSAC vs KEST",
+      "start": null,
+      "team": "CSAC",
+      "opponent": "KEST",
+      "betType": "Spread",
+      "bet": "CSAC 7.5 (+230)",
+      "price": "+230",
+      "total": 46.5,
+      "spread": 7.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 66.9,
+      "weightedRoi": 27.0,
+      "systems": [
+        {
+          "id": "Cgyk6BV2fW4JNgShpye4",
+          "name": "Friday Night Lights, Road Team Returns Home ",
+          "record": "102-49-4",
+          "games": 155,
+          "winRate": 67.5,
+          "roi": 28.2,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The game is played on Friday.",
+            "The team is at home.",
+            "The team's previous game was away.",
+            "The opponent covered the spread in their previous game.",
+            "The team's spread is <= 27",
+            "The O/U total is set at <= 76.5.",
+            "The season is >= 2015.",
+            "The O/U total is set at >= 41.",
+            "The team's spread is >= -26",
+            "The team's spread is <= 18"
+          ]
+        },
+        {
+          "id": "3dX12ktBuTe6SaVYHlVq",
+          "name": "Friday NCAAF Home Games After Away Match-Up",
+          "record": "64-33-3",
+          "games": 100,
+          "winRate": 66.0,
+          "roi": 25.2,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The game is played on Friday.",
+            "The team is at home.",
+            "The season is >= 2021.",
+            "The team's previous game was away.",
+            "The opponent covered the spread in their previous game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": null,
+      "game": "Seventysixers vs Knicks",
+      "start": null,
+      "team": "Seventysixers",
+      "opponent": "Knicks",
+      "betType": "Money line",
+      "bet": "Seventysixers ML (+105)",
+      "price": "+105",
+      "total": 227.5,
+      "spread": 1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 60.9,
+      "weightedRoi": 26.8,
+      "systems": [
+        {
+          "id": "pZZ8nui31K6KTLIYWx3F",
+          "name": "Atlantic teams under tight odds on the road \u2708\ufe0f",
+          "record": "70-45-0",
+          "games": 115,
+          "winRate": 60.9,
+          "roi": 26.8,
+          "last10record": "7-3-0",
+          "last10profit": 4.17,
+          "conditions": [
+            "The game is in the regular season.",
+            "The team's spread is = 1.5",
+            "The team's money line is >= 100",
+            "The team's money line is <= 150",
+            "The team is in the Atlantic Division."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909277",
+      "game": "Hornets at Wizards",
+      "start": "2026-10-30T23:00Z",
+      "team": "Hornets",
+      "opponent": "Wizards",
+      "betType": "Spread",
+      "bet": "Hornets -1.5 (-108)",
+      "price": "-108",
+      "total": 219.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 65.7,
+      "weightedRoi": 24.9,
+      "systems": [
+        {
+          "id": "yBimnwgjDj3BjGHDZcE5",
+          "name": "Teams Bounce Back vs Low Scoring Wizards After a Loss",
+          "record": "109-57-3",
+          "games": 169,
+          "winRate": 65.7,
+          "roi": 24.9,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The season is >= 2021.",
+            "The team lost their previous game.",
+            "The opponent is the Wizards.",
+            "The opponent scores less points per game than the league average for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909283",
+      "game": "Rockets at Mavericks",
+      "start": "2026-10-31T00:00Z",
+      "team": "Mavericks",
+      "opponent": "Rockets",
+      "betType": "Under",
+      "bet": "Under 223.5 (-115)",
+      "price": "-115",
+      "total": 223.5,
+      "spread": 6.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 65.2,
+      "weightedRoi": 24.1,
+      "systems": [
+        {
+          "id": "pFtCElUz78HwAzOEW1CM",
+          "name": "NBA Home Teams Versus Same-Conference Rivals After Big Wins",
+          "record": "88-47-2",
+          "games": 137,
+          "winRate": 65.2,
+          "roi": 24.1,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is at home.",
+            "The opponent's previous game's margin of victory >= 20",
+            "The team's previous game's margin of victory >= 20",
+            "The team is playing against an opponent in the same conference."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": null,
+      "game": "Knicks vs Seventysixers",
+      "start": null,
+      "team": "Knicks",
+      "opponent": "Seventysixers",
+      "betType": "Spread",
+      "bet": "Knicks -1.5 (-125)",
+      "price": "-125",
+      "total": 227.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 3,
+      "angles": 3,
+      "weightedWinRate": 63.7,
+      "weightedRoi": 21.4,
+      "systems": [
+        {
+          "id": "Jlz4LhZItyd3mcZaLUpA",
+          "name": "NBA Underdog Favored Against More-Win Teams Early Season",
+          "record": "175-98-3",
+          "games": 276,
+          "winRate": 64.1,
+          "roi": 22.1,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The team's win percentage is < 47.0 for the season at the time of the game.",
+            "The opponent's win percentage is >= 60.0 for the season at the time of the game.",
+            "The opponent's winning streak is <= 4 at the time of the game.",
+            "The game number of the season is <= 75.",
+            "The team is favored to win.",
+            "The team's spread is >= -7.0",
+            "The O/U total is set at >= 188.5.",
+            "The season is >= 2008."
+          ]
+        },
+        {
+          "id": "JIuccR4mO7Y4Q1YlZsZM",
+          "name": "Eastern Conference Underdogs Struggle on Road",
+          "record": "197-111-3",
+          "games": 311,
+          "winRate": 64.0,
+          "roi": 21.9,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The team's spread is <= 7.0",
+            "The opponent's ATS win percentage is > 21.0 for the season at the time of the game.",
+            "The team is away.",
+            "The season is > 1995.",
+            "The team's winning percentage is less than 50%.",
+            "The team failed to cover the spread in their previous game.",
+            "The team has played their last <= 3 games away.",
+            "The team's ATS win percentage is < 34.0 for the season at the time of the game.",
+            "The O/U total is set at >= 179.",
+            "The O/U total is set at <= 237.",
+            "The team is in the Eastern Conference."
+          ]
+        },
+        {
+          "id": "4BW4Nm5Urt0VAZtuzmxe",
+          "name": "NBA Underdog Away Teams with Low ATS After Non-Cover",
+          "record": "340-196-11",
+          "games": 547,
+          "winRate": 63.4,
+          "roi": 20.7,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team's spread is <= 7.0",
+            "The opponent's ATS win percentage is > 21.0 for the season at the time of the game.",
+            "The team is away.",
+            "The season is > 1995.",
+            "The team's winning percentage is less than 50%.",
+            "The team failed to cover the spread in their previous game.",
+            "The team has played their last <= 3 games away.",
+            "The team's ATS win percentage is < 34.0 for the season at the time of the game.",
+            "The O/U total is set at >= 179.",
+            "The O/U total is set at <= 237."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909277",
+      "game": "Hornets at Wizards",
+      "start": "2026-10-30T23:00Z",
+      "team": "Wizards",
+      "opponent": "Hornets",
+      "betType": "Over",
+      "bet": "Over 218.5 (-112)",
+      "price": "-112",
+      "total": 218.5,
+      "spread": 1,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 63.6,
+      "weightedRoi": 21.1,
+      "systems": [
+        {
+          "id": "LqHEeTDJ1f3se5u7ypv2",
+          "name": "Wizards Over Trend After Extended Road Games",
+          "record": "152-87-3",
+          "games": 242,
+          "winRate": 63.6,
+          "roi": 21.1,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The season is >= 2015.",
+            "The team is the Wizards.",
+            "The team has played their last >= 2 games away."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 2.0,
+  "games": [
+    {
+      "id": "401862813",
+      "sport": "NCAAF",
+      "start": "2026-10-30T23:00Z",
+      "name": "Tulane Green Wave at Charlotte 49ers",
+      "home": {
+        "id": "2429",
+        "abbr": "CLT",
+        "name": "Charlotte 49ers",
+        "short": "Charlotte",
+        "rank": null,
+        "conf": "151"
+      },
+      "away": {
+        "id": "2655",
+        "abbr": "TULN",
+        "name": "Tulane Green Wave",
+        "short": "Tulane",
+        "rank": null,
+        "conf": "151"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 47.5,
+        "mlHome": "+275",
+        "mlAway": "-345",
+        "spreadHome": {
+          "line": "+8.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "-8.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o47.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u47.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 8.5
+      }
+    },
+    {
+      "id": "401856844",
+      "sport": "NCAAF",
+      "start": "2026-10-30T23:30Z",
+      "name": "Baylor Bears at UCF Knights",
+      "home": {
+        "id": "2116",
+        "abbr": "UCF",
+        "name": "UCF Knights",
+        "short": "UCF",
+        "rank": null,
+        "conf": "4"
+      },
+      "away": {
+        "id": "239",
+        "abbr": "BAY",
+        "name": "Baylor Bears",
+        "short": "Baylor",
+        "rank": null,
+        "conf": "4"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 49.5,
+        "mlHome": "+105",
+        "mlAway": "-125",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o49.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u49.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": 1.5
+      }
+    },
+    {
+      "id": "401866451",
+      "sport": "NCAAF",
+      "start": "2026-10-31T02:30Z",
+      "name": "Kent State Golden Flashes at Sacramento State Hornets",
+      "home": {
+        "id": "16",
+        "abbr": "SAC",
+        "name": "Sacramento State Hornets",
+        "short": "Sacramento St",
+        "rank": null,
+        "conf": "15"
+      },
+      "away": {
+        "id": "2309",
+        "abbr": "KENT",
+        "name": "Kent State Golden Flashes",
+        "short": "Kent State",
+        "rank": null,
+        "conf": "15"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 46.5,
+        "mlHome": "+225",
+        "mlAway": "-278",
+        "spreadHome": {
+          "line": "+7.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "-7.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o46.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u46.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": 7.5
+      }
+    },
+    {
+      "id": "401909277",
+      "sport": "NBA",
+      "start": "2026-10-30T23:00Z",
+      "name": "Charlotte Hornets at Washington Wizards",
+      "home": {
+        "id": "27",
+        "abbr": "WSH",
+        "name": "Washington Wizards",
+        "short": "Wizards",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "30",
+        "abbr": "CHA",
+        "name": "Charlotte Hornets",
+        "short": "Hornets",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 218.5,
+        "mlHome": "-105",
+        "mlAway": "-115",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o218.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u218.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": 1.5
+      }
+    },
+    {
+      "id": "401909278",
+      "sport": "NBA",
+      "start": "2026-10-30T23:30Z",
+      "name": "Chicago Bulls at Boston Celtics",
+      "home": {
+        "id": "2",
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "short": "Celtics",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHI",
+        "name": "Chicago Bulls",
+        "short": "Bulls",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 236.5,
+        "mlHome": "-950",
+        "mlAway": "+625",
+        "spreadHome": {
+          "line": "-15.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+15.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o236.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u236.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": -15.5
+      }
+    },
+    {
+      "id": "401909279",
+      "sport": "NBA",
+      "start": "2026-10-30T23:30Z",
+      "name": "Detroit Pistons at Brooklyn Nets",
+      "home": {
+        "id": "17",
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "short": "Nets",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "8",
+        "abbr": "DET",
+        "name": "Detroit Pistons",
+        "short": "Pistons",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 221.5,
+        "mlHome": "+250",
+        "mlAway": "-310",
+        "spreadHome": {
+          "line": "+7.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-7.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o221.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u221.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": 7.5
+      }
+    },
+    {
+      "id": "401909280",
+      "sport": "NBA",
+      "start": "2026-10-30T23:30Z",
+      "name": "New York Knicks at Philadelphia 76ers",
+      "home": {
+        "id": "20",
+        "abbr": "PHI",
+        "name": "Philadelphia 76ers",
+        "short": "76ers",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "short": "Knicks",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 226.5,
+        "mlHome": "+105",
+        "mlAway": "-125",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o226.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u226.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": 1.5
+      }
+    },
+    {
+      "id": "401909281",
+      "sport": "NBA",
+      "start": "2026-10-30T23:30Z",
+      "name": "Orlando Magic at Toronto Raptors",
+      "home": {
+        "id": "28",
+        "abbr": "TOR",
+        "name": "Toronto Raptors",
+        "short": "Raptors",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "19",
+        "abbr": "ORL",
+        "name": "Orlando Magic",
+        "short": "Magic",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 227.5,
+        "mlHome": "-218",
+        "mlAway": "+180",
+        "spreadHome": {
+          "line": "-5.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "+5.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o227.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u227.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": -5.5
+      }
+    },
+    {
+      "id": "401909282",
+      "sport": "NBA",
+      "start": "2026-10-31T00:00Z",
+      "name": "Indiana Pacers at Miami Heat",
+      "home": {
+        "id": "14",
+        "abbr": "MIA",
+        "name": "Miami Heat",
+        "short": "Heat",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "11",
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "short": "Pacers",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 237.5,
+        "mlHome": "-325",
+        "mlAway": "+260",
+        "spreadHome": {
+          "line": "-8.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "+8.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o237.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u237.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -8.5
+      }
+    },
+    {
+      "id": "401909283",
+      "sport": "NBA",
+      "start": "2026-10-31T00:00Z",
+      "name": "Houston Rockets at Dallas Mavericks",
+      "home": {
+        "id": "6",
+        "abbr": "DAL",
+        "name": "Dallas Mavericks",
+        "short": "Mavericks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "10",
+        "abbr": "HOU",
+        "name": "Houston Rockets",
+        "short": "Rockets",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 223.5,
+        "mlHome": "+195",
+        "mlAway": "-238",
+        "spreadHome": {
+          "line": "+6.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "-6.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o223.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u223.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 6.5
+      }
+    },
+    {
+      "id": "401909284",
+      "sport": "NBA",
+      "start": "2026-10-31T00:00Z",
+      "name": "LA Clippers at Minnesota Timberwolves",
+      "home": {
+        "id": "16",
+        "abbr": "MIN",
+        "name": "Minnesota Timberwolves",
+        "short": "Timberwolves",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "12",
+        "abbr": "LAC",
+        "name": "LA Clippers",
+        "short": "Clippers",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 223.5,
+        "mlHome": "-265",
+        "mlAway": "+215",
+        "spreadHome": {
+          "line": "-6.5",
+          "odds": "-118"
+        },
+        "spreadAway": {
+          "line": "+6.5",
+          "odds": "-102"
+        },
+        "over": {
+          "line": "o223.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u223.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": -6.5
+      }
+    },
+    {
+      "id": "401909285",
+      "sport": "NBA",
+      "start": "2026-10-31T02:00Z",
+      "name": "Los Angeles Lakers at Golden State Warriors",
+      "home": {
+        "id": "9",
+        "abbr": "GS",
+        "name": "Golden State Warriors",
+        "short": "Warriors",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "13",
+        "abbr": "LAL",
+        "name": "Los Angeles Lakers",
+        "short": "Lakers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 233.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o233.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u233.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": 3.5
+      }
+    },
+    {
+      "id": "401909286",
+      "sport": "NBA",
+      "start": "2026-10-31T02:00Z",
+      "name": "Denver Nuggets at Phoenix Suns",
+      "home": {
+        "id": "21",
+        "abbr": "PHX",
+        "name": "Phoenix Suns",
+        "short": "Suns",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "7",
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "short": "Nuggets",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 231.5,
+        "mlHome": "+150",
+        "mlAway": "-180",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o231.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u231.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": 3.5
+      }
+    },
+    {
+      "id": "401892611",
+      "sport": "NHL",
+      "start": "2026-10-30T22:00Z",
+      "name": "New Jersey Devils at Vegas Golden Knights",
+      "home": {
+        "id": "37",
+        "abbr": "VGK",
+        "name": "Vegas Golden Knights",
+        "short": "Golden Knights",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "11",
+        "abbr": "NJ",
+        "name": "New Jersey Devils",
+        "short": "Devils",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-115",
+        "mlAway": "-105",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+215"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-265"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+114"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-135"
+        },
+        "spreadHomeNum": -115.0
+      }
+    },
+    {
+      "id": "401892612",
+      "sport": "NHL",
+      "start": "2026-10-30T23:00Z",
+      "name": "Winnipeg Jets at Florida Panthers",
+      "home": {
+        "id": "26",
+        "abbr": "FLA",
+        "name": "Florida Panthers",
+        "short": "Panthers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "28",
+        "abbr": "WPG",
+        "name": "Winnipeg Jets",
+        "short": "Jets",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-225",
+        "mlAway": "+185",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+114"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-135"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+114"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-135"
+        },
+        "spreadHomeNum": -225.0
+      }
+    },
+    {
+      "id": "401892613",
+      "sport": "NHL",
+      "start": "2026-10-31T00:00Z",
+      "name": "Seattle Kraken at Calgary Flames",
+      "home": {
+        "id": "3",
+        "abbr": "CGY",
+        "name": "Calgary Flames",
+        "short": "Flames",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "124292",
+        "abbr": "SEA",
+        "name": "Seattle Kraken",
+        "short": "Kraken",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-105",
+        "mlAway": "-115",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-258"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+210"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-102"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-118"
+        },
+        "spreadHomeNum": 115.0
+      }
+    }
+  ]
+}

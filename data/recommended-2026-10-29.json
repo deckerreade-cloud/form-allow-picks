@@ -1,0 +1,92 @@
+{
+  "date": "2026-10-29",
+  "savedAt": "2026-10-29T19:41:12.955469+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-29",
+      "gameId": "401873023",
+      "game": "Panthers at Packers",
+      "start": "2026-10-30T00:15Z",
+      "team": "Panthers",
+      "opponent": "Packers",
+      "betType": "Spread",
+      "bet": "Panthers 3.5 (-108)",
+      "price": "-108",
+      "total": 47.5,
+      "spread": 3.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.5,
+      "weightedRoi": 43.4,
+      "systems": [
+        {
+          "id": "cBv0MYfKXpJEeU1RyFbD",
+          "name": "Team off embarrassing loss",
+          "record": "65-20-5",
+          "games": 90,
+          "winRate": 76.5,
+          "roi": 43.4,
+          "last10record": "5-4-1",
+          "last10profit": 0.6,
+          "conditions": [
+            "The team is playing against an opponent in another division.",
+            "The team is away.",
+            "The season is > 2000.",
+            "The team failed to cover their previous game's spread by greater or equal to than 26.0.",
+            "The team's spread is <= 8.0"
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-29",
+      "gameId": "401909894",
+      "game": "Kings at Pelicans",
+      "start": "2026-10-30T00:00Z",
+      "team": "Kings",
+      "opponent": "Pelicans",
+      "betType": "Spread",
+      "bet": "Kings 5.5 (-102)",
+      "price": "-102",
+      "total": 236,
+      "spread": 5.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 78.8,
+      "weightedRoi": 48.6,
+      "systems": [
+        {
+          "id": "6y9pMe3P0Bh03PtYTNMg",
+          "name": "winless teams cover ",
+          "record": "41-11-2",
+          "games": 54,
+          "winRate": 78.8,
+          "roi": 48.6,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The game number of the season is > 2.",
+            "The team's win percentage is = 0 for the season at the time of the game.",
+            "The team is away.",
+            "The team failed to cover the spread in their previous game.",
+            "The team's spread is > 2.5",
+            "The team's spread is < 9",
+            "The team scores less points per game than the league average for the season at the time of the game.",
+            "The O/U total is set at > 178.",
+            "The date is after 11/14/1997"
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

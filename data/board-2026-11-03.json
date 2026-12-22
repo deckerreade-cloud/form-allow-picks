@@ -1,0 +1,2040 @@
+{
+  "date": "2026-11-03",
+  "label": "Tuesday, November 3",
+  "builtAt": "2026-11-02T20:25:43.492044+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 1 unit per play",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 18,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "MIAO vs BUF",
+      "start": null,
+      "team": "MIAO",
+      "opponent": "BUF",
+      "betType": "Under",
+      "bet": "Under 44.5 (-235)",
+      "price": "-235",
+      "total": 44.5,
+      "spread": -6.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 69.8,
+      "weightedRoi": 32.8,
+      "systems": [
+        {
+          "id": "QqENKo7oQ0wYn5O9Jo3X",
+          "name": "Prime Time Small Home Fav Low Total Under\u2019s (42.5-46.5)",
+          "record": "97-42-2",
+          "games": 141,
+          "winRate": 69.8,
+          "roi": 32.8,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The game is begins after 7 PM EST.",
+            "The team is at home.",
+            "The team is favored to win.",
+            "The O/U total is set at >= 42.5.",
+            "The team's spread is >= -9.0",
+            "The O/U total is set at <= 46.5.",
+            "The team's spread is <= -2.0"
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "ALAB vs SHOUS",
+      "start": null,
+      "team": "ALAB",
+      "opponent": "SHOUS",
+      "betType": "Spread",
+      "bet": "ALAB -26",
+      "price": null,
+      "total": 168,
+      "spread": -26,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.4,
+      "weightedRoi": 28.7,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "MISSO vs CLEST",
+      "start": null,
+      "team": "MISSO",
+      "opponent": "CLEST",
+      "betType": "Spread",
+      "bet": "MISSO -24",
+      "price": null,
+      "total": 159,
+      "spread": -24,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.4,
+      "weightedRoi": 28.7,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "UNLV vs NOAR",
+      "start": null,
+      "team": "UNLV",
+      "opponent": "NOAR",
+      "betType": "Spread",
+      "bet": "UNLV -21",
+      "price": null,
+      "total": 148.5,
+      "spread": -21,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.4,
+      "weightedRoi": 28.7,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-03",
+      "gameId": "401866453",
+      "game": "Ohio at Akron",
+      "start": "2026-11-04T00:00Z",
+      "team": "OHU",
+      "opponent": "AKRON",
+      "betType": "Over",
+      "bet": "Over 51.5 (-102)",
+      "price": "-102",
+      "total": 51.5,
+      "spread": -13.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.2,
+      "weightedRoi": 28.3,
+      "systems": [
+        {
+          "id": "XNu5ymsVnHFYGBkMD1KR",
+          "name": "Primetime Non-Playoff vs Playoff Favorite Overs After Under",
+          "record": "121-59-0",
+          "games": 180,
+          "winRate": 67.2,
+          "roi": 28.3,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The opponent missed the playoffs in their previous season.",
+            "The previous game went under the point total.",
+            "The team is favored to win.",
+            "The team made the playoffs in their previous season.",
+            "The game begins after 7 PM EST.",
+            "The season is >= 2020.",
+            "The team's spread is <= -10.5",
+            "The O/U total is set at <= 69.5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "KENTY vs MAN",
+      "start": null,
+      "team": "KENTY",
+      "opponent": "MAN",
+      "betType": "Spread",
+      "bet": "KENTY -30",
+      "price": null,
+      "total": 157.5,
+      "spread": -30,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 66.5,
+      "weightedRoi": 26.9,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        },
+        {
+          "id": "MnECo3EQHiK0LPxcWuht",
+          "name": "Big Ranked Favs Early",
+          "record": "80-42-1",
+          "games": 123,
+          "winRate": 65.6,
+          "roi": 25.0,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is ranked.",
+            "The opponent is unranked.",
+            "The team is at home.",
+            "The game number of the season is <= 5.",
+            "The team is favored to win.",
+            "The team's spread is <= -25.0",
+            "The team's spread is >= -30.0",
+            "The O/U total is set at >= 140.0.",
+            "The O/U total is set at <= 160.0."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "TENN vs WOFF",
+      "start": null,
+      "team": "TENN",
+      "opponent": "WOFF",
+      "betType": "Spread",
+      "bet": "TENN -28",
+      "price": null,
+      "total": 153,
+      "spread": -28,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 66.5,
+      "weightedRoi": 26.9,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        },
+        {
+          "id": "MnECo3EQHiK0LPxcWuht",
+          "name": "Big Ranked Favs Early",
+          "record": "80-42-1",
+          "games": 123,
+          "winRate": 65.6,
+          "roi": 25.0,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is ranked.",
+            "The opponent is unranked.",
+            "The team is at home.",
+            "The game number of the season is <= 5.",
+            "The team is favored to win.",
+            "The team's spread is <= -25.0",
+            "The team's spread is >= -30.0",
+            "The O/U total is set at >= 140.0.",
+            "The O/U total is set at <= 160.0."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "VIRG vs DREX",
+      "start": null,
+      "team": "VIRG",
+      "opponent": "DREX",
+      "betType": "Spread",
+      "bet": "VIRG -26",
+      "price": null,
+      "total": 141,
+      "spread": -26,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 66.5,
+      "weightedRoi": 26.9,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        },
+        {
+          "id": "MnECo3EQHiK0LPxcWuht",
+          "name": "Big Ranked Favs Early",
+          "record": "80-42-1",
+          "games": 123,
+          "winRate": 65.6,
+          "roi": 25.0,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is ranked.",
+            "The opponent is unranked.",
+            "The team is at home.",
+            "The game number of the season is <= 5.",
+            "The team is favored to win.",
+            "The team's spread is <= -25.0",
+            "The team's spread is >= -30.0",
+            "The O/U total is set at >= 140.0.",
+            "The O/U total is set at <= 160.0."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "ALAB vs SHOUS",
+      "start": null,
+      "team": "ALAB",
+      "opponent": "SHOUS",
+      "betType": "Under",
+      "bet": "Under 168",
+      "price": null,
+      "total": 168,
+      "spread": -26,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.3,
+      "weightedRoi": 26.7,
+      "systems": [
+        {
+          "id": "gZS0RiFH3VHdmSSft3KN",
+          "name": "Early Season NCAAB Favorites in High-Scoring Night Games",
+          "record": "69-35-0",
+          "games": 104,
+          "winRate": 66.3,
+          "roi": 26.7,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The game number of the season is <= 10.",
+            "The team is favored to win.",
+            "The O/U total is set at >= 165.0.",
+            "The game begins after 7 PM EST.",
+            "The season is >= 2021."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "HAMP vs GATEC",
+      "start": null,
+      "team": "HAMP",
+      "opponent": "GATEC",
+      "betType": "Under",
+      "bet": "Under 149",
+      "price": null,
+      "total": 149,
+      "spread": 14,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 26.7,
+      "systems": [
+        {
+          "id": "DwAqAca3lJYvNvCdSROh",
+          "name": "Game 1 unranked unders ",
+          "record": "100-50-3",
+          "games": 153,
+          "winRate": 66.7,
+          "roi": 26.7,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is the underdog.",
+            "The O/U total is set at >= 139.5.",
+            "The team's spread is >= 0.5",
+            "The O/U total is set at <= 150.5.",
+            "The team's spread is <= 26.5",
+            "The game number of the season is = 1.",
+            "The season is >= 2013.",
+            "The team is unranked.",
+            "The opponent is unranked.",
+            "The game is played on Tuesday.",
+            "The team is playing against an opponent in another conference."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "NOAR vs UNLV",
+      "start": null,
+      "team": "NOAR",
+      "opponent": "UNLV",
+      "betType": "Under",
+      "bet": "Under 148.5",
+      "price": null,
+      "total": 148.5,
+      "spread": 21,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 26.7,
+      "systems": [
+        {
+          "id": "DwAqAca3lJYvNvCdSROh",
+          "name": "Game 1 unranked unders ",
+          "record": "100-50-3",
+          "games": 153,
+          "winRate": 66.7,
+          "roi": 26.7,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is the underdog.",
+            "The O/U total is set at >= 139.5.",
+            "The team's spread is >= 0.5",
+            "The O/U total is set at <= 150.5.",
+            "The team's spread is <= 26.5",
+            "The game number of the season is = 1.",
+            "The season is >= 2013.",
+            "The team is unranked.",
+            "The opponent is unranked.",
+            "The game is played on Tuesday.",
+            "The team is playing against an opponent in another conference."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "MIAO vs BUF",
+      "start": null,
+      "team": "MIAO",
+      "opponent": "BUF",
+      "betType": "Spread",
+      "bet": "MIAO -6.5 (-235)",
+      "price": "-235",
+      "total": 44.5,
+      "spread": -6.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.1,
+      "weightedRoi": 25.4,
+      "systems": [
+        {
+          "id": "34Mb4JsJtSLk7zFbuG8G",
+          "name": "NCAAF Home Favorites with Tight Spreads and Modest Over/Under",
+          "record": "119-61-6",
+          "games": 186,
+          "winRate": 66.1,
+          "roi": 25.4,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The season is >= 2021.",
+            "The team is at home.",
+            "The team is favored to win.",
+            "The team's spread is >= -7",
+            "The team's spread is <= -6.5",
+            "The team's money line is >= -300",
+            "The team's money line is <= -230",
+            "The team is in FBS.",
+            "The O/U total is set at >= 39.5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "DREX vs VIRG",
+      "start": null,
+      "team": "DREX",
+      "opponent": "VIRG",
+      "betType": "Spread",
+      "bet": "DREX 26",
+      "price": null,
+      "total": 141,
+      "spread": 26,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.8,
+      "weightedRoi": 23.4,
+      "systems": [
+        {
+          "id": "heKne5ruGLM8Nz4JeHwV",
+          "name": "CAA Underdogs Face Non-Conference Foes Away",
+          "record": "83-45-2",
+          "games": 130,
+          "winRate": 64.8,
+          "roi": 23.4,
+          "last10record": "4-5-1",
+          "last10profit": -1.5,
+          "conditions": [
+            "The team is playing against an opponent in another conference.",
+            "The team's conference is the CAA.",
+            "The season is >= 2024.",
+            "The team is the underdog.",
+            "The team is away."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "HAMP vs GATEC",
+      "start": null,
+      "team": "HAMP",
+      "opponent": "GATEC",
+      "betType": "Spread",
+      "bet": "HAMP 14",
+      "price": null,
+      "total": 149,
+      "spread": 14,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.8,
+      "weightedRoi": 23.4,
+      "systems": [
+        {
+          "id": "heKne5ruGLM8Nz4JeHwV",
+          "name": "CAA Underdogs Face Non-Conference Foes Away",
+          "record": "83-45-2",
+          "games": 130,
+          "winRate": 64.8,
+          "roi": 23.4,
+          "last10record": "4-5-1",
+          "last10profit": -1.5,
+          "conditions": [
+            "The team is playing against an opponent in another conference.",
+            "The team's conference is the CAA.",
+            "The season is >= 2024.",
+            "The team is the underdog.",
+            "The team is away."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "MIAO vs BUF",
+      "start": null,
+      "team": "MIAO",
+      "opponent": "BUF",
+      "betType": "Under",
+      "bet": "Under 44.5 (-235)",
+      "price": "-235",
+      "total": 44.5,
+      "spread": -6.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 69.8,
+      "weightedRoi": 32.8,
+      "systems": [
+        {
+          "id": "QqENKo7oQ0wYn5O9Jo3X",
+          "name": "Prime Time Small Home Fav Low Total Under\u2019s (42.5-46.5)",
+          "record": "97-42-2",
+          "games": 141,
+          "winRate": 69.8,
+          "roi": 32.8,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The game is begins after 7 PM EST.",
+            "The team is at home.",
+            "The team is favored to win.",
+            "The O/U total is set at >= 42.5.",
+            "The team's spread is >= -9.0",
+            "The O/U total is set at <= 46.5.",
+            "The team's spread is <= -2.0"
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "ALAB vs SHOUS",
+      "start": null,
+      "team": "ALAB",
+      "opponent": "SHOUS",
+      "betType": "Spread",
+      "bet": "ALAB -26",
+      "price": null,
+      "total": 168,
+      "spread": -26,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.4,
+      "weightedRoi": 28.7,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "MISSO vs CLEST",
+      "start": null,
+      "team": "MISSO",
+      "opponent": "CLEST",
+      "betType": "Spread",
+      "bet": "MISSO -24",
+      "price": null,
+      "total": 159,
+      "spread": -24,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.4,
+      "weightedRoi": 28.7,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "UNLV vs NOAR",
+      "start": null,
+      "team": "UNLV",
+      "opponent": "NOAR",
+      "betType": "Spread",
+      "bet": "UNLV -21",
+      "price": null,
+      "total": 148.5,
+      "spread": -21,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.4,
+      "weightedRoi": 28.7,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-03",
+      "gameId": "401866453",
+      "game": "Ohio at Akron",
+      "start": "2026-11-04T00:00Z",
+      "team": "OHU",
+      "opponent": "AKRON",
+      "betType": "Over",
+      "bet": "Over 51.5 (-102)",
+      "price": "-102",
+      "total": 51.5,
+      "spread": -13.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.2,
+      "weightedRoi": 28.3,
+      "systems": [
+        {
+          "id": "XNu5ymsVnHFYGBkMD1KR",
+          "name": "Primetime Non-Playoff vs Playoff Favorite Overs After Under",
+          "record": "121-59-0",
+          "games": 180,
+          "winRate": 67.2,
+          "roi": 28.3,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The opponent missed the playoffs in their previous season.",
+            "The previous game went under the point total.",
+            "The team is favored to win.",
+            "The team made the playoffs in their previous season.",
+            "The game begins after 7 PM EST.",
+            "The season is >= 2020.",
+            "The team's spread is <= -10.5",
+            "The O/U total is set at <= 69.5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "KENTY vs MAN",
+      "start": null,
+      "team": "KENTY",
+      "opponent": "MAN",
+      "betType": "Spread",
+      "bet": "KENTY -30",
+      "price": null,
+      "total": 157.5,
+      "spread": -30,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 66.5,
+      "weightedRoi": 26.9,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        },
+        {
+          "id": "MnECo3EQHiK0LPxcWuht",
+          "name": "Big Ranked Favs Early",
+          "record": "80-42-1",
+          "games": 123,
+          "winRate": 65.6,
+          "roi": 25.0,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is ranked.",
+            "The opponent is unranked.",
+            "The team is at home.",
+            "The game number of the season is <= 5.",
+            "The team is favored to win.",
+            "The team's spread is <= -25.0",
+            "The team's spread is >= -30.0",
+            "The O/U total is set at >= 140.0.",
+            "The O/U total is set at <= 160.0."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "TENN vs WOFF",
+      "start": null,
+      "team": "TENN",
+      "opponent": "WOFF",
+      "betType": "Spread",
+      "bet": "TENN -28",
+      "price": null,
+      "total": 153,
+      "spread": -28,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 66.5,
+      "weightedRoi": 26.9,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        },
+        {
+          "id": "MnECo3EQHiK0LPxcWuht",
+          "name": "Big Ranked Favs Early",
+          "record": "80-42-1",
+          "games": 123,
+          "winRate": 65.6,
+          "roi": 25.0,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is ranked.",
+            "The opponent is unranked.",
+            "The team is at home.",
+            "The game number of the season is <= 5.",
+            "The team is favored to win.",
+            "The team's spread is <= -25.0",
+            "The team's spread is >= -30.0",
+            "The O/U total is set at >= 140.0.",
+            "The O/U total is set at <= 160.0."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "VIRG vs DREX",
+      "start": null,
+      "team": "VIRG",
+      "opponent": "DREX",
+      "betType": "Spread",
+      "bet": "VIRG -26",
+      "price": null,
+      "total": 141,
+      "spread": -26,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 66.5,
+      "weightedRoi": 26.9,
+      "systems": [
+        {
+          "id": "6ekGxp1ktwfQ2HnTdz7T",
+          "name": "Big home fav in season opener",
+          "record": "91-44-0",
+          "games": 135,
+          "winRate": 67.4,
+          "roi": 28.7,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -20.0",
+            "The team is at home.",
+            "The game number of the season is = 1.",
+            "The season is >= 2023."
+          ]
+        },
+        {
+          "id": "MnECo3EQHiK0LPxcWuht",
+          "name": "Big Ranked Favs Early",
+          "record": "80-42-1",
+          "games": 123,
+          "winRate": 65.6,
+          "roi": 25.0,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is ranked.",
+            "The opponent is unranked.",
+            "The team is at home.",
+            "The game number of the season is <= 5.",
+            "The team is favored to win.",
+            "The team's spread is <= -25.0",
+            "The team's spread is >= -30.0",
+            "The O/U total is set at >= 140.0.",
+            "The O/U total is set at <= 160.0."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "ALAB vs SHOUS",
+      "start": null,
+      "team": "ALAB",
+      "opponent": "SHOUS",
+      "betType": "Under",
+      "bet": "Under 168",
+      "price": null,
+      "total": 168,
+      "spread": -26,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.3,
+      "weightedRoi": 26.7,
+      "systems": [
+        {
+          "id": "gZS0RiFH3VHdmSSft3KN",
+          "name": "Early Season NCAAB Favorites in High-Scoring Night Games",
+          "record": "69-35-0",
+          "games": 104,
+          "winRate": 66.3,
+          "roi": 26.7,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The game number of the season is <= 10.",
+            "The team is favored to win.",
+            "The O/U total is set at >= 165.0.",
+            "The game begins after 7 PM EST.",
+            "The season is >= 2021."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "HAMP vs GATEC",
+      "start": null,
+      "team": "HAMP",
+      "opponent": "GATEC",
+      "betType": "Under",
+      "bet": "Under 149",
+      "price": null,
+      "total": 149,
+      "spread": 14,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 26.7,
+      "systems": [
+        {
+          "id": "DwAqAca3lJYvNvCdSROh",
+          "name": "Game 1 unranked unders ",
+          "record": "100-50-3",
+          "games": 153,
+          "winRate": 66.7,
+          "roi": 26.7,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is the underdog.",
+            "The O/U total is set at >= 139.5.",
+            "The team's spread is >= 0.5",
+            "The O/U total is set at <= 150.5.",
+            "The team's spread is <= 26.5",
+            "The game number of the season is = 1.",
+            "The season is >= 2013.",
+            "The team is unranked.",
+            "The opponent is unranked.",
+            "The game is played on Tuesday.",
+            "The team is playing against an opponent in another conference."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "NOAR vs UNLV",
+      "start": null,
+      "team": "NOAR",
+      "opponent": "UNLV",
+      "betType": "Under",
+      "bet": "Under 148.5",
+      "price": null,
+      "total": 148.5,
+      "spread": 21,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 26.7,
+      "systems": [
+        {
+          "id": "DwAqAca3lJYvNvCdSROh",
+          "name": "Game 1 unranked unders ",
+          "record": "100-50-3",
+          "games": 153,
+          "winRate": 66.7,
+          "roi": 26.7,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is the underdog.",
+            "The O/U total is set at >= 139.5.",
+            "The team's spread is >= 0.5",
+            "The O/U total is set at <= 150.5.",
+            "The team's spread is <= 26.5",
+            "The game number of the season is = 1.",
+            "The season is >= 2013.",
+            "The team is unranked.",
+            "The opponent is unranked.",
+            "The game is played on Tuesday.",
+            "The team is playing against an opponent in another conference."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "MIAO vs BUF",
+      "start": null,
+      "team": "MIAO",
+      "opponent": "BUF",
+      "betType": "Spread",
+      "bet": "MIAO -6.5 (-235)",
+      "price": "-235",
+      "total": 44.5,
+      "spread": -6.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.1,
+      "weightedRoi": 25.4,
+      "systems": [
+        {
+          "id": "34Mb4JsJtSLk7zFbuG8G",
+          "name": "NCAAF Home Favorites with Tight Spreads and Modest Over/Under",
+          "record": "119-61-6",
+          "games": 186,
+          "winRate": 66.1,
+          "roi": 25.4,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The season is >= 2021.",
+            "The team is at home.",
+            "The team is favored to win.",
+            "The team's spread is >= -7",
+            "The team's spread is <= -6.5",
+            "The team's money line is >= -300",
+            "The team's money line is <= -230",
+            "The team is in FBS.",
+            "The O/U total is set at >= 39.5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "DREX vs VIRG",
+      "start": null,
+      "team": "DREX",
+      "opponent": "VIRG",
+      "betType": "Spread",
+      "bet": "DREX 26",
+      "price": null,
+      "total": 141,
+      "spread": 26,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.8,
+      "weightedRoi": 23.4,
+      "systems": [
+        {
+          "id": "heKne5ruGLM8Nz4JeHwV",
+          "name": "CAA Underdogs Face Non-Conference Foes Away",
+          "record": "83-45-2",
+          "games": 130,
+          "winRate": 64.8,
+          "roi": 23.4,
+          "last10record": "4-5-1",
+          "last10profit": -1.5,
+          "conditions": [
+            "The team is playing against an opponent in another conference.",
+            "The team's conference is the CAA.",
+            "The season is >= 2024.",
+            "The team is the underdog.",
+            "The team is away."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "gameId": null,
+      "game": "HAMP vs GATEC",
+      "start": null,
+      "team": "HAMP",
+      "opponent": "GATEC",
+      "betType": "Spread",
+      "bet": "HAMP 14",
+      "price": null,
+      "total": 149,
+      "spread": 14,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.8,
+      "weightedRoi": 23.4,
+      "systems": [
+        {
+          "id": "heKne5ruGLM8Nz4JeHwV",
+          "name": "CAA Underdogs Face Non-Conference Foes Away",
+          "record": "83-45-2",
+          "games": 130,
+          "winRate": 64.8,
+          "roi": 23.4,
+          "last10record": "4-5-1",
+          "last10profit": -1.5,
+          "conditions": [
+            "The team is playing against an opponent in another conference.",
+            "The team's conference is the CAA.",
+            "The season is >= 2024.",
+            "The team is the underdog.",
+            "The team is away."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 0,
+  "games": [
+    {
+      "id": "401866453",
+      "sport": "NCAAF",
+      "start": "2026-11-04T00:00Z",
+      "name": "Ohio Bobcats at Akron Zips",
+      "home": {
+        "id": "2006",
+        "abbr": "AKR",
+        "name": "Akron Zips",
+        "short": "Akron",
+        "rank": null,
+        "conf": "15"
+      },
+      "away": {
+        "id": "195",
+        "abbr": "OHIO",
+        "name": "Ohio Bobcats",
+        "short": "Ohio",
+        "rank": null,
+        "conf": "15"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 51.5,
+        "mlHome": "+400",
+        "mlAway": "-535",
+        "spreadHome": {
+          "line": "+13.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "-13.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o51.5",
+          "odds": "-102"
+        },
+        "under": {
+          "line": "u51.5",
+          "odds": "-118"
+        },
+        "spreadHomeNum": 13.5
+      }
+    },
+    {
+      "id": "401866454",
+      "sport": "NCAAF",
+      "start": "2026-11-04T01:00Z",
+      "name": "Buffalo Bulls at Miami (OH) RedHawks",
+      "home": {
+        "id": "193",
+        "abbr": "M-OH",
+        "name": "Miami (OH) RedHawks",
+        "short": "Miami OH",
+        "rank": null,
+        "conf": "15"
+      },
+      "away": {
+        "id": "2084",
+        "abbr": "BUFF",
+        "name": "Buffalo Bulls",
+        "short": "Buffalo",
+        "rank": null,
+        "conf": "15"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 44.5,
+        "mlHome": "-238",
+        "mlAway": "+195",
+        "spreadHome": {
+          "line": "-6.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+6.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o44.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u44.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": 6.5
+      }
+    },
+    {
+      "id": "401892633",
+      "sport": "NHL",
+      "start": "2026-11-04T00:00Z",
+      "name": "Utah Mammoth at Toronto Maple Leafs",
+      "home": {
+        "id": "21",
+        "abbr": "TOR",
+        "name": "Toronto Maple Leafs",
+        "short": "Maple Leafs",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "129764",
+        "abbr": "UTA",
+        "name": "Utah Mammoth",
+        "short": "Mammoth",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+110",
+        "mlAway": "-130",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-205"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+170"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-120"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+100"
+        },
+        "spreadHomeNum": 130.0
+      }
+    },
+    {
+      "id": "401892634",
+      "sport": "NHL",
+      "start": "2026-11-04T00:00Z",
+      "name": "Winnipeg Jets at Montreal Canadiens",
+      "home": {
+        "id": "10",
+        "abbr": "MTL",
+        "name": "Montreal Canadiens",
+        "short": "Canadiens",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "28",
+        "abbr": "WPG",
+        "name": "Winnipeg Jets",
+        "short": "Jets",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-180",
+        "mlAway": "+150",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+140"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-166"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-130"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+110"
+        },
+        "spreadHomeNum": -180.0
+      }
+    },
+    {
+      "id": "401892635",
+      "sport": "NHL",
+      "start": "2026-11-04T00:00Z",
+      "name": "Detroit Red Wings at Tampa Bay Lightning",
+      "home": {
+        "id": "20",
+        "abbr": "TB",
+        "name": "Tampa Bay Lightning",
+        "short": "Lightning",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "5",
+        "abbr": "DET",
+        "name": "Detroit Red Wings",
+        "short": "Red Wings",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-278",
+        "mlAway": "+225",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-118"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-102"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+110"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-130"
+        },
+        "spreadHomeNum": -278.0
+      }
+    },
+    {
+      "id": "401892637",
+      "sport": "NHL",
+      "start": "2026-11-04T00:00Z",
+      "name": "St. Louis Blues at New York Rangers",
+      "home": {
+        "id": "13",
+        "abbr": "NYR",
+        "name": "New York Rangers",
+        "short": "Rangers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "19",
+        "abbr": "STL",
+        "name": "St. Louis Blues",
+        "short": "Blues",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-125",
+        "mlAway": "+105",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+195"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-238"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-130"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+110"
+        },
+        "spreadHomeNum": -125.0
+      }
+    },
+    {
+      "id": "401892638",
+      "sport": "NHL",
+      "start": "2026-11-04T00:00Z",
+      "name": "Minnesota Wild at Philadelphia Flyers",
+      "home": {
+        "id": "15",
+        "abbr": "PHI",
+        "name": "Philadelphia Flyers",
+        "short": "Flyers",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "30",
+        "abbr": "MIN",
+        "name": "Minnesota Wild",
+        "short": "Wild",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "+142",
+        "mlAway": "-170",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-166"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+140"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-125"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+105"
+        },
+        "spreadHomeNum": 170.0
+      }
+    },
+    {
+      "id": "401892639",
+      "sport": "NHL",
+      "start": "2026-11-04T00:00Z",
+      "name": "Vegas Golden Knights at Pittsburgh Penguins",
+      "home": {
+        "id": "16",
+        "abbr": "PIT",
+        "name": "Pittsburgh Penguins",
+        "short": "Penguins",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "37",
+        "abbr": "VGK",
+        "name": "Vegas Golden Knights",
+        "short": "Golden Knights",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-108",
+        "mlAway": "-112",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+215"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-265"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-125"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+105"
+        },
+        "spreadHomeNum": -108.0
+      }
+    },
+    {
+      "id": "401892640",
+      "sport": "NHL",
+      "start": "2026-11-04T00:00Z",
+      "name": "Dallas Stars at Washington Capitals",
+      "home": {
+        "id": "23",
+        "abbr": "WSH",
+        "name": "Washington Capitals",
+        "short": "Capitals",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "9",
+        "abbr": "DAL",
+        "name": "Dallas Stars",
+        "short": "Stars",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-112",
+        "mlAway": "-108",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+210"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-258"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-120"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+100"
+        },
+        "spreadHomeNum": -112.0
+      }
+    },
+    {
+      "id": "401892641",
+      "sport": "NHL",
+      "start": "2026-11-04T00:00Z",
+      "name": "Colorado Avalanche at Columbus Blue Jackets",
+      "home": {
+        "id": "29",
+        "abbr": "CBJ",
+        "name": "Columbus Blue Jackets",
+        "short": "Blue Jackets",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "17",
+        "abbr": "COL",
+        "name": "Colorado Avalanche",
+        "short": "Avalanche",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+110",
+        "mlAway": "-130",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-218"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+180"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+105"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-125"
+        },
+        "spreadHomeNum": 130.0
+      }
+    },
+    {
+      "id": "401892636",
+      "sport": "NHL",
+      "start": "2026-11-04T00:30Z",
+      "name": "Edmonton Oilers at New Jersey Devils",
+      "home": {
+        "id": "11",
+        "abbr": "NJ",
+        "name": "New Jersey Devils",
+        "short": "Devils",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "6",
+        "abbr": "EDM",
+        "name": "Edmonton Oilers",
+        "short": "Oilers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-155",
+        "mlAway": "+130",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+154"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-185"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+110"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-130"
+        },
+        "spreadHomeNum": -155.0
+      }
+    },
+    {
+      "id": "401892642",
+      "sport": "NHL",
+      "start": "2026-11-04T01:00Z",
+      "name": "Carolina Hurricanes at Nashville Predators",
+      "home": {
+        "id": "27",
+        "abbr": "NSH",
+        "name": "Nashville Predators",
+        "short": "Predators",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "7",
+        "abbr": "CAR",
+        "name": "Carolina Hurricanes",
+        "short": "Hurricanes",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+154",
+        "mlAway": "-185",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-148"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+124"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+105"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-125"
+        },
+        "spreadHomeNum": 185.0
+      }
+    },
+    {
+      "id": "401892643",
+      "sport": "NHL",
+      "start": "2026-11-04T02:00Z",
+      "name": "Anaheim Ducks at Vancouver Canucks",
+      "home": {
+        "id": "22",
+        "abbr": "VAN",
+        "name": "Vancouver Canucks",
+        "short": "Canucks",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "25",
+        "abbr": "ANA",
+        "name": "Anaheim Ducks",
+        "short": "Ducks",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-185"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+154"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-130"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+110"
+        },
+        "spreadHomeNum": 148.0
+      }
+    },
+    {
+      "id": "401906848",
+      "sport": "NCAAB",
+      "start": "2026-11-03T23:00Z",
+      "name": "Wofford Terriers at Tennessee Volunteers",
+      "home": {
+        "id": "2633",
+        "abbr": "TENN",
+        "name": "Tennessee Volunteers",
+        "short": "Tennessee",
+        "rank": 8,
+        "conf": "23"
+      },
+      "away": {
+        "id": "2747",
+        "abbr": "WOF",
+        "name": "Wofford Terriers",
+        "short": "Wofford",
+        "rank": null,
+        "conf": "24"
+      },
+      "odds": null
+    },
+    {
+      "id": "401921801",
+      "sport": "NCAAB",
+      "start": "2026-11-04T00:00Z",
+      "name": "Manhattan Jaspers at Kentucky Wildcats",
+      "home": {
+        "id": "96",
+        "abbr": "UK",
+        "name": "Kentucky Wildcats",
+        "short": "Kentucky",
+        "rank": 23,
+        "conf": "23"
+      },
+      "away": {
+        "id": "2363",
+        "abbr": "MAN",
+        "name": "Manhattan Jaspers",
+        "short": "Manhattan",
+        "rank": null,
+        "conf": "13"
+      },
+      "odds": null
+    },
+    {
+      "id": "401920422",
+      "sport": "NCAAB",
+      "start": "2026-11-04T00:30Z",
+      "name": "Drexel Dragons at Virginia Cavaliers",
+      "home": {
+        "id": "258",
+        "abbr": "UVA",
+        "name": "Virginia Cavaliers",
+        "short": "Virginia",
+        "rank": 9,
+        "conf": "2"
+      },
+      "away": {
+        "id": "2182",
+        "abbr": "DREX",
+        "name": "Drexel Dragons",
+        "short": "Drexel",
+        "rank": null,
+        "conf": "10"
+      },
+      "odds": null
+    },
+    {
+      "id": "401906757",
+      "sport": "NCAAB",
+      "start": "2026-11-04T00:30Z",
+      "name": "Sam Houston Bearkats at Alabama Crimson Tide",
+      "home": {
+        "id": "333",
+        "abbr": "ALA",
+        "name": "Alabama Crimson Tide",
+        "short": "Alabama",
+        "rank": 20,
+        "conf": "23"
+      },
+      "away": {
+        "id": "2534",
+        "abbr": "SHSU",
+        "name": "Sam Houston Bearkats",
+        "short": "Sam Houston",
+        "rank": null,
+        "conf": "11"
+      },
+      "odds": null
+    },
+    {
+      "id": "401929372",
+      "sport": "NCAAB",
+      "start": "2026-11-04T01:00Z",
+      "name": "Arkansas-Pine Bluff Golden Lions at Arkansas Razorbacks",
+      "home": {
+        "id": "8",
+        "abbr": "ARK",
+        "name": "Arkansas Razorbacks",
+        "short": "Arkansas",
+        "rank": 12,
+        "conf": "23"
+      },
+      "away": {
+        "id": "2029",
+        "abbr": "UAPB",
+        "name": "Arkansas-Pine Bluff Golden Lions",
+        "short": "AR-Pine Bluff",
+        "rank": null,
+        "conf": "26"
+      },
+      "odds": null
+    }
+  ]
+}

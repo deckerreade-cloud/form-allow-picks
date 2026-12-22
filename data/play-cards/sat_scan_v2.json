@@ -1,0 +1,4584 @@
+{
+  "ranked": [
+    {
+      "game": "MASS@BGSU",
+      "market": "1Q TT",
+      "team": "BGSU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.25,
+      "note": "blend 4.5",
+      "blend": 4.5
+    },
+    {
+      "game": "TXST@USU",
+      "market": "1Q TT",
+      "team": "USU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.25,
+      "note": "blend 4.8",
+      "blend": 4.75
+    },
+    {
+      "game": "UTEP@NIU",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.2,
+      "note": "blend 12.2",
+      "blend": 12.25
+    },
+    {
+      "game": "LOU@UK",
+      "market": "1Q TT",
+      "team": "UK",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.15,
+      "note": "blend 4.4",
+      "blend": 4.4
+    },
+    {
+      "game": "CMU@BALL",
+      "market": "1Q TT",
+      "team": "CMU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.15,
+      "note": "blend 4.0",
+      "blend": 4.0
+    },
+    {
+      "game": "UCF@COLO",
+      "market": "1Q TT",
+      "team": "COLO",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.15,
+      "note": "blend 5.3",
+      "blend": 5.35
+    },
+    {
+      "game": "UL@GAST",
+      "market": "1Q TT",
+      "team": "UL",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.15,
+      "note": "blend 6.0",
+      "blend": 6.0
+    },
+    {
+      "game": "NMSU@MTSU",
+      "market": "1Q TT",
+      "team": "NMSU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.15,
+      "note": "blend 4.0",
+      "blend": 4.05
+    },
+    {
+      "game": "TULN@USF",
+      "market": "1Q TT",
+      "team": "TULN",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.15,
+      "note": "blend 4.8",
+      "blend": 4.75
+    },
+    {
+      "game": "ASU@ARIZ",
+      "market": "1Q TT",
+      "team": "ASU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.15,
+      "note": "blend 4.4",
+      "blend": 4.4
+    },
+    {
+      "game": "MSU@RUTG",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.1,
+      "note": "blend 11.6",
+      "blend": 11.6
+    },
+    {
+      "game": "FAU@ECU",
+      "market": "1Q TT",
+      "team": "ECU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.0500000000000003,
+      "note": "blend 5.7",
+      "blend": 5.7
+    },
+    {
+      "game": "UCF@COLO",
+      "market": "1Q TT",
+      "team": "UCF",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.0500000000000003,
+      "note": "blend 5.1",
+      "blend": 5.1
+    },
+    {
+      "game": "ARMY@RICE",
+      "market": "1Q TT",
+      "team": "RICE",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.0500000000000003,
+      "note": "blend 4.7",
+      "blend": 4.7
+    },
+    {
+      "game": "UL@GAST",
+      "market": "1Q TT",
+      "team": "UL",
+      "line": 2.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.0500000000000003,
+      "note": "blend 6.0",
+      "blend": 6.0
+    },
+    {
+      "game": "SHSU@FIU",
+      "market": "1Q TT",
+      "team": "SHSU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.0500000000000003,
+      "note": "blend 4.5",
+      "blend": 4.45
+    },
+    {
+      "game": "UVA@VT",
+      "market": "1Q TT",
+      "team": "UVA",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.0500000000000003,
+      "note": "blend 5.3",
+      "blend": 5.3
+    },
+    {
+      "game": "CIN@BYU",
+      "market": "1Q TT",
+      "team": "CIN",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.0500000000000003,
+      "note": "blend 4.2",
+      "blend": 4.25
+    },
+    {
+      "game": "TENN@VAN",
+      "market": "1Q TT",
+      "team": "VAN",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.0500000000000003,
+      "note": "blend 4.2",
+      "blend": 4.15
+    },
+    {
+      "game": "PITT@CAL",
+      "market": "1Q TT",
+      "team": "CAL",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.0500000000000003,
+      "note": "blend 4.5",
+      "blend": 4.55
+    },
+    {
+      "game": "SAC@HAW",
+      "market": "1Q TT",
+      "team": "HAW",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.0500000000000003,
+      "note": "blend 4.8",
+      "blend": 4.75
+    },
+    {
+      "game": "KSU@ISU",
+      "market": "1Q TT",
+      "team": "KSU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 2.05,
+      "note": "blend 5.2",
+      "blend": 5.2
+    },
+    {
+      "game": "TROY@ARST",
+      "market": "1Q TT",
+      "team": "ARST",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 2.05,
+      "note": "blend 5.0",
+      "blend": 5.0
+    },
+    {
+      "game": "USC@UCLA",
+      "market": "1Q TT",
+      "team": "USC",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.05,
+      "note": "blend 4.0",
+      "blend": 4.05
+    },
+    {
+      "game": "USC@UCLA",
+      "market": "1Q TT",
+      "team": "UCLA",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.05,
+      "note": "blend 4.7",
+      "blend": 4.7
+    },
+    {
+      "game": "NCSU@UNC",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.0,
+      "note": "blend 11.2",
+      "blend": 11.2
+    },
+    {
+      "game": "FAU@ECU",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.0,
+      "note": "blend 12.4",
+      "blend": 12.4
+    },
+    {
+      "game": "CCU@JMU",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.0,
+      "note": "blend 12.6",
+      "blend": 12.6
+    },
+    {
+      "game": "SHSU@FIU",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.0,
+      "note": "blend 9.9",
+      "blend": 9.9
+    },
+    {
+      "game": "BOIS@CSU",
+      "market": "1H SPR",
+      "team": "BOIS",
+      "line": -0.5,
+      "side": "fav",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        2,
+        10,
+        0.2
+      ],
+      "score": 1.9799999999999998,
+      "note": "L5 5/5; opp+0.5 cov 2/10",
+      "blend": null
+    },
+    {
+      "game": "NCSU@UNC",
+      "market": "1Q TT",
+      "team": "NCSU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 6.2",
+      "blend": 6.2
+    },
+    {
+      "game": "NCSU@UNC",
+      "market": "1Q TT",
+      "team": "UNC",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 5.0",
+      "blend": 5.0
+    },
+    {
+      "game": "NAVY@CLT",
+      "market": "1Q TT",
+      "team": "NAVY",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 5.7",
+      "blend": 5.65
+    },
+    {
+      "game": "LT@GASO",
+      "market": "1Q TT",
+      "team": "LT",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 5.9",
+      "blend": 5.9
+    },
+    {
+      "game": "MRSH@ULM",
+      "market": "1Q TT",
+      "team": "MRSH",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 6.0",
+      "blend": 6.05
+    },
+    {
+      "game": "SHSU@FIU",
+      "market": "1Q TT",
+      "team": "FIU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 5.5",
+      "blend": 5.45
+    },
+    {
+      "game": "NMSU@MTSU",
+      "market": "1Q TT",
+      "team": "MTSU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 5.9",
+      "blend": 5.9
+    },
+    {
+      "game": "TROY@ARST",
+      "market": "1Q TT",
+      "team": "TROY",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 5.5",
+      "blend": 5.5
+    },
+    {
+      "game": "UAB@UNT",
+      "market": "1Q TT",
+      "team": "UAB",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 4.6",
+      "blend": 4.6
+    },
+    {
+      "game": "OU@MIZ",
+      "market": "1Q TT",
+      "team": "OU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 4.5",
+      "blend": 4.55
+    },
+    {
+      "game": "MSU@RUTG",
+      "market": "1Q TT",
+      "team": "RUTG",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 5.1",
+      "blend": 5.1
+    },
+    {
+      "game": "KU@OKST",
+      "market": "1Q TT",
+      "team": "OKST",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 6.3",
+      "blend": 6.35
+    },
+    {
+      "game": "SDSU@WSU",
+      "market": "1Q TT",
+      "team": "SDSU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 5.2",
+      "blend": 5.25
+    },
+    {
+      "game": "TENN@VAN",
+      "market": "1Q TT",
+      "team": "TENN",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 4.5",
+      "blend": 4.45
+    },
+    {
+      "game": "WASH@ORE",
+      "market": "1Q TT",
+      "team": "WASH",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 4.1",
+      "blend": 4.1
+    },
+    {
+      "game": "PITT@CAL",
+      "market": "1Q TT",
+      "team": "PITT",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 5.3",
+      "blend": 5.35
+    },
+    {
+      "game": "ASU@ARIZ",
+      "market": "1H TT",
+      "team": "ASU",
+      "line": 9.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 12.5",
+      "blend": 12.5
+    },
+    {
+      "game": "NEV@UNLV",
+      "market": "1Q TT",
+      "team": "UNLV",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 4.8",
+      "blend": 4.8
+    },
+    {
+      "game": "ORST@FRES",
+      "market": "1Q TT",
+      "team": "FRES",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9500000000000002,
+      "note": "blend 4.7",
+      "blend": 4.7
+    },
+    {
+      "game": "ND@SYR",
+      "market": "1Q SPR",
+      "team": "ND",
+      "line": -0.5,
+      "side": "fav",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        3,
+        10,
+        0.3
+      ],
+      "score": 1.9200000000000002,
+      "note": "L5 4/5; opp+0.5 cov 3/10",
+      "blend": null
+    },
+    {
+      "game": "ND@SYR",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 11.0",
+      "blend": 11.0
+    },
+    {
+      "game": "BC@MIA",
+      "market": "1H TOT",
+      "team": "GAME",
+      "line": 20.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 28.0",
+      "blend": 27.950000000000003
+    },
+    {
+      "game": "BC@MIA",
+      "market": "1H TOT",
+      "team": "GAME",
+      "line": 21.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 28.0",
+      "blend": 27.950000000000003
+    },
+    {
+      "game": "BC@MIA",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 10.9",
+      "blend": 10.95
+    },
+    {
+      "game": "LOU@UK",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 10.9",
+      "blend": 10.9
+    },
+    {
+      "game": "CMU@BALL",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 13.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 7.9",
+      "blend": 7.949999999999999
+    },
+    {
+      "game": "USM@ODU",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 14.0",
+      "blend": 14.0
+    },
+    {
+      "game": "ARMY@RICE",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 11.8",
+      "blend": 11.75
+    },
+    {
+      "game": "UL@GAST",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 11.5",
+      "blend": 11.5
+    },
+    {
+      "game": "GT@UGA",
+      "market": "1H TOT",
+      "team": "GAME",
+      "line": 21.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 29.3",
+      "blend": 29.3
+    },
+    {
+      "game": "GT@UGA",
+      "market": "1H TOT",
+      "team": "GAME",
+      "line": 23.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 29.3",
+      "blend": 29.3
+    },
+    {
+      "game": "GT@UGA",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 11.6",
+      "blend": 11.55
+    },
+    {
+      "game": "CIN@BYU",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 12.3",
+      "blend": 12.35
+    },
+    {
+      "game": "SMU@STAN",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 11.7",
+      "blend": 11.7
+    },
+    {
+      "game": "WASH@ORE",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 11.4",
+      "blend": 11.399999999999999
+    },
+    {
+      "game": "NEV@UNLV",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 10.2",
+      "blend": 10.25
+    },
+    {
+      "game": "BAY@HOU",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 11.6",
+      "blend": 11.649999999999999
+    },
+    {
+      "game": "SAC@HAW",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 10.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 7.5",
+      "blend": 7.45
+    },
+    {
+      "game": "SAC@HAW",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 13.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.9000000000000001,
+      "note": "blend 7.5",
+      "blend": 7.45
+    },
+    {
+      "game": "TROY@ARST",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.9,
+      "note": "blend 10.5",
+      "blend": 10.5
+    },
+    {
+      "game": "DUKE@WAKE",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 1.9,
+      "note": "blend 11.7",
+      "blend": 11.7
+    },
+    {
+      "game": "TXST@USU",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.9,
+      "note": "blend 14.2",
+      "blend": 14.2
+    },
+    {
+      "game": "ND@SYR",
+      "market": "1Q ML",
+      "team": "ND",
+      "line": 0,
+      "side": "ml",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        2,
+        10,
+        0.2
+      ],
+      "score": 1.8900000000000001,
+      "note": "L5 4/5; opp win 20%",
+      "blend": null
+    },
+    {
+      "game": "BOIS@CSU",
+      "market": "1H ML",
+      "team": "BOIS",
+      "line": 0,
+      "side": "ml",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        2,
+        10,
+        0.2
+      ],
+      "score": 1.8900000000000001,
+      "note": "L5 5/5; opp win 20%",
+      "blend": null
+    },
+    {
+      "game": "ND@SYR",
+      "market": "1H SPR",
+      "team": "ND",
+      "line": -0.5,
+      "side": "fav",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        4,
+        10,
+        0.4
+      ],
+      "score": 1.86,
+      "note": "L5 4/5; opp+0.5 cov 4/10",
+      "blend": null
+    },
+    {
+      "game": "ND@SYR",
+      "market": "1Q TT",
+      "team": "ND",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 8.1",
+      "blend": 8.05
+    },
+    {
+      "game": "NCSU@UNC",
+      "market": "1H TT",
+      "team": "NCSU",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 14.0",
+      "blend": 14.0
+    },
+    {
+      "game": "CONN@WYO",
+      "market": "1Q TT",
+      "team": "WYO",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 5.3",
+      "blend": 5.35
+    },
+    {
+      "game": "NAVY@CLT",
+      "market": "1Q TT",
+      "team": "NAVY",
+      "line": 2.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 5.7",
+      "blend": 5.65
+    },
+    {
+      "game": "LT@GASO",
+      "market": "1Q TT",
+      "team": "GASO",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 5.5",
+      "blend": 5.5
+    },
+    {
+      "game": "LSU@ARK",
+      "market": "1Q TT",
+      "team": "ARK",
+      "line": 3.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 2.8",
+      "blend": 2.8
+    },
+    {
+      "game": "FAU@ECU",
+      "market": "1Q TT",
+      "team": "ECU",
+      "line": 2.5,
+      "side": "o",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 5.7",
+      "blend": 5.7
+    },
+    {
+      "game": "ARMY@RICE",
+      "market": "1Q TT",
+      "team": "ARMY",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 7.0",
+      "blend": 7.05
+    },
+    {
+      "game": "CCU@JMU",
+      "market": "1H TT",
+      "team": "CCU",
+      "line": 9.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 12.9",
+      "blend": 12.9
+    },
+    {
+      "game": "SHSU@FIU",
+      "market": "1H TT",
+      "team": "SHSU",
+      "line": 14.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 10.5",
+      "blend": 10.5
+    },
+    {
+      "game": "NMSU@MTSU",
+      "market": "1H TT",
+      "team": "MTSU",
+      "line": 9.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 12.4",
+      "blend": 12.4
+    },
+    {
+      "game": "NMSU@MTSU",
+      "market": "1Q TT",
+      "team": "MTSU",
+      "line": 2.5,
+      "side": "o",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 5.9",
+      "blend": 5.9
+    },
+    {
+      "game": "SC@CLEM",
+      "market": "1Q TT",
+      "team": "SC",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 5.8",
+      "blend": 5.8
+    },
+    {
+      "game": "SC@CLEM",
+      "market": "1Q TT",
+      "team": "CLEM",
+      "line": 6.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 3.1",
+      "blend": 3.15
+    },
+    {
+      "game": "USC@UCLA",
+      "market": "1H TT",
+      "team": "UCLA",
+      "line": 9.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 11.4",
+      "blend": 11.45
+    },
+    {
+      "game": "USC@UCLA",
+      "market": "1H TT",
+      "team": "UCLA",
+      "line": 14.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.85,
+      "note": "blend 11.4",
+      "blend": 11.45
+    },
+    {
+      "game": "TULN@USF",
+      "market": "1H TT",
+      "team": "TULN",
+      "line": 14.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 11.9",
+      "blend": 11.9
+    },
+    {
+      "game": "TULN@USF",
+      "market": "1H TT",
+      "team": "USF",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 13.8",
+      "blend": 13.75
+    },
+    {
+      "game": "TULN@USF",
+      "market": "1Q TT",
+      "team": "USF",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 5.2",
+      "blend": 5.15
+    },
+    {
+      "game": "MASS@BGSU",
+      "market": "1Q TT",
+      "team": "MASS",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 7.0",
+      "blend": 6.95
+    },
+    {
+      "game": "KU@OKST",
+      "market": "1Q TT",
+      "team": "KU",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 7.4",
+      "blend": 7.4
+    },
+    {
+      "game": "SDSU@WSU",
+      "market": "1H TT",
+      "team": "WSU",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 15.0",
+      "blend": 15.0
+    },
+    {
+      "game": "AUB@ALA",
+      "market": "1H TT",
+      "team": "AUB",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.85,
+      "note": "blend 14.7",
+      "blend": 14.65
+    },
+    {
+      "game": "AUB@ALA",
+      "market": "1Q TT",
+      "team": "AUB",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 5.5",
+      "blend": 5.55
+    },
+    {
+      "game": "WASH@ORE",
+      "market": "1H TT",
+      "team": "WASH",
+      "line": 14.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 11.4",
+      "blend": 11.4
+    },
+    {
+      "game": "WASH@ORE",
+      "market": "1Q TT",
+      "team": "ORE",
+      "line": 7.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 7.3",
+      "blend": 7.3
+    },
+    {
+      "game": "PITT@CAL",
+      "market": "1H TT",
+      "team": "PITT",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 15.4",
+      "blend": 15.45
+    },
+    {
+      "game": "PITT@CAL",
+      "market": "1H TT",
+      "team": "CAL",
+      "line": 14.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.85,
+      "note": "blend 11.5",
+      "blend": 11.5
+    },
+    {
+      "game": "NEV@UNLV",
+      "market": "1H TT",
+      "team": "NEV",
+      "line": 14.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.85,
+      "note": "blend 10.9",
+      "blend": 10.95
+    },
+    {
+      "game": "BOIS@CSU",
+      "market": "1H SPR",
+      "team": "BOIS",
+      "line": -2.5,
+      "side": "fav",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        2,
+        10,
+        0.2
+      ],
+      "score": 1.8299999999999998,
+      "note": "L5 5/5; opp+2.5 cov 2/10",
+      "blend": null
+    },
+    {
+      "game": "CONN@WYO",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        6,
+        10,
+        0.6
+      ],
+      "score": 1.8,
+      "note": "blend 11.5",
+      "blend": 11.5
+    },
+    {
+      "game": "CMU@BALL",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 10.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.8,
+      "note": "blend 7.9",
+      "blend": 7.949999999999999
+    },
+    {
+      "game": "LT@GASO",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.8,
+      "note": "blend 11.4",
+      "blend": 11.4
+    },
+    {
+      "game": "KENN@WKU",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.8,
+      "note": "blend 12.3",
+      "blend": 12.35
+    },
+    {
+      "game": "KSU@ISU",
+      "market": "1H TOT",
+      "team": "GAME",
+      "line": 23.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.8,
+      "note": "blend 30.3",
+      "blend": 30.3
+    },
+    {
+      "game": "CCU@JMU",
+      "market": "1H TOT",
+      "team": "GAME",
+      "line": 23.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.8,
+      "note": "blend 30.9",
+      "blend": 30.85
+    },
+    {
+      "game": "LIB@MOST",
+      "market": "1H TOT",
+      "team": "GAME",
+      "line": 28.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.8,
+      "note": "blend 24.2",
+      "blend": 24.2
+    },
+    {
+      "game": "NMSU@MTSU",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.8,
+      "note": "blend 9.9",
+      "blend": 9.95
+    },
+    {
+      "game": "UVA@VT",
+      "market": "1H TOT",
+      "team": "GAME",
+      "line": 20.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.8,
+      "note": "blend 27.6",
+      "blend": 27.65
+    },
+    {
+      "game": "UVA@VT",
+      "market": "1H TOT",
+      "team": "GAME",
+      "line": 21.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 1.8,
+      "note": "blend 27.6",
+      "blend": 27.65
+    },
+    {
+      "game": "DUKE@WAKE",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 7.5,
+      "side": "o",
+      "own": [
+        6,
+        10,
+        0.6
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 1.8,
+      "note": "blend 11.7",
+      "blend": 11.7
+    },
+    {
+      "game": "DUKE@WAKE",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 9.5,
+      "side": "o",
+      "own": [
+        6,
+        10,
+        0.6
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 1.8,
+      "note": "blend 11.7",
+      "blend": 11.7
+    },
+    {
+      "game": "USC@UCLA",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 10.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.8,
+      "note": "blend 8.8",
+      "blend": 8.75
+    },
+    {
+      "game": "USC@UCLA",
+      "market": "1Q TOT",
+      "team": "GAME",
+      "line": 13.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 1.8,
+      "note": "blend 8.8",
+      "blend": 8.75
+    },
+    {
+      "game": "MASS@BGSU",
+      "market": "1H TOT",
+      "team": "GAME",
+      "line": 28.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        7,
+        10,
+        0.7
+      ],
+      "score": 1.8,
+      "note": "blend 24.5",
+      "blend": 24.549999999999997
+    }
+  ],
+  "by_cat": {
+    "1Q TT": [
+      {
+        "game": "MASS@BGSU",
+        "market": "1Q TT",
+        "team": "BGSU",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          10,
+          10,
+          1.0
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 2.25,
+        "note": "blend 4.5",
+        "blend": 4.5
+      },
+      {
+        "game": "TXST@USU",
+        "market": "1Q TT",
+        "team": "USU",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          10,
+          10,
+          1.0
+        ],
+        "score": 2.25,
+        "note": "blend 4.8",
+        "blend": 4.75
+      },
+      {
+        "game": "LOU@UK",
+        "market": "1Q TT",
+        "team": "UK",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          10,
+          10,
+          1.0
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 2.15,
+        "note": "blend 4.4",
+        "blend": 4.4
+      },
+      {
+        "game": "CMU@BALL",
+        "market": "1Q TT",
+        "team": "CMU",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          10,
+          10,
+          1.0
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 2.15,
+        "note": "blend 4.0",
+        "blend": 4.0
+      },
+      {
+        "game": "UCF@COLO",
+        "market": "1Q TT",
+        "team": "COLO",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          10,
+          10,
+          1.0
+        ],
+        "score": 2.15,
+        "note": "blend 5.3",
+        "blend": 5.35
+      },
+      {
+        "game": "UL@GAST",
+        "market": "1Q TT",
+        "team": "UL",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          10,
+          10,
+          1.0
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 2.15,
+        "note": "blend 6.0",
+        "blend": 6.0
+      },
+      {
+        "game": "NMSU@MTSU",
+        "market": "1Q TT",
+        "team": "NMSU",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 2.15,
+        "note": "blend 4.0",
+        "blend": 4.05
+      },
+      {
+        "game": "TULN@USF",
+        "market": "1Q TT",
+        "team": "TULN",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          10,
+          10,
+          1.0
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 2.15,
+        "note": "blend 4.8",
+        "blend": 4.75
+      },
+      {
+        "game": "ASU@ARIZ",
+        "market": "1Q TT",
+        "team": "ASU",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          10,
+          10,
+          1.0
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 2.15,
+        "note": "blend 4.4",
+        "blend": 4.4
+      },
+      {
+        "game": "FAU@ECU",
+        "market": "1Q TT",
+        "team": "ECU",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 2.0500000000000003,
+        "note": "blend 5.7",
+        "blend": 5.7
+      },
+      {
+        "game": "UCF@COLO",
+        "market": "1Q TT",
+        "team": "UCF",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 2.0500000000000003,
+        "note": "blend 5.1",
+        "blend": 5.1
+      },
+      {
+        "game": "ARMY@RICE",
+        "market": "1Q TT",
+        "team": "RICE",
+        "line": 7.5,
+        "side": "u",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 2.0500000000000003,
+        "note": "blend 4.7",
+        "blend": 4.7
+      }
+    ],
+    "1H TOT": [
+      {
+        "game": "BC@MIA",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 20.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 1.9000000000000001,
+        "note": "blend 28.0",
+        "blend": 27.950000000000003
+      },
+      {
+        "game": "BC@MIA",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 21.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 1.9000000000000001,
+        "note": "blend 28.0",
+        "blend": 27.950000000000003
+      },
+      {
+        "game": "GT@UGA",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 21.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 1.9000000000000001,
+        "note": "blend 29.3",
+        "blend": 29.3
+      },
+      {
+        "game": "GT@UGA",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 23.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 1.9000000000000001,
+        "note": "blend 29.3",
+        "blend": 29.3
+      },
+      {
+        "game": "KSU@ISU",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 23.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.8,
+        "note": "blend 30.3",
+        "blend": 30.3
+      },
+      {
+        "game": "CCU@JMU",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 23.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.8,
+        "note": "blend 30.9",
+        "blend": 30.85
+      },
+      {
+        "game": "LIB@MOST",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 28.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.8,
+        "note": "blend 24.2",
+        "blend": 24.2
+      },
+      {
+        "game": "UVA@VT",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 20.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.8,
+        "note": "blend 27.6",
+        "blend": 27.65
+      },
+      {
+        "game": "UVA@VT",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 21.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.8,
+        "note": "blend 27.6",
+        "blend": 27.65
+      },
+      {
+        "game": "MASS@BGSU",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 28.5,
+        "side": "u",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.8,
+        "note": "blend 24.5",
+        "blend": 24.549999999999997
+      },
+      {
+        "game": "OU@MIZ",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 28.5,
+        "side": "u",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.8,
+        "note": "blend 22.5",
+        "blend": 22.5
+      },
+      {
+        "game": "MSU@RUTG",
+        "market": "1H TOT",
+        "team": "GAME",
+        "line": 20.5,
+        "side": "o",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 1.8,
+        "note": "blend 25.9",
+        "blend": 25.85
+      }
+    ],
+    "1Q TOT": [
+      {
+        "game": "UTEP@NIU",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 6.5,
+        "side": "o",
+        "own": [
+          10,
+          10,
+          1.0
+        ],
+        "opp": [
+          10,
+          10,
+          1.0
+        ],
+        "score": 2.2,
+        "note": "blend 12.2",
+        "blend": 12.25
+      },
+      {
+        "game": "MSU@RUTG",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 6.5,
+        "side": "o",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          10,
+          10,
+          1.0
+        ],
+        "score": 2.1,
+        "note": "blend 11.6",
+        "blend": 11.6
+      },
+      {
+        "game": "NCSU@UNC",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 6.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          10,
+          10,
+          1.0
+        ],
+        "score": 2.0,
+        "note": "blend 11.2",
+        "blend": 11.2
+      },
+      {
+        "game": "FAU@ECU",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 6.5,
+        "side": "o",
+        "own": [
+          10,
+          10,
+          1.0
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 2.0,
+        "note": "blend 12.4",
+        "blend": 12.4
+      },
+      {
+        "game": "CCU@JMU",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 6.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          10,
+          10,
+          1.0
+        ],
+        "score": 2.0,
+        "note": "blend 12.6",
+        "blend": 12.6
+      },
+      {
+        "game": "SHSU@FIU",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 6.5,
+        "side": "o",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 2.0,
+        "note": "blend 9.9",
+        "blend": 9.9
+      },
+      {
+        "game": "ND@SYR",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 6.5,
+        "side": "o",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.9000000000000001,
+        "note": "blend 11.0",
+        "blend": 11.0
+      },
+      {
+        "game": "BC@MIA",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 6.5,
+        "side": "o",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.9000000000000001,
+        "note": "blend 10.9",
+        "blend": 10.95
+      },
+      {
+        "game": "LOU@UK",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 6.5,
+        "side": "o",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.9000000000000001,
+        "note": "blend 10.9",
+        "blend": 10.9
+      },
+      {
+        "game": "CMU@BALL",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 13.5,
+        "side": "u",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.9000000000000001,
+        "note": "blend 7.9",
+        "blend": 7.949999999999999
+      },
+      {
+        "game": "USM@ODU",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 6.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 1.9000000000000001,
+        "note": "blend 14.0",
+        "blend": 14.0
+      },
+      {
+        "game": "ARMY@RICE",
+        "market": "1Q TOT",
+        "team": "GAME",
+        "line": 6.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 1.9000000000000001,
+        "note": "blend 11.8",
+        "blend": 11.75
+      }
+    ],
+    "1Q SPR": [
+      {
+        "game": "ND@SYR",
+        "market": "1Q SPR",
+        "team": "ND",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          3,
+          10,
+          0.3
+        ],
+        "score": 1.9200000000000002,
+        "note": "L5 4/5; opp+0.5 cov 3/10",
+        "blend": null
+      },
+      {
+        "game": "CCU@JMU",
+        "market": "1Q SPR",
+        "team": "JMU",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          4,
+          10,
+          0.4
+        ],
+        "score": 1.76,
+        "note": "L5 4/5; opp+0.5 cov 4/10",
+        "blend": null
+      },
+      {
+        "game": "BOIS@CSU",
+        "market": "1Q SPR",
+        "team": "BOIS",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          3,
+          10,
+          0.3
+        ],
+        "score": 1.72,
+        "note": "L5 4/5; opp+0.5 cov 3/10",
+        "blend": null
+      },
+      {
+        "game": "ND@SYR",
+        "market": "1Q SPR",
+        "team": "ND",
+        "line": -2.5,
+        "side": "fav",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          4,
+          10,
+          0.4
+        ],
+        "score": 1.71,
+        "note": "L5 4/5; opp+2.5 cov 4/10",
+        "blend": null
+      },
+      {
+        "game": "BAY@HOU",
+        "market": "1Q SPR",
+        "team": "HOU",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          5,
+          10,
+          0.5
+        ],
+        "score": 1.7,
+        "note": "L5 4/5; opp+0.5 cov 5/10",
+        "blend": null
+      },
+      {
+        "game": "GT@UGA",
+        "market": "1Q SPR",
+        "team": "UGA",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          6,
+          10,
+          0.6
+        ],
+        "score": 1.64,
+        "note": "L5 4/5; opp+0.5 cov 6/10",
+        "blend": null
+      },
+      {
+        "game": "TXST@USU",
+        "market": "1Q SPR",
+        "team": "TXST",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          6,
+          10,
+          0.6
+        ],
+        "score": 1.64,
+        "note": "L5 4/5; opp+0.5 cov 6/10",
+        "blend": null
+      },
+      {
+        "game": "LIB@MOST",
+        "market": "1Q SPR",
+        "team": "LIB",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.6199999999999999,
+        "note": "L5 4/5; opp+0.5 cov 8/10",
+        "blend": null
+      },
+      {
+        "game": "CCU@JMU",
+        "market": "1Q SPR",
+        "team": "JMU",
+        "line": -2.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          4,
+          10,
+          0.4
+        ],
+        "score": 1.61,
+        "note": "L5 4/5; opp+2.5 cov 4/10",
+        "blend": null
+      },
+      {
+        "game": "LOU@UK",
+        "market": "1Q SPR",
+        "team": "LOU",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          5,
+          10,
+          0.5
+        ],
+        "score": 1.5999999999999999,
+        "note": "L5 4/5; opp+0.5 cov 5/10",
+        "blend": null
+      },
+      {
+        "game": "PSU@MD",
+        "market": "1Q SPR",
+        "team": "PSU",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          5,
+          10,
+          0.5
+        ],
+        "score": 1.5999999999999999,
+        "note": "L5 5/5; opp+0.5 cov 5/10",
+        "blend": null
+      },
+      {
+        "game": "BAY@HOU",
+        "market": "1Q SPR",
+        "team": "HOU",
+        "line": -2.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          5,
+          10,
+          0.5
+        ],
+        "score": 1.55,
+        "note": "L5 4/5; opp+2.5 cov 5/10",
+        "blend": null
+      }
+    ],
+    "1H SPR": [
+      {
+        "game": "BOIS@CSU",
+        "market": "1H SPR",
+        "team": "BOIS",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          2,
+          10,
+          0.2
+        ],
+        "score": 1.9799999999999998,
+        "note": "L5 5/5; opp+0.5 cov 2/10",
+        "blend": null
+      },
+      {
+        "game": "ND@SYR",
+        "market": "1H SPR",
+        "team": "ND",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          4,
+          10,
+          0.4
+        ],
+        "score": 1.86,
+        "note": "L5 4/5; opp+0.5 cov 4/10",
+        "blend": null
+      },
+      {
+        "game": "BOIS@CSU",
+        "market": "1H SPR",
+        "team": "BOIS",
+        "line": -2.5,
+        "side": "fav",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          2,
+          10,
+          0.2
+        ],
+        "score": 1.8299999999999998,
+        "note": "L5 5/5; opp+2.5 cov 2/10",
+        "blend": null
+      },
+      {
+        "game": "DUKE@WAKE",
+        "market": "1H SPR",
+        "team": "WAKE",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          4,
+          10,
+          0.4
+        ],
+        "score": 1.76,
+        "note": "L5 5/5; opp+0.5 cov 4/10",
+        "blend": null
+      },
+      {
+        "game": "PSU@MD",
+        "market": "1H SPR",
+        "team": "PSU",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          4,
+          10,
+          0.4
+        ],
+        "score": 1.76,
+        "note": "L5 5/5; opp+0.5 cov 4/10",
+        "blend": null
+      },
+      {
+        "game": "BOIS@CSU",
+        "market": "1H SPR",
+        "team": "BOIS",
+        "line": -3.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          2,
+          10,
+          0.2
+        ],
+        "score": 1.73,
+        "note": "L5 4/5; opp+3.5 cov 2/10",
+        "blend": null
+      },
+      {
+        "game": "TENN@VAN",
+        "market": "1H SPR",
+        "team": "TENN",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          3,
+          10,
+          0.3
+        ],
+        "score": 1.72,
+        "note": "L5 4/5; opp+0.5 cov 3/10",
+        "blend": null
+      },
+      {
+        "game": "GT@UGA",
+        "market": "1H SPR",
+        "team": "UGA",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          5,
+          10,
+          0.5
+        ],
+        "score": 1.7,
+        "note": "L5 4/5; opp+0.5 cov 5/10",
+        "blend": null
+      },
+      {
+        "game": "CCU@JMU",
+        "market": "1H SPR",
+        "team": "JMU",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          6,
+          10,
+          0.6
+        ],
+        "score": 1.64,
+        "note": "L5 4/5; opp+0.5 cov 6/10",
+        "blend": null
+      },
+      {
+        "game": "LIB@MOST",
+        "market": "1H SPR",
+        "team": "LIB",
+        "line": -0.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          6,
+          10,
+          0.6
+        ],
+        "score": 1.64,
+        "note": "L5 5/5; opp+0.5 cov 6/10",
+        "blend": null
+      },
+      {
+        "game": "DUKE@WAKE",
+        "market": "1H SPR",
+        "team": "WAKE",
+        "line": -2.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          4,
+          10,
+          0.4
+        ],
+        "score": 1.61,
+        "note": "L5 5/5; opp+2.5 cov 4/10",
+        "blend": null
+      },
+      {
+        "game": "PSU@MD",
+        "market": "1H SPR",
+        "team": "PSU",
+        "line": -2.5,
+        "side": "fav",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          4,
+          10,
+          0.4
+        ],
+        "score": 1.61,
+        "note": "L5 5/5; opp+2.5 cov 4/10",
+        "blend": null
+      }
+    ],
+    "1Q ML": [
+      {
+        "game": "ND@SYR",
+        "market": "1Q ML",
+        "team": "ND",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          2,
+          10,
+          0.2
+        ],
+        "score": 1.8900000000000001,
+        "note": "L5 4/5; opp win 20%",
+        "blend": null
+      },
+      {
+        "game": "BOIS@CSU",
+        "market": "1Q ML",
+        "team": "BOIS",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          1,
+          10,
+          0.1
+        ],
+        "score": 1.745,
+        "note": "L5 4/5; opp win 10%",
+        "blend": null
+      },
+      {
+        "game": "CCU@JMU",
+        "market": "1Q ML",
+        "team": "JMU",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          3,
+          10,
+          0.3
+        ],
+        "score": 1.735,
+        "note": "L5 4/5; opp win 30%",
+        "blend": null
+      },
+      {
+        "game": "BAY@HOU",
+        "market": "1Q ML",
+        "team": "HOU",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          3,
+          10,
+          0.3
+        ],
+        "score": 1.735,
+        "note": "L5 4/5; opp win 30%",
+        "blend": null
+      },
+      {
+        "game": "TXST@USU",
+        "market": "1Q ML",
+        "team": "TXST",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          3,
+          10,
+          0.3
+        ],
+        "score": 1.735,
+        "note": "L5 4/5; opp win 30%",
+        "blend": null
+      },
+      {
+        "game": "LIB@MOST",
+        "market": "1Q ML",
+        "team": "LIB",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          5,
+          10,
+          0.5
+        ],
+        "score": 1.725,
+        "note": "L5 4/5; opp win 50%",
+        "blend": null
+      },
+      {
+        "game": "PSU@MD",
+        "market": "1Q ML",
+        "team": "PSU",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          2,
+          10,
+          0.2
+        ],
+        "score": 1.6900000000000002,
+        "note": "L5 5/5; opp win 20%",
+        "blend": null
+      },
+      {
+        "game": "LOU@UK",
+        "market": "1Q ML",
+        "team": "LOU",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          3,
+          10,
+          0.3
+        ],
+        "score": 1.635,
+        "note": "L5 4/5; opp win 30%",
+        "blend": null
+      },
+      {
+        "game": "GT@UGA",
+        "market": "1Q ML",
+        "team": "UGA",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          6,
+          10,
+          0.6
+        ],
+        "score": 1.57,
+        "note": "L5 4/5; opp win 60%",
+        "blend": null
+      },
+      {
+        "game": "MICH@OSU",
+        "market": "1Q ML",
+        "team": "OSU",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          2,
+          10,
+          0.2
+        ],
+        "score": 1.4400000000000002,
+        "note": "L5 2/5; opp win 20%",
+        "blend": null
+      },
+      {
+        "game": "LSU@ARK",
+        "market": "1Q ML",
+        "team": "LSU",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          2,
+          10,
+          0.2
+        ],
+        "score": 1.4400000000000002,
+        "note": "L5 3/5; opp win 20%",
+        "blend": null
+      },
+      {
+        "game": "UAB@UNT",
+        "market": "1Q ML",
+        "team": "UNT",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          2,
+          10,
+          0.2
+        ],
+        "score": 1.4400000000000002,
+        "note": "L5 3/5; opp win 20%",
+        "blend": null
+      }
+    ],
+    "1H ML": [
+      {
+        "game": "BOIS@CSU",
+        "market": "1H ML",
+        "team": "BOIS",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          2,
+          10,
+          0.2
+        ],
+        "score": 1.8900000000000001,
+        "note": "L5 5/5; opp win 20%",
+        "blend": null
+      },
+      {
+        "game": "ND@SYR",
+        "market": "1H ML",
+        "team": "ND",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          4,
+          10,
+          0.4
+        ],
+        "score": 1.78,
+        "note": "L5 4/5; opp win 40%",
+        "blend": null
+      },
+      {
+        "game": "PSU@MD",
+        "market": "1H ML",
+        "team": "PSU",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          3,
+          10,
+          0.3
+        ],
+        "score": 1.735,
+        "note": "L5 5/5; opp win 30%",
+        "blend": null
+      },
+      {
+        "game": "TENN@VAN",
+        "market": "1H ML",
+        "team": "TENN",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          2,
+          10,
+          0.2
+        ],
+        "score": 1.6900000000000002,
+        "note": "L5 4/5; opp win 20%",
+        "blend": null
+      },
+      {
+        "game": "DUKE@WAKE",
+        "market": "1H ML",
+        "team": "WAKE",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          4,
+          10,
+          0.4
+        ],
+        "score": 1.6800000000000002,
+        "note": "L5 5/5; opp win 40%",
+        "blend": null
+      },
+      {
+        "game": "CCU@JMU",
+        "market": "1H ML",
+        "team": "JMU",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          5,
+          10,
+          0.5
+        ],
+        "score": 1.6250000000000002,
+        "note": "L5 4/5; opp win 50%",
+        "blend": null
+      },
+      {
+        "game": "LIB@MOST",
+        "market": "1H ML",
+        "team": "LIB",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          5,
+          10,
+          0.5
+        ],
+        "score": 1.6250000000000002,
+        "note": "L5 5/5; opp win 50%",
+        "blend": null
+      },
+      {
+        "game": "GT@UGA",
+        "market": "1H ML",
+        "team": "UGA",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          5,
+          10,
+          0.5
+        ],
+        "score": 1.6250000000000002,
+        "note": "L5 4/5; opp win 50%",
+        "blend": null
+      },
+      {
+        "game": "LT@GASO",
+        "market": "1H ML",
+        "team": "GASO",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.5150000000000001,
+        "note": "L5 5/5; opp win 70%",
+        "blend": null
+      },
+      {
+        "game": "UVA@VT",
+        "market": "1H ML",
+        "team": "VT",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          5,
+          10,
+          0.5
+        ],
+        "score": 1.3750000000000002,
+        "note": "L5 3/5; opp win 50%",
+        "blend": null
+      },
+      {
+        "game": "LT@GASO",
+        "market": "1H ML",
+        "team": "LT",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.36,
+        "note": "L5 5/5; opp win 80%",
+        "blend": null
+      },
+      {
+        "game": "BC@MIA",
+        "market": "1H ML",
+        "team": "MIA",
+        "line": 0,
+        "side": "ml",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          4,
+          10,
+          0.4
+        ],
+        "score": 1.33,
+        "note": "L5 3/5; opp win 40%",
+        "blend": null
+      }
+    ],
+    "FG TT": [
+      {
+        "game": "LIB@MOST",
+        "market": "FG TT",
+        "team": "MOST",
+        "line": 24.5,
+        "side": "u",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          10,
+          10,
+          1.0
+        ],
+        "score": 1.7,
+        "note": "blend 20.1",
+        "blend": 20.05
+      },
+      {
+        "game": "TULN@USF",
+        "market": "FG TT",
+        "team": "USF",
+        "line": 31.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.6,
+        "note": "blend 27.8",
+        "blend": 27.8
+      },
+      {
+        "game": "SAC@HAW",
+        "market": "FG TT",
+        "team": "SAC",
+        "line": 21.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.6,
+        "note": "blend 18.5",
+        "blend": 18.5
+      },
+      {
+        "game": "MICH@OSU",
+        "market": "FG TT",
+        "team": "MICH",
+        "line": 24.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.5,
+        "note": "blend 20.0",
+        "blend": 20.0
+      },
+      {
+        "game": "NCSU@UNC",
+        "market": "FG TT",
+        "team": "NCSU",
+        "line": 31.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.5,
+        "note": "blend 28.1",
+        "blend": 28.15
+      },
+      {
+        "game": "MRSH@ULM",
+        "market": "FG TT",
+        "team": "ULM",
+        "line": 27.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.5,
+        "note": "blend 24.7",
+        "blend": 24.7
+      },
+      {
+        "game": "MRSH@ULM",
+        "market": "FG TT",
+        "team": "ULM",
+        "line": 28.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.5,
+        "note": "blend 24.7",
+        "blend": 24.7
+      },
+      {
+        "game": "NMSU@MTSU",
+        "market": "FG TT",
+        "team": "NMSU",
+        "line": 30.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.5,
+        "note": "blend 27.1",
+        "blend": 27.05
+      },
+      {
+        "game": "NMSU@MTSU",
+        "market": "FG TT",
+        "team": "NMSU",
+        "line": 31.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.5,
+        "note": "blend 27.1",
+        "blend": 27.05
+      },
+      {
+        "game": "NMSU@MTSU",
+        "market": "FG TT",
+        "team": "MTSU",
+        "line": 30.5,
+        "side": "u",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.5,
+        "note": "blend 26.2",
+        "blend": 26.25
+      },
+      {
+        "game": "USC@UCLA",
+        "market": "FG TT",
+        "team": "UCLA",
+        "line": 30.5,
+        "side": "u",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.5,
+        "note": "blend 26.8",
+        "blend": 26.75
+      },
+      {
+        "game": "SDSU@WSU",
+        "market": "FG TT",
+        "team": "WSU",
+        "line": 30.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.5,
+        "note": "blend 28.5",
+        "blend": 28.5
+      }
+    ],
+    "1H TT": [
+      {
+        "game": "ASU@ARIZ",
+        "market": "1H TT",
+        "team": "ASU",
+        "line": 9.5,
+        "side": "o",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.9500000000000002,
+        "note": "blend 12.5",
+        "blend": 12.5
+      },
+      {
+        "game": "NCSU@UNC",
+        "market": "1H TT",
+        "team": "NCSU",
+        "line": 17.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.85,
+        "note": "blend 14.0",
+        "blend": 14.0
+      },
+      {
+        "game": "CCU@JMU",
+        "market": "1H TT",
+        "team": "CCU",
+        "line": 9.5,
+        "side": "o",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.85,
+        "note": "blend 12.9",
+        "blend": 12.9
+      },
+      {
+        "game": "SHSU@FIU",
+        "market": "1H TT",
+        "team": "SHSU",
+        "line": 14.5,
+        "side": "u",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.85,
+        "note": "blend 10.5",
+        "blend": 10.5
+      },
+      {
+        "game": "NMSU@MTSU",
+        "market": "1H TT",
+        "team": "MTSU",
+        "line": 9.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.85,
+        "note": "blend 12.4",
+        "blend": 12.4
+      },
+      {
+        "game": "USC@UCLA",
+        "market": "1H TT",
+        "team": "UCLA",
+        "line": 9.5,
+        "side": "o",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.85,
+        "note": "blend 11.4",
+        "blend": 11.45
+      },
+      {
+        "game": "USC@UCLA",
+        "market": "1H TT",
+        "team": "UCLA",
+        "line": 14.5,
+        "side": "u",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 1.85,
+        "note": "blend 11.4",
+        "blend": 11.45
+      },
+      {
+        "game": "TULN@USF",
+        "market": "1H TT",
+        "team": "TULN",
+        "line": 14.5,
+        "side": "u",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.85,
+        "note": "blend 11.9",
+        "blend": 11.9
+      },
+      {
+        "game": "TULN@USF",
+        "market": "1H TT",
+        "team": "USF",
+        "line": 17.5,
+        "side": "u",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.85,
+        "note": "blend 13.8",
+        "blend": 13.75
+      },
+      {
+        "game": "SDSU@WSU",
+        "market": "1H TT",
+        "team": "WSU",
+        "line": 17.5,
+        "side": "u",
+        "own": [
+          9,
+          10,
+          0.9
+        ],
+        "opp": [
+          7,
+          10,
+          0.7
+        ],
+        "score": 1.85,
+        "note": "blend 15.0",
+        "blend": 15.0
+      },
+      {
+        "game": "AUB@ALA",
+        "market": "1H TT",
+        "team": "AUB",
+        "line": 17.5,
+        "side": "u",
+        "own": [
+          7,
+          10,
+          0.7
+        ],
+        "opp": [
+          9,
+          10,
+          0.9
+        ],
+        "score": 1.85,
+        "note": "blend 14.7",
+        "blend": 14.65
+      },
+      {
+        "game": "WASH@ORE",
+        "market": "1H TT",
+        "team": "WASH",
+        "line": 14.5,
+        "side": "u",
+        "own": [
+          8,
+          10,
+          0.8
+        ],
+        "opp": [
+          8,
+          10,
+          0.8
+        ],
+        "score": 1.85,
+        "note": "blend 11.4",
+        "blend": 11.4
+      }
+    ]
+  }
+}

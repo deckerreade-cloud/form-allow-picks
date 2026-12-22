@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-21",
+  "savedAt": "2026-12-21T20:33:08.285074+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-21",
+      "gameId": "401873139",
+      "game": "Patriots at Chiefs",
+      "start": "2026-12-22T01:15Z",
+      "team": "Chiefs",
+      "opponent": "Patriots",
+      "betType": "Under",
+      "bet": "Under 37.5 (-110)",
+      "price": "-110",
+      "total": 37.5,
+      "spread": -10.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.0,
+      "weightedRoi": 43.2,
+      "systems": [
+        {
+          "id": "UFRoLbf4afeeYp0eOyg0",
+          "name": "Chiefs Home Conference Under\u2019s After Over",
+          "record": "42-14-0",
+          "games": 56,
+          "winRate": 75.0,
+          "roi": 43.2,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is at home.",
+            "The season is >= 1996.",
+            "The previous game went over the point total.",
+            "The team's spread is <= -2.5",
+            "The O/U total is set at <= 56.0.",
+            "The team is the Chiefs.",
+            "The team is playing against an opponent in the same conference."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-21",
+      "gameId": "401910164",
+      "game": "Suns at Timberwolves",
+      "start": "2026-12-22T01:00Z",
+      "team": "Timberwolves",
+      "opponent": "Suns",
+      "betType": "Spread",
+      "bet": "Timberwolves -8.5 (-114)",
+      "price": "-114",
+      "total": 221.5,
+      "spread": -8.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 78.0,
+      "weightedRoi": 48.8,
+      "systems": [
+        {
+          "id": "xDX40zKGVqoxZCkyEzLb",
+          "name": "Reversion + Market Overreaction = Hybrid Dominance",
+          "record": "46-13-0",
+          "games": 59,
+          "winRate": 78.0,
+          "roi": 48.8,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The opponent's win percentage is < 69.0 for the season at the time of the game.",
+            "The team's spread is > -15.0",
+            "The team's spread is < -5.0",
+            "The O/U total is set at < 239.0.",
+            "The O/U total is set at > 206.5.",
+            "The team's win percentage is > 68.0 for the season at the time of the game.",
+            "The opponent's ATS win streak is >= 1 at the time of the game.",
+            "The team's ATS loss streak is >= 3 at the time of the game.",
+            "The season is >= 2013.",
+            "The team is at home."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-21",
+      "gameId": "401910168",
+      "game": "Nuggets at Clippers",
+      "start": "2026-12-22T03:30Z",
+      "team": "Clippers",
+      "opponent": "Nuggets",
+      "betType": "Under",
+      "bet": "Under 234.5 (-110)",
+      "price": "-110",
+      "total": 234.5,
+      "spread": 9.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 73.6,
+      "weightedRoi": 40.5,
+      "systems": [
+        {
+          "id": "jXipUqzzLliZviniwP7z",
+          "name": "NBA Home Underdogs on a 7-Game Losing Streak",
+          "record": "53-19-1",
+          "games": 73,
+          "winRate": 73.6,
+          "roi": 40.5,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is at home.",
+            "The team's losing streak is = 7 at the time of the game.",
+            "The team is the underdog.",
+            "The team is playing against an opponent in the same conference.",
+            "The team is playing against an opponent in another division.",
+            "The team's spread is > 3"
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-21",
+      "gameId": "401910160",
+      "game": "Knicks at Cavaliers",
+      "start": "2026-12-22T00:00Z",
+      "team": "Knicks",
+      "opponent": "Cavaliers",
+      "betType": "Spread",
+      "bet": "Knicks 1.5 (-110)",
+      "price": "-110",
+      "total": 219.5,
+      "spread": 1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 73.6,
+      "weightedRoi": 40.5,
+      "systems": [
+        {
+          "id": "mXC5GtVc07R8e0gnNZOW",
+          "name": "Rested Road Kill Zone (\u20138.5 to +5.5) since 2001",
+          "record": "39-14-0",
+          "games": 53,
+          "winRate": 73.6,
+          "roi": 40.5,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The opponent is on = 0 days rest.",
+            "The opponent's previous game was at home.",
+            "The team is away.",
+            "The season is > 2000.",
+            "The team's previous game was away.",
+            "The team is on > 1 days rest.",
+            "The team's spread is >= -8.5",
+            "The team's spread is <= 5.5"
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-26",
+  "savedAt": "2026-12-21T20:33:36.646414+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-26",
+      "gameId": "401873145",
+      "game": "Bengals at Colts",
+      "start": "2026-12-26T21:30Z",
+      "team": "Bengals",
+      "opponent": "Colts",
+      "betType": "Spread",
+      "bet": "Bengals -7 (-113)",
+      "price": "-113",
+      "total": 53.5,
+      "spread": -7.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.6,
+      "weightedRoi": 44.3,
+      "systems": [
+        {
+          "id": "cBv0MYfKXpJEeU1RyFbD",
+          "name": "Team off embarrassing loss",
+          "record": "65-21-5",
+          "games": 91,
+          "winRate": 75.6,
+          "roi": 44.3,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is playing against an opponent in another division.",
+            "The team is away.",
+            "The season is > 2000.",
+            "The team failed to cover their previous game's spread by greater or equal to than 26.0.",
+            "The team's spread is <= 8.0"
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

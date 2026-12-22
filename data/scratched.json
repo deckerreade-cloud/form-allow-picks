@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-10-10",
+    "team": "ORE",
+    "opponent": "UCLA",
+    "reason": "Backup quarterback"
+  },
+  {
+    "date": "2026-10-10",
+    "team": "TEN",
+    "opponent": "ARK",
+    "reason": "Backup quarterback"
+  },
+  {
+    "date": "2026-10-18",
+    "team": "Eagles",
+    "opponent": "Panthers",
+    "reason": "Backup quarterback; line moved"
+  }
+]

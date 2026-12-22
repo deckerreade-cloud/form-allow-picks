@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-09",
+  "savedAt": "2026-10-09T23:30:39.374498+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401858487",
+      "game": "Iowa at Washington",
+      "start": "2026-10-10T01:00Z",
+      "team": "IOWA",
+      "opponent": "WAS",
+      "betType": "Over",
+      "bet": "Over 40.5 (-118)",
+      "price": "-118",
+      "total": 40.5,
+      "spread": 3,
+      "units": 3.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.9,
+      "weightedRoi": 46.9,
+      "systems": [
+        {
+          "id": "mOoJyVYsXdQ08mrOxLPA",
+          "name": "Conference Low Total Low Fav Overs After Loss and Under ",
+          "record": "60-18-0",
+          "games": 78,
+          "winRate": 76.9,
+          "roi": 46.9,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The season is >= 2023.",
+            "The O/U total is set at <= 42.0.",
+            "The team's spread is <= 18.0",
+            "The team's spread is >= -4.5",
+            "The team is playing against an opponent in the same conference.",
+            "The team lost their previous game.",
+            "The previous game went under the point total."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

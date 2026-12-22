@@ -1,0 +1,457 @@
+{
+  "date": "2026-12-24",
+  "label": "Thursday, December 24",
+  "builtAt": "2026-12-21T20:33:21.906215+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 1 unit per play",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 3,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-24",
+      "gameId": "401873140",
+      "game": "Texans at Eagles",
+      "start": "2026-12-25T01:15Z",
+      "team": "Eagles",
+      "opponent": "Texans",
+      "betType": "Spread",
+      "bet": "Eagles 7 (-113)",
+      "price": "-113",
+      "total": 36.5,
+      "spread": 7.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.2,
+      "weightedRoi": 41.7,
+      "systems": [
+        {
+          "id": "9vqfhpC8nL1fBMVjsdX3",
+          "name": "NFL Home Underdogs with a 3-Game Losing Streak, Late Season",
+          "record": "49-17-0",
+          "games": 66,
+          "winRate": 74.2,
+          "roi": 41.7,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The team is the underdog.",
+            "The team is at home.",
+            "The team's losing streak is = 3 at the time of the game.",
+            "The week of the season is >= 15."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-24",
+      "gameId": "401873140",
+      "game": "Texans at Eagles",
+      "start": "2026-12-25T01:15Z",
+      "team": "Eagles",
+      "opponent": "Texans",
+      "betType": "Under",
+      "bet": "Under 36.5 (-103)",
+      "price": "-103",
+      "total": 36.5,
+      "spread": 7,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 72.0,
+      "weightedRoi": 37.5,
+      "systems": [
+        {
+          "id": "fjXkr4olGPk6ansEgkDY",
+          "name": "Teams with extra rest coming off a tough loss under 45",
+          "record": "72-28-3",
+          "games": 103,
+          "winRate": 72.0,
+          "roi": 37.5,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The season is > 2015.",
+            "The O/U total is set at < 45.",
+            "The team's spread is < 7.5",
+            "The team's spread is > -1.5",
+            "The team has more days of rest than their opponent.",
+            "The team lost their previous game.",
+            "The team's win percentage is < 51 for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-24",
+      "gameId": null,
+      "game": "SDST vs UNLV",
+      "start": null,
+      "team": "SDST",
+      "opponent": "UNLV",
+      "betType": "Spread",
+      "bet": "SDST 2.5 (+110)",
+      "price": "+110",
+      "total": 51,
+      "spread": 2.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.3,
+      "weightedRoi": 30.4,
+      "systems": [
+        {
+          "id": "5ROrbnX2fQT1fZAcPXjZ",
+          "name": "Neutral Site Unranked Match Up Short Underdogs High Total",
+          "record": "84-39-3",
+          "games": 126,
+          "winRate": 68.3,
+          "roi": 30.4,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The game is at a neutral site.",
+            "The team is unranked.",
+            "The opponent is unranked.",
+            "The team is the underdog.",
+            "The team's winning percentage is less than or equal to their opponent's.",
+            "The team's spread is <= 4.5",
+            "The O/U total is set at >= 47."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-24",
+      "gameId": "401873140",
+      "game": "Texans at Eagles",
+      "start": "2026-12-25T01:15Z",
+      "team": "Texans",
+      "opponent": "Eagles",
+      "betType": "Spread",
+      "bet": "Texans -7 (-106)",
+      "price": "-106",
+      "total": 36.5,
+      "spread": -7.0,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 63.6,
+      "weightedRoi": 21.5,
+      "systems": [
+        {
+          "id": "fSqSzyFdwzvpd0tNpuy6",
+          "name": "NFL Favorites Rebound Against Recent Underdog Winners",
+          "record": "63-36-2",
+          "games": 101,
+          "winRate": 63.6,
+          "roi": 21.5,
+          "last10record": "6-3-1",
+          "last10profit": 2.7,
+          "conditions": [
+            "The season is >= 2020.",
+            "The game is in the regular season.",
+            "The team was a favorite in their previous game.",
+            "The team lost their previous game.",
+            "The opponent was an underdog in their previous game.",
+            "The opponent covered the spread in their previous game.",
+            "The team is favored to win."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-24",
+      "gameId": "401873140",
+      "game": "Texans at Eagles",
+      "start": "2026-12-25T01:15Z",
+      "team": "Eagles",
+      "opponent": "Texans",
+      "betType": "Under",
+      "bet": "Under 36.5 (-103)",
+      "price": "-103",
+      "total": 36.5,
+      "spread": 7,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 72.0,
+      "weightedRoi": 37.5,
+      "systems": [
+        {
+          "id": "fjXkr4olGPk6ansEgkDY",
+          "name": "Teams with extra rest coming off a tough loss under 45",
+          "record": "72-28-3",
+          "games": 103,
+          "winRate": 72.0,
+          "roi": 37.5,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The season is > 2015.",
+            "The O/U total is set at < 45.",
+            "The team's spread is < 7.5",
+            "The team's spread is > -1.5",
+            "The team has more days of rest than their opponent.",
+            "The team lost their previous game.",
+            "The team's win percentage is < 51 for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-24",
+      "gameId": null,
+      "game": "SDST vs UNLV",
+      "start": null,
+      "team": "SDST",
+      "opponent": "UNLV",
+      "betType": "Spread",
+      "bet": "SDST 2.5 (+110)",
+      "price": "+110",
+      "total": 51,
+      "spread": 2.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.3,
+      "weightedRoi": 30.4,
+      "systems": [
+        {
+          "id": "5ROrbnX2fQT1fZAcPXjZ",
+          "name": "Neutral Site Unranked Match Up Short Underdogs High Total",
+          "record": "84-39-3",
+          "games": 126,
+          "winRate": 68.3,
+          "roi": 30.4,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The game is at a neutral site.",
+            "The team is unranked.",
+            "The opponent is unranked.",
+            "The team is the underdog.",
+            "The team's winning percentage is less than or equal to their opponent's.",
+            "The team's spread is <= 4.5",
+            "The O/U total is set at >= 47."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-24",
+      "gameId": "401873140",
+      "game": "Texans at Eagles",
+      "start": "2026-12-25T01:15Z",
+      "team": "Texans",
+      "opponent": "Eagles",
+      "betType": "Spread",
+      "bet": "Texans -7 (-106)",
+      "price": "-106",
+      "total": 36.5,
+      "spread": -7.0,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 63.6,
+      "weightedRoi": 21.5,
+      "systems": [
+        {
+          "id": "fSqSzyFdwzvpd0tNpuy6",
+          "name": "NFL Favorites Rebound Against Recent Underdog Winners",
+          "record": "63-36-2",
+          "games": 101,
+          "winRate": 63.6,
+          "roi": 21.5,
+          "last10record": "6-3-1",
+          "last10profit": 2.7,
+          "conditions": [
+            "The season is >= 2020.",
+            "The game is in the regular season.",
+            "The team was a favorite in their previous game.",
+            "The team lost their previous game.",
+            "The opponent was an underdog in their previous game.",
+            "The opponent covered the spread in their previous game.",
+            "The team is favored to win."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 1.0,
+  "games": [
+    {
+      "id": "401874415",
+      "sport": "NCAAF",
+      "start": "2026-12-24T19:30Z",
+      "name": "Wyoming Cowboys at Tulane Green Wave",
+      "home": {
+        "id": "2655",
+        "abbr": "TULN",
+        "name": "Tulane Green Wave",
+        "short": "Tulane",
+        "rank": null,
+        "conf": "151"
+      },
+      "away": {
+        "id": "2751",
+        "abbr": "WYO",
+        "name": "Wyoming Cowboys",
+        "short": "Wyoming",
+        "rank": null,
+        "conf": "17"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 46.5,
+        "mlHome": "+105",
+        "mlAway": "-125",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o46.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u46.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": 1.5
+      }
+    },
+    {
+      "id": "401874416",
+      "sport": "NCAAF",
+      "start": "2026-12-25T00:00Z",
+      "name": "San Diego State Aztecs at UNLV Rebels",
+      "home": {
+        "id": "2439",
+        "abbr": "UNLV",
+        "name": "UNLV Rebels",
+        "short": "UNLV",
+        "rank": null,
+        "conf": "17"
+      },
+      "away": {
+        "id": "21",
+        "abbr": "SDSU",
+        "name": "San Diego State Aztecs",
+        "short": "San Diego St",
+        "rank": null,
+        "conf": "9"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 51.5,
+        "mlHome": "-130",
+        "mlAway": "+110",
+        "spreadHome": {
+          "line": "-2.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+2.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o51.5",
+          "odds": "+100"
+        },
+        "under": {
+          "line": "u51.5",
+          "odds": "-120"
+        },
+        "spreadHomeNum": -2.5
+      }
+    },
+    {
+      "id": "401873140",
+      "sport": "NFL",
+      "start": "2026-12-25T01:15Z",
+      "name": "Houston Texans at Philadelphia Eagles",
+      "home": {
+        "id": "21",
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles",
+        "short": "Eagles",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "34",
+        "abbr": "HOU",
+        "name": "Houston Texans",
+        "short": "Texans",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 36.5,
+        "mlHome": "+260",
+        "mlAway": "-321",
+        "spreadHome": {
+          "line": "+7",
+          "odds": "-113"
+        },
+        "spreadAway": {
+          "line": "-7",
+          "odds": "-106"
+        },
+        "over": {
+          "line": "o36.5",
+          "odds": "-116"
+        },
+        "under": {
+          "line": "u36.5",
+          "odds": "-103"
+        },
+        "spreadHomeNum": 7.0
+      }
+    }
+  ]
+}

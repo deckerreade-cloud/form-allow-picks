@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-24",
+  "savedAt": "2026-12-21T20:33:21.906215+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-24",
+      "gameId": "401873140",
+      "game": "Texans at Eagles",
+      "start": "2026-12-25T01:15Z",
+      "team": "Eagles",
+      "opponent": "Texans",
+      "betType": "Spread",
+      "bet": "Eagles 7 (-113)",
+      "price": "-113",
+      "total": 36.5,
+      "spread": 7.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.2,
+      "weightedRoi": 41.7,
+      "systems": [
+        {
+          "id": "9vqfhpC8nL1fBMVjsdX3",
+          "name": "NFL Home Underdogs with a 3-Game Losing Streak, Late Season",
+          "record": "49-17-0",
+          "games": 66,
+          "winRate": 74.2,
+          "roi": 41.7,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The team is the underdog.",
+            "The team is at home.",
+            "The team's losing streak is = 3 at the time of the game.",
+            "The week of the season is >= 15."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

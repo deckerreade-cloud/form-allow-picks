@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-25",
+  "savedAt": "2026-12-21T20:33:24.560719+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-25",
+      "gameId": "401873141",
+      "game": "Packers at Bears",
+      "start": "2026-12-25T18:00Z",
+      "team": "Packers",
+      "opponent": "Bears",
+      "betType": "Under",
+      "bet": "Under 49.5 (-101)",
+      "price": "-101",
+      "total": 49.5,
+      "spread": 3.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.1,
+      "weightedRoi": 45.3,
+      "systems": [
+        {
+          "id": "hHoro2MThFevSfzNMcjZ",
+          "name": "High-scoring teams underwhelm against conference foes",
+          "record": "51-16-0",
+          "games": 67,
+          "winRate": 76.1,
+          "roi": 45.3,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team's previous points scored > 27.",
+            "The O/U total is set at > 47.5.",
+            "The team is playing against an opponent in the same conference.",
+            "The opponent lost their previous game.",
+            "The team's spread is < 7",
+            "The team's spread is > -11.5",
+            "The week of the season is > 2.",
+            "The season is > 2020."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-25",
+      "gameId": "401873142",
+      "game": "Bills at Broncos",
+      "start": "2026-12-25T21:30Z",
+      "team": "Broncos",
+      "opponent": "Bills",
+      "betType": "Spread",
+      "bet": "Broncos 3 (-107)",
+      "price": "-107",
+      "total": 52,
+      "spread": 3.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 73.6,
+      "weightedRoi": 40.4,
+      "systems": [
+        {
+          "id": "ac8m8Co4a7I2O2DCG6zP",
+          "name": "Late Season NFL Matchups with Balanced Scoring Trends",
+          "record": "64-23-1",
+          "games": 88,
+          "winRate": 73.6,
+          "roi": 40.4,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The week of the season is > 14.",
+            "The team scores more points per game than the league average for the season at the time of the game.",
+            "The team averages <= 30.0 points per game for the season at the time of the game.",
+            "The opponent averages >= 30.0 points per game for the season at the time of the game.",
+            "The O/U total is set at <= 54.5.",
+            "The O/U total is set at >= 42.5."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

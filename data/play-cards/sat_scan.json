@@ -1,0 +1,1686 @@
+{
+  "top": [
+    {
+      "game": "ND@SYR",
+      "market": "FG TT",
+      "team": "ND",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.5,
+      "note": "blend 33.1",
+      "spread_board": "ND -25.5",
+      "ou_board": 53.5
+    },
+    {
+      "game": "BOIS@CSU",
+      "market": "FG TT",
+      "team": "BOIS",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.5,
+      "note": "blend 45.1",
+      "spread_board": "BOIS -21",
+      "ou_board": 76.5
+    },
+    {
+      "game": "TENN@VAN",
+      "market": "FG TT",
+      "team": "TENN",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.5,
+      "note": "blend 29.8",
+      "spread_board": "TENN -13.5",
+      "ou_board": 43.5
+    },
+    {
+      "game": "MRSH@ULM",
+      "market": "FG TT",
+      "team": "MRSH",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 27.8",
+      "spread_board": "MRSH -6.5",
+      "ou_board": 51.5
+    },
+    {
+      "game": "ARMY@RICE",
+      "market": "FG TT",
+      "team": "ARMY",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 32.3",
+      "spread_board": "ARMY -4.5",
+      "ou_board": 46.5
+    },
+    {
+      "game": "CCU@JMU",
+      "market": "FG TT",
+      "team": "JMU",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.4,
+      "note": "blend 32.9",
+      "spread_board": "JMU -17.5",
+      "ou_board": 54.5
+    },
+    {
+      "game": "GT@UGA",
+      "market": "FG TT",
+      "team": "GT",
+      "line": 30.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 20.1",
+      "spread_board": "UGA -35.5",
+      "ou_board": 55.5
+    },
+    {
+      "game": "CIN@BYU",
+      "market": "FG TT",
+      "team": "BYU",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.4,
+      "note": "blend 29.7",
+      "spread_board": "BYU -16.5",
+      "ou_board": 55.5
+    },
+    {
+      "game": "PSU@MD",
+      "market": "FG TT",
+      "team": "PSU",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 30.9",
+      "spread_board": "PSU -7.5",
+      "ou_board": 48.5
+    },
+    {
+      "game": "PSU@MD",
+      "market": "1H TT",
+      "team": "PSU",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 17.5",
+      "spread_board": "PSU -7.5",
+      "ou_board": 48.5
+    },
+    {
+      "game": "TULN@USF",
+      "market": "FG TT",
+      "team": "USF",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 27.8",
+      "spread_board": "USF -6.5",
+      "ou_board": 44.5
+    },
+    {
+      "game": "JXST@DEL",
+      "market": "1H TT",
+      "team": "JXST",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 17.2",
+      "spread_board": "DEL -2.5",
+      "ou_board": 57.5
+    },
+    {
+      "game": "BOIS@CSU",
+      "market": "1H TT",
+      "team": "BOIS",
+      "line": 7.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 25.8",
+      "spread_board": "BOIS -21",
+      "ou_board": 76.5
+    },
+    {
+      "game": "TENN@VAN",
+      "market": "1H TT",
+      "team": "VAN",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 9.2",
+      "spread_board": "TENN -13.5",
+      "ou_board": 43.5
+    },
+    {
+      "game": "ASU@ARIZ",
+      "market": "1H TT",
+      "team": "ASU",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 12.5",
+      "spread_board": "ARIZ -9.5",
+      "ou_board": 53.5
+    },
+    {
+      "game": "SAC@HAW",
+      "market": "FG TT",
+      "team": "SAC",
+      "line": 31.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 18.5",
+      "spread_board": "HAW -13.5",
+      "ou_board": 39.5
+    },
+    {
+      "game": "SAC@HAW",
+      "market": "1H TT",
+      "team": "SAC",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.4,
+      "note": "blend 9.1",
+      "spread_board": "HAW -13.5",
+      "ou_board": 39.5
+    },
+    {
+      "game": "ND@SYR",
+      "market": "FG TT",
+      "team": "SYR",
+      "line": 31.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 18.8",
+      "spread_board": "ND -25.5",
+      "ou_board": 53.5
+    },
+    {
+      "game": "BC@MIA",
+      "market": "FG TT",
+      "team": "MIA",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 34.5",
+      "spread_board": "MIA -24.5",
+      "ou_board": 54.5
+    },
+    {
+      "game": "BC@MIA",
+      "market": "1H TT",
+      "team": "BC",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 10.1",
+      "spread_board": "MIA -24.5",
+      "ou_board": 54.5
+    },
+    {
+      "game": "LOU@UK",
+      "market": "FG TT",
+      "team": "LOU",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 32.8",
+      "spread_board": "LOU -3",
+      "ou_board": 53.5
+    },
+    {
+      "game": "LOU@UK",
+      "market": "1H TT",
+      "team": "UK",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 13.1",
+      "spread_board": "LOU -3",
+      "ou_board": 53.5
+    },
+    {
+      "game": "MICH@OSU",
+      "market": "FG TT",
+      "team": "MICH",
+      "line": 31.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 20.0",
+      "spread_board": "OSU -10.5",
+      "ou_board": 37.5
+    },
+    {
+      "game": "MICH@OSU",
+      "market": "1H TT",
+      "team": "MICH",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 8.8",
+      "spread_board": "OSU -10.5",
+      "ou_board": 37.5
+    },
+    {
+      "game": "NCSU@UNC",
+      "market": "FG TT",
+      "team": "NCSU",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 28.1",
+      "spread_board": "UNC -5.5",
+      "ou_board": 53.5
+    },
+    {
+      "game": "CONN@WYO",
+      "market": "FG TT",
+      "team": "WYO",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 25.2",
+      "spread_board": "CONN -3.5",
+      "ou_board": 44.5
+    },
+    {
+      "game": "NAVY@CLT",
+      "market": "FG TT",
+      "team": "NAVY",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 33.1",
+      "spread_board": "NAVY -16.5",
+      "ou_board": 54.5
+    },
+    {
+      "game": "NAVY@CLT",
+      "market": "1H TT",
+      "team": "NAVY",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 15.9",
+      "spread_board": "NAVY -16.5",
+      "ou_board": 54.5
+    },
+    {
+      "game": "CMU@BALL",
+      "market": "FG TT",
+      "team": "CMU",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 27.0",
+      "spread_board": "CMU -3.5",
+      "ou_board": 50.5
+    },
+    {
+      "game": "LSU@ARK",
+      "market": "1H TT",
+      "team": "ARK",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 8.8",
+      "spread_board": "LSU -14.5",
+      "ou_board": 49.5
+    },
+    {
+      "game": "FAU@ECU",
+      "market": "1H TT",
+      "team": "ECU",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 14.5",
+      "spread_board": "ECU -1.5",
+      "ou_board": 58.5
+    },
+    {
+      "game": "MRSH@ULM",
+      "market": "FG TT",
+      "team": "ULM",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 24.7",
+      "spread_board": "MRSH -6.5",
+      "ou_board": 51.5
+    },
+    {
+      "game": "KSU@ISU",
+      "market": "1H TT",
+      "team": "KSU",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 14.5",
+      "spread_board": "ISU -4",
+      "ou_board": 52.5
+    },
+    {
+      "game": "ARMY@RICE",
+      "market": "1H TT",
+      "team": "ARMY",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 15.4",
+      "spread_board": "ARMY -4.5",
+      "ou_board": 46.5
+    },
+    {
+      "game": "ARMY@RICE",
+      "market": "1H TT",
+      "team": "RICE",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 10.5",
+      "spread_board": "ARMY -4.5",
+      "ou_board": 46.5
+    },
+    {
+      "game": "UL@GAST",
+      "market": "FG TT",
+      "team": "UL",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 30.0",
+      "spread_board": "UL -4.5",
+      "ou_board": 55.5
+    },
+    {
+      "game": "UL@GAST",
+      "market": "1H TT",
+      "team": "GAST",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 15.6",
+      "spread_board": "UL -4.5",
+      "ou_board": 55.5
+    },
+    {
+      "game": "LIB@MOST",
+      "market": "FG TT",
+      "team": "LIB",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 31.3",
+      "spread_board": "LIB -18.5",
+      "ou_board": 52.5
+    },
+    {
+      "game": "LIB@MOST",
+      "market": "FG TT",
+      "team": "MOST",
+      "line": 27.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 20.1",
+      "spread_board": "LIB -18.5",
+      "ou_board": 52.5
+    },
+    {
+      "game": "NMSU@MTSU",
+      "market": "FG TT",
+      "team": "NMSU",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 27.1",
+      "spread_board": "MTSU -3",
+      "ou_board": 51.5
+    },
+    {
+      "game": "NMSU@MTSU",
+      "market": "1H TT",
+      "team": "MTSU",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 12.4",
+      "spread_board": "MTSU -3",
+      "ou_board": 51.5
+    },
+    {
+      "game": "TROY@ARST",
+      "market": "FG TT",
+      "team": "ARST",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 26.7",
+      "spread_board": "ARST -3.5",
+      "ou_board": 46.5
+    },
+    {
+      "game": "TROY@ARST",
+      "market": "1H TT",
+      "team": "TROY",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 13.1",
+      "spread_board": "ARST -3.5",
+      "ou_board": 46.5
+    },
+    {
+      "game": "TROY@ARST",
+      "market": "1H TT",
+      "team": "ARST",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 14.0",
+      "spread_board": "ARST -3.5",
+      "ou_board": 46.5
+    },
+    {
+      "game": "GT@UGA",
+      "market": "FG TT",
+      "team": "UGA",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 36.0",
+      "spread_board": "UGA -35.5",
+      "ou_board": 55.5
+    },
+    {
+      "game": "GT@UGA",
+      "market": "1H TT",
+      "team": "GT",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 9.2",
+      "spread_board": "UGA -35.5",
+      "ou_board": 55.5
+    },
+    {
+      "game": "USC@UCLA",
+      "market": "FG TT",
+      "team": "UCLA",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 26.8",
+      "spread_board": "USC -4.5",
+      "ou_board": 46.5
+    },
+    {
+      "game": "USC@UCLA",
+      "market": "1H TT",
+      "team": "UCLA",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 11.4",
+      "spread_board": "USC -4.5",
+      "ou_board": 46.5
+    },
+    {
+      "game": "CIN@BYU",
+      "market": "1H TT",
+      "team": "BYU",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 17.8",
+      "spread_board": "BYU -16.5",
+      "ou_board": 55.5
+    },
+    {
+      "game": "MASS@BGSU",
+      "market": "FG TT",
+      "team": "MASS",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 26.4",
+      "spread_board": "BGSU -3",
+      "ou_board": 41.5
+    },
+    {
+      "game": "MASS@BGSU",
+      "market": "1H TT",
+      "team": "BGSU",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 10.6",
+      "spread_board": "BGSU -3",
+      "ou_board": 41.5
+    },
+    {
+      "game": "JXST@DEL",
+      "market": "FG TT",
+      "team": "JXST",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 30.2",
+      "spread_board": "DEL -2.5",
+      "ou_board": 57.5
+    },
+    {
+      "game": "UAB@UNT",
+      "market": "1H TT",
+      "team": "UNT",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 17.2",
+      "spread_board": "UNT -2.5",
+      "ou_board": 45.5
+    },
+    {
+      "game": "OU@MIZ",
+      "market": "FG TT",
+      "team": "OU",
+      "line": 31.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 21.4",
+      "spread_board": "MIZ -1.5",
+      "ou_board": 41.5
+    },
+    {
+      "game": "OU@MIZ",
+      "market": "1H TT",
+      "team": "OU",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 10.4",
+      "spread_board": "MIZ -1.5",
+      "ou_board": 41.5
+    },
+    {
+      "game": "KU@OKST",
+      "market": "FG TT",
+      "team": "KU",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 29.0",
+      "spread_board": "OKST -6",
+      "ou_board": 65.5
+    },
+    {
+      "game": "KU@OKST",
+      "market": "FG TT",
+      "team": "OKST",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 35.2",
+      "spread_board": "OKST -6",
+      "ou_board": 65.5
+    },
+    {
+      "game": "KU@OKST",
+      "market": "1H TT",
+      "team": "KU",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 15.9",
+      "spread_board": "OKST -6",
+      "ou_board": 65.5
+    },
+    {
+      "game": "SDSU@WSU",
+      "market": "1H TT",
+      "team": "WSU",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 15.0",
+      "spread_board": "WSU -3",
+      "ou_board": 46.5
+    },
+    {
+      "game": "TENN@VAN",
+      "market": "FG TT",
+      "team": "VAN",
+      "line": 27.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 17.9",
+      "spread_board": "TENN -13.5",
+      "ou_board": 43.5
+    },
+    {
+      "game": "PUR@IU",
+      "market": "FG TT",
+      "team": "IU",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 31.7",
+      "spread_board": "IU -23.5",
+      "ou_board": 52.5
+    },
+    {
+      "game": "PUR@IU",
+      "market": "1H TT",
+      "team": "PUR",
+      "line": 17.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 8.9",
+      "spread_board": "IU -23.5",
+      "ou_board": 52.5
+    },
+    {
+      "game": "WASH@ORE",
+      "market": "FG TT",
+      "team": "ORE",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 28.7",
+      "spread_board": "ORE -13.5",
+      "ou_board": 51.5
+    },
+    {
+      "game": "WASH@ORE",
+      "market": "1H TT",
+      "team": "ORE",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.3,
+      "note": "blend 15.9",
+      "spread_board": "ORE -13.5",
+      "ou_board": 51.5
+    },
+    {
+      "game": "ASU@ARIZ",
+      "market": "FG TT",
+      "team": "ASU",
+      "line": 16.5,
+      "side": "o",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 23.9",
+      "spread_board": "ARIZ -9.5",
+      "ou_board": 53.5
+    },
+    {
+      "game": "ASU@ARIZ",
+      "market": "FG TT",
+      "team": "ASU",
+      "line": 31.5,
+      "side": "u",
+      "own": [
+        10,
+        10,
+        1.0
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.3,
+      "note": "blend 23.9",
+      "spread_board": "ARIZ -9.5",
+      "ou_board": 53.5
+    },
+    {
+      "game": "ORST@FRES",
+      "market": "FG TT",
+      "team": "FRES",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.3,
+      "note": "blend 30.2",
+      "spread_board": "FRES -3",
+      "ou_board": 58.5
+    },
+    {
+      "game": "BC@MIA",
+      "market": "FG TT",
+      "team": "BC",
+      "line": 31.5,
+      "side": "u",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.2,
+      "note": "blend 21.4",
+      "spread_board": "MIA -24.5",
+      "ou_board": 54.5
+    },
+    {
+      "game": "BC@MIA",
+      "market": "1H TT",
+      "team": "MIA",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.2,
+      "note": "blend 17.9",
+      "spread_board": "MIA -24.5",
+      "ou_board": 54.5
+    },
+    {
+      "game": "LOU@UK",
+      "market": "FG TT",
+      "team": "UK",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.2,
+      "note": "blend 23.4",
+      "spread_board": "LOU -3",
+      "ou_board": 53.5
+    },
+    {
+      "game": "LOU@UK",
+      "market": "1H TT",
+      "team": "LOU",
+      "line": 7.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.2,
+      "note": "blend 15.9",
+      "spread_board": "LOU -3",
+      "ou_board": 53.5
+    },
+    {
+      "game": "MICH@OSU",
+      "market": "FG TT",
+      "team": "OSU",
+      "line": 31.5,
+      "side": "u",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.2,
+      "note": "blend 25.1",
+      "spread_board": "OSU -10.5",
+      "ou_board": 37.5
+    },
+    {
+      "game": "NCSU@UNC",
+      "market": "1H TT",
+      "team": "NCSU",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.2,
+      "note": "blend 14.0",
+      "spread_board": "UNC -5.5",
+      "ou_board": 53.5
+    },
+    {
+      "game": "NAVY@CLT",
+      "market": "1H TT",
+      "team": "CLT",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.2,
+      "note": "blend 12.8",
+      "spread_board": "NAVY -16.5",
+      "ou_board": 54.5
+    },
+    {
+      "game": "CMU@BALL",
+      "market": "1H TT",
+      "team": "BALL",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.2,
+      "note": "blend 12.9",
+      "spread_board": "CMU -3.5",
+      "ou_board": 50.5
+    },
+    {
+      "game": "ILL@NU",
+      "market": "FG TT",
+      "team": "ILL",
+      "line": 30.5,
+      "side": "u",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.2,
+      "note": "blend 22.4",
+      "spread_board": "NU -3.5",
+      "ou_board": 48.5
+    },
+    {
+      "game": "ILL@NU",
+      "market": "1H TT",
+      "team": "NU",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        7,
+        10,
+        0.7
+      ],
+      "opp": [
+        10,
+        10,
+        1.0
+      ],
+      "score": 2.2,
+      "note": "blend 13.8",
+      "spread_board": "NU -3.5",
+      "ou_board": 48.5
+    },
+    {
+      "game": "FAU@ECU",
+      "market": "FG TT",
+      "team": "ECU",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        9,
+        10,
+        0.9
+      ],
+      "opp": [
+        8,
+        10,
+        0.8
+      ],
+      "score": 2.2,
+      "note": "blend 26.5",
+      "spread_board": "ECU -1.5",
+      "ou_board": 58.5
+    },
+    {
+      "game": "KENN@WKU",
+      "market": "FG TT",
+      "team": "WKU",
+      "line": 13.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.2,
+      "note": "blend 26.0",
+      "spread_board": "KENN -3.5",
+      "ou_board": 53.5
+    },
+    {
+      "game": "MRSH@ULM",
+      "market": "1H TT",
+      "team": "MRSH",
+      "line": 6.5,
+      "side": "o",
+      "own": [
+        8,
+        10,
+        0.8
+      ],
+      "opp": [
+        9,
+        10,
+        0.9
+      ],
+      "score": 2.2,
+      "note": "blend 14.5",
+      "spread_board": "MRSH -6.5",
+      "ou_board": 51.5
+    }
+  ],
+  "n_candidates": 2724,
+  "n_final": 2020
+}

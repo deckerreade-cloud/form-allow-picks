@@ -1,0 +1,167 @@
+{
+  "source": "ESPN FG lines 2026-11-28; period \u2248 half/quarter + TT from (tot\u00b1spr)/2. Shop books to confirm period numbers.",
+  "fg_anchors": {
+    "BOIS@CSU": "BOIS -21 / 76.5 \u2192 1H \u2248 -10.5 / 37.5; BOIS FGTT\u224848.5 1HTT\u224823.5",
+    "ND@SYR": "ND -24.5 / 53.5 \u2192 1H \u2248 -12.5 / 26.5; ND 1Q \u2248 -6.5",
+    "LOU@UK": "LOU -3 / 53.5 \u2192 1H \u2248 -1.5 / 26.5; LOU FGTT\u224827.5 UK\u224824.5",
+    "DUKE@WAKE": "WAKE -14.5 / 55.5 \u2192 1H \u2248 -7.5; WAKE FGTT\u224834.5",
+    "ASU@ARIZ": "ARIZ -9.5 / 53.5 \u2192 ASU 1HTT\u224810.5 FGTT\u224821.5",
+    "MASS@BGSU": "BGSU -3.5 / 41.5 \u2192 1H tot \u224820.5 (NOT 28.5)",
+    "SAC@HAW": "HAW -13.5 / 39.5 \u2192 SAC FGTT\u224812.5 (NOT 21.5)",
+    "UTEP@NIU": "NIU -5.5 / 51.5 \u2192 1Q tot \u224811.5 (NOT 6.5)",
+    "BC@MIA": "MIA -24.5 / 55.5 \u2192 1H tot \u224827.5; BC FGTT\u224815.5",
+    "MICH@OSU": "OSU -10 / 37.5 \u2192 MICH 1H \u2248 +5.5; FGTT\u224813.5",
+    "NCSU@UNC": "UNC -6 / 52.5 \u2192 NCSU 1HTT\u224810.5 (NOT u17.5)"
+  },
+  "kills_wrong_number": [
+    "BOIS 1H -0.5 (real \u2248 -10.5; L6 cover only 3/6)",
+    "ND 1Q -0.5 (real \u2248 -6.5; L6 cover 3/6)",
+    "WAKE 1H -0.5 (real \u2248 -7.5 \u2014 regrade at -7.5)",
+    "UTEP/NIU 1Q o6.5 (real \u2248 11.5; coin at number)",
+    "BC/MIA 1H o21.5 (real \u2248 27.5; coin)",
+    "MASS/BGSU 1H u28.5 (FG only 41.5; 1H \u224820.5)",
+    "SAC FG u21.5 (FG tot 39.5; SAC TT \u224812.5)",
+    "NCSU 1H u17.5 (1HTT \u224810.5; allow conflict)",
+    "MICH 1H +6.5 (real \u2248 +5.5; L6 cover 3/6)"
+  ],
+  "plays": [
+    {
+      "u": 2.0,
+      "mkt": "1H TOT",
+      "play": "CONN/WYO 1H o21.5",
+      "note": "FG 44.5 \u2192 1H\u224821.5; blend 32.0; both L6 6/6+5/6"
+    },
+    {
+      "u": 2.0,
+      "mkt": "FG TT",
+      "play": "BC FG o15.5",
+      "note": "FG MIA -24.5/55.5 \u2192 BC TT\u224815.5; blend 25.4; own 4/6 allow 6/6"
+    },
+    {
+      "u": 1.5,
+      "mkt": "1H SPR",
+      "play": "WAKE 1H \u22127.5",
+      "note": "FG WAKE -14.5 \u2192 1H\u2248-7.5; L6 cover 5/6 marg 28.3"
+    },
+    {
+      "u": 1.5,
+      "mkt": "1H SPR",
+      "play": "LOU 1H \u22121.5",
+      "note": "FG LOU -3 \u2192 1H\u2248-1.5; L6 cover 5/6"
+    },
+    {
+      "u": 1.5,
+      "mkt": "FG TT",
+      "play": "CCU FG o18.5",
+      "note": "FG JMU -17.5/54.5 \u2192 CCU TT\u224818.5; blend 26.9; 5/6+6/6"
+    },
+    {
+      "u": 1.5,
+      "mkt": "1H TT",
+      "play": "CCU 1H o8.5",
+      "note": "1HTT\u22488.5; blend 12.9; 5/6+5/6 \u2014 nest light w/ FG, prefer one"
+    },
+    {
+      "u": 1.5,
+      "mkt": "FG TT",
+      "play": "UCF FG o21.5",
+      "note": "FG COLO -2.5/45.5 \u2192 UCF TT\u224821.5; blend 30.4"
+    },
+    {
+      "u": 1.5,
+      "mkt": "1H TT",
+      "play": "WYO 1H o9.5",
+      "note": "blend 17.3; 4/6+5/6"
+    },
+    {
+      "u": 1.5,
+      "mkt": "1H TOT",
+      "play": "SDSU/WSU 1H o22.5",
+      "note": "FG 46.5 \u2192 1H\u224822.5; blend 30.2"
+    },
+    {
+      "u": 1.5,
+      "mkt": "1H TOT",
+      "play": "UL/GAST 1H o26.5",
+      "note": "FG 54.5 \u2192 1H\u224826.5; blend 32.4"
+    },
+    {
+      "u": 1.5,
+      "mkt": "1H TT",
+      "play": "ASU 1H o10.5",
+      "note": "posted\u224810.5 (shop o9.5); blend 13.2; 4/6+4/6"
+    },
+    {
+      "u": 1.5,
+      "mkt": "FG TT",
+      "play": "UK FG u24.5",
+      "note": "LOU -3/53.5 \u2192 UK TT\u224824.5; blend 19.6"
+    },
+    {
+      "u": 1.5,
+      "mkt": "1H SPR",
+      "play": "VAN 1H +7.5",
+      "note": "FG TENN -13.5 \u2192 VAN 1H\u2248+7.5; cover 5/6; TENN fail 6/6"
+    },
+    {
+      "u": 1.5,
+      "mkt": "1H SPR",
+      "play": "AUB 1H +7.5",
+      "note": "FG ALA -14 \u2192 AUB 1H\u2248+7.5; cover 5/6; ALA fail 5/6"
+    },
+    {
+      "u": 1.5,
+      "mkt": "1H TOT",
+      "play": "LIB/MOST 1H u26.5",
+      "note": "FG 53.5 \u2192 1H\u224826.5; blend 21.5"
+    },
+    {
+      "u": 1.0,
+      "mkt": "1Q SPR",
+      "play": "HOU 1Q \u22121.5",
+      "note": "FG HOU -3.5 \u2192 1Q\u2248-1.5; cover 5/6"
+    },
+    {
+      "u": 1.0,
+      "mkt": "1Q SPR",
+      "play": "PSU 1Q \u22122.5",
+      "note": "FG PSU -8.5 \u2192 1Q\u2248-2.5; cover 5/6"
+    },
+    {
+      "u": 1.0,
+      "mkt": "1Q TT",
+      "play": "ARK 1Q u4.5",
+      "note": "derived\u22484.5; blend 2.2; 6/6+4/6"
+    },
+    {
+      "u": 1.0,
+      "mkt": "1Q TOT",
+      "play": "TENN/VAN 1Q u9.5",
+      "note": "FG 42.5 \u2192 1Q\u22489.5; blend 6.2"
+    },
+    {
+      "u": 1.0,
+      "mkt": "1H TT",
+      "play": "BOIS 1H o23.5",
+      "note": "NOT -10.5 (coin); TT blend 26.0; 4/6+5/6"
+    },
+    {
+      "u": 1.0,
+      "mkt": "1H SPR",
+      "play": "CCU 1H +9.5",
+      "note": "FG JMU -17.5 \u2192 +9.5; cover 4/6"
+    },
+    {
+      "u": 1.0,
+      "mkt": "FG TT",
+      "play": "KSU FG o22.5",
+      "note": "FG ISU -6/51.5 \u2192 KSU\u224822.5; blend 29.8"
+    },
+    {
+      "u": 1.0,
+      "mkt": "1Q TT",
+      "play": "BAY 1Q u6.5",
+      "note": "derived\u22486.5; blend 2.5"
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "date": "2026-10-20",
+  "label": "Tuesday, October 20",
+  "builtAt": "2026-10-20T19:20:27.733970+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 1 unit per play",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 0,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-20",
+      "gameId": "401909090",
+      "game": "Thunder at Spurs",
+      "start": "2026-10-21T01:30Z",
+      "team": "Spurs",
+      "opponent": "Thunder",
+      "betType": "Spread",
+      "bet": "Spurs -2.5 (-115)",
+      "price": "-115",
+      "total": 231.5,
+      "spread": -2.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.0,
+      "weightedRoi": 43.9,
+      "systems": [
+        {
+          "id": "3WRmr2TGixpXeG2X44ao",
+          "name": "Underdogs Strike Early Season Upset",
+          "record": "57-18-2",
+          "games": 77,
+          "winRate": 76.0,
+          "roi": 43.9,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team's spread is < 10",
+            "The O/U total is set at > 217.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The game number of the season is < 5.",
+            "The team's spread is > -8",
+            "The O/U total is set at < 236.",
+            "The season is > 2016."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-20",
+      "gameId": "401909088",
+      "game": "Celtics at Pistons",
+      "start": "2026-10-20T19:00Z",
+      "team": "Celtics",
+      "opponent": "Pistons",
+      "betType": "Spread",
+      "bet": "Celtics -1.5 (-105)",
+      "price": "-105",
+      "total": 222,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.0,
+      "weightedRoi": 43.9,
+      "systems": [
+        {
+          "id": "3WRmr2TGixpXeG2X44ao",
+          "name": "Underdogs Strike Early Season Upset",
+          "record": "57-18-2",
+          "games": 77,
+          "winRate": 76.0,
+          "roi": 43.9,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team's spread is < 10",
+            "The O/U total is set at > 217.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The game number of the season is < 5.",
+            "The team's spread is > -8",
+            "The O/U total is set at < 236.",
+            "The season is > 2016."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-20",
+      "gameId": null,
+      "game": "Celtics vs Pistons",
+      "start": null,
+      "team": "Celtics",
+      "opponent": "Pistons",
+      "betType": "Spread",
+      "bet": "Celtics -1.5 (-122)",
+      "price": "-122",
+      "total": 220.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.2,
+      "weightedRoi": 29.4,
+      "systems": [
+        {
+          "id": "4pDN0THxPClck6SfwURT",
+          "name": "Underdogs Early Season, Playoff Teams Prevail",
+          "record": "73-34-3",
+          "games": 110,
+          "winRate": 68.2,
+          "roi": 29.4,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The season is > 2016.",
+            "The game number of the season is < 5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-20",
+      "gameId": null,
+      "game": "Seventysixers vs Knicks",
+      "start": null,
+      "team": "Seventysixers",
+      "opponent": "Knicks",
+      "betType": "Spread",
+      "bet": "Seventysixers 4.5 (+150)",
+      "price": "+150",
+      "total": 232,
+      "spread": 4.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.2,
+      "weightedRoi": 29.4,
+      "systems": [
+        {
+          "id": "4pDN0THxPClck6SfwURT",
+          "name": "Underdogs Early Season, Playoff Teams Prevail",
+          "record": "73-34-3",
+          "games": 110,
+          "winRate": 68.2,
+          "roi": 29.4,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The season is > 2016.",
+            "The game number of the season is < 5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-20",
+      "gameId": null,
+      "game": "Spurs vs Thunder",
+      "start": null,
+      "team": "Spurs",
+      "opponent": "Thunder",
+      "betType": "Spread",
+      "bet": "Spurs 1 (-110)",
+      "price": "-110",
+      "total": 230.5,
+      "spread": 1,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.2,
+      "weightedRoi": 29.4,
+      "systems": [
+        {
+          "id": "4pDN0THxPClck6SfwURT",
+          "name": "Underdogs Early Season, Playoff Teams Prevail",
+          "record": "73-34-3",
+          "games": 110,
+          "winRate": 68.2,
+          "roi": 29.4,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The season is > 2016.",
+            "The game number of the season is < 5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-20",
+      "gameId": null,
+      "game": "DEL vs MZST",
+      "start": null,
+      "team": "DEL",
+      "opponent": "MZST",
+      "betType": "Under",
+      "bet": "Under 53.5 (-145)",
+      "price": "-145",
+      "total": 53.5,
+      "spread": -3,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.2,
+      "weightedRoi": 27.4,
+      "systems": [
+        {
+          "id": "Yget7hGJ5Ke0kS94iUnG",
+          "name": "Conference USA Primetime Home Under\u2019s (O/U: 49-58)",
+          "record": "92-45-4",
+          "games": 141,
+          "winRate": 67.2,
+          "roi": 27.4,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team's conference is the Conference USA.",
+            "The team is playing against an opponent in the same conference.",
+            "The game begins after 7 PM EST.",
+            "The team is at home.",
+            "The O/U total is set at >= 49.",
+            "The O/U total is set at <= 58.",
+            "The team's spread is <= 7"
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-20",
+      "gameId": null,
+      "game": "Celtics vs Pistons",
+      "start": null,
+      "team": "Celtics",
+      "opponent": "Pistons",
+      "betType": "Spread",
+      "bet": "Celtics -1.5 (-122)",
+      "price": "-122",
+      "total": 220.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.2,
+      "weightedRoi": 29.4,
+      "systems": [
+        {
+          "id": "4pDN0THxPClck6SfwURT",
+          "name": "Underdogs Early Season, Playoff Teams Prevail",
+          "record": "73-34-3",
+          "games": 110,
+          "winRate": 68.2,
+          "roi": 29.4,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The season is > 2016.",
+            "The game number of the season is < 5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-20",
+      "gameId": null,
+      "game": "Seventysixers vs Knicks",
+      "start": null,
+      "team": "Seventysixers",
+      "opponent": "Knicks",
+      "betType": "Spread",
+      "bet": "Seventysixers 4.5 (+150)",
+      "price": "+150",
+      "total": 232,
+      "spread": 4.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.2,
+      "weightedRoi": 29.4,
+      "systems": [
+        {
+          "id": "4pDN0THxPClck6SfwURT",
+          "name": "Underdogs Early Season, Playoff Teams Prevail",
+          "record": "73-34-3",
+          "games": 110,
+          "winRate": 68.2,
+          "roi": 29.4,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The season is > 2016.",
+            "The game number of the season is < 5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-20",
+      "gameId": null,
+      "game": "Spurs vs Thunder",
+      "start": null,
+      "team": "Spurs",
+      "opponent": "Thunder",
+      "betType": "Spread",
+      "bet": "Spurs 1 (-110)",
+      "price": "-110",
+      "total": 230.5,
+      "spread": 1,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.2,
+      "weightedRoi": 29.4,
+      "systems": [
+        {
+          "id": "4pDN0THxPClck6SfwURT",
+          "name": "Underdogs Early Season, Playoff Teams Prevail",
+          "record": "73-34-3",
+          "games": 110,
+          "winRate": 68.2,
+          "roi": 29.4,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The season is > 2016.",
+            "The game number of the season is < 5."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-20",
+      "gameId": null,
+      "game": "DEL vs MZST",
+      "start": null,
+      "team": "DEL",
+      "opponent": "MZST",
+      "betType": "Under",
+      "bet": "Under 53.5 (-145)",
+      "price": "-145",
+      "total": 53.5,
+      "spread": -3,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.2,
+      "weightedRoi": 27.4,
+      "systems": [
+        {
+          "id": "Yget7hGJ5Ke0kS94iUnG",
+          "name": "Conference USA Primetime Home Under\u2019s (O/U: 49-58)",
+          "record": "92-45-4",
+          "games": 141,
+          "winRate": 67.2,
+          "roi": 27.4,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team's conference is the Conference USA.",
+            "The team is playing against an opponent in the same conference.",
+            "The game begins after 7 PM EST.",
+            "The team is at home.",
+            "The O/U total is set at >= 49.",
+            "The O/U total is set at <= 58.",
+            "The team's spread is <= 7"
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 2.0,
+  "games": []
+}

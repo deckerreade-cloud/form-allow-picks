@@ -1,0 +1,224 @@
+{
+  "date": "2026-12-10",
+  "savedAt": "2026-12-10T21:52:31.843136+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-10",
+      "gameId": "401873109",
+      "game": "Vikings at Patriots",
+      "start": "2026-12-11T01:15Z",
+      "team": "Vikings",
+      "opponent": "Patriots",
+      "betType": "Spread",
+      "bet": "Vikings -4.5 (-119)",
+      "price": "-119",
+      "total": 39.5,
+      "spread": -4.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.5,
+      "weightedRoi": 42.2,
+      "systems": [
+        {
+          "id": "UMr29m6u2XM995skfXAB",
+          "name": "NFL Thursday Night: Teams on a Two-Game Win Streak, Low Tota",
+          "record": "38-13-1",
+          "games": 52,
+          "winRate": 74.5,
+          "roi": 42.2,
+          "last10record": "8-1-1",
+          "last10profit": 6.9,
+          "conditions": [
+            "The game is played on Thursday night.",
+            "The team's winning streak is = 2 at the time of the game.",
+            "The O/U total is set at < 49.",
+            "The week of the season is < 15."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-10",
+      "gameId": "401937110",
+      "game": "Pelicans at Nets",
+      "start": "2026-12-11T00:30Z",
+      "team": "Nets",
+      "opponent": "Pelicans",
+      "betType": "Over",
+      "bet": "Over 231.5 (-106)",
+      "price": "-106",
+      "total": 231.5,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 80.8,
+      "weightedRoi": 54.2,
+      "systems": [
+        {
+          "id": "HJOAffU9VHq1Z3cAM1JO",
+          "name": "Rare over bet",
+          "record": "42-10-3",
+          "games": 55,
+          "winRate": 80.8,
+          "roi": 54.2,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The opponent's previous game was at home.",
+            "The opponent's previous points scored < 123.",
+            "The game number of the season is > 22.",
+            "The team's percentage for going over the point total is > 61.0 for the season at the time of the game.",
+            "The team is favored to win.",
+            "The team's spread is > -11.0",
+            "The team's winning percentage is greater than their opponent's.",
+            "The team's previous points allowed < 105.",
+            "The opponent scores more points per game than the league average for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-10",
+      "gameId": "401937108",
+      "game": "Bulls at Magic",
+      "start": "2026-12-11T00:00Z",
+      "team": "Bulls",
+      "opponent": "Magic",
+      "betType": "Spread",
+      "bet": "Bulls 8.5 (-115)",
+      "price": "-115",
+      "total": 221.5,
+      "spread": 8.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.2,
+      "weightedRoi": 41.6,
+      "systems": [
+        {
+          "id": "iOum5r9ZhZTcgvCp0mKU",
+          "name": "1H season away short rest ",
+          "record": "46-16-1",
+          "games": 63,
+          "winRate": 74.2,
+          "roi": 41.6,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The game number of the season is < 41.",
+            "The team's winning percentage is less than or equal to their opponent's.",
+            "The team is playing against an opponent in the same conference.",
+            "The team lost their previous game.",
+            "The opponent's previous game went over the point total.",
+            "The team has less days of rest than their opponent.",
+            "The team failed to cover the spread in their previous game.",
+            "The team is away.",
+            "The team's spread is < 17",
+            "The season is > 2020."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-10",
+      "gameId": "401937116",
+      "game": "Timberwolves at Kings",
+      "start": "2026-12-11T03:00Z",
+      "team": "Kings",
+      "opponent": "Timberwolves",
+      "betType": "Over",
+      "bet": "Over 216.5 (-110)",
+      "price": "-110",
+      "total": 216.5,
+      "spread": 10.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 84.9,
+      "weightedRoi": 62.1,
+      "systems": [
+        {
+          "id": "yjNNTmPX32uEaHjdostJ",
+          "name": "NBA Over Trend: Low Scoring Teams Face Timberwolves After Lo",
+          "record": "45-8-0",
+          "games": 53,
+          "winRate": 84.9,
+          "roi": 62.1,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team lost their previous matchup against this opponent.",
+            "The opponent is the Timberwolves.",
+            "The team's previous points scored <= 111.",
+            "The season is >= 2021.",
+            "The O/U in the team's previous matchup against this opponent was <= 226.",
+            "The team's previous game's over/under is >= 207.",
+            "The team averages <= 119.5 points allowed per game for the season at the time of the game.",
+            "The opponent's previous points allowed <= 124.",
+            "The team is on <= 3 days rest."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-10",
+      "gameId": "401937109",
+      "game": "Pacers at Wizards",
+      "start": "2026-12-11T00:00Z",
+      "team": "Pacers",
+      "opponent": "Wizards",
+      "betType": "Spread",
+      "bet": "Pacers -5.5 (-112)",
+      "price": "-112",
+      "total": 233,
+      "spread": -5.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.9,
+      "weightedRoi": 46.9,
+      "systems": [
+        {
+          "id": "x64XoRhTlQGgytkowWFZ",
+          "name": "\ud83e\uddd9\u200d\u2642\ufe0fHow to Fade the Washington Wizards ",
+          "record": "50-15-0",
+          "games": 65,
+          "winRate": 76.9,
+          "roi": 46.9,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The opponent is the Wizards.",
+            "The team's spread is >= -10.0",
+            "The O/U total is set at <= 240.0.",
+            "The season is >= 2021.",
+            "The O/U total is set at >= 227.",
+            "The team's spread is <= -4.5"
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

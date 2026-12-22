@@ -1,0 +1,1497 @@
+{
+  "date": "2026-09-30",
+  "label": "Wednesday, September 30",
+  "builtAt": "2026-09-30T20:47:38.278055+00:00",
+  "rules": {
+    "agreement": "0.5u one system, 1.0 two, 1.5 three, 2.0 at four or more",
+    "quality": "add 1.0u when weighted hit rate >= 60, ROI >= 25, and every system has 100+ games",
+    "cap": 3.0,
+    "juice": "moneyline -160 or shorter is a sit",
+    "props": "FanDuel or DraftKings -120 to -100, at least 7 of the last 10",
+    "card": "at most 10 plays: two or more systems at 60%+, or a main prop at 8 of the last 10"
+  },
+  "gameCount": 7,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NHL",
+      "date": "2026-09-30",
+      "gameId": "401891821",
+      "game": "Penguins at Flyers",
+      "start": "2026-09-30T23:30Z",
+      "team": "Flyers",
+      "opponent": "Penguins",
+      "betType": "Money line",
+      "bet": "Flyers ML (-148)",
+      "price": "-148",
+      "total": 6,
+      "spread": -1.5,
+      "units": 2.0,
+      "juicePass": null,
+      "agreement": 5,
+      "weightedWinRate": 70.2,
+      "weightedRoi": 14.1,
+      "systems": [
+        {
+          "id": "rx3okHJ2Gv8qwqYg72c4",
+          "name": "Early Season NHL Divisional Home Favorites with Set Total",
+          "record": "86-23-0",
+          "games": 109,
+          "winRate": 78.9,
+          "roi": 26.0,
+          "last10record": "6-4-0",
+          "last10profit": -1
+        },
+        {
+          "id": "fiwGViungH2saOUhAkn8",
+          "name": "Early season div favs",
+          "record": "33-13-0",
+          "games": 46,
+          "winRate": 71.7,
+          "roi": 26.0,
+          "last10record": "8-2-0",
+          "last10profit": 5.4
+        },
+        {
+          "id": "m0H8rjahQdmeCF7C7iLl",
+          "name": "Early Season NHL Divisional Home Favorites Strategy",
+          "record": "163-68-0",
+          "games": 231,
+          "winRate": 70.6,
+          "roi": 15.8,
+          "last10record": "8-2-0",
+          "last10profit": 5.13
+        },
+        {
+          "id": "lBzKWZ6TyTJqhB6D3sCT",
+          "name": "Early season home divisional favorites",
+          "record": "176-76-0",
+          "games": 252,
+          "winRate": 69.8,
+          "roi": 12.3,
+          "last10record": "6-4-0",
+          "last10profit": -0.65
+        },
+        {
+          "id": "ZHhgsdBCFzlhQrWp8S1G",
+          "name": "Early Season Divisional Dominance at Home",
+          "record": "190-95-0",
+          "games": 285,
+          "winRate": 66.7,
+          "roi": 7.9,
+          "last10record": "6-4-0",
+          "last10profit": -0.65
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00Z",
+      "team": "Astros",
+      "opponent": "White Sox",
+      "betType": "Under",
+      "bet": "Under 7.5 (-108)",
+      "price": "-108",
+      "total": 7.5,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "weightedWinRate": 65.5,
+      "weightedRoi": 24.1,
+      "systems": [
+        {
+          "id": "YYygEkZvRNr1FERgvoH4",
+          "name": "Astros as Favorites with Hunter Brown Starting from 2025",
+          "record": "26-13-0",
+          "games": 39,
+          "winRate": 66.7,
+          "roi": 27.3,
+          "last10record": "7-3-0",
+          "last10profit": 3.7
+        },
+        {
+          "id": "7j4wdNGQgIbT5SG1uwS8",
+          "name": "Playoff low total unders since 2017",
+          "record": "46-25-4",
+          "games": 75,
+          "winRate": 64.8,
+          "roi": 22.4,
+          "last10record": "2-7-1",
+          "last10profit": -5.7
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907963",
+      "game": "Red Sox at Yankees",
+      "start": "2026-10-01T00:00Z",
+      "team": "Yankees",
+      "opponent": "Red Sox",
+      "betType": "Over",
+      "bet": "Over 6.5 (-122)",
+      "price": "-122",
+      "total": 6.5,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "weightedWinRate": 64.1,
+      "weightedRoi": 22.0,
+      "systems": [
+        {
+          "id": "BJlBp7ZAZt7zghjAtPdX",
+          "name": "Yankees Games Go Over After Consecutive High Scorers",
+          "record": "111-56-2",
+          "games": 169,
+          "winRate": 66.5,
+          "roi": 26.6,
+          "last10record": "9-1-0",
+          "last10profit": 7.9
+        },
+        {
+          "id": "e7tAXhaMs83Ci5wcYT7B",
+          "name": "MLB Playoffs: Consecutive Games Against Same Team Go Over",
+          "record": "59-39-4",
+          "games": 102,
+          "winRate": 60.2,
+          "roi": 14.3,
+          "last10record": "4-5-1",
+          "last10profit": -1.5
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907972",
+      "game": "Phillies at Braves",
+      "start": "2026-09-30T18:00Z",
+      "team": "Phillies",
+      "opponent": "Braves",
+      "betType": "Over",
+      "bet": "Over 7 (-118)",
+      "price": "-118",
+      "total": 7,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "weightedWinRate": 61.7,
+      "weightedRoi": 16.3,
+      "systems": [
+        {
+          "id": "8MvxEeGeq6TvblOpA7W9",
+          "name": "Playoff Vets Over Hit as Away Favorites",
+          "record": "3-0-1",
+          "games": 4,
+          "winRate": 100.0,
+          "roi": 68.2,
+          "last10record": "3-0-1",
+          "last10profit": 3
+        },
+        {
+          "id": "e7tAXhaMs83Ci5wcYT7B",
+          "name": "MLB Playoffs: Consecutive Games Against Same Team Go Over",
+          "record": "59-39-4",
+          "games": 102,
+          "winRate": 60.2,
+          "roi": 14.3,
+          "last10record": "4-5-1",
+          "last10profit": -1.5
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907972",
+      "game": "Phillies at Braves",
+      "start": "2026-09-30T18:00Z",
+      "team": "Braves",
+      "opponent": "Phillies",
+      "betType": "Money line",
+      "bet": "Braves ML (-103)",
+      "price": "-103",
+      "total": 7,
+      "spread": 1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "weightedWinRate": 61.4,
+      "weightedRoi": 27.8,
+      "systems": [
+        {
+          "id": "hF13MtiEOPNK2MvUeJlL",
+          "name": "Playoff Home Teams Outscoring League Averages",
+          "record": "32-10-0",
+          "games": 42,
+          "winRate": 76.2,
+          "roi": 26.6,
+          "last10record": "7-3-0",
+          "last10profit": 2.24
+        },
+        {
+          "id": "rXyY8hWCBnglGXPrXZZz",
+          "name": "Playoffs: Fade Favs Who Lost the Prev game & score <=3 Runs",
+          "record": "78-59-0",
+          "games": 137,
+          "winRate": 56.9,
+          "roi": 28.2,
+          "last10record": "5-5-0",
+          "last10profit": 1.1
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00Z",
+      "team": "White Sox",
+      "opponent": "Astros",
+      "betType": "Money line",
+      "bet": "White Sox ML (+128)",
+      "price": "+128",
+      "total": 7.5,
+      "spread": 1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "weightedWinRate": 57.7,
+      "weightedRoi": 31.7,
+      "systems": [
+        {
+          "id": "VbUFpoi97UUoJ3HMO3FD",
+          "name": "Playoff Teams Outperforming with Moderate Totals",
+          "record": "89-63-0",
+          "games": 152,
+          "winRate": 58.5,
+          "roi": 34.9,
+          "last10record": "6-4-0",
+          "last10profit": 3.76
+        },
+        {
+          "id": "rXyY8hWCBnglGXPrXZZz",
+          "name": "Playoffs: Fade Favs Who Lost the Prev game & score <=3 Runs",
+          "record": "78-59-0",
+          "games": 137,
+          "winRate": 56.9,
+          "roi": 28.2,
+          "last10record": "5-5-0",
+          "last10profit": 1.1
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907975",
+      "game": "Cubs at Padres",
+      "start": "2026-10-01T02:00Z",
+      "team": "Padres",
+      "opponent": "Cubs",
+      "betType": "Money line",
+      "bet": "Padres ML (-149)",
+      "price": "-149",
+      "total": 7.5,
+      "spread": -1.5,
+      "units": 0.5,
+      "juicePass": null,
+      "agreement": 1,
+      "weightedWinRate": 100.0,
+      "weightedRoi": 115.8,
+      "systems": [
+        {
+          "id": "6HPkKOOBh7JztVqLeUPQ",
+          "name": "Wild Card Game 2: Shutout Revenge",
+          "record": "4-0-0",
+          "games": 4,
+          "winRate": 100.0,
+          "roi": 115.8,
+          "last10record": "4-0-0",
+          "last10profit": 4.97
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907963",
+      "game": "Red Sox at Yankees",
+      "start": "2026-10-01T00:00Z",
+      "team": "Yankees",
+      "opponent": "Red Sox",
+      "betType": "Money line",
+      "bet": "Yankees ML (-136)",
+      "price": "-136",
+      "total": 6.5,
+      "spread": -1.5,
+      "units": 0.5,
+      "juicePass": null,
+      "agreement": 1,
+      "weightedWinRate": 100.0,
+      "weightedRoi": 115.8,
+      "systems": [
+        {
+          "id": "6HPkKOOBh7JztVqLeUPQ",
+          "name": "Wild Card Game 2: Shutout Revenge",
+          "record": "4-0-0",
+          "games": 4,
+          "winRate": 100.0,
+          "roi": 115.8,
+          "last10record": "4-0-0",
+          "last10profit": 4.97
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907972",
+      "game": "Phillies at Braves",
+      "start": "2026-09-30T18:00Z",
+      "team": "Phillies",
+      "opponent": "Braves",
+      "betType": "Under",
+      "bet": "Under 7 (-102)",
+      "price": "-102",
+      "total": 7,
+      "spread": -1.5,
+      "units": 0.5,
+      "juicePass": null,
+      "agreement": 1,
+      "weightedWinRate": 64.8,
+      "weightedRoi": 22.4,
+      "systems": [
+        {
+          "id": "7j4wdNGQgIbT5SG1uwS8",
+          "name": "Playoff low total unders since 2017",
+          "record": "46-25-4",
+          "games": 75,
+          "winRate": 64.8,
+          "roi": 22.4,
+          "last10record": "2-7-1",
+          "last10profit": -5.7
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907975",
+      "game": "Cubs at Padres",
+      "start": "2026-10-01T02:00Z",
+      "team": "Cubs",
+      "opponent": "Padres",
+      "betType": "Over",
+      "bet": "Over 7.5 (-125)",
+      "price": "-125",
+      "total": 7.5,
+      "spread": 1.5,
+      "units": 0.5,
+      "juicePass": null,
+      "agreement": 1,
+      "weightedWinRate": 60.2,
+      "weightedRoi": 14.3,
+      "systems": [
+        {
+          "id": "e7tAXhaMs83Ci5wcYT7B",
+          "name": "MLB Playoffs: Consecutive Games Against Same Team Go Over",
+          "record": "59-39-4",
+          "games": 102,
+          "winRate": 60.2,
+          "roi": 14.3,
+          "last10record": "4-5-1",
+          "last10profit": -1.5
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00Z",
+      "team": "White Sox",
+      "opponent": "Astros",
+      "betType": "Over",
+      "bet": "Over 7.5 (-112)",
+      "price": "-112",
+      "total": 7.5,
+      "spread": 1.5,
+      "units": 0.5,
+      "juicePass": null,
+      "agreement": 1,
+      "weightedWinRate": 60.2,
+      "weightedRoi": 14.3,
+      "systems": [
+        {
+          "id": "e7tAXhaMs83Ci5wcYT7B",
+          "name": "MLB Playoffs: Consecutive Games Against Same Team Go Over",
+          "record": "59-39-4",
+          "games": 102,
+          "winRate": 60.2,
+          "roi": 14.3,
+          "last10record": "4-5-1",
+          "last10profit": -1.5
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907972",
+      "game": "Phillies at Braves",
+      "start": "2026-09-30T18:00:00.000+00:00",
+      "player": "Ha-Seong Kim",
+      "playerId": "92fad545-f26f-4271-8c0b-9ea864d24256",
+      "team": "ATL",
+      "opponent": "PHI",
+      "market": "HITTER_HITS",
+      "side": "under",
+      "bet": "Ha-Seong Kim Under 0.5 Hits (-120)",
+      "prop": "Under 0.5 Hits",
+      "line": 0.5,
+      "price": "-120",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMHHHHHHH",
+      "hitRate": 90.0,
+      "hits": 9,
+      "decided": 10,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": 8.32,
+          "rank": 8,
+          "of": 30,
+          "team": "ATL"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 8.43,
+          "rank": 20,
+          "of": 30,
+          "team": "PHI"
+        },
+        "note": ""
+      },
+      "onCard": true
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907963",
+      "game": "Red Sox at Yankees",
+      "start": "2026-10-01T00:00:00.000+00:00",
+      "player": "Max Fried",
+      "playerId": "149e54a3-97fc-46a7-a1aa-5923a8082e73",
+      "team": "NYY",
+      "opponent": "BOS",
+      "market": "PITCHER_EARNED_RUNS",
+      "side": "under",
+      "bet": "Max Fried Under 1.5 Earned Runs (-109)",
+      "prop": "Under 1.5 Earned Runs",
+      "line": 1.5,
+      "price": "-109",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "MHHHHHHHMH",
+      "hitRate": 87.5,
+      "hits": 8,
+      "decided": 10,
+      "tags": [
+        "bounce"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "era",
+          "value": 3.24,
+          "rank": 1,
+          "of": 30,
+          "team": "NYY"
+        },
+        "defense": {
+          "stat": "runsPerGameOpp",
+          "value": 4.25,
+          "rank": 23,
+          "of": 30,
+          "team": "BOS"
+        },
+        "note": "Pitcher ERA (1 is lowest). Opponent runs per game (1 is most)."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907975",
+      "game": "Cubs at Padres",
+      "start": "2026-10-01T02:00:00.000+00:00",
+      "player": "Kevin Gausman",
+      "playerId": "2862e3e6-8f3c-4a8b-a1a1-818985019b9b",
+      "team": "CHC",
+      "opponent": "SD",
+      "market": "PITCHER_STRIKEOUTS",
+      "side": "over",
+      "bet": "Kevin Gausman Over 4.5 Strikeouts (-107)",
+      "prop": "Over 4.5 Strikeouts",
+      "line": 4.5,
+      "price": "-107",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHHHHHHHMM",
+      "hitRate": 100.0,
+      "hits": 8,
+      "decided": 10,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "k9",
+          "value": 7.84,
+          "rank": 26,
+          "of": 30,
+          "team": "CHC"
+        },
+        "defense": {
+          "stat": "hitsPerGameOpp",
+          "value": 8.11,
+          "rank": 19,
+          "of": 30,
+          "team": "SD"
+        },
+        "note": "Pitcher K/9 (1 is most). Opponent hits per game."
+      },
+      "onCard": true
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907972",
+      "game": "Phillies at Braves",
+      "start": "2026-09-30T18:00:00.000+00:00",
+      "player": "Ozzie Albies",
+      "playerId": "a75e667f-6499-4046-a779-6da29756b1a5",
+      "team": "ATL",
+      "opponent": "PHI",
+      "market": "HITTER_SINGLES",
+      "side": "under",
+      "bet": "Ozzie Albies Under 0.5 Singles (-113)",
+      "prop": "Under 0.5 Singles",
+      "line": 0.5,
+      "price": "-113",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHHHMMHMHH",
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": 8.32,
+          "rank": 8,
+          "of": 30,
+          "team": "ATL"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 8.43,
+          "rank": 20,
+          "of": 30,
+          "team": "PHI"
+        },
+        "note": "Hits, not singles."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00:00.000+00:00",
+      "player": "Andrew Benintendi",
+      "playerId": "047f09e8-8a64-4e13-aea1-f513d6381eb9",
+      "team": "CWS",
+      "opponent": "HOU",
+      "market": "HITTER_HITS",
+      "side": "under",
+      "bet": "Andrew Benintendi Under 0.5 Hits (-107)",
+      "prop": "Under 0.5 Hits",
+      "line": 0.5,
+      "price": "-107",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HMHHHMHHHM",
+      "hitRate": 80.0,
+      "hits": 7,
+      "decided": 10,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 7.88,
+          "rank": 9,
+          "of": 30,
+          "team": "HOU"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00:00.000+00:00",
+      "player": "Colson Montgomery",
+      "playerId": "fa5fbc80-7a57-46c4-9c96-09d7f795f7ad",
+      "team": "CWS",
+      "opponent": "HOU",
+      "market": "HITTER_HITS_PLUS_RUNS_PLUS_RUNS_BATTED_IN",
+      "side": "under",
+      "bet": "Colson Montgomery Under 0.5 Hits + Runs + RBIs (-104)",
+      "prop": "Under 0.5 Hits + Runs + RBIs",
+      "line": 0.5,
+      "price": "-104",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "MHHHHHHMHM",
+      "hitRate": 85.7,
+      "hits": 7,
+      "decided": 10,
+      "tags": [
+        "bounce"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "runsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "defense": {
+          "stat": "runsAllowedPerGame",
+          "value": 4.73,
+          "rank": 24,
+          "of": 30,
+          "team": "HOU"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00:00.000+00:00",
+      "player": "Jeremy Pena",
+      "playerId": "a41d51b3-4512-4c4d-826e-b34d49496db4",
+      "team": "HOU",
+      "opponent": "CWS",
+      "market": "HITTER_SINGLES",
+      "side": "over",
+      "bet": "Jeremy Pena Over 0.5 Singles (-115)",
+      "prop": "Over 0.5 Singles",
+      "line": 0.5,
+      "price": "-115",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHHMHHHMMH",
+      "hitRate": 80.0,
+      "hits": 7,
+      "decided": 10,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": 8.15,
+          "rank": 17,
+          "of": 30,
+          "team": "HOU"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "note": "Hits, not singles."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00:00.000+00:00",
+      "player": "Jose Altuve",
+      "playerId": "364f712d-9552-4c01-8a73-525cf4ce7c8a",
+      "team": "HOU",
+      "opponent": "CWS",
+      "market": "HITTER_SINGLES",
+      "side": "over",
+      "bet": "Jose Altuve Over 0.5 Singles (-111)",
+      "prop": "Over 0.5 Singles",
+      "line": 0.5,
+      "price": "-111",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "MHHMMHHHHH",
+      "hitRate": 55.0,
+      "hits": 7,
+      "decided": 10,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": 8.15,
+          "rank": 17,
+          "of": 30,
+          "team": "HOU"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "note": "Hits, not singles."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00:00.000+00:00",
+      "player": "Munetaka Murakami",
+      "playerId": "d48a75b5-9eb0-47d8-8fc2-457699748e53",
+      "team": "CWS",
+      "opponent": "HOU",
+      "market": "HITTER_HITS",
+      "side": "over",
+      "bet": "Munetaka Murakami Over 0.5 Hits (-115)",
+      "prop": "Over 0.5 Hits",
+      "line": 0.5,
+      "price": "-115",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHMHHHHMHM",
+      "hitRate": 85.7,
+      "hits": 7,
+      "decided": 10,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 7.88,
+          "rank": 9,
+          "of": 30,
+          "team": "HOU"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00:00.000+00:00",
+      "player": "Sam Antonacci",
+      "playerId": "dbf6d03f-b9a2-4c42-99a8-b6f4fdb0a6f2",
+      "team": "CWS",
+      "opponent": "HOU",
+      "market": "HITTER_SINGLES",
+      "side": "over",
+      "bet": "Sam Antonacci Over 0.5 Singles (-120)",
+      "prop": "Over 0.5 Singles",
+      "line": 0.5,
+      "price": "-120",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHHHHHHMMM",
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 7.88,
+          "rank": 9,
+          "of": 30,
+          "team": "HOU"
+        },
+        "note": "Hits, not singles."
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00:00.000+00:00",
+      "player": "Sean Burke",
+      "playerId": "54c20c37-9e7a-4eab-a734-076b5513d550",
+      "team": "CWS",
+      "opponent": "HOU",
+      "market": "PITCHER_WALKS_ALLOWED",
+      "side": "over",
+      "bet": "Sean Burke Over 1.5 Walks Allowed (-116)",
+      "prop": "Over 1.5 Walks Allowed",
+      "line": 1.5,
+      "price": "-116",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "MHHHHHMHMH",
+      "hitRate": 83.3,
+      "hits": 7,
+      "decided": 10,
+      "tags": [
+        "bounce"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "walksAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "defense": {
+          "stat": "walksPerGameOpp",
+          "value": 3.27,
+          "rank": 16,
+          "of": 30,
+          "team": "HOU"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00:00.000+00:00",
+      "player": "Taylor Trammell",
+      "playerId": "abe13db0-186b-4795-bded-38dc56063d9c",
+      "team": "HOU",
+      "opponent": "CWS",
+      "market": "HITTER_HITS_PLUS_RUNS_PLUS_RUNS_BATTED_IN",
+      "side": "under",
+      "bet": "Taylor Trammell Under 0.5 Hits + Runs + RBIs (-107)",
+      "prop": "Under 0.5 Hits + Runs + RBIs",
+      "line": 0.5,
+      "price": "-107",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHHHHMHHMM",
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "runsPerGame",
+          "value": 4.53,
+          "rank": 13,
+          "of": 30,
+          "team": "HOU"
+        },
+        "defense": {
+          "stat": "runsAllowedPerGame",
+          "value": null,
+          "rank": null,
+          "of": null,
+          "team": "CWS"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907963",
+      "game": "Red Sox at Yankees",
+      "start": "2026-10-01T00:00:00.000+00:00",
+      "player": "Jahmai Jones",
+      "playerId": "451fc90b-597a-4a8e-9dfa-756542c39147",
+      "team": "BOS",
+      "opponent": "NYY",
+      "market": "HITTER_HITS",
+      "side": "under",
+      "bet": "Jahmai Jones Under 0.5 Hits (-108)",
+      "prop": "Under 0.5 Hits",
+      "line": 0.5,
+      "price": "-108",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMHHMHHMH",
+      "hitRate": 83.3,
+      "hits": 7,
+      "decided": 10,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": 8.19,
+          "rank": 16,
+          "of": 30,
+          "team": "BOS"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 7.48,
+          "rank": 3,
+          "of": 30,
+          "team": "NYY"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907975",
+      "game": "Cubs at Padres",
+      "start": "2026-10-01T02:00:00.000+00:00",
+      "player": "Ethan Salas",
+      "playerId": "ea513cf7-8cdf-4c80-9ba4-7a7b4e978034",
+      "team": "SD",
+      "opponent": "CHC",
+      "market": "HITTER_HITS",
+      "side": "over",
+      "bet": "Ethan Salas Over 0.5 Hits (-105)",
+      "prop": "Over 0.5 Hits",
+      "line": 0.5,
+      "price": "-105",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHHHMHMHMH",
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": 8.11,
+          "rank": 19,
+          "of": 30,
+          "team": "SD"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 8.17,
+          "rank": 17,
+          "of": 30,
+          "team": "CHC"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907975",
+      "game": "Cubs at Padres",
+      "start": "2026-10-01T02:00:00.000+00:00",
+      "player": "Jackson Merrill",
+      "playerId": "c1012999-b1dc-4bfe-ae16-38b5be3c3a29",
+      "team": "SD",
+      "opponent": "CHC",
+      "market": "HITTER_HITS_PLUS_RUNS_PLUS_RUNS_BATTED_IN",
+      "side": "over",
+      "bet": "Jackson Merrill Over 1.5 Hits + Runs + RBIs (-115)",
+      "prop": "Over 1.5 Hits + Runs + RBIs",
+      "line": 1.5,
+      "price": "-115",
+      "book": "fanduel",
+      "units": 0.5,
+      "last10": "HHHHMMHMHH",
+      "hitRate": 100.0,
+      "hits": 7,
+      "decided": 10,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "runsPerGame",
+          "value": 4.46,
+          "rank": 16,
+          "of": 30,
+          "team": "SD"
+        },
+        "defense": {
+          "stat": "runsAllowedPerGame",
+          "value": 4.34,
+          "rank": 12,
+          "of": 30,
+          "team": "CHC"
+        },
+        "note": ""
+      },
+      "onCard": false
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907975",
+      "game": "Cubs at Padres",
+      "start": "2026-10-01T02:00:00.000+00:00",
+      "player": "Nick Pivetta",
+      "playerId": "623327ad-b685-4af3-ac9d-f375369e7be3",
+      "team": "SD",
+      "opponent": "CHC",
+      "market": "PITCHER_OUTS",
+      "side": "over",
+      "bet": "Nick Pivetta Over 13.5 Outs (-116)",
+      "prop": "Over 13.5 Outs",
+      "line": 13.5,
+      "price": "-116",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMHMHHMHH",
+      "hitRate": 85.0,
+      "hits": 7,
+      "decided": 10,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "era",
+          "value": 3.99,
+          "rank": 10,
+          "of": 30,
+          "team": "SD"
+        },
+        "defense": {
+          "stat": "runsPerGameOpp",
+          "value": 5.25,
+          "rank": 1,
+          "of": 30,
+          "team": "CHC"
+        },
+        "note": "Pitcher ERA (1 is lowest). Opponent runs per game (1 is most)."
+      },
+      "onCard": false
+    }
+  ],
+  "sits": [],
+  "unitTotal": 7.0,
+  "games": [
+    {
+      "id": "401907972",
+      "sport": "MLB",
+      "start": "2026-09-30T18:00Z",
+      "name": "Philadelphia Phillies at Atlanta Braves",
+      "home": {
+        "id": "15",
+        "abbr": "ATL",
+        "name": "Atlanta Braves",
+        "short": "Braves",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "22",
+        "abbr": "PHI",
+        "name": "Philadelphia Phillies",
+        "short": "Phillies",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.0,
+        "mlHome": "-103",
+        "mlAway": "-117",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-185"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+152"
+        },
+        "over": {
+          "line": "o7.0",
+          "odds": "-118"
+        },
+        "under": {
+          "line": "u7.0",
+          "odds": "-102"
+        }
+      }
+    },
+    {
+      "id": "401907897",
+      "sport": "MLB",
+      "start": "2026-09-30T21:00Z",
+      "name": "Chicago White Sox at Houston Astros",
+      "home": {
+        "id": "18",
+        "abbr": "HOU",
+        "name": "Houston Astros",
+        "short": "Astros",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHW",
+        "name": "Chicago White Sox",
+        "short": "White Sox",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-155",
+        "mlAway": "+128",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+143"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-174"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": -155.0
+      }
+    },
+    {
+      "id": "401907963",
+      "sport": "MLB",
+      "start": "2026-10-01T00:00Z",
+      "name": "Boston Red Sox at New York Yankees",
+      "home": {
+        "id": "10",
+        "abbr": "NYY",
+        "name": "New York Yankees",
+        "short": "Yankees",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "2",
+        "abbr": "BOS",
+        "name": "Boston Red Sox",
+        "short": "Red Sox",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-136",
+        "mlAway": "+113",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+163"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-198"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-122"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+101"
+        },
+        "spreadHomeNum": -136.0
+      }
+    },
+    {
+      "id": "401907975",
+      "sport": "MLB",
+      "start": "2026-10-01T02:00Z",
+      "name": "Chicago Cubs at San Diego Padres",
+      "home": {
+        "id": "25",
+        "abbr": "SD",
+        "name": "San Diego Padres",
+        "short": "Padres",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "16",
+        "abbr": "CHC",
+        "name": "Chicago Cubs",
+        "short": "Cubs",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.0,
+        "mlHome": "-149",
+        "mlAway": "+123",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+147"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-178"
+        },
+        "over": {
+          "line": "o7",
+          "odds": "-125"
+        },
+        "under": {
+          "line": "u7",
+          "odds": "+104"
+        },
+        "spreadHomeNum": -149.0
+      }
+    },
+    {
+      "id": "401891821",
+      "sport": "NHL",
+      "start": "2026-09-30T23:30Z",
+      "name": "Pittsburgh Penguins at Philadelphia Flyers",
+      "home": {
+        "id": "15",
+        "abbr": "PHI",
+        "name": "Philadelphia Flyers",
+        "short": "Flyers",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "16",
+        "abbr": "PIT",
+        "name": "Pittsburgh Penguins",
+        "short": "Penguins",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-148",
+        "mlAway": "+124",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+180"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-218"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+110"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-130"
+        },
+        "spreadHomeNum": -148.0
+      }
+    },
+    {
+      "id": "401892431",
+      "sport": "NHL",
+      "start": "2026-09-30T23:30Z",
+      "name": "New York Islanders at Toronto Maple Leafs",
+      "home": {
+        "id": "21",
+        "abbr": "TOR",
+        "name": "Toronto Maple Leafs",
+        "short": "Maple Leafs",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "12",
+        "abbr": "NYI",
+        "name": "New York Islanders",
+        "short": "Islanders",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-125",
+        "mlAway": "+105",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+195"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-238"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+114"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-135"
+        },
+        "spreadHomeNum": -125.0
+      }
+    },
+    {
+      "id": "401891780",
+      "sport": "NHL",
+      "start": "2026-10-01T02:00Z",
+      "name": "Los Angeles Kings at Colorado Avalanche",
+      "home": {
+        "id": "17",
+        "abbr": "COL",
+        "name": "Colorado Avalanche",
+        "short": "Avalanche",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "8",
+        "abbr": "LA",
+        "name": "Los Angeles Kings",
+        "short": "Kings",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-192",
+        "mlAway": "+160",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+130"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-155"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+105"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-125"
+        },
+        "spreadHomeNum": -192.0
+      }
+    }
+  ]
+}

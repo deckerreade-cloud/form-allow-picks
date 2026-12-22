@@ -1,0 +1,92 @@
+{
+  "date": "2026-10-22",
+  "savedAt": "2026-10-22T19:37:11.274090+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-22",
+      "gameId": "401909094",
+      "game": "Nuggets at Thunder",
+      "start": "2026-10-23T01:30Z",
+      "team": "Thunder",
+      "opponent": "Nuggets",
+      "betType": "Spread",
+      "bet": "Thunder -7.5 (-110)",
+      "price": "-110",
+      "total": 232.5,
+      "spread": -7.5,
+      "units": 3.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 79.1,
+      "weightedRoi": 51.0,
+      "systems": [
+        {
+          "id": "kenT0W3odwYvd8ZaCkO6",
+          "name": "Thunder Home Revenge ",
+          "record": "34-9-0",
+          "games": 43,
+          "winRate": 79.1,
+          "roi": 51.0,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is the Thunder.",
+            "The season is >= 2023.",
+            "The team is at home.",
+            "The team failed to cover the spread in their previous matchup against this opponent.",
+            "The team lost their previous matchup against this opponent."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-22",
+      "gameId": "401873010",
+      "game": "Patriots at Bears",
+      "start": "2026-10-23T00:15Z",
+      "team": "Bears",
+      "opponent": "Patriots",
+      "betType": "Under",
+      "bet": "Under 50.5 (-105)",
+      "price": "-105",
+      "total": 50.5,
+      "spread": -3,
+      "units": 3.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 81.1,
+      "weightedRoi": 53.9,
+      "systems": [
+        {
+          "id": "t43AiXc2zOB6ZNPv6MSl",
+          "name": "Prime Time Home Teams Under Hit After Dark",
+          "record": "43-10-1",
+          "games": 54,
+          "winRate": 81.1,
+          "roi": 53.9,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The season is >= 2021.",
+            "The game begins after 7 PM EST.",
+            "The team's spread is >= -10.5",
+            "The team is at home.",
+            "The team's spread is <= 6.5",
+            "The team's previous matchup against this opponent started before 7 PM EST.",
+            "The team's spread was lower in their previous matchup against this opponent.",
+            "The O/U total is set at >= 40.5.",
+            "The team's money line is >= -320"
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Form Allow Daily Card — 2026-12-20
+Venue-split L6 duals + blend gap + H2H sizing + weather/injuries/QB kill
+====================================================================
+
+[NFL]
+  No qualifying plays.
+
+[CBB]
+  1. 1.5U UCI TT O69.5 (UCI @ HAW, 03:00Z) — 5/6 + 4/6 · blend 76.0 (gap +6.5) · H2H 1/4 fight → -0.5U
+  2. 1.0U KENT TT O77.0 (OMA @ KENT, 00:00Z) — 3/5 + 4/6 · blend 81.5 (gap +4.5) · no H2H
+
+Total NFL+CBB exposure: 2.5U
+CBB-only tighter slip: top 2 (2.5U)

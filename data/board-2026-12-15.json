@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-15",
+  "label": "Tuesday, December 15",
+  "builtAt": "2026-12-14T20:56:25.823574+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 1 unit per play",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 0,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-15",
+      "gameId": null,
+      "game": "SEA vs AUPEA",
+      "start": null,
+      "team": "SEA",
+      "opponent": "AUPEA",
+      "betType": "Under",
+      "bet": "Under 146 (-1450)",
+      "price": "-1450",
+      "total": 146,
+      "spread": -13.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.6,
+      "weightedRoi": 30.9,
+      "systems": [
+        {
+          "id": "UsDrkAmY0yHsBc8jeGAw",
+          "name": "Seattle Favored vs Unranked with Totals >=130.5",
+          "record": "107-49-0",
+          "games": 156,
+          "winRate": 68.6,
+          "roi": 30.9,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The team is Seattle.",
+            "The team is favored to win.",
+            "The O/U total is set at >= 130.5.",
+            "The team is unranked."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-15",
+      "gameId": null,
+      "game": "SEA vs AUPEA",
+      "start": null,
+      "team": "SEA",
+      "opponent": "AUPEA",
+      "betType": "Under",
+      "bet": "Under 145 (-1450)",
+      "price": "-1450",
+      "total": 145,
+      "spread": -13.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 67.4,
+      "weightedRoi": 28.7,
+      "systems": [
+        {
+          "id": "5D1Z2OHNJuwr8NUFVogF",
+          "name": "Seattle Home Favorite Under\u2019s",
+          "record": "78-35-0",
+          "games": 113,
+          "winRate": 69.0,
+          "roi": 31.8,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is favored to win.",
+            "The team is at home.",
+            "The team is Seattle."
+          ]
+        },
+        {
+          "id": "uqTvo0RXtC7Gd7x2L7lx",
+          "name": "Seattle Home Games Tend to Go Under Since 2015",
+          "record": "79-41-0",
+          "games": 120,
+          "winRate": 65.8,
+          "roi": 25.7,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team is at home.",
+            "The team is Seattle.",
+            "The season is >= 2015."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-15",
+      "gameId": null,
+      "game": "MIDTN vs AUB",
+      "start": null,
+      "team": "MIDTN",
+      "opponent": "AUB",
+      "betType": "Under",
+      "bet": "Under 144.5 (+2000)",
+      "price": "+2000",
+      "total": 144.5,
+      "spread": 23,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.2,
+      "weightedRoi": 28.2,
+      "systems": [
+        {
+          "id": "bG3JH8e2UN5y5x775j1L",
+          "name": "Middle Tenn. St. After a Loss with High O/U Total",
+          "record": "88-43-1",
+          "games": 132,
+          "winRate": 67.2,
+          "roi": 28.2,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team lost their previous game.",
+            "The team is Middle Tenn. St..",
+            "The team's spread is >= -11.5",
+            "The O/U total is set at >= 136."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-15",
+      "gameId": null,
+      "game": "NOCAR vs NCSTA",
+      "start": null,
+      "team": "NOCAR",
+      "opponent": "NCSTA",
+      "betType": "Spread",
+      "bet": "NOCAR -1.5 (-118)",
+      "price": "-118",
+      "total": 151.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 27.3,
+      "systems": [
+        {
+          "id": "PUd7B9t4zRNRAW3fjMYP",
+          "name": "Fade NC State vs ACC Opponents since 2019",
+          "record": "84-42-0",
+          "games": 126,
+          "winRate": 66.7,
+          "roi": 27.3,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The season is >= 2019.",
+            "The opponent is the NCSTA.",
+            "The team is playing against an opponent in the same conference.",
+            "The O/U total is set at <= 155.",
+            "The O/U total is set at >= 128.5.",
+            "The team's spread is >= -21.5"
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-15",
+      "gameId": null,
+      "game": "SEA vs AUPEA",
+      "start": null,
+      "team": "SEA",
+      "opponent": "AUPEA",
+      "betType": "Under",
+      "bet": "Under 146 (-1450)",
+      "price": "-1450",
+      "total": 146,
+      "spread": -13.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.6,
+      "weightedRoi": 30.9,
+      "systems": [
+        {
+          "id": "UsDrkAmY0yHsBc8jeGAw",
+          "name": "Seattle Favored vs Unranked with Totals >=130.5",
+          "record": "107-49-0",
+          "games": 156,
+          "winRate": 68.6,
+          "roi": 30.9,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The team is Seattle.",
+            "The team is favored to win.",
+            "The O/U total is set at >= 130.5.",
+            "The team is unranked."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-15",
+      "gameId": null,
+      "game": "SEA vs AUPEA",
+      "start": null,
+      "team": "SEA",
+      "opponent": "AUPEA",
+      "betType": "Under",
+      "bet": "Under 145 (-1450)",
+      "price": "-1450",
+      "total": 145,
+      "spread": -13.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 67.4,
+      "weightedRoi": 28.7,
+      "systems": [
+        {
+          "id": "5D1Z2OHNJuwr8NUFVogF",
+          "name": "Seattle Home Favorite Under\u2019s",
+          "record": "78-35-0",
+          "games": 113,
+          "winRate": 69.0,
+          "roi": 31.8,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is favored to win.",
+            "The team is at home.",
+            "The team is Seattle."
+          ]
+        },
+        {
+          "id": "uqTvo0RXtC7Gd7x2L7lx",
+          "name": "Seattle Home Games Tend to Go Under Since 2015",
+          "record": "79-41-0",
+          "games": 120,
+          "winRate": 65.8,
+          "roi": 25.7,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team is at home.",
+            "The team is Seattle.",
+            "The season is >= 2015."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-15",
+      "gameId": null,
+      "game": "MIDTN vs AUB",
+      "start": null,
+      "team": "MIDTN",
+      "opponent": "AUB",
+      "betType": "Under",
+      "bet": "Under 144.5 (+2000)",
+      "price": "+2000",
+      "total": 144.5,
+      "spread": 23,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.2,
+      "weightedRoi": 28.2,
+      "systems": [
+        {
+          "id": "bG3JH8e2UN5y5x775j1L",
+          "name": "Middle Tenn. St. After a Loss with High O/U Total",
+          "record": "88-43-1",
+          "games": 132,
+          "winRate": 67.2,
+          "roi": 28.2,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team lost their previous game.",
+            "The team is Middle Tenn. St..",
+            "The team's spread is >= -11.5",
+            "The O/U total is set at >= 136."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-15",
+      "gameId": null,
+      "game": "NOCAR vs NCSTA",
+      "start": null,
+      "team": "NOCAR",
+      "opponent": "NCSTA",
+      "betType": "Spread",
+      "bet": "NOCAR -1.5 (-118)",
+      "price": "-118",
+      "total": 151.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 27.3,
+      "systems": [
+        {
+          "id": "PUd7B9t4zRNRAW3fjMYP",
+          "name": "Fade NC State vs ACC Opponents since 2019",
+          "record": "84-42-0",
+          "games": 126,
+          "winRate": 66.7,
+          "roi": 27.3,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The season is >= 2019.",
+            "The opponent is the NCSTA.",
+            "The team is playing against an opponent in the same conference.",
+            "The O/U total is set at <= 155.",
+            "The O/U total is set at >= 128.5.",
+            "The team's spread is >= -21.5"
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 0,
+  "games": []
+}

@@ -1,0 +1,98 @@
+{
+  "date": "2026-10-26",
+  "savedAt": "2026-10-26T19:12:44.048280+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-26",
+      "gameId": "401873009",
+      "game": "Cowboys at Eagles",
+      "start": "2026-10-27T00:15Z",
+      "team": "Cowboys",
+      "opponent": "Eagles",
+      "betType": "Spread",
+      "bet": "Cowboys -4.5 (-112)",
+      "price": "-112",
+      "total": 44,
+      "spread": -4.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.0,
+      "weightedRoi": 40.8,
+      "systems": [
+        {
+          "id": "PjD1Y5P9VEtgXV3SCByD",
+          "name": "Division Road Favorites Rebound from Loss",
+          "record": "39-13-3",
+          "games": 55,
+          "winRate": 75.0,
+          "roi": 40.8,
+          "last10record": "5-4-1",
+          "last10profit": 0.6,
+          "conditions": [
+            "The team is away.",
+            "The team is favored to win.",
+            "The team is playing against an opponent in the same division.",
+            "The team lost their previous game.",
+            "The O/U total is set at > 41.5.",
+            "The O/U total is set at < 50.",
+            "The opponent's winning percentage is less than 50%.",
+            "The team failed to cover the spread in their previous game.",
+            "The season is > 2002.",
+            "The team's spread is < -1",
+            "The week of the season is < 14.",
+            "The opponent scores less points per game than the league average for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-26",
+      "gameId": "401909872",
+      "game": "Pacers at Bucks",
+      "start": "2026-10-27T00:00Z",
+      "team": "Bucks",
+      "opponent": "Pacers",
+      "betType": "Spread",
+      "bet": "Bucks 4.5 (-112)",
+      "price": "-112",
+      "total": 238.5,
+      "spread": 4.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.3,
+      "weightedRoi": 40.8,
+      "systems": [
+        {
+          "id": "jRZ4VsuP3XLxFISaeB5H",
+          "name": "Early Season NBA Matchup: Fatigued Opponent, Recent Loss",
+          "record": "55-19-2",
+          "games": 76,
+          "winRate": 74.3,
+          "roi": 40.8,
+          "last10record": "10-0-0",
+          "last10profit": 10,
+          "conditions": [
+            "The game number of the season is < 26.",
+            "The opponent is on = 0 days rest.",
+            "The team lost their previous game.",
+            "The team's previous game was away.",
+            "The team is playing against an opponent in the same conference.",
+            "The opponent won their previous game.",
+            "The team's winning percentage is less than or equal to their opponent's.",
+            "The season is > 2016."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

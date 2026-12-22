@@ -1,0 +1,860 @@
+{
+  "date": "2026-12-09",
+  "label": "Wednesday, December 9",
+  "builtAt": "2026-12-09T20:32:31.328461+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 1 unit per play",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 6,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "WOFF vs GASO",
+      "start": null,
+      "team": "WOFF",
+      "opponent": "GASO",
+      "betType": "Over",
+      "bet": "Over 165 (-235)",
+      "price": "-235",
+      "total": 165,
+      "spread": -5.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.7,
+      "weightedRoi": 29.1,
+      "systems": [
+        {
+          "id": "4o5sU3NdkNh5vTf3DPPA",
+          "name": "Wofford Home Overs (O/U: >= 139)",
+          "record": "69-33-0",
+          "games": 102,
+          "winRate": 67.7,
+          "roi": 29.1,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is at home.",
+            "The team is Wofford.",
+            "The O/U total is set at >= 139.0.",
+            "The team's spread is <= 2.0"
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "EMICH vs TOL",
+      "start": null,
+      "team": "EMICH",
+      "opponent": "TOL",
+      "betType": "Spread",
+      "bet": "EMICH 3.5 (+135)",
+      "price": "+135",
+      "total": 142.5,
+      "spread": 3.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.8,
+      "weightedRoi": 23.6,
+      "systems": [
+        {
+          "id": "8VIFWFec0xexOgyRt96g",
+          "name": "MAC B2B Road Games vs OPP who was just at Home Depot",
+          "record": "68-37-1",
+          "games": 106,
+          "winRate": 64.8,
+          "roi": 23.6,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The opponent's previous game was at home.",
+            "The team is playing against an opponent in the same conference.",
+            "The team's conference is the MIDAM.",
+            "The team's previous game was away.",
+            "The team is away.",
+            "The season is > 2017."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "KST vs CMICH",
+      "start": null,
+      "team": "KST",
+      "opponent": "CMICH",
+      "betType": "Spread",
+      "bet": "KST -4.5 (-185)",
+      "price": "-185",
+      "total": 148.5,
+      "spread": -4.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.8,
+      "weightedRoi": 23.6,
+      "systems": [
+        {
+          "id": "8VIFWFec0xexOgyRt96g",
+          "name": "MAC B2B Road Games vs OPP who was just at Home Depot",
+          "record": "68-37-1",
+          "games": 106,
+          "winRate": 64.8,
+          "roi": 23.6,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The opponent's previous game was at home.",
+            "The team is playing against an opponent in the same conference.",
+            "The team's conference is the MIDAM.",
+            "The team's previous game was away.",
+            "The team is away.",
+            "The season is > 2017."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "MARQ vs NH",
+      "start": null,
+      "team": "MARQ",
+      "opponent": "NH",
+      "betType": "Spread",
+      "bet": "MARQ -32.5 (-50000)",
+      "price": "-50000",
+      "total": 135.5,
+      "spread": -32.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 63.9,
+      "weightedRoi": 22.1,
+      "systems": [
+        {
+          "id": "dbUmzEnjK0m39nRUIBWw",
+          "name": "big spread low total ",
+          "record": "65-34-1",
+          "games": 100,
+          "winRate": 65.7,
+          "roi": 25.3,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The season is >= 2023.",
+            "The team's spread is <= -26.0",
+            "The team's spread is >= -36.5",
+            "The O/U total is set at <= 140.5."
+          ]
+        },
+        {
+          "id": "ecYxjxHSgNfORnCybGKO",
+          "name": "Underdogs struggle after big blowout win",
+          "record": "171-99-4",
+          "games": 274,
+          "winRate": 63.3,
+          "roi": 20.9,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The opponent's ATS win percentage is >= 60 for the season at the time of the game.",
+            "The team's ATS win percentage is <= 40 for the season at the time of the game.",
+            "The team's previous game's ATS margin of victory >= 15",
+            "The game number of the season is >= 10."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "RUTG vs MICH",
+      "start": null,
+      "team": "RUTG",
+      "opponent": "MICH",
+      "betType": "Spread",
+      "bet": "RUTG 5.5 (+190)",
+      "price": "+190",
+      "total": 163.5,
+      "spread": 5.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 63.9,
+      "weightedRoi": 22.0,
+      "systems": [
+        {
+          "id": "GxqLyK8fBaz0Txh7sKDx",
+          "name": "BTS home dogs off ATS loss opponent went over ",
+          "record": "94-52-3",
+          "games": 149,
+          "winRate": 64.4,
+          "roi": 22.9,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is playing against an opponent in the same conference.",
+            "The team's conference is the B10.",
+            "The opponent's previous game went over the point total.",
+            "The team is at home.",
+            "The team is the underdog.",
+            "The team lost their previous game.",
+            "The team failed to cover the spread in their previous game.",
+            "The team was an underdog in their previous game."
+          ]
+        },
+        {
+          "id": "3ViaINx9YTPRoI16hScx",
+          "name": "Big 10 Home Dogs of 2.5+ Bounce Back After Loss ",
+          "record": "83-48-3",
+          "games": 134,
+          "winRate": 63.4,
+          "roi": 21.0,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The season is >= 2021.",
+            "The team is at home.",
+            "The team is the underdog.",
+            "The team's spread is >= 2.5",
+            "The team's conference is the B10.",
+            "The team lost their previous game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "DENV vs SHOUS",
+      "start": null,
+      "team": "DENV",
+      "opponent": "SHOUS",
+      "betType": "Over",
+      "bet": "Over 147.5 (+260)",
+      "price": "+260",
+      "total": 147.5,
+      "spread": 7,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 63.2,
+      "weightedRoi": 20.7,
+      "systems": [
+        {
+          "id": "kYTnvU87pyxzwMgnfpFo",
+          "name": "Denver Overs After Win",
+          "record": "98-57-0",
+          "games": 155,
+          "winRate": 63.2,
+          "roi": 20.7,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team won their previous game.",
+            "The team is Denver.",
+            "The O/U total is set at <= 158.0.",
+            "The team's spread is <= 27.5",
+            "The season is >= 2011."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "WOFF vs GASO",
+      "start": null,
+      "team": "WOFF",
+      "opponent": "GASO",
+      "betType": "Over",
+      "bet": "Over 165 (-235)",
+      "price": "-235",
+      "total": 165,
+      "spread": -5.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.7,
+      "weightedRoi": 29.1,
+      "systems": [
+        {
+          "id": "4o5sU3NdkNh5vTf3DPPA",
+          "name": "Wofford Home Overs (O/U: >= 139)",
+          "record": "69-33-0",
+          "games": 102,
+          "winRate": 67.7,
+          "roi": 29.1,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is at home.",
+            "The team is Wofford.",
+            "The O/U total is set at >= 139.0.",
+            "The team's spread is <= 2.0"
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "EMICH vs TOL",
+      "start": null,
+      "team": "EMICH",
+      "opponent": "TOL",
+      "betType": "Spread",
+      "bet": "EMICH 3.5 (+135)",
+      "price": "+135",
+      "total": 142.5,
+      "spread": 3.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.8,
+      "weightedRoi": 23.6,
+      "systems": [
+        {
+          "id": "8VIFWFec0xexOgyRt96g",
+          "name": "MAC B2B Road Games vs OPP who was just at Home Depot",
+          "record": "68-37-1",
+          "games": 106,
+          "winRate": 64.8,
+          "roi": 23.6,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The opponent's previous game was at home.",
+            "The team is playing against an opponent in the same conference.",
+            "The team's conference is the MIDAM.",
+            "The team's previous game was away.",
+            "The team is away.",
+            "The season is > 2017."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "KST vs CMICH",
+      "start": null,
+      "team": "KST",
+      "opponent": "CMICH",
+      "betType": "Spread",
+      "bet": "KST -4.5 (-185)",
+      "price": "-185",
+      "total": 148.5,
+      "spread": -4.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.8,
+      "weightedRoi": 23.6,
+      "systems": [
+        {
+          "id": "8VIFWFec0xexOgyRt96g",
+          "name": "MAC B2B Road Games vs OPP who was just at Home Depot",
+          "record": "68-37-1",
+          "games": 106,
+          "winRate": 64.8,
+          "roi": 23.6,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The opponent's previous game was at home.",
+            "The team is playing against an opponent in the same conference.",
+            "The team's conference is the MIDAM.",
+            "The team's previous game was away.",
+            "The team is away.",
+            "The season is > 2017."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "MARQ vs NH",
+      "start": null,
+      "team": "MARQ",
+      "opponent": "NH",
+      "betType": "Spread",
+      "bet": "MARQ -32.5 (-50000)",
+      "price": "-50000",
+      "total": 135.5,
+      "spread": -32.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 63.9,
+      "weightedRoi": 22.1,
+      "systems": [
+        {
+          "id": "dbUmzEnjK0m39nRUIBWw",
+          "name": "big spread low total ",
+          "record": "65-34-1",
+          "games": 100,
+          "winRate": 65.7,
+          "roi": 25.3,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The season is >= 2023.",
+            "The team's spread is <= -26.0",
+            "The team's spread is >= -36.5",
+            "The O/U total is set at <= 140.5."
+          ]
+        },
+        {
+          "id": "ecYxjxHSgNfORnCybGKO",
+          "name": "Underdogs struggle after big blowout win",
+          "record": "171-99-4",
+          "games": 274,
+          "winRate": 63.3,
+          "roi": 20.9,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The opponent's ATS win percentage is >= 60 for the season at the time of the game.",
+            "The team's ATS win percentage is <= 40 for the season at the time of the game.",
+            "The team's previous game's ATS margin of victory >= 15",
+            "The game number of the season is >= 10."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "RUTG vs MICH",
+      "start": null,
+      "team": "RUTG",
+      "opponent": "MICH",
+      "betType": "Spread",
+      "bet": "RUTG 5.5 (+190)",
+      "price": "+190",
+      "total": 163.5,
+      "spread": 5.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 63.9,
+      "weightedRoi": 22.0,
+      "systems": [
+        {
+          "id": "GxqLyK8fBaz0Txh7sKDx",
+          "name": "BTS home dogs off ATS loss opponent went over ",
+          "record": "94-52-3",
+          "games": 149,
+          "winRate": 64.4,
+          "roi": 22.9,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is playing against an opponent in the same conference.",
+            "The team's conference is the B10.",
+            "The opponent's previous game went over the point total.",
+            "The team is at home.",
+            "The team is the underdog.",
+            "The team lost their previous game.",
+            "The team failed to cover the spread in their previous game.",
+            "The team was an underdog in their previous game."
+          ]
+        },
+        {
+          "id": "3ViaINx9YTPRoI16hScx",
+          "name": "Big 10 Home Dogs of 2.5+ Bounce Back After Loss ",
+          "record": "83-48-3",
+          "games": 134,
+          "winRate": 63.4,
+          "roi": 21.0,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The season is >= 2021.",
+            "The team is at home.",
+            "The team is the underdog.",
+            "The team's spread is >= 2.5",
+            "The team's conference is the B10.",
+            "The team lost their previous game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-09",
+      "gameId": null,
+      "game": "DENV vs SHOUS",
+      "start": null,
+      "team": "DENV",
+      "opponent": "SHOUS",
+      "betType": "Over",
+      "bet": "Over 147.5 (+260)",
+      "price": "+260",
+      "total": 147.5,
+      "spread": 7,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 63.2,
+      "weightedRoi": 20.7,
+      "systems": [
+        {
+          "id": "kYTnvU87pyxzwMgnfpFo",
+          "name": "Denver Overs After Win",
+          "record": "98-57-0",
+          "games": 155,
+          "winRate": 63.2,
+          "roi": 20.7,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team won their previous game.",
+            "The team is Denver.",
+            "The O/U total is set at <= 158.0.",
+            "The team's spread is <= 27.5",
+            "The season is >= 2011."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 0,
+  "games": [
+    {
+      "id": "401892891",
+      "sport": "NHL",
+      "start": "2026-12-10T00:00Z",
+      "name": "Detroit Red Wings at New Jersey Devils",
+      "home": {
+        "id": "11",
+        "abbr": "NJ",
+        "name": "New Jersey Devils",
+        "short": "Devils",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "5",
+        "abbr": "DET",
+        "name": "Detroit Red Wings",
+        "short": "Red Wings",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-198",
+        "mlAway": "+164",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+130"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-155"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-130"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+110"
+        },
+        "spreadHomeNum": -198.0
+      }
+    },
+    {
+      "id": "401892892",
+      "sport": "NHL",
+      "start": "2026-12-10T00:30Z",
+      "name": "Toronto Maple Leafs at Dallas Stars",
+      "home": {
+        "id": "9",
+        "abbr": "DAL",
+        "name": "Dallas Stars",
+        "short": "Stars",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "21",
+        "abbr": "TOR",
+        "name": "Toronto Maple Leafs",
+        "short": "Maple Leafs",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-185",
+        "mlAway": "+154",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+136"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-162"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-130"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+110"
+        },
+        "spreadHomeNum": -185.0
+      }
+    },
+    {
+      "id": "401892893",
+      "sport": "NHL",
+      "start": "2026-12-10T02:30Z",
+      "name": "San Jose Sharks at Los Angeles Kings",
+      "home": {
+        "id": "8",
+        "abbr": "LA",
+        "name": "Los Angeles Kings",
+        "short": "Kings",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "18",
+        "abbr": "SJ",
+        "name": "San Jose Sharks",
+        "short": "Sharks",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-218",
+        "mlAway": "+180",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+114"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-135"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+100"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-120"
+        },
+        "spreadHomeNum": -218.0
+      }
+    },
+    {
+      "id": "401909712",
+      "sport": "NCAAB",
+      "start": "2026-12-09T23:00Z",
+      "name": "West Virginia Mountaineers at Pittsburgh Panthers",
+      "home": {
+        "id": "221",
+        "abbr": "PITT",
+        "name": "Pittsburgh Panthers",
+        "short": "Pitt",
+        "rank": 23,
+        "conf": "2"
+      },
+      "away": {
+        "id": "277",
+        "abbr": "WVU",
+        "name": "West Virginia Mountaineers",
+        "short": "West Virginia",
+        "rank": null,
+        "conf": "8"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 138.5,
+        "mlHome": "+128",
+        "mlAway": "-155",
+        "spreadHome": {
+          "line": "+2.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-2.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o138.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u138.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": 2.5
+      }
+    },
+    {
+      "id": "401921886",
+      "sport": "NCAAB",
+      "start": "2026-12-10T01:30Z",
+      "name": "Michigan State Spartans at Maryland Terrapins",
+      "home": {
+        "id": "120",
+        "abbr": "MD",
+        "name": "Maryland Terrapins",
+        "short": "Maryland",
+        "rank": null,
+        "conf": "7"
+      },
+      "away": {
+        "id": "127",
+        "abbr": "MSU",
+        "name": "Michigan State Spartans",
+        "short": "Michigan St",
+        "rank": 4,
+        "conf": "7"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 143.5,
+        "mlHome": "+141",
+        "mlAway": "-172",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-111"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-109"
+        },
+        "over": {
+          "line": "o143.5",
+          "odds": "-113"
+        },
+        "under": {
+          "line": "u143.5",
+          "odds": "-107"
+        },
+        "spreadHomeNum": 3.5
+      }
+    },
+    {
+      "id": "401921743",
+      "sport": "NCAAB",
+      "start": "2026-12-10T03:00Z",
+      "name": "Utah State Aggies at BYU Cougars",
+      "home": {
+        "id": "252",
+        "abbr": "BYU",
+        "name": "BYU Cougars",
+        "short": "BYU",
+        "rank": 19,
+        "conf": "8"
+      },
+      "away": {
+        "id": "328",
+        "abbr": "USU",
+        "name": "Utah State Aggies",
+        "short": "Utah State",
+        "rank": 25,
+        "conf": "21"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 164.5,
+        "mlHome": "-229",
+        "mlAway": "+187",
+        "spreadHome": {
+          "line": "-5.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+5.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o164.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u164.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": -5.5
+      }
+    }
+  ]
+}

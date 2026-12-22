@@ -1,0 +1,1567 @@
+{
+  "date": "2026-12-26",
+  "label": "Saturday, December 26",
+  "builtAt": "2026-12-21T20:33:36.646414+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 1 unit per play",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 26,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-26",
+      "gameId": "401873145",
+      "game": "Bengals at Colts",
+      "start": "2026-12-26T21:30Z",
+      "team": "Bengals",
+      "opponent": "Colts",
+      "betType": "Spread",
+      "bet": "Bengals -7 (-113)",
+      "price": "-113",
+      "total": 53.5,
+      "spread": -7.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.6,
+      "weightedRoi": 44.3,
+      "systems": [
+        {
+          "id": "cBv0MYfKXpJEeU1RyFbD",
+          "name": "Team off embarrassing loss",
+          "record": "65-21-5",
+          "games": 91,
+          "winRate": 75.6,
+          "roi": 44.3,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is playing against an opponent in another division.",
+            "The team is away.",
+            "The season is > 2000.",
+            "The team failed to cover their previous game's spread by greater or equal to than 26.0.",
+            "The team's spread is <= 8.0"
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-26",
+      "gameId": "401873145",
+      "game": "Bengals at Colts",
+      "start": "2026-12-26T21:30Z",
+      "team": "Bengals",
+      "opponent": "Colts",
+      "betType": "Spread",
+      "bet": "Bengals -7 (-113)",
+      "price": "-113",
+      "total": 53.5,
+      "spread": -7.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 70.2,
+      "weightedRoi": 33.9,
+      "systems": [
+        {
+          "id": "SBQGzDEHHTDvO4eWE3rC",
+          "name": "NFL Away Teams Rebound Against Non-Division Opponents",
+          "record": "77-31-6",
+          "games": 114,
+          "winRate": 71.3,
+          "roi": 36.1,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is playing against an opponent in another division.",
+            "The team is away.",
+            "The team failed to cover their previous game's spread by greater or equal to than 26.0.",
+            "The team's spread is <= 8.0"
+          ]
+        },
+        {
+          "id": "WBnPKPXlVChVZ6HVjUa5",
+          "name": "NFL Away Team Recovers After Big Spread Loss",
+          "record": "111-49-8",
+          "games": 168,
+          "winRate": 69.4,
+          "roi": 32.4,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team won >= 4 regular season games in their previous season.",
+            "The opponent won <= 13 regular season games in their previous season.",
+            "The team failed to cover their previous game's spread by greater or equal to than 26.0.",
+            "The team is away.",
+            "The week of the season is <= 17.",
+            "The team's spread is >= -7.0",
+            "The team's spread is <= 8.0",
+            "The O/U total is set at >= 34.0."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-26",
+      "gameId": "401873145",
+      "game": "Bengals at Colts",
+      "start": "2026-12-26T21:30Z",
+      "team": "Colts",
+      "opponent": "Bengals",
+      "betType": "Spread",
+      "bet": "Colts 7 (-106)",
+      "price": "-106",
+      "total": 53.5,
+      "spread": 7.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 68.9,
+      "weightedRoi": 31.6,
+      "systems": [
+        {
+          "id": "rcFRFH19UNPBPY6BYuPR",
+          "name": "Revenge Road Win Against Non-Playoff Division Foes",
+          "record": "73-31-6",
+          "games": 110,
+          "winRate": 70.2,
+          "roi": 34.0,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The team lost their previous matchup against this opponent.",
+            "The opponent missed the playoffs in their previous season.",
+            "The team's previous game was away.",
+            "The team is playing against an opponent in another division.",
+            "The opponent's previous game was away.",
+            "The season is > 2020."
+          ]
+        },
+        {
+          "id": "wPVqoTLkCNtRCqVUJ6kX",
+          "name": "NFL Team Loses to Same Opponent, Faces Non-Playoff Division ",
+          "record": "80-38-6",
+          "games": 124,
+          "winRate": 67.8,
+          "roi": 29.4,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The season is >= 2020.",
+            "The team lost their previous matchup against this opponent.",
+            "The opponent missed the playoffs in their previous season.",
+            "The team's previous game was away.",
+            "The team is playing against an opponent in another division.",
+            "The opponent's previous game was away."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-26",
+      "gameId": null,
+      "game": "CFL vs MIN",
+      "start": null,
+      "team": "CFL",
+      "opponent": "MIN",
+      "betType": "Under",
+      "bet": "Under 41.5 (-155)",
+      "price": "-155",
+      "total": 41.5,
+      "spread": -3,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.9,
+      "weightedRoi": 31.6,
+      "systems": [
+        {
+          "id": "HONemWLkzNVjtBVVmmVZ",
+          "name": "NCAAF Division Matchup with Unranked Opponent After Away Gam",
+          "record": "82-37-0",
+          "games": 119,
+          "winRate": 68.9,
+          "roi": 31.6,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The season is >= 2021.",
+            "The team's spread is = -3",
+            "The team's money line is >= -165",
+            "The O/U total is set at >= 41.5.",
+            "The O/U total is set at <= 66.5.",
+            "The team's money line is <= -140",
+            "The team's previous game was away.",
+            "The team is playing against an opponent in the same division.",
+            "The opponent is unranked."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-26",
+      "gameId": null,
+      "game": "CMCH vs MRSH",
+      "start": null,
+      "team": "CMCH",
+      "opponent": "MRSH",
+      "betType": "Spread",
+      "bet": "CMCH 3.5 (+153)",
+      "price": "+153",
+      "total": 47,
+      "spread": 3.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.3,
+      "weightedRoi": 30.4,
+      "systems": [
+        {
+          "id": "5ROrbnX2fQT1fZAcPXjZ",
+          "name": "Neutral Site Unranked Match Up Short Underdogs High Total",
+          "record": "84-39-3",
+          "games": 126,
+          "winRate": 68.3,
+          "roi": 30.4,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The game is at a neutral site.",
+            "The team is unranked.",
+            "The opponent is unranked.",
+            "The team is the underdog.",
+            "The team's winning percentage is less than or equal to their opponent's.",
+            "The team's spread is <= 4.5",
+            "The O/U total is set at >= 47."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-26",
+      "gameId": null,
+      "game": "PIT vs JMAD",
+      "start": null,
+      "team": "PIT",
+      "opponent": "JMAD",
+      "betType": "Spread",
+      "bet": "PIT 4.5 (+165)",
+      "price": "+165",
+      "total": 51.5,
+      "spread": 4.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.3,
+      "weightedRoi": 30.4,
+      "systems": [
+        {
+          "id": "5ROrbnX2fQT1fZAcPXjZ",
+          "name": "Neutral Site Unranked Match Up Short Underdogs High Total",
+          "record": "84-39-3",
+          "games": 126,
+          "winRate": 68.3,
+          "roi": 30.4,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The game is at a neutral site.",
+            "The team is unranked.",
+            "The opponent is unranked.",
+            "The team is the underdog.",
+            "The team's winning percentage is less than or equal to their opponent's.",
+            "The team's spread is <= 4.5",
+            "The O/U total is set at >= 47."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-26",
+      "gameId": "401873147",
+      "game": "Commanders at Vikings",
+      "start": "2026-12-27T01:00Z",
+      "team": "Vikings",
+      "opponent": "Commanders",
+      "betType": "Over",
+      "bet": "Over 41.5 (-112)",
+      "price": "-112",
+      "total": 41.5,
+      "spread": -7,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.2,
+      "weightedRoi": 30.2,
+      "systems": [
+        {
+          "id": "v70pgABebsWvhgPf5cJo",
+          "name": "Small Conference Favorite Over After Being a Favorite (< 48)",
+          "record": "88-41-1",
+          "games": 130,
+          "winRate": 68.2,
+          "roi": 30.2,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The season is >= 2023.",
+            "The team is favored to win.",
+            "The team's spread is <= -5.5",
+            "The team's spread is >= -10",
+            "The O/U total is set at <= 47.5.",
+            "The team was a favorite in their previous game.",
+            "The team is playing against an opponent in the same conference."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-26",
+      "gameId": "401873145",
+      "game": "Bengals at Colts",
+      "start": "2026-12-26T21:30Z",
+      "team": "Bengals",
+      "opponent": "Colts",
+      "betType": "Over",
+      "bet": "Over 53.5 (-109)",
+      "price": "-109",
+      "total": 53.5,
+      "spread": -7,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 65.7,
+      "weightedRoi": 25.4,
+      "systems": [
+        {
+          "id": "e9T2gsSRjjNe2xc5RjDW",
+          "name": "Small Conference Favorite Overs After Being a Favorite",
+          "record": "109-57-2",
+          "games": 168,
+          "winRate": 65.7,
+          "roi": 25.4,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The season is >= 2023.",
+            "The team is favored to win.",
+            "The team was a favorite in their previous game.",
+            "The team is playing against an opponent in the same conference.",
+            "The team's spread is <= -5.5",
+            "The team's spread is >= -10"
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-26",
+      "gameId": null,
+      "game": "CFL vs MIN",
+      "start": null,
+      "team": "CFL",
+      "opponent": "MIN",
+      "betType": "Over",
+      "bet": "Over 41.5 (-155)",
+      "price": "-155",
+      "total": 41.5,
+      "spread": -3,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 64.7,
+      "weightedRoi": 23.5,
+      "systems": [
+        {
+          "id": "rjy3xWKCDAqJ2fginKIo",
+          "name": "NCAAF Teams and Opponents Both Coming Off Losses, Low Total Set",
+          "record": "70-33-0",
+          "games": 103,
+          "winRate": 68.0,
+          "roi": 29.7,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team lost their previous game.",
+            "The opponent lost their previous game.",
+            "The season is >= 2020.",
+            "The O/U total is set at <= 42."
+          ]
+        },
+        {
+          "id": "jdVdjj6LwrmwLSEDSCIU",
+          "name": "NCAAF Low Total Rebound After Previous Under",
+          "record": "126-74-2",
+          "games": 202,
+          "winRate": 63.0,
+          "roi": 20.3,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The O/U total is set at <= 41.5.",
+            "The previous game went under the point total.",
+            "The season is >= 2023."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-26",
+      "gameId": "401873147",
+      "game": "Commanders at Vikings",
+      "start": "2026-12-27T01:00Z",
+      "team": "Commanders",
+      "opponent": "Vikings",
+      "betType": "Spread",
+      "bet": "Commanders 7 (-114)",
+      "price": "-114",
+      "total": 41.5,
+      "spread": 7.0,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.5,
+      "weightedRoi": 23.1,
+      "systems": [
+        {
+          "id": "ooLAEYLSD54m9XWcvnsk",
+          "name": "NFL Late Season Underdogs",
+          "record": "169-93-6",
+          "games": 268,
+          "winRate": 64.5,
+          "roi": 23.1,
+          "last10record": "2-8-0",
+          "last10profit": -6.8,
+          "conditions": [
+            "The week of the season is >= 16.",
+            "The season is > 1980.",
+            "The team is the underdog.",
+            "The team's spread is < 8.0",
+            "The O/U total is set at > 40.0.",
+            "The O/U total is set at <= 49.0.",
+            "The team's winning percentage is less than their opponent's.",
+            "The opponent missed the playoffs in their previous season."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-26",
+      "gameId": null,
+      "game": "CFL vs MIN",
+      "start": null,
+      "team": "CFL",
+      "opponent": "MIN",
+      "betType": "Under",
+      "bet": "Under 41.5 (-155)",
+      "price": "-155",
+      "total": 41.5,
+      "spread": -3,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.9,
+      "weightedRoi": 31.6,
+      "systems": [
+        {
+          "id": "HONemWLkzNVjtBVVmmVZ",
+          "name": "NCAAF Division Matchup with Unranked Opponent After Away Gam",
+          "record": "82-37-0",
+          "games": 119,
+          "winRate": 68.9,
+          "roi": 31.6,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The season is >= 2021.",
+            "The team's spread is = -3",
+            "The team's money line is >= -165",
+            "The O/U total is set at >= 41.5.",
+            "The O/U total is set at <= 66.5.",
+            "The team's money line is <= -140",
+            "The team's previous game was away.",
+            "The team is playing against an opponent in the same division.",
+            "The opponent is unranked."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-26",
+      "gameId": null,
+      "game": "CMCH vs MRSH",
+      "start": null,
+      "team": "CMCH",
+      "opponent": "MRSH",
+      "betType": "Spread",
+      "bet": "CMCH 3.5 (+153)",
+      "price": "+153",
+      "total": 47,
+      "spread": 3.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.3,
+      "weightedRoi": 30.4,
+      "systems": [
+        {
+          "id": "5ROrbnX2fQT1fZAcPXjZ",
+          "name": "Neutral Site Unranked Match Up Short Underdogs High Total",
+          "record": "84-39-3",
+          "games": 126,
+          "winRate": 68.3,
+          "roi": 30.4,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The game is at a neutral site.",
+            "The team is unranked.",
+            "The opponent is unranked.",
+            "The team is the underdog.",
+            "The team's winning percentage is less than or equal to their opponent's.",
+            "The team's spread is <= 4.5",
+            "The O/U total is set at >= 47."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-26",
+      "gameId": null,
+      "game": "PIT vs JMAD",
+      "start": null,
+      "team": "PIT",
+      "opponent": "JMAD",
+      "betType": "Spread",
+      "bet": "PIT 4.5 (+165)",
+      "price": "+165",
+      "total": 51.5,
+      "spread": 4.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.3,
+      "weightedRoi": 30.4,
+      "systems": [
+        {
+          "id": "5ROrbnX2fQT1fZAcPXjZ",
+          "name": "Neutral Site Unranked Match Up Short Underdogs High Total",
+          "record": "84-39-3",
+          "games": 126,
+          "winRate": 68.3,
+          "roi": 30.4,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The game is at a neutral site.",
+            "The team is unranked.",
+            "The opponent is unranked.",
+            "The team is the underdog.",
+            "The team's winning percentage is less than or equal to their opponent's.",
+            "The team's spread is <= 4.5",
+            "The O/U total is set at >= 47."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-26",
+      "gameId": "401873147",
+      "game": "Commanders at Vikings",
+      "start": "2026-12-27T01:00Z",
+      "team": "Vikings",
+      "opponent": "Commanders",
+      "betType": "Over",
+      "bet": "Over 41.5 (-112)",
+      "price": "-112",
+      "total": 41.5,
+      "spread": -7,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.2,
+      "weightedRoi": 30.2,
+      "systems": [
+        {
+          "id": "v70pgABebsWvhgPf5cJo",
+          "name": "Small Conference Favorite Over After Being a Favorite (< 48)",
+          "record": "88-41-1",
+          "games": 130,
+          "winRate": 68.2,
+          "roi": 30.2,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The season is >= 2023.",
+            "The team is favored to win.",
+            "The team's spread is <= -5.5",
+            "The team's spread is >= -10",
+            "The O/U total is set at <= 47.5.",
+            "The team was a favorite in their previous game.",
+            "The team is playing against an opponent in the same conference."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-26",
+      "gameId": "401873145",
+      "game": "Bengals at Colts",
+      "start": "2026-12-26T21:30Z",
+      "team": "Bengals",
+      "opponent": "Colts",
+      "betType": "Over",
+      "bet": "Over 53.5 (-109)",
+      "price": "-109",
+      "total": 53.5,
+      "spread": -7,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 65.7,
+      "weightedRoi": 25.4,
+      "systems": [
+        {
+          "id": "e9T2gsSRjjNe2xc5RjDW",
+          "name": "Small Conference Favorite Overs After Being a Favorite",
+          "record": "109-57-2",
+          "games": 168,
+          "winRate": 65.7,
+          "roi": 25.4,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The season is >= 2023.",
+            "The team is favored to win.",
+            "The team was a favorite in their previous game.",
+            "The team is playing against an opponent in the same conference.",
+            "The team's spread is <= -5.5",
+            "The team's spread is >= -10"
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-26",
+      "gameId": null,
+      "game": "CFL vs MIN",
+      "start": null,
+      "team": "CFL",
+      "opponent": "MIN",
+      "betType": "Over",
+      "bet": "Over 41.5 (-155)",
+      "price": "-155",
+      "total": 41.5,
+      "spread": -3,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 64.7,
+      "weightedRoi": 23.5,
+      "systems": [
+        {
+          "id": "rjy3xWKCDAqJ2fginKIo",
+          "name": "NCAAF Teams and Opponents Both Coming Off Losses, Low Total Set",
+          "record": "70-33-0",
+          "games": 103,
+          "winRate": 68.0,
+          "roi": 29.7,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team lost their previous game.",
+            "The opponent lost their previous game.",
+            "The season is >= 2020.",
+            "The O/U total is set at <= 42."
+          ]
+        },
+        {
+          "id": "jdVdjj6LwrmwLSEDSCIU",
+          "name": "NCAAF Low Total Rebound After Previous Under",
+          "record": "126-74-2",
+          "games": 202,
+          "winRate": 63.0,
+          "roi": 20.3,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": [
+            "The O/U total is set at <= 41.5.",
+            "The previous game went under the point total.",
+            "The season is >= 2023."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-26",
+      "gameId": "401873147",
+      "game": "Commanders at Vikings",
+      "start": "2026-12-27T01:00Z",
+      "team": "Commanders",
+      "opponent": "Vikings",
+      "betType": "Spread",
+      "bet": "Commanders 7 (-114)",
+      "price": "-114",
+      "total": 41.5,
+      "spread": 7.0,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.5,
+      "weightedRoi": 23.1,
+      "systems": [
+        {
+          "id": "ooLAEYLSD54m9XWcvnsk",
+          "name": "NFL Late Season Underdogs",
+          "record": "169-93-6",
+          "games": 268,
+          "winRate": 64.5,
+          "roi": 23.1,
+          "last10record": "2-8-0",
+          "last10profit": -6.8,
+          "conditions": [
+            "The week of the season is >= 16.",
+            "The season is > 1980.",
+            "The team is the underdog.",
+            "The team's spread is < 8.0",
+            "The O/U total is set at > 40.0.",
+            "The O/U total is set at <= 49.0.",
+            "The team's winning percentage is less than their opponent's.",
+            "The opponent missed the playoffs in their previous season."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 1.0,
+  "games": [
+    {
+      "id": "401874417",
+      "sport": "NCAAF",
+      "start": "2026-12-26T17:00Z",
+      "name": "Virginia Cavaliers at Northwestern Wildcats",
+      "home": {
+        "id": "77",
+        "abbr": "NU",
+        "name": "Northwestern Wildcats",
+        "short": "Northwestern",
+        "rank": null,
+        "conf": "5"
+      },
+      "away": {
+        "id": "258",
+        "abbr": "UVA",
+        "name": "Virginia Cavaliers",
+        "short": "Virginia",
+        "rank": null,
+        "conf": "1"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 42.5,
+        "mlHome": "-135",
+        "mlAway": "+114",
+        "spreadHome": {
+          "line": "-2.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+2.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o42.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u42.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": -2.5
+      }
+    },
+    {
+      "id": "401874418",
+      "sport": "NCAAF",
+      "start": "2026-12-26T19:00Z",
+      "name": "James Madison Dukes at Pittsburgh Panthers",
+      "home": {
+        "id": "221",
+        "abbr": "PITT",
+        "name": "Pittsburgh Panthers",
+        "short": "Pitt",
+        "rank": null,
+        "conf": "1"
+      },
+      "away": {
+        "id": "256",
+        "abbr": "JMU",
+        "name": "James Madison Dukes",
+        "short": "James Madison",
+        "rank": null,
+        "conf": "37"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 51.5,
+        "mlHome": "+164",
+        "mlAway": "-198",
+        "spreadHome": {
+          "line": "+4.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-4.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o51.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u51.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": 4.5
+      }
+    },
+    {
+      "id": "401874419",
+      "sport": "NCAAF",
+      "start": "2026-12-26T20:30Z",
+      "name": "Illinois Fighting Illini at North Carolina Tar Heels",
+      "home": {
+        "id": "153",
+        "abbr": "UNC",
+        "name": "North Carolina Tar Heels",
+        "short": "North Carolina",
+        "rank": null,
+        "conf": "1"
+      },
+      "away": {
+        "id": "356",
+        "abbr": "ILL",
+        "name": "Illinois Fighting Illini",
+        "short": "Illinois",
+        "rank": null,
+        "conf": "5"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 47.5,
+        "mlHome": "-238",
+        "mlAway": "+195",
+        "spreadHome": {
+          "line": "-6.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "+6.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o47.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u47.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": -6.5
+      }
+    },
+    {
+      "id": "401874420",
+      "sport": "NCAAF",
+      "start": "2026-12-26T22:30Z",
+      "name": "Marshall Thundering Herd at Central Michigan Chippewas",
+      "home": {
+        "id": "2117",
+        "abbr": "CMU",
+        "name": "Central Michigan Chippewas",
+        "short": "C Michigan",
+        "rank": null,
+        "conf": "15"
+      },
+      "away": {
+        "id": "276",
+        "abbr": "MRSH",
+        "name": "Marshall Thundering Herd",
+        "short": "Marshall",
+        "rank": null,
+        "conf": "37"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 46.5,
+        "mlHome": "+145",
+        "mlAway": "-175",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o46.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u46.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": 3.5
+      }
+    },
+    {
+      "id": "401874422",
+      "sport": "NCAAF",
+      "start": "2026-12-27T00:30Z",
+      "name": "Minnesota Golden Gophers at UCF Knights",
+      "home": {
+        "id": "2116",
+        "abbr": "UCF",
+        "name": "UCF Knights",
+        "short": "UCF",
+        "rank": null,
+        "conf": "4"
+      },
+      "away": {
+        "id": "135",
+        "abbr": "MINN",
+        "name": "Minnesota Golden Gophers",
+        "short": "Minnesota",
+        "rank": null,
+        "conf": "5"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 41.5,
+        "mlHome": "-162",
+        "mlAway": "+136",
+        "spreadHome": {
+          "line": "-3",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+3",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o41.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u41.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": -3.0
+      }
+    },
+    {
+      "id": "401873145",
+      "sport": "NFL",
+      "start": "2026-12-26T21:30Z",
+      "name": "Cincinnati Bengals at Indianapolis Colts",
+      "home": {
+        "id": "11",
+        "abbr": "IND",
+        "name": "Indianapolis Colts",
+        "short": "Colts",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals",
+        "short": "Bengals",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 53.5,
+        "mlHome": "+303",
+        "mlAway": "-381",
+        "spreadHome": {
+          "line": "+7",
+          "odds": "-106"
+        },
+        "spreadAway": {
+          "line": "-7",
+          "odds": "-113"
+        },
+        "over": {
+          "line": "o53.5",
+          "odds": "-109"
+        },
+        "under": {
+          "line": "u53.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": 7.0
+      }
+    },
+    {
+      "id": "401873147",
+      "sport": "NFL",
+      "start": "2026-12-27T01:00Z",
+      "name": "Washington Commanders at Minnesota Vikings",
+      "home": {
+        "id": "16",
+        "abbr": "MIN",
+        "name": "Minnesota Vikings",
+        "short": "Vikings",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "28",
+        "abbr": "WSH",
+        "name": "Washington Commanders",
+        "short": "Commanders",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 41.5,
+        "mlHome": "-322",
+        "mlAway": "+261",
+        "spreadHome": {
+          "line": "-7",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+7",
+          "odds": "-114"
+        },
+        "over": {
+          "line": "o41.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u41.5",
+          "odds": "-107"
+        },
+        "spreadHomeNum": -7.0
+      }
+    },
+    {
+      "id": "401910187",
+      "sport": "NBA",
+      "start": "2026-12-26T18:00Z",
+      "name": "Portland Trail Blazers at Washington Wizards",
+      "home": {
+        "id": "27",
+        "abbr": "WSH",
+        "name": "Washington Wizards",
+        "short": "Wizards",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "22",
+        "abbr": "POR",
+        "name": "Portland Trail Blazers",
+        "short": "Trail Blazers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401910188",
+      "sport": "NBA",
+      "start": "2026-12-26T20:30Z",
+      "name": "Charlotte Hornets at Atlanta Hawks",
+      "home": {
+        "id": "1",
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "short": "Hawks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "30",
+        "abbr": "CHA",
+        "name": "Charlotte Hornets",
+        "short": "Hornets",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401910189",
+      "sport": "NBA",
+      "start": "2026-12-26T22:00Z",
+      "name": "Indiana Pacers at Utah Jazz",
+      "home": {
+        "id": "26",
+        "abbr": "UTAH",
+        "name": "Utah Jazz",
+        "short": "Jazz",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "11",
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "short": "Pacers",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": null
+    },
+    {
+      "id": "401910190",
+      "sport": "NBA",
+      "start": "2026-12-26T23:00Z",
+      "name": "New Orleans Pelicans at Brooklyn Nets",
+      "home": {
+        "id": "17",
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "short": "Nets",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "3",
+        "abbr": "NO",
+        "name": "New Orleans Pelicans",
+        "short": "Pelicans",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": null
+    },
+    {
+      "id": "401910191",
+      "sport": "NBA",
+      "start": "2026-12-27T00:00Z",
+      "name": "Toronto Raptors at Orlando Magic",
+      "home": {
+        "id": "19",
+        "abbr": "ORL",
+        "name": "Orlando Magic",
+        "short": "Magic",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "28",
+        "abbr": "TOR",
+        "name": "Toronto Raptors",
+        "short": "Raptors",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401910192",
+      "sport": "NBA",
+      "start": "2026-12-27T01:00Z",
+      "name": "Detroit Pistons at Chicago Bulls",
+      "home": {
+        "id": "4",
+        "abbr": "CHI",
+        "name": "Chicago Bulls",
+        "short": "Bulls",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "8",
+        "abbr": "DET",
+        "name": "Detroit Pistons",
+        "short": "Pistons",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": null
+    },
+    {
+      "id": "401910193",
+      "sport": "NBA",
+      "start": "2026-12-27T01:00Z",
+      "name": "Phoenix Suns at Dallas Mavericks",
+      "home": {
+        "id": "6",
+        "abbr": "DAL",
+        "name": "Dallas Mavericks",
+        "short": "Mavericks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "21",
+        "abbr": "PHX",
+        "name": "Phoenix Suns",
+        "short": "Suns",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401910194",
+      "sport": "NBA",
+      "start": "2026-12-27T03:30Z",
+      "name": "Memphis Grizzlies at LA Clippers",
+      "home": {
+        "id": "12",
+        "abbr": "LAC",
+        "name": "LA Clippers",
+        "short": "Clippers",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "29",
+        "abbr": "MEM",
+        "name": "Memphis Grizzlies",
+        "short": "Grizzlies",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401892994",
+      "sport": "NHL",
+      "start": "2026-12-26T23:00Z",
+      "name": "Tampa Bay Lightning at Florida Panthers",
+      "home": {
+        "id": "26",
+        "abbr": "FLA",
+        "name": "Florida Panthers",
+        "short": "Panthers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "20",
+        "abbr": "TB",
+        "name": "Tampa Bay Lightning",
+        "short": "Lightning",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": null
+    },
+    {
+      "id": "401892995",
+      "sport": "NHL",
+      "start": "2026-12-27T00:00Z",
+      "name": "New York Islanders at Boston Bruins",
+      "home": {
+        "id": "1",
+        "abbr": "BOS",
+        "name": "Boston Bruins",
+        "short": "Bruins",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "12",
+        "abbr": "NYI",
+        "name": "New York Islanders",
+        "short": "Islanders",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401892996",
+      "sport": "NHL",
+      "start": "2026-12-27T00:00Z",
+      "name": "New Jersey Devils at Buffalo Sabres",
+      "home": {
+        "id": "2",
+        "abbr": "BUF",
+        "name": "Buffalo Sabres",
+        "short": "Sabres",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "11",
+        "abbr": "NJ",
+        "name": "New Jersey Devils",
+        "short": "Devils",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401892997",
+      "sport": "NHL",
+      "start": "2026-12-27T00:00Z",
+      "name": "Toronto Maple Leafs at Montreal Canadiens",
+      "home": {
+        "id": "10",
+        "abbr": "MTL",
+        "name": "Montreal Canadiens",
+        "short": "Canadiens",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "21",
+        "abbr": "TOR",
+        "name": "Toronto Maple Leafs",
+        "short": "Maple Leafs",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401892999",
+      "sport": "NHL",
+      "start": "2026-12-27T00:00Z",
+      "name": "Pittsburgh Penguins at Carolina Hurricanes",
+      "home": {
+        "id": "7",
+        "abbr": "CAR",
+        "name": "Carolina Hurricanes",
+        "short": "Hurricanes",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "16",
+        "abbr": "PIT",
+        "name": "Pittsburgh Penguins",
+        "short": "Penguins",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": null
+    },
+    {
+      "id": "401893000",
+      "sport": "NHL",
+      "start": "2026-12-27T00:00Z",
+      "name": "Detroit Red Wings at Nashville Predators",
+      "home": {
+        "id": "27",
+        "abbr": "NSH",
+        "name": "Nashville Predators",
+        "short": "Predators",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "5",
+        "abbr": "DET",
+        "name": "Detroit Red Wings",
+        "short": "Red Wings",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": null
+    },
+    {
+      "id": "401893001",
+      "sport": "NHL",
+      "start": "2026-12-27T00:00Z",
+      "name": "Winnipeg Jets at Minnesota Wild",
+      "home": {
+        "id": "30",
+        "abbr": "MIN",
+        "name": "Minnesota Wild",
+        "short": "Wild",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "28",
+        "abbr": "WPG",
+        "name": "Winnipeg Jets",
+        "short": "Jets",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401892998",
+      "sport": "NHL",
+      "start": "2026-12-27T01:00Z",
+      "name": "Columbus Blue Jackets at Washington Capitals",
+      "home": {
+        "id": "23",
+        "abbr": "WSH",
+        "name": "Washington Capitals",
+        "short": "Capitals",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "29",
+        "abbr": "CBJ",
+        "name": "Columbus Blue Jackets",
+        "short": "Blue Jackets",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401893002",
+      "sport": "NHL",
+      "start": "2026-12-27T03:00Z",
+      "name": "Vancouver Canucks at Calgary Flames",
+      "home": {
+        "id": "3",
+        "abbr": "CGY",
+        "name": "Calgary Flames",
+        "short": "Flames",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "22",
+        "abbr": "VAN",
+        "name": "Vancouver Canucks",
+        "short": "Canucks",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401893003",
+      "sport": "NHL",
+      "start": "2026-12-27T03:00Z",
+      "name": "Utah Mammoth at Los Angeles Kings",
+      "home": {
+        "id": "8",
+        "abbr": "LA",
+        "name": "Los Angeles Kings",
+        "short": "Kings",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "129764",
+        "abbr": "UTA",
+        "name": "Utah Mammoth",
+        "short": "Mammoth",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401893004",
+      "sport": "NHL",
+      "start": "2026-12-27T03:00Z",
+      "name": "Vegas Golden Knights at San Jose Sharks",
+      "home": {
+        "id": "18",
+        "abbr": "SJ",
+        "name": "San Jose Sharks",
+        "short": "Sharks",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "37",
+        "abbr": "VGK",
+        "name": "Vegas Golden Knights",
+        "short": "Golden Knights",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    }
+  ]
+}

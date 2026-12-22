@@ -1,0 +1,94 @@
+{
+  "date": "2026-10-30",
+  "savedAt": "2026-10-30T19:22:51.227674+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909283",
+      "game": "Rockets at Mavericks",
+      "start": "2026-10-31T00:00Z",
+      "team": "Mavericks",
+      "opponent": "Rockets",
+      "betType": "Under",
+      "bet": "Under 227.5 (-110)",
+      "price": "-110",
+      "total": 227.5,
+      "spread": 5.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 78.3,
+      "weightedRoi": 48.7,
+      "systems": [
+        {
+          "id": "kP5aTc7v79JHlF0RpsDO",
+          "name": "NBA Division Rivals, Same Rest, Recent Under Hit",
+          "record": "47-13-1",
+          "games": 61,
+          "winRate": 78.3,
+          "roi": 48.7,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The previous game went under the point total.",
+            "The team's spread is > -9",
+            "The team's spread is > -8",
+            "The team's previous game was at home.",
+            "The team's spread was higher or equal in their previous matchup against this opponent.",
+            "The team's previous matchup against this opponent was away.",
+            "The team's winning percentage is greater than 50%.",
+            "The season is > 2004.",
+            "The team has the same number of days of rest as their opponent.",
+            "The team is playing against an opponent in the same division.",
+            "The team won their previous game.",
+            "The team failed to cover the spread in their previous matchup against this opponent."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "gameId": "401909278",
+      "game": "Bulls at Celtics",
+      "start": "2026-10-30T23:30Z",
+      "team": "Celtics",
+      "opponent": "Bulls",
+      "betType": "Under",
+      "bet": "Under 230.5 (-110)",
+      "price": "-110",
+      "total": 230.5,
+      "spread": -15.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.0,
+      "weightedRoi": 41.9,
+      "systems": [
+        {
+          "id": "1pjxuPJj44AQDPX2igaD",
+          "name": "Celtics Under Trend After Low-Scoring Wins Post-2024",
+          "record": "48-16-2",
+          "games": 66,
+          "winRate": 75.0,
+          "roi": 41.9,
+          "last10record": "7-2-1",
+          "last10profit": 4.8,
+          "conditions": [
+            "The team is the Celtics.",
+            "The team's previous game's over/under is <= 225.",
+            "The team won their previous game.",
+            "The season is >= 2024."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

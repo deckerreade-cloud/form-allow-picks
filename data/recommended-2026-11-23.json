@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-23",
+  "savedAt": "2026-11-24T00:51:29.235988+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-11-23",
+      "gameId": "401873078",
+      "game": "Bengals at Commanders",
+      "start": "2026-11-24T01:15Z",
+      "team": "Bengals",
+      "opponent": "Commanders",
+      "betType": "Spread",
+      "bet": "Bengals -6.5 (-109)",
+      "price": "-109",
+      "total": 54.5,
+      "spread": -6.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.5,
+      "weightedRoi": 44.1,
+      "systems": [
+        {
+          "id": "29YHoGbt077MTVw8VpyD",
+          "name": "\ud83d\udc05How to Bet Burrow vs Non Divisional Opponents",
+          "record": "40-13-3",
+          "games": 56,
+          "winRate": 75.5,
+          "roi": 44.1,
+          "last10record": "7-2-1",
+          "last10profit": 4.8,
+          "conditions": [
+            "The starting QB is Joe Burrow.",
+            "The team is playing against an opponent in another division.",
+            "The O/U total is set at >= 42."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-11-23",
+      "gameId": "401910043",
+      "game": "Clippers at Rockets",
+      "start": "2026-11-24T01:30Z",
+      "team": "Clippers",
+      "opponent": "Rockets",
+      "betType": "Spread",
+      "bet": "Clippers 13.5 (-115)",
+      "price": "-115",
+      "total": 224,
+      "spread": 13.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 73.8,
+      "weightedRoi": 40.8,
+      "systems": [
+        {
+          "id": "x6i1RBioy7mtGuidyL7u",
+          "name": "Early Season NBA Away Underdogs on Short Rest",
+          "record": "59-21-1",
+          "games": 81,
+          "winRate": 73.8,
+          "roi": 40.8,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The game number of the season is < 41.",
+            "The team's winning percentage is less than or equal to their opponent's.",
+            "The team is playing against an opponent in the same conference.",
+            "The team lost their previous game.",
+            "The opponent's previous game went over the point total.",
+            "The team has less days of rest than their opponent.",
+            "The team failed to cover the spread in their previous game.",
+            "The team is away.",
+            "The season is > 2018.",
+            "The team's spread is < 17",
+            "The O/U total is set at < 242."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

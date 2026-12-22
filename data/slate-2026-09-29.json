@@ -1,0 +1,1133 @@
+{
+  "date": "2026-09-29",
+  "label": "Tuesday, September 29",
+  "builtAt": "2026-09-29T19:05:34.355519+00:00",
+  "strategy": "sit-out-thin-core",
+  "ops": {
+    "strategy": "sit-out-thin-core",
+    "coreMinUnits": 2,
+    "dailyUnitCap": 12,
+    "unitOfBankroll": "0.5-1%",
+    "juiceSkipMlAtOrShorterThan": -160,
+    "rules": [
+      "Bet only the core card (sit-out-thin 2–3u).",
+      "Skip 1u rows and juice sits (ML ≤ -160).",
+      "One primary ticket per game (no spread+ML+total stacks by default).",
+      "Soft daily stake cap ~12u.",
+      "Size 1u as 0.5-1% of bankroll."
+    ]
+  },
+  "juiceRule": {
+    "skipMlAmericanAtOrShorterThan": -160,
+    "source": "backtest_juice.py"
+  },
+  "gameCount": 9,
+  "pickCount": 9,
+  "playCount": 1,
+  "unitTotal": 2,
+  "fullPlayCount": 6,
+  "fullUnitTotal": 7,
+  "playCard": [
+    {
+      "units": 2,
+      "bet": "Over 6.5 (-102)",
+      "game": "Canadiens at Maple Leafs",
+      "sport": "NHL",
+      "start": "2026-09-29T23:00Z",
+      "system": "2025 Maple Leafs Overs",
+      "trendId": "lnXJcDk2YwRsmG0OzZp5",
+      "gameId": "401891827",
+      "betType": "Over",
+      "games": 82,
+      "winRate": 59.2,
+      "roi": 12.1,
+      "record": "45-31-6",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null
+    }
+  ],
+  "coreCard": [
+    {
+      "units": 2,
+      "bet": "Over 6.5 (-102)",
+      "game": "Canadiens at Maple Leafs",
+      "sport": "NHL",
+      "start": "2026-09-29T23:00Z",
+      "system": "2025 Maple Leafs Overs",
+      "trendId": "lnXJcDk2YwRsmG0OzZp5",
+      "gameId": "401891827",
+      "betType": "Over",
+      "games": 82,
+      "winRate": 59.2,
+      "roi": 12.1,
+      "record": "45-31-6",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null
+    }
+  ],
+  "fullPlayCard": [
+    {
+      "units": 2,
+      "bet": "Over 6.5 (-102)",
+      "game": "Canadiens at Maple Leafs",
+      "sport": "NHL",
+      "start": "2026-09-29T23:00Z",
+      "system": "2025 Maple Leafs Overs",
+      "trendId": "lnXJcDk2YwRsmG0OzZp5",
+      "gameId": "401891827",
+      "betType": "Over",
+      "games": 82,
+      "winRate": 59.2,
+      "roi": 12.1,
+      "record": "45-31-6",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Over 6.5 (-121)",
+      "game": "Phillies at Braves",
+      "sport": "MLB",
+      "start": "2026-09-29T18:00Z",
+      "system": "Braves Face Teams with Winning Records in 2023, Starter ERA >= 3.0",
+      "trendId": "yjJwj9XugDtTac0chR2j",
+      "gameId": "401907965",
+      "betType": "Over",
+      "games": 54,
+      "winRate": 59.3,
+      "roi": 13.1,
+      "record": "32-22",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Phillies ML +158",
+      "game": "Phillies at Braves",
+      "sport": "MLB",
+      "start": "2026-09-29T18:00Z",
+      "system": "🪓Fade Braves 2025",
+      "trendId": "xgANrUU0FW2A1yMAnTQR",
+      "gameId": "401907965",
+      "betType": "Money line",
+      "games": 162,
+      "winRate": 53.1,
+      "roi": 12.0,
+      "record": "86-76",
+      "last10record": "3-7-0",
+      "last10profit": -3,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Astros ML -126",
+      "game": "White Sox at Astros",
+      "sport": "MLB",
+      "start": "2026-09-29T21:00Z",
+      "system": "White Sox on the road vs a rightie",
+      "trendId": "6uIOIlv1SorDsqfHHIYT",
+      "gameId": "401907896",
+      "betType": "Money line",
+      "games": 249,
+      "winRate": 65.1,
+      "roi": 5.5,
+      "record": "162-87",
+      "last10record": "7-3-0",
+      "last10profit": 3.14,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Under 8 (-102)",
+      "game": "White Sox at Astros",
+      "sport": "MLB",
+      "start": "2026-09-29T21:00Z",
+      "system": "Astros with Hunter Brown as Favorite, Moneyline ≤ -110",
+      "trendId": "BHWcJ6rqP0JlR9rXBDBo",
+      "gameId": "401907896",
+      "betType": "Under",
+      "games": 88,
+      "winRate": 58.0,
+      "roi": 10.6,
+      "record": "51-37",
+      "last10record": "7-3-0",
+      "last10profit": 3.7,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Under 6 (-106)",
+      "game": "Red Sox at Yankees",
+      "sport": "MLB",
+      "start": "2026-09-30T00:00Z",
+      "system": "Underdog Aces Series Finale at Yankees",
+      "trendId": "kyQT561YREdRvENK6WlS",
+      "gameId": "401907924",
+      "betType": "Under",
+      "games": 46,
+      "winRate": 64.4,
+      "roi": 22.5,
+      "record": "29-16-1",
+      "last10record": "7-3-0",
+      "last10profit": 3.7,
+      "juicePass": null
+    }
+  ],
+  "deferred": [
+    {
+      "units": 1,
+      "bet": "Over 6.5 (-121)",
+      "game": "Phillies at Braves",
+      "sport": "MLB",
+      "start": "2026-09-29T18:00Z",
+      "system": "Braves Face Teams with Winning Records in 2023, Starter ERA >= 3.0",
+      "trendId": "yjJwj9XugDtTac0chR2j",
+      "gameId": "401907965",
+      "betType": "Over",
+      "games": 54,
+      "winRate": 59.3,
+      "roi": 13.1,
+      "record": "32-22",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Phillies ML +158",
+      "game": "Phillies at Braves",
+      "sport": "MLB",
+      "start": "2026-09-29T18:00Z",
+      "system": "🪓Fade Braves 2025",
+      "trendId": "xgANrUU0FW2A1yMAnTQR",
+      "gameId": "401907965",
+      "betType": "Money line",
+      "games": 162,
+      "winRate": 53.1,
+      "roi": 12.0,
+      "record": "86-76",
+      "last10record": "3-7-0",
+      "last10profit": -3,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Astros ML -126",
+      "game": "White Sox at Astros",
+      "sport": "MLB",
+      "start": "2026-09-29T21:00Z",
+      "system": "White Sox on the road vs a rightie",
+      "trendId": "6uIOIlv1SorDsqfHHIYT",
+      "gameId": "401907896",
+      "betType": "Money line",
+      "games": 249,
+      "winRate": 65.1,
+      "roi": 5.5,
+      "record": "162-87",
+      "last10record": "7-3-0",
+      "last10profit": 3.14,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Under 8 (-102)",
+      "game": "White Sox at Astros",
+      "sport": "MLB",
+      "start": "2026-09-29T21:00Z",
+      "system": "Astros with Hunter Brown as Favorite, Moneyline ≤ -110",
+      "trendId": "BHWcJ6rqP0JlR9rXBDBo",
+      "gameId": "401907896",
+      "betType": "Under",
+      "games": 88,
+      "winRate": 58.0,
+      "roi": 10.6,
+      "record": "51-37",
+      "last10record": "7-3-0",
+      "last10profit": 3.7,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Under 6 (-106)",
+      "game": "Red Sox at Yankees",
+      "sport": "MLB",
+      "start": "2026-09-30T00:00Z",
+      "system": "Underdog Aces Series Finale at Yankees",
+      "trendId": "kyQT561YREdRvENK6WlS",
+      "gameId": "401907924",
+      "betType": "Under",
+      "games": 46,
+      "winRate": 64.4,
+      "roi": 22.5,
+      "record": "29-16-1",
+      "last10record": "7-3-0",
+      "last10profit": 3.7,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    }
+  ],
+  "juiceSits": [
+    {
+      "units": 0,
+      "bet": "Braves ML -192",
+      "game": "Phillies at Braves",
+      "sport": "MLB",
+      "start": "2026-09-29T18:00Z",
+      "system": "Lefty Aces Dominate Phillies with Sub-3.5 ERA",
+      "trendId": "rfvWK9xbJTPjytyVQX7N",
+      "gameId": "401907965",
+      "betType": "Money line",
+      "games": 16,
+      "winRate": 68.8,
+      "roi": 33.0,
+      "record": "11-5",
+      "last10record": "6-4-0",
+      "last10profit": 1.8,
+      "juicePass": "ML -192 ≤ -160 juice cap"
+    }
+  ],
+  "games": [
+    {
+      "id": "401907965",
+      "sport": "MLB",
+      "start": "2026-09-29T18:00Z",
+      "name": "Philadelphia Phillies at Atlanta Braves",
+      "home": {
+        "id": "15",
+        "abbr": "ATL",
+        "name": "Atlanta Braves",
+        "short": "Braves",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "22",
+        "abbr": "PHI",
+        "name": "Philadelphia Phillies",
+        "short": "Phillies",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-192",
+        "mlAway": "+158",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+118"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-143"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-121"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+100"
+        }
+      }
+    },
+    {
+      "id": "401907896",
+      "sport": "MLB",
+      "start": "2026-09-29T21:00Z",
+      "name": "Chicago White Sox at Houston Astros",
+      "home": {
+        "id": "18",
+        "abbr": "HOU",
+        "name": "Houston Astros",
+        "short": "Astros",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHW",
+        "name": "Chicago White Sox",
+        "short": "White Sox",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-126",
+        "mlAway": "+104",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+160"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-195"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-118"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-102"
+        },
+        "spreadHomeNum": -126.0
+      }
+    },
+    {
+      "id": "401907924",
+      "sport": "MLB",
+      "start": "2026-09-30T00:00Z",
+      "name": "Boston Red Sox at New York Yankees",
+      "home": {
+        "id": "10",
+        "abbr": "NYY",
+        "name": "New York Yankees",
+        "short": "Yankees",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "2",
+        "abbr": "BOS",
+        "name": "Boston Red Sox",
+        "short": "Red Sox",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.0,
+        "mlHome": "-140",
+        "mlAway": "+116",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+159"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-193"
+        },
+        "over": {
+          "line": "o6",
+          "odds": "-113"
+        },
+        "under": {
+          "line": "u6",
+          "odds": "-106"
+        },
+        "spreadHomeNum": -140.0
+      }
+    },
+    {
+      "id": "401907974",
+      "sport": "MLB",
+      "start": "2026-09-30T02:00Z",
+      "name": "Chicago Cubs at San Diego Padres",
+      "home": {
+        "id": "25",
+        "abbr": "SD",
+        "name": "San Diego Padres",
+        "short": "Padres",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "16",
+        "abbr": "CHC",
+        "name": "Chicago Cubs",
+        "short": "Cubs",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-124",
+        "mlAway": "+103",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-211"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+173"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-102"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-118"
+        },
+        "spreadHomeNum": -124.0
+      }
+    },
+    {
+      "id": "401891773",
+      "sport": "NHL",
+      "start": "2026-09-29T21:00Z",
+      "name": "Florida Panthers at Carolina Hurricanes",
+      "home": {
+        "id": "7",
+        "abbr": "CAR",
+        "name": "Carolina Hurricanes",
+        "short": "Hurricanes",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "26",
+        "abbr": "FLA",
+        "name": "Florida Panthers",
+        "short": "Panthers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-130",
+        "mlAway": "+110",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+190"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-230"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+105"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-125"
+        },
+        "spreadHomeNum": -130.0
+      }
+    },
+    {
+      "id": "401891827",
+      "sport": "NHL",
+      "start": "2026-09-29T23:00Z",
+      "name": "Montreal Canadiens at Toronto Maple Leafs",
+      "home": {
+        "id": "21",
+        "abbr": "TOR",
+        "name": "Toronto Maple Leafs",
+        "short": "Maple Leafs",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "10",
+        "abbr": "MTL",
+        "name": "Montreal Canadiens",
+        "short": "Canadiens",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-108",
+        "mlAway": "-112",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-278"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+225"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-102"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-118"
+        },
+        "spreadHomeNum": 112.0
+      }
+    },
+    {
+      "id": "401891774",
+      "sport": "NHL",
+      "start": "2026-09-30T00:00Z",
+      "name": "New York Rangers at Boston Bruins",
+      "home": {
+        "id": "1",
+        "abbr": "BOS",
+        "name": "Boston Bruins",
+        "short": "Bruins",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "13",
+        "abbr": "NYR",
+        "name": "New York Rangers",
+        "short": "Rangers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-110",
+        "mlAway": "-110",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+215"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-265"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-135"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+114"
+        },
+        "spreadHomeNum": -110.0
+      }
+    },
+    {
+      "id": "401891804",
+      "sport": "NHL",
+      "start": "2026-09-30T02:00Z",
+      "name": "Vancouver Canucks at Edmonton Oilers",
+      "home": {
+        "id": "6",
+        "abbr": "EDM",
+        "name": "Edmonton Oilers",
+        "short": "Oilers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "22",
+        "abbr": "VAN",
+        "name": "Vancouver Canucks",
+        "short": "Canucks",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-305",
+        "mlAway": "+245",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-118"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-102"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": -305.0
+      }
+    },
+    {
+      "id": "401891775",
+      "sport": "NHL",
+      "start": "2026-09-30T02:30Z",
+      "name": "Chicago Blackhawks at Vegas Golden Knights",
+      "home": {
+        "id": "37",
+        "abbr": "VGK",
+        "name": "Vegas Golden Knights",
+        "short": "Golden Knights",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHI",
+        "name": "Chicago Blackhawks",
+        "short": "Blackhawks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-258",
+        "mlAway": "+210",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+105"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-125"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-142"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+120"
+        },
+        "spreadHomeNum": -258.0
+      }
+    }
+  ],
+  "picks": [
+    {
+      "trendId": "lnXJcDk2YwRsmG0OzZp5",
+      "gameId": "401891827",
+      "sport": "NHL",
+      "game": "Canadiens at Maple Leafs",
+      "start": "2026-09-29T23:00Z",
+      "home": "Toronto Maple Leafs",
+      "away": "Montreal Canadiens",
+      "team": "Maple Leafs",
+      "pick": "Over 6.5 (-102)",
+      "bet": "Over 6.5 (-102)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-108",
+        "mlAway": "-112",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-278"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+225"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-102"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-118"
+        },
+        "spreadHomeNum": 112.0
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "2025 Maple Leafs Overs",
+      "games": 82,
+      "winRate": 59.2,
+      "roi": 12.1,
+      "record": "45-31-6",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "subject": "Maple Leafs",
+      "opponent": null
+    },
+    {
+      "trendId": "yjJwj9XugDtTac0chR2j",
+      "gameId": "401907965",
+      "sport": "MLB",
+      "game": "Phillies at Braves",
+      "start": "2026-09-29T18:00Z",
+      "home": "Atlanta Braves",
+      "away": "Philadelphia Phillies",
+      "team": "Braves",
+      "pick": "Over 6.5 (-121)",
+      "bet": "Over 6.5 (-121)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-192",
+        "mlAway": "+158",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+118"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-143"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-121"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+100"
+        }
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "Braves Face Teams with Winning Records in 2023, Starter ERA >= 3.0",
+      "games": 54,
+      "winRate": 59.3,
+      "roi": 13.1,
+      "record": "32-22",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "subject": "Braves",
+      "opponent": null
+    },
+    {
+      "trendId": "xgANrUU0FW2A1yMAnTQR",
+      "gameId": "401907965",
+      "sport": "MLB",
+      "game": "Phillies at Braves",
+      "start": "2026-09-29T18:00Z",
+      "home": "Atlanta Braves",
+      "away": "Philadelphia Phillies",
+      "team": "Phillies",
+      "pick": "Phillies ML +158",
+      "bet": "Phillies ML +158",
+      "betType": "Money line",
+      "homeAway": "away",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-192",
+        "mlAway": "+158",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+118"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-143"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-121"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+100"
+        }
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "🪓Fade Braves 2025",
+      "games": 162,
+      "winRate": 53.1,
+      "roi": 12.0,
+      "record": "86-76",
+      "last10record": "3-7-0",
+      "last10profit": -3,
+      "subject": null,
+      "opponent": "Braves"
+    },
+    {
+      "trendId": "kyQT561YREdRvENK6WlS",
+      "gameId": "401907924",
+      "sport": "MLB",
+      "game": "Red Sox at Yankees",
+      "start": "2026-09-30T00:00Z",
+      "home": "New York Yankees",
+      "away": "Boston Red Sox",
+      "team": "Red Sox",
+      "pick": "Under 6 (-106)",
+      "bet": "Under 6 (-106)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.0,
+        "mlHome": "-140",
+        "mlAway": "+116",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+159"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-193"
+        },
+        "over": {
+          "line": "o6",
+          "odds": "-113"
+        },
+        "under": {
+          "line": "u6",
+          "odds": "-106"
+        },
+        "spreadHomeNum": -140.0
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "Underdog Aces Series Finale at Yankees",
+      "games": 46,
+      "winRate": 64.4,
+      "roi": 22.5,
+      "record": "29-16-1",
+      "last10record": "7-3-0",
+      "last10profit": 3.7,
+      "subject": null,
+      "opponent": "Yankees"
+    },
+    {
+      "trendId": "6uIOIlv1SorDsqfHHIYT",
+      "gameId": "401907896",
+      "sport": "MLB",
+      "game": "White Sox at Astros",
+      "start": "2026-09-29T21:00Z",
+      "home": "Houston Astros",
+      "away": "Chicago White Sox",
+      "team": "Astros",
+      "pick": "Astros ML -126",
+      "bet": "Astros ML -126",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-126",
+        "mlAway": "+104",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+160"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-195"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-118"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-102"
+        },
+        "spreadHomeNum": -126.0
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "White Sox on the road vs a rightie",
+      "games": 249,
+      "winRate": 65.1,
+      "roi": 5.5,
+      "record": "162-87",
+      "last10record": "7-3-0",
+      "last10profit": 3.14,
+      "subject": null,
+      "opponent": "White Sox"
+    },
+    {
+      "trendId": "BHWcJ6rqP0JlR9rXBDBo",
+      "gameId": "401907896",
+      "sport": "MLB",
+      "game": "White Sox at Astros",
+      "start": "2026-09-29T21:00Z",
+      "home": "Houston Astros",
+      "away": "Chicago White Sox",
+      "team": "Astros",
+      "pick": "Under 8 (-102)",
+      "bet": "Under 8 (-102)",
+      "betType": "Under",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-126",
+        "mlAway": "+104",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+160"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-195"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-118"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-102"
+        },
+        "spreadHomeNum": -126.0
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "Astros with Hunter Brown as Favorite, Moneyline ≤ -110",
+      "games": 88,
+      "winRate": 58.0,
+      "roi": 10.6,
+      "record": "51-37",
+      "last10record": "7-3-0",
+      "last10profit": 3.7,
+      "subject": "Astros",
+      "opponent": null
+    },
+    {
+      "trendId": "rfvWK9xbJTPjytyVQX7N",
+      "gameId": "401907965",
+      "sport": "MLB",
+      "game": "Phillies at Braves",
+      "start": "2026-09-29T18:00Z",
+      "home": "Atlanta Braves",
+      "away": "Philadelphia Phillies",
+      "team": "Braves",
+      "pick": "Braves ML -192",
+      "bet": "Braves ML -192",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-192",
+        "mlAway": "+158",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+118"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-143"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-121"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+100"
+        }
+      },
+      "suggestedUnits": 0,
+      "juicePass": "ML -192 ≤ -160 juice cap",
+      "system": "Lefty Aces Dominate Phillies with Sub-3.5 ERA",
+      "games": 16,
+      "winRate": 68.8,
+      "roi": 33.0,
+      "record": "11-5",
+      "last10record": "6-4-0",
+      "last10profit": 1.8,
+      "subject": null,
+      "opponent": "Phillies"
+    },
+    {
+      "trendId": "8UPcNXVb89xSx0Ua7cS5",
+      "gameId": "401907965",
+      "sport": "MLB",
+      "game": "Phillies at Braves",
+      "start": "2026-09-29T18:00Z",
+      "home": "Atlanta Braves",
+      "away": "Philadelphia Phillies",
+      "team": "Braves",
+      "pick": "Over 6.5 (-121)",
+      "bet": "Over 6.5 (-121)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-192",
+        "mlAway": "+158",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+118"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-143"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-121"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+100"
+        }
+      },
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "2023 MLB: Spencer Strider Starts at Home for Braves",
+      "games": 17,
+      "winRate": 70.6,
+      "roi": 34.8,
+      "record": "12-5",
+      "last10record": "5-5-0",
+      "last10profit": -0.5,
+      "subject": "Braves",
+      "opponent": null
+    },
+    {
+      "trendId": "panthers-favored-against-rangers-in-recent-seasons",
+      "gameId": "401891774",
+      "sport": "NHL",
+      "game": "Rangers at Bruins",
+      "start": "2026-09-30T00:00Z",
+      "home": "Boston Bruins",
+      "away": "New York Rangers",
+      "team": "Bruins",
+      "pick": "Over 5.5 (-135)",
+      "bet": "Over 5.5 (-135)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-110",
+        "mlAway": "-110",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+215"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-265"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-135"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+114"
+        },
+        "spreadHomeNum": -110.0
+      },
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "Panthers Favored Against Rangers in Recent Seasons",
+      "games": 18,
+      "winRate": 100.0,
+      "roi": 85.9,
+      "record": "17-0-1",
+      "last10record": null,
+      "last10profit": null,
+      "subject": null,
+      "opponent": "Rangers"
+    }
+  ]
+}

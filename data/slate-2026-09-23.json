@@ -1,0 +1,1273 @@
+{
+  "date": "2026-09-23",
+  "label": "Wednesday, September 23",
+  "builtAt": "2026-09-24T03:18:59.988666+00:00",
+  "strategy": "sit-out-thin-sample",
+  "juiceRule": {
+    "skipMlAmericanAtOrShorterThan": -160,
+    "source": "backtest_juice.py"
+  },
+  "gameCount": 20,
+  "pickCount": 7,
+  "playCount": 4,
+  "unitTotal": 9,
+  "playCard": [
+    {
+      "units": 3,
+      "bet": "Under 7.5 (-107)",
+      "game": "Astros at Mariners",
+      "sport": "MLB",
+      "start": "2026-09-24T02:00Z",
+      "system": "🌟Astros Road Under’s After All Star Break | O/U: <= 7.5",
+      "trendId": "astros-road-unders-after-all-star-break-ou-75",
+      "gameId": "401817057",
+      "betType": "Under",
+      "games": 153,
+      "winRate": 66.7,
+      "roi": 25.7,
+      "record": "96-48-9",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Over 7.5 (-118)",
+      "game": "Twins at Giants",
+      "sport": "MLB",
+      "start": "2026-09-23T19:45Z",
+      "system": "Twins Overs After 1 Run Win (>-140)",
+      "trendId": "twins-overs-after-1-run-win-140",
+      "gameId": "401817058",
+      "betType": "Over",
+      "games": 118,
+      "winRate": 67.8,
+      "roi": 28.7,
+      "record": "78-37-3",
+      "last10record": "7-3-0",
+      "last10profit": 3.7,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Rangers ML -107",
+      "game": "Mets at Rangers",
+      "sport": "MLB",
+      "start": "2026-09-24T00:05Z",
+      "system": "Fade Mets G2 Road Night",
+      "trendId": "fade-mets-g2-road-night",
+      "gameId": "401817054",
+      "betType": "Money line",
+      "games": 373,
+      "winRate": 57.9,
+      "roi": 10.0,
+      "record": "216-157",
+      "last10record": "7-3-0",
+      "last10profit": 3.71,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Athletics ML +118",
+      "game": "Angels at Athletics",
+      "sport": "MLB",
+      "start": "2026-09-24T01:40Z",
+      "system": "Astros Face Angels After a Loss, ML Under 170",
+      "trendId": "astros-face-angels-after-a-loss-ml-under-170",
+      "gameId": "401817056",
+      "betType": "Money line",
+      "games": 88,
+      "winRate": 77.3,
+      "roi": 36.6,
+      "record": "68-20",
+      "last10record": "6-4-0",
+      "last10profit": 0,
+      "juicePass": null
+    }
+  ],
+  "juiceSits": [
+    {
+      "units": 0,
+      "bet": "Tigers ML -165",
+      "game": "Nationals at Tigers",
+      "sport": "MLB",
+      "start": "2026-09-23T17:10Z",
+      "system": "Fade Nats Home Series Openers",
+      "trendId": "fade-nats-home-series-openers-1",
+      "gameId": "401817051",
+      "betType": "Money line",
+      "games": 0,
+      "winRate": 73.6,
+      "roi": 36.6,
+      "record": "64-23",
+      "last10record": "3-7-0",
+      "last10profit": -4.7,
+      "juicePass": "ML -165 ≤ -160 juice cap"
+    },
+    {
+      "units": 0,
+      "bet": "Cubs ML -194",
+      "game": "Marlins at Cubs",
+      "sport": "MLB",
+      "start": "2026-09-23T23:40Z",
+      "system": "🪓 Braves vs 🐠Marlins",
+      "trendId": "braves-vs-marlins",
+      "gameId": "401817053",
+      "betType": "Money line",
+      "games": 337,
+      "winRate": 62.6,
+      "roi": 15.4,
+      "record": "211-126",
+      "last10record": "8-2-0",
+      "last10profit": 5.51,
+      "juicePass": "ML -194 ≤ -160 juice cap"
+    },
+    {
+      "units": 0,
+      "bet": "Dodgers ML -239",
+      "game": "Padres at Dodgers",
+      "sport": "MLB",
+      "start": "2026-09-24T02:10Z",
+      "system": "The hot Dodgers",
+      "trendId": "the-hot-dodgers",
+      "gameId": "401817059",
+      "betType": "Money line",
+      "games": 447,
+      "winRate": 69.8,
+      "roi": 9.8,
+      "record": "312-135",
+      "last10record": "10-0-0",
+      "last10profit": 10,
+      "juicePass": "ML -239 ≤ -160 juice cap"
+    }
+  ],
+  "games": [
+    {
+      "id": "401817051",
+      "sport": "MLB",
+      "start": "2026-09-23T17:10Z",
+      "name": "Washington Nationals at Detroit Tigers",
+      "home": {
+        "id": "6",
+        "abbr": "DET",
+        "name": "Detroit Tigers",
+        "short": "Tigers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "20",
+        "abbr": "WSH",
+        "name": "Washington Nationals",
+        "short": "Nationals",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-165",
+        "mlAway": "+136",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+130"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-157"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-113"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-106"
+        }
+      }
+    },
+    {
+      "id": "401923610",
+      "sport": "MLB",
+      "start": "2026-09-23T17:35Z",
+      "name": "Toronto Blue Jays at Baltimore Orioles",
+      "home": {
+        "id": "1",
+        "abbr": "BAL",
+        "name": "Baltimore Orioles",
+        "short": "Orioles",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "14",
+        "abbr": "TOR",
+        "name": "Toronto Blue Jays",
+        "short": "Blue Jays",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.0,
+        "mlHome": "-127",
+        "mlAway": "+106",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+175"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-215"
+        },
+        "over": {
+          "line": "o7.0",
+          "odds": "-118"
+        },
+        "under": {
+          "line": "u7.0",
+          "odds": "-102"
+        }
+      }
+    },
+    {
+      "id": "401817058",
+      "sport": "MLB",
+      "start": "2026-09-23T19:45Z",
+      "name": "Minnesota Twins at San Francisco Giants",
+      "home": {
+        "id": "26",
+        "abbr": "SF",
+        "name": "San Francisco Giants",
+        "short": "Giants",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "9",
+        "abbr": "MIN",
+        "name": "Minnesota Twins",
+        "short": "Twins",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "+129",
+        "mlAway": "-155",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-136"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+113"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-118"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-102"
+        }
+      }
+    },
+    {
+      "id": "401817050",
+      "sport": "MLB",
+      "start": "2026-09-23T22:35Z",
+      "name": "Toronto Blue Jays at Baltimore Orioles",
+      "home": {
+        "id": "1",
+        "abbr": "BAL",
+        "name": "Baltimore Orioles",
+        "short": "Orioles",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "14",
+        "abbr": "TOR",
+        "name": "Toronto Blue Jays",
+        "short": "Blue Jays",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-123",
+        "mlAway": "+102",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+169"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-207"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-107"
+        }
+      }
+    },
+    {
+      "id": "401817047",
+      "sport": "MLB",
+      "start": "2026-09-23T22:40Z",
+      "name": "Milwaukee Brewers at Philadelphia Phillies",
+      "home": {
+        "id": "22",
+        "abbr": "PHI",
+        "name": "Philadelphia Phillies",
+        "short": "Phillies",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "8",
+        "abbr": "MIL",
+        "name": "Milwaukee Brewers",
+        "short": "Brewers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.0,
+        "mlHome": "+104",
+        "mlAway": "-126",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-168"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+139"
+        },
+        "over": {
+          "line": "o7.0",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u7.0",
+          "odds": "-107"
+        }
+      }
+    },
+    {
+      "id": "401817048",
+      "sport": "MLB",
+      "start": "2026-09-23T22:40Z",
+      "name": "St. Louis Cardinals at Pittsburgh Pirates",
+      "home": {
+        "id": "23",
+        "abbr": "PIT",
+        "name": "Pittsburgh Pirates",
+        "short": "Pirates",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "24",
+        "abbr": "STL",
+        "name": "St. Louis Cardinals",
+        "short": "Cardinals",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-138",
+        "mlAway": "+114",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+154"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-187"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-107"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-112"
+        }
+      }
+    },
+    {
+      "id": "401817046",
+      "sport": "MLB",
+      "start": "2026-09-23T23:00Z",
+      "name": "Cleveland Guardians at Boston Red Sox",
+      "home": {
+        "id": "2",
+        "abbr": "BOS",
+        "name": "Boston Red Sox",
+        "short": "Red Sox",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "5",
+        "abbr": "CLE",
+        "name": "Cleveland Guardians",
+        "short": "Guardians",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-143",
+        "mlAway": "+118",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+162"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-198"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-114"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-105"
+        }
+      }
+    },
+    {
+      "id": "401817049",
+      "sport": "MLB",
+      "start": "2026-09-23T23:05Z",
+      "name": "Tampa Bay Rays at New York Yankees",
+      "home": {
+        "id": "10",
+        "abbr": "NYY",
+        "name": "New York Yankees",
+        "short": "Yankees",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "30",
+        "abbr": "TB",
+        "name": "Tampa Bay Rays",
+        "short": "Rays",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-143",
+        "mlAway": "+118",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+164"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-200"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-114"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-105"
+        }
+      }
+    },
+    {
+      "id": "401817045",
+      "sport": "MLB",
+      "start": "2026-09-23T23:15Z",
+      "name": "Cincinnati Reds at Atlanta Braves",
+      "home": {
+        "id": "15",
+        "abbr": "ATL",
+        "name": "Atlanta Braves",
+        "short": "Braves",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "17",
+        "abbr": "CIN",
+        "name": "Cincinnati Reds",
+        "short": "Reds",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.0,
+        "mlHome": "-279",
+        "mlAway": "+223",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-118"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-102"
+        },
+        "over": {
+          "line": "o7.0",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u7.0",
+          "odds": "-107"
+        }
+      }
+    },
+    {
+      "id": "401817052",
+      "sport": "MLB",
+      "start": "2026-09-23T23:40Z",
+      "name": "Chicago White Sox at Kansas City Royals",
+      "home": {
+        "id": "7",
+        "abbr": "KC",
+        "name": "Kansas City Royals",
+        "short": "Royals",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHW",
+        "name": "Chicago White Sox",
+        "short": "White Sox",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.5,
+        "mlHome": "+101",
+        "mlAway": "-122",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-167"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+138"
+        },
+        "over": {
+          "line": "o8.5",
+          "odds": "-122"
+        },
+        "under": {
+          "line": "u8.5",
+          "odds": "+101"
+        }
+      }
+    },
+    {
+      "id": "401817053",
+      "sport": "MLB",
+      "start": "2026-09-23T23:40Z",
+      "name": "Miami Marlins at Chicago Cubs",
+      "home": {
+        "id": "16",
+        "abbr": "CHC",
+        "name": "Chicago Cubs",
+        "short": "Cubs",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "28",
+        "abbr": "MIA",
+        "name": "Miami Marlins",
+        "short": "Marlins",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-194",
+        "mlAway": "+159",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+120"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-145"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-121"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+101"
+        }
+      }
+    },
+    {
+      "id": "401817054",
+      "sport": "MLB",
+      "start": "2026-09-24T00:05Z",
+      "name": "New York Mets at Texas Rangers",
+      "home": {
+        "id": "13",
+        "abbr": "TEX",
+        "name": "Texas Rangers",
+        "short": "Rangers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "21",
+        "abbr": "NYM",
+        "name": "New York Mets",
+        "short": "Mets",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-107",
+        "mlAway": "-113",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-181"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+149"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-110"
+        }
+      }
+    },
+    {
+      "id": "401817055",
+      "sport": "MLB",
+      "start": "2026-09-24T00:40Z",
+      "name": "Arizona Diamondbacks at Colorado Rockies",
+      "home": {
+        "id": "27",
+        "abbr": "COL",
+        "name": "Colorado Rockies",
+        "short": "Rockies",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "29",
+        "abbr": "ARI",
+        "name": "Arizona Diamondbacks",
+        "short": "Diamondbacks",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 11.0,
+        "mlHome": "+139",
+        "mlAway": "-168",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-111"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "-109"
+        },
+        "over": {
+          "line": "o11.0",
+          "odds": "-114"
+        },
+        "under": {
+          "line": "u11.0",
+          "odds": "-105"
+        }
+      }
+    },
+    {
+      "id": "401817056",
+      "sport": "MLB",
+      "start": "2026-09-24T01:40Z",
+      "name": "Los Angeles Angels at Athletics Athletics",
+      "home": {
+        "id": "11",
+        "abbr": "ATH",
+        "name": "Athletics",
+        "short": "Athletics",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "3",
+        "abbr": "LAA",
+        "name": "Los Angeles Angels",
+        "short": "Angels",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 9.0,
+        "mlHome": "+118",
+        "mlAway": "-142",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-143"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+118"
+        },
+        "over": {
+          "line": "o9.0",
+          "odds": "-114"
+        },
+        "under": {
+          "line": "u9.0",
+          "odds": "-106"
+        }
+      }
+    },
+    {
+      "id": "401817057",
+      "sport": "MLB",
+      "start": "2026-09-24T02:00Z",
+      "name": "Houston Astros at Seattle Mariners",
+      "home": {
+        "id": "12",
+        "abbr": "SEA",
+        "name": "Seattle Mariners",
+        "short": "Mariners",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "18",
+        "abbr": "HOU",
+        "name": "Houston Astros",
+        "short": "Astros",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-130",
+        "mlAway": "+108",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+158"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-193"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-107"
+        }
+      }
+    },
+    {
+      "id": "401817059",
+      "sport": "MLB",
+      "start": "2026-09-24T02:10Z",
+      "name": "San Diego Padres at Los Angeles Dodgers",
+      "home": {
+        "id": "19",
+        "abbr": "LAD",
+        "name": "Los Angeles Dodgers",
+        "short": "Dodgers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "25",
+        "abbr": "SD",
+        "name": "San Diego Padres",
+        "short": "Padres",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-239",
+        "mlAway": "+194",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401879650",
+      "sport": "NHL",
+      "start": "2026-09-23T23:00Z",
+      "name": "Toronto Maple Leafs at Ottawa Senators",
+      "home": {
+        "id": "14",
+        "abbr": "OTT",
+        "name": "Ottawa Senators",
+        "short": "Senators",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "21",
+        "abbr": "TOR",
+        "name": "Toronto Maple Leafs",
+        "short": "Maple Leafs",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401886441",
+      "sport": "NHL",
+      "start": "2026-09-23T23:00Z",
+      "name": "Ottawa Senators at Toronto Maple Leafs",
+      "home": {
+        "id": "21",
+        "abbr": "TOR",
+        "name": "Toronto Maple Leafs",
+        "short": "Maple Leafs",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "14",
+        "abbr": "OTT",
+        "name": "Ottawa Senators",
+        "short": "Senators",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401886429",
+      "sport": "NHL",
+      "start": "2026-09-24T00:00Z",
+      "name": "Minnesota Wild at Dallas Stars",
+      "home": {
+        "id": "9",
+        "abbr": "DAL",
+        "name": "Dallas Stars",
+        "short": "Stars",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "30",
+        "abbr": "MIN",
+        "name": "Minnesota Wild",
+        "short": "Wild",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401879369",
+      "sport": "NHL",
+      "start": "2026-09-24T02:00Z",
+      "name": "Los Angeles Kings at Anaheim Ducks",
+      "home": {
+        "id": "25",
+        "abbr": "ANA",
+        "name": "Anaheim Ducks",
+        "short": "Ducks",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "8",
+        "abbr": "LA",
+        "name": "Los Angeles Kings",
+        "short": "Kings",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    }
+  ],
+  "picks": [
+    {
+      "trendId": "astros-road-unders-after-all-star-break-ou-75",
+      "gameId": "401817057",
+      "sport": "MLB",
+      "game": "Astros at Mariners",
+      "start": "2026-09-24T02:00Z",
+      "home": "Seattle Mariners",
+      "away": "Houston Astros",
+      "team": "Astros",
+      "pick": "Under 7.5 (-107)",
+      "bet": "Under 7.5 (-107)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-130",
+        "mlAway": "+108",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+158"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-193"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-107"
+        }
+      },
+      "suggestedUnits": 3,
+      "juicePass": null,
+      "system": "🌟Astros Road Under’s After All Star Break | O/U: <= 7.5",
+      "games": 153,
+      "winRate": 66.7,
+      "roi": 25.7,
+      "record": "96-48-9",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "subject": "Astros",
+      "opponent": null
+    },
+    {
+      "trendId": "astros-face-angels-after-a-loss-ml-under-170",
+      "gameId": "401817056",
+      "sport": "MLB",
+      "game": "Angels at Athletics",
+      "start": "2026-09-24T01:40Z",
+      "home": "Athletics",
+      "away": "Los Angeles Angels",
+      "team": "Athletics",
+      "pick": "Athletics ML +118",
+      "bet": "Athletics ML +118",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 9.0,
+        "mlHome": "+118",
+        "mlAway": "-142",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-143"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+118"
+        },
+        "over": {
+          "line": "o9.0",
+          "odds": "-114"
+        },
+        "under": {
+          "line": "u9.0",
+          "odds": "-106"
+        }
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Astros Face Angels After a Loss, ML Under 170",
+      "games": 88,
+      "winRate": 77.3,
+      "roi": 36.6,
+      "record": "68-20",
+      "last10record": "6-4-0",
+      "last10profit": 0,
+      "subject": null,
+      "opponent": "Angels"
+    },
+    {
+      "trendId": "fade-mets-g2-road-night",
+      "gameId": "401817054",
+      "sport": "MLB",
+      "game": "Mets at Rangers",
+      "start": "2026-09-24T00:05Z",
+      "home": "Texas Rangers",
+      "away": "New York Mets",
+      "team": "Rangers",
+      "pick": "Rangers ML -107",
+      "bet": "Rangers ML -107",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-107",
+        "mlAway": "-113",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-181"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+149"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-110"
+        }
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Fade Mets G2 Road Night",
+      "games": 373,
+      "winRate": 57.9,
+      "roi": 10.0,
+      "record": "216-157",
+      "last10record": "7-3-0",
+      "last10profit": 3.71,
+      "subject": null,
+      "opponent": "Mets"
+    },
+    {
+      "trendId": "twins-overs-after-1-run-win-140",
+      "gameId": "401817058",
+      "sport": "MLB",
+      "game": "Twins at Giants",
+      "start": "2026-09-23T19:45Z",
+      "home": "San Francisco Giants",
+      "away": "Minnesota Twins",
+      "team": "Twins",
+      "pick": "Over 7.5 (-118)",
+      "bet": "Over 7.5 (-118)",
+      "betType": "Over",
+      "homeAway": "away",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "+129",
+        "mlAway": "-155",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-136"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+113"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-118"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-102"
+        }
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Twins Overs After 1 Run Win (>-140)",
+      "games": 118,
+      "winRate": 67.8,
+      "roi": 28.7,
+      "record": "78-37-3",
+      "last10record": "7-3-0",
+      "last10profit": 3.7,
+      "subject": "Twins",
+      "opponent": null
+    },
+    {
+      "trendId": "braves-vs-marlins",
+      "gameId": "401817053",
+      "sport": "MLB",
+      "game": "Marlins at Cubs",
+      "start": "2026-09-23T23:40Z",
+      "home": "Chicago Cubs",
+      "away": "Miami Marlins",
+      "team": "Cubs",
+      "pick": "Cubs ML -194",
+      "bet": "Cubs ML -194",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-194",
+        "mlAway": "+159",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+120"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-145"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-121"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+101"
+        }
+      },
+      "suggestedUnits": 0,
+      "juicePass": "ML -194 ≤ -160 juice cap",
+      "system": "🪓 Braves vs 🐠Marlins",
+      "games": 337,
+      "winRate": 62.6,
+      "roi": 15.4,
+      "record": "211-126",
+      "last10record": "8-2-0",
+      "last10profit": 5.51,
+      "subject": null,
+      "opponent": "Marlins"
+    },
+    {
+      "trendId": "fade-nats-home-series-openers-1",
+      "gameId": "401817051",
+      "sport": "MLB",
+      "game": "Nationals at Tigers",
+      "start": "2026-09-23T17:10Z",
+      "home": "Detroit Tigers",
+      "away": "Washington Nationals",
+      "team": "Tigers",
+      "pick": "Tigers ML -165",
+      "bet": "Tigers ML -165",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-165",
+        "mlAway": "+136",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+130"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-157"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-113"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-106"
+        }
+      },
+      "suggestedUnits": 0,
+      "juicePass": "ML -165 ≤ -160 juice cap",
+      "system": "Fade Nats Home Series Openers",
+      "games": 0,
+      "winRate": 73.6,
+      "roi": 36.6,
+      "record": "64-23",
+      "last10record": "3-7-0",
+      "last10profit": -4.7,
+      "subject": null,
+      "opponent": "Nationals"
+    },
+    {
+      "trendId": "the-hot-dodgers",
+      "gameId": "401817059",
+      "sport": "MLB",
+      "game": "Padres at Dodgers",
+      "start": "2026-09-24T02:10Z",
+      "home": "Los Angeles Dodgers",
+      "away": "San Diego Padres",
+      "team": "Dodgers",
+      "pick": "Dodgers ML -239",
+      "bet": "Dodgers ML -239",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-239",
+        "mlAway": "+194",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-108"
+        }
+      },
+      "suggestedUnits": 0,
+      "juicePass": "ML -239 ≤ -160 juice cap",
+      "system": "The hot Dodgers",
+      "games": 447,
+      "winRate": 69.8,
+      "roi": 9.8,
+      "record": "312-135",
+      "last10record": "10-0-0",
+      "last10profit": 10,
+      "subject": "Dodgers",
+      "opponent": null
+    }
+  ]
+}

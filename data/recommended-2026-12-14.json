@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-14",
+  "savedAt": "2026-12-14T20:56:25.779610+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-14",
+      "gameId": "401873123",
+      "game": "Steelers at Jaguars",
+      "start": "2026-12-15T01:15Z",
+      "team": "Jaguars",
+      "opponent": "Steelers",
+      "betType": "Spread",
+      "bet": "Jaguars -6.5 (-112)",
+      "price": "-112",
+      "total": 39,
+      "spread": -6.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.0,
+      "weightedRoi": 43.2,
+      "systems": [
+        {
+          "id": "sjRGDQGleNGBGSPUvA0V",
+          "name": "Large Favorites Back Home after a Road Loss | Prime Time",
+          "record": "36-12-1",
+          "games": 49,
+          "winRate": 75.0,
+          "roi": 43.2,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The game begins after 7 PM EST.",
+            "The team's winning percentage is greater than 50%.",
+            "The team's previous game was away.",
+            "The team lost their previous game.",
+            "The team is at home.",
+            "The team's spread is <= -6"
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-14",
+      "gameId": "401873123",
+      "game": "Steelers at Jaguars",
+      "start": "2026-12-15T01:15Z",
+      "team": "Steelers",
+      "opponent": "Jaguars",
+      "betType": "Money line",
+      "bet": "Steelers ML (+240)",
+      "price": "+240",
+      "total": 38.5,
+      "spread": 6.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.2,
+      "weightedRoi": 62.4,
+      "systems": [
+        {
+          "id": "ofImKb4SPghJwPysWxnY",
+          "name": "Steelers as Underdogs with Rest Against Low-Win Teams",
+          "record": "53-27-0",
+          "games": 80,
+          "winRate": 66.2,
+          "roi": 62.4,
+          "last10record": "6-4-0",
+          "last10profit": 6.27,
+          "conditions": [
+            "The team is the underdog.",
+            "The team is the Steelers.",
+            "The team is on >= 4 days rest.",
+            "The opponent's win percentage is >= 17.0 for the season at the time of the game.",
+            "The season is >= 2008.",
+            "The team's spread is <= 6.5",
+            "The game is in the regular season."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

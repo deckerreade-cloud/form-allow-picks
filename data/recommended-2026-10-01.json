@@ -1,0 +1,175 @@
+{
+  "date": "2026-10-01",
+  "savedAt": "2026-10-01T20:56:01.329692+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NHL",
+      "date": "2026-10-01",
+      "gameId": "401891777",
+      "game": "Kraken at Flames",
+      "start": "2026-10-02T01:00Z",
+      "team": "Flames",
+      "opponent": "Kraken",
+      "betType": "Money line",
+      "bet": "Flames ML (-112)",
+      "price": "-112",
+      "total": 6,
+      "spread": -1.5,
+      "units": 1.5,
+      "juicePass": null,
+      "agreement": 3,
+      "weightedWinRate": 69.3,
+      "weightedRoi": 11.6,
+      "systems": [
+        {
+          "id": "lBzKWZ6TyTJqhB6D3sCT",
+          "name": "Early season home divisional favorites",
+          "record": "176-77-0",
+          "games": 253,
+          "winRate": 69.6,
+          "roi": 11.9,
+          "last10record": "5-5-0",
+          "last10profit": -3.1
+        },
+        {
+          "id": "woR1nW2x4MmJQjeudxqL",
+          "name": "NHL Early Season Home Division Favs",
+          "record": "177-78-0",
+          "games": 255,
+          "winRate": 69.4,
+          "roi": 11.8,
+          "last10record": "5-5-0",
+          "last10profit": -3.1
+        },
+        {
+          "id": "mdeeV4GzKP1iygLWpSiz",
+          "name": "Early season home divisional favorites",
+          "record": "180-81-0",
+          "games": 261,
+          "winRate": 69.0,
+          "roi": 11.1,
+          "last10record": "5-5-0",
+          "last10profit": -3.1
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-10-01",
+      "gameId": "401872964",
+      "game": "Steelers at Browns",
+      "start": "2026-10-02T00:15Z",
+      "team": "Steelers",
+      "opponent": "Browns",
+      "betType": "Spread",
+      "bet": "Steelers -2.5 (-120)",
+      "price": "-120",
+      "total": 37.5,
+      "spread": -2.5,
+      "units": 1.5,
+      "juicePass": null,
+      "agreement": 3,
+      "weightedWinRate": 62.7,
+      "weightedRoi": 19.2,
+      "systems": [
+        {
+          "id": "lPmJZ5yvMuByavlAnCfC",
+          "name": "PRIMETIME | Divisional MatchUp | Both >.500 | Road Favorites",
+          "record": "33-10-2",
+          "games": 45,
+          "winRate": 76.7,
+          "roi": 44.4,
+          "last10record": "8-2-0",
+          "last10profit": 5.8
+        },
+        {
+          "id": "SwK6uNIDD8NgvkE2lZJy",
+          "name": "Aaron Rodgers As Primetime Divisional Favorite",
+          "record": "23-9-0",
+          "games": 32,
+          "winRate": 71.9,
+          "roi": 37.2,
+          "last10record": "6-4-0",
+          "last10profit": 1.6
+        },
+        {
+          "id": "jvhMGtPndheFjJvKP3DI",
+          "name": "Road Divisional Favs in Prime Time",
+          "record": "97-72-4",
+          "games": 173,
+          "winRate": 57.4,
+          "roi": 9.3,
+          "last10record": "3-7-0",
+          "last10profit": -4.7
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NHL",
+      "date": "2026-10-01",
+      "gameId": "401891823",
+      "game": "Panthers at Sharks",
+      "start": "2026-10-02T02:00Z",
+      "team": "Sharks",
+      "opponent": "Panthers",
+      "betType": "Under",
+      "bet": "Under 6.5 (-115)",
+      "price": "-115",
+      "total": 6.5,
+      "spread": 1.5,
+      "units": 2.0,
+      "juicePass": null,
+      "agreement": 4,
+      "weightedWinRate": 60.0,
+      "weightedRoi": 14.5,
+      "systems": [
+        {
+          "id": "q4RVIE8l5fFEkHaJGo7y",
+          "name": "NHL HOME DOG OP PREV AWAY UNDER 6.5",
+          "record": "148-89-2",
+          "games": 239,
+          "winRate": 62.5,
+          "roi": 19.1,
+          "last10record": "3-6-1",
+          "last10profit": -3.6
+        },
+        {
+          "id": "ozgvaFplgtc7D1tFhoAO",
+          "name": "NHL Home Underdogs with High Total After Opponent Away Game",
+          "record": "157-102-2",
+          "games": 261,
+          "winRate": 60.6,
+          "roi": 15.6,
+          "last10record": "3-7-0",
+          "last10profit": -4.7
+        },
+        {
+          "id": "okC1yZdgFLJXnnUrvza8",
+          "name": "Early season under",
+          "record": "203-137-0",
+          "games": 340,
+          "winRate": 59.7,
+          "roi": 14.0,
+          "last10record": "9-1-0",
+          "last10profit": 7.9
+        },
+        {
+          "id": "pu6CUa90VUytKRXeYn7A",
+          "name": "NHL 2023 HOME DOG UNDER 6.5",
+          "record": "260-184-5",
+          "games": 449,
+          "winRate": 58.6,
+          "roi": 11.7,
+          "last10record": "2-6-2",
+          "last10profit": -4.6
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "date": "2026-09-30",
+  "savedAt": "2026-09-30T20:47:38.278055+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NHL",
+      "date": "2026-09-30",
+      "gameId": "401891821",
+      "game": "Penguins at Flyers",
+      "start": "2026-09-30T23:30Z",
+      "team": "Flyers",
+      "opponent": "Penguins",
+      "betType": "Money line",
+      "bet": "Flyers ML (-148)",
+      "price": "-148",
+      "total": 6,
+      "spread": -1.5,
+      "units": 2.0,
+      "juicePass": null,
+      "agreement": 5,
+      "weightedWinRate": 70.2,
+      "weightedRoi": 14.1,
+      "systems": [
+        {
+          "id": "rx3okHJ2Gv8qwqYg72c4",
+          "name": "Early Season NHL Divisional Home Favorites with Set Total",
+          "record": "86-23-0",
+          "games": 109,
+          "winRate": 78.9,
+          "roi": 26.0,
+          "last10record": "6-4-0",
+          "last10profit": -1
+        },
+        {
+          "id": "fiwGViungH2saOUhAkn8",
+          "name": "Early season div favs",
+          "record": "33-13-0",
+          "games": 46,
+          "winRate": 71.7,
+          "roi": 26.0,
+          "last10record": "8-2-0",
+          "last10profit": 5.4
+        },
+        {
+          "id": "m0H8rjahQdmeCF7C7iLl",
+          "name": "Early Season NHL Divisional Home Favorites Strategy",
+          "record": "163-68-0",
+          "games": 231,
+          "winRate": 70.6,
+          "roi": 15.8,
+          "last10record": "8-2-0",
+          "last10profit": 5.13
+        },
+        {
+          "id": "lBzKWZ6TyTJqhB6D3sCT",
+          "name": "Early season home divisional favorites",
+          "record": "176-76-0",
+          "games": 252,
+          "winRate": 69.8,
+          "roi": 12.3,
+          "last10record": "6-4-0",
+          "last10profit": -0.65
+        },
+        {
+          "id": "ZHhgsdBCFzlhQrWp8S1G",
+          "name": "Early Season Divisional Dominance at Home",
+          "record": "190-95-0",
+          "games": 285,
+          "winRate": 66.7,
+          "roi": 7.9,
+          "last10record": "6-4-0",
+          "last10profit": -0.65
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907972",
+      "game": "Phillies at Braves",
+      "start": "2026-09-30T18:00:00.000+00:00",
+      "player": "Ha-Seong Kim",
+      "playerId": "92fad545-f26f-4271-8c0b-9ea864d24256",
+      "team": "ATL",
+      "opponent": "PHI",
+      "market": "HITTER_HITS",
+      "side": "under",
+      "bet": "Ha-Seong Kim Under 0.5 Hits (-120)",
+      "prop": "Under 0.5 Hits",
+      "line": 0.5,
+      "price": "-120",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHMHHHHHHH",
+      "hitRate": 90.0,
+      "hits": 9,
+      "decided": 10,
+      "tags": [],
+      "matchupRanks": {
+        "offense": {
+          "stat": "hitsPerGame",
+          "value": 8.32,
+          "rank": 8,
+          "of": 30,
+          "team": "ATL"
+        },
+        "defense": {
+          "stat": "hitsAllowedPerGame",
+          "value": 8.43,
+          "rank": 20,
+          "of": 30,
+          "team": "PHI"
+        },
+        "note": ""
+      },
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907897",
+      "game": "White Sox at Astros",
+      "start": "2026-09-30T21:00Z",
+      "team": "Astros",
+      "opponent": "White Sox",
+      "betType": "Under",
+      "bet": "Under 7.5 (-108)",
+      "price": "-108",
+      "total": 7.5,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "weightedWinRate": 65.5,
+      "weightedRoi": 24.1,
+      "systems": [
+        {
+          "id": "YYygEkZvRNr1FERgvoH4",
+          "name": "Astros as Favorites with Hunter Brown Starting from 2025",
+          "record": "26-13-0",
+          "games": 39,
+          "winRate": 66.7,
+          "roi": 27.3,
+          "last10record": "7-3-0",
+          "last10profit": 3.7
+        },
+        {
+          "id": "7j4wdNGQgIbT5SG1uwS8",
+          "name": "Playoff low total unders since 2017",
+          "record": "46-25-4",
+          "games": 75,
+          "winRate": 64.8,
+          "roi": 22.4,
+          "last10record": "2-7-1",
+          "last10profit": -5.7
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907963",
+      "game": "Red Sox at Yankees",
+      "start": "2026-10-01T00:00Z",
+      "team": "Yankees",
+      "opponent": "Red Sox",
+      "betType": "Over",
+      "bet": "Over 6.5 (-122)",
+      "price": "-122",
+      "total": 6.5,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "weightedWinRate": 64.1,
+      "weightedRoi": 22.0,
+      "systems": [
+        {
+          "id": "BJlBp7ZAZt7zghjAtPdX",
+          "name": "Yankees Games Go Over After Consecutive High Scorers",
+          "record": "111-56-2",
+          "games": 169,
+          "winRate": 66.5,
+          "roi": 26.6,
+          "last10record": "9-1-0",
+          "last10profit": 7.9
+        },
+        {
+          "id": "e7tAXhaMs83Ci5wcYT7B",
+          "name": "MLB Playoffs: Consecutive Games Against Same Team Go Over",
+          "record": "59-39-4",
+          "games": 102,
+          "winRate": 60.2,
+          "roi": 14.3,
+          "last10record": "4-5-1",
+          "last10profit": -1.5
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907972",
+      "game": "Phillies at Braves",
+      "start": "2026-09-30T18:00Z",
+      "team": "Phillies",
+      "opponent": "Braves",
+      "betType": "Over",
+      "bet": "Over 7 (-118)",
+      "price": "-118",
+      "total": 7,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "weightedWinRate": 61.7,
+      "weightedRoi": 16.3,
+      "systems": [
+        {
+          "id": "8MvxEeGeq6TvblOpA7W9",
+          "name": "Playoff Vets Over Hit as Away Favorites",
+          "record": "3-0-1",
+          "games": 4,
+          "winRate": 100.0,
+          "roi": 68.2,
+          "last10record": "3-0-1",
+          "last10profit": 3
+        },
+        {
+          "id": "e7tAXhaMs83Ci5wcYT7B",
+          "name": "MLB Playoffs: Consecutive Games Against Same Team Go Over",
+          "record": "59-39-4",
+          "games": 102,
+          "winRate": 60.2,
+          "roi": 14.3,
+          "last10record": "4-5-1",
+          "last10profit": -1.5
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907972",
+      "game": "Phillies at Braves",
+      "start": "2026-09-30T18:00Z",
+      "team": "Braves",
+      "opponent": "Phillies",
+      "betType": "Money line",
+      "bet": "Braves ML (-103)",
+      "price": "-103",
+      "total": 7,
+      "spread": 1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "weightedWinRate": 61.4,
+      "weightedRoi": 27.8,
+      "systems": [
+        {
+          "id": "hF13MtiEOPNK2MvUeJlL",
+          "name": "Playoff Home Teams Outscoring League Averages",
+          "record": "32-10-0",
+          "games": 42,
+          "winRate": 76.2,
+          "roi": 26.6,
+          "last10record": "7-3-0",
+          "last10profit": 2.24
+        },
+        {
+          "id": "rXyY8hWCBnglGXPrXZZz",
+          "name": "Playoffs: Fade Favs Who Lost the Prev game & score <=3 Runs",
+          "record": "78-59-0",
+          "games": 137,
+          "winRate": 56.9,
+          "roi": 28.2,
+          "last10record": "5-5-0",
+          "last10profit": 1.1
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "prop",
+      "sport": "MLB",
+      "date": "2026-09-30",
+      "gameId": "401907975",
+      "game": "Cubs at Padres",
+      "start": "2026-10-01T02:00:00.000+00:00",
+      "player": "Kevin Gausman",
+      "playerId": "2862e3e6-8f3c-4a8b-a1a1-818985019b9b",
+      "team": "CHC",
+      "opponent": "SD",
+      "market": "PITCHER_STRIKEOUTS",
+      "side": "over",
+      "bet": "Kevin Gausman Over 4.5 Strikeouts (-107)",
+      "prop": "Over 4.5 Strikeouts",
+      "line": 4.5,
+      "price": "-107",
+      "book": "draftkings",
+      "units": 0.5,
+      "last10": "HHHHHHHHMM",
+      "hitRate": 100.0,
+      "hits": 8,
+      "decided": 10,
+      "tags": [
+        "streak-hit"
+      ],
+      "matchupRanks": {
+        "offense": {
+          "stat": "k9",
+          "value": 7.84,
+          "rank": 26,
+          "of": 30,
+          "team": "CHC"
+        },
+        "defense": {
+          "stat": "hitsPerGameOpp",
+          "value": 8.11,
+          "rank": 19,
+          "of": 30,
+          "team": "SD"
+        },
+        "note": "Pitcher K/9 (1 is most). Opponent hits per game."
+      },
+      "onCard": true
+    }
+  ]
+}

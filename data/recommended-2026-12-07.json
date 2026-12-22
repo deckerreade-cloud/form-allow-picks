@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-07",
+  "savedAt": "2026-12-07T21:03:59.248549+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-07",
+      "gameId": "401937103",
+      "game": "Heat at Pacers",
+      "start": "2026-12-08T00:00Z",
+      "team": "Pacers",
+      "opponent": "Heat",
+      "betType": "Spread",
+      "bet": "Pacers -2.5 (-109)",
+      "price": "-109",
+      "total": 235.5,
+      "spread": -2.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 80.0,
+      "weightedRoi": 52.7,
+      "systems": [
+        {
+          "id": "sFHXzgjOe031YDCOUVgr",
+          "name": "Pacers on Revenge vs Conference Opponents After 13+ Loss ",
+          "record": "48-12-0",
+          "games": 60,
+          "winRate": 80.0,
+          "roi": 52.7,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The date is after or on 05/08/2021",
+            "The team is the Pacers.",
+            "The opponent is in the Eastern Conference.",
+            "The team lost their previous matchup against this opponent.",
+            "The teams's margin of victory in the previous matchup <= -13",
+            "The team's spread is >= -8"
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

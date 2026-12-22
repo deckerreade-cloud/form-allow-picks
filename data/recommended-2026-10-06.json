@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-06",
+  "savedAt": "2026-10-06T20:47:44.884108+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-06",
+      "gameId": "401908004",
+      "game": "Brewers at Padres",
+      "start": "2026-10-07T01:30Z",
+      "team": "Brewers",
+      "opponent": "Padres",
+      "betType": "Money line",
+      "bet": "Brewers ML (+114)",
+      "price": "+114",
+      "total": 7.5,
+      "spread": 1.5,
+      "units": 3.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 65.3,
+      "weightedRoi": 45.1,
+      "systems": [
+        {
+          "id": "E6sHIqie6CHtgdccJXyF",
+          "name": "Underdog Strikes on Road Against Weary Rivals",
+          "record": "98-52-0",
+          "games": 150,
+          "winRate": 65.3,
+          "roi": 45.1,
+          "last10record": "6-4-0",
+          "last10profit": 3.02,
+          "conditions": [
+            "The team is the underdog.",
+            "The opponent's previous game was away.",
+            "The team's winning percentage is above than 50%.",
+            "The team's winning percentage is greater than or equal to their opponent's.",
+            "The team is away.",
+            "The season is >= 2018.",
+            "The game number of the season is > 87.",
+            "The O/U total is set at >= 7.5.",
+            "The team's money line is >= 100"
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

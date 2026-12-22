@@ -1,0 +1,584 @@
+{
+  "builtAt": "2026-09-30",
+  "method": {
+    "source": "/Users/readed./trendscenter-daily/data/api-latest.json",
+    "trainDateCutoff": "20260908",
+    "trainDays": 30,
+    "testDays": 14,
+    "thresholds": [
+      -140,
+      -150,
+      -160,
+      -180,
+      -200,
+      -250
+    ],
+    "notes": [
+      "Prices inferred from TrendsCenter dailyResults profit/risk (not a closing line feed).",
+      "Holdout is chronological by calendar day (last ~30% of dated ML results).",
+      "Unit profit normalizes each bet to 1u risked so -200 chalk is comparable to -110.",
+      "Catalog / dailyResults coverage is incomplete and publication-biased \u2014 dog buckets can show near-100% hits.",
+      "Short chalk often still shows positive ROI here, but much worse than -110 to -150 tickets; full 2\u20133u sizing on -200 is the mistake."
+    ]
+  },
+  "counts": {
+    "pricedBetsAllTypes": 1839,
+    "pricedMoneyline": 804,
+    "pricedMlFavorites": 672,
+    "pricedMlPublicCatalog": 53,
+    "trainMl": 467,
+    "testMl": 337
+  },
+  "bucketsAllMl": [
+    {
+      "bucket": "+100 up (dogs)",
+      "n": 132,
+      "wins": 132,
+      "hitRate": 100.0,
+      "unitProfit": 160.19,
+      "roi": 121.36,
+      "avgAmerican": 121.4
+    },
+    {
+      "bucket": "-110 to +99",
+      "n": 72,
+      "wins": 54,
+      "hitRate": 75.0,
+      "unitProfit": 32.22,
+      "roi": 44.75,
+      "avgAmerican": -108.2
+    },
+    {
+      "bucket": "-111 to -149",
+      "n": 348,
+      "wins": 225,
+      "hitRate": 64.66,
+      "unitProfit": 52.09,
+      "roi": 14.97,
+      "avgAmerican": -128.4
+    },
+    {
+      "bucket": "-150 to -160",
+      "n": 59,
+      "wins": 41,
+      "hitRate": 69.49,
+      "unitProfit": 9.03,
+      "roi": 15.3,
+      "avgAmerican": -152.2
+    },
+    {
+      "bucket": "-161 to -200",
+      "n": 112,
+      "wins": 86,
+      "hitRate": 76.79,
+      "unitProfit": 22.11,
+      "roi": 19.74,
+      "avgAmerican": -179.0
+    },
+    {
+      "bucket": "-201 to -250",
+      "n": 60,
+      "wins": 50,
+      "hitRate": 83.33,
+      "unitProfit": 13.02,
+      "roi": 21.7,
+      "avgAmerican": -218.2
+    },
+    {
+      "bucket": "-251 or shorter",
+      "n": 21,
+      "wins": 20,
+      "hitRate": 95.24,
+      "unitProfit": 5.71,
+      "roi": 27.21,
+      "avgAmerican": -303.2
+    }
+  ],
+  "bucketsTestMl": [
+    {
+      "bucket": "+100 up (dogs)",
+      "n": 60,
+      "wins": 60,
+      "hitRate": 100.0,
+      "unitProfit": 77.34,
+      "roi": 128.9,
+      "avgAmerican": 128.9
+    },
+    {
+      "bucket": "-110 to +99",
+      "n": 27,
+      "wins": 20,
+      "hitRate": 74.07,
+      "unitProfit": 11.4,
+      "roi": 42.23,
+      "avgAmerican": -109.0
+    },
+    {
+      "bucket": "-111 to -149",
+      "n": 133,
+      "wins": 103,
+      "hitRate": 77.44,
+      "unitProfit": 50.36,
+      "roi": 37.87,
+      "avgAmerican": -128.7
+    },
+    {
+      "bucket": "-150 to -160",
+      "n": 25,
+      "wins": 21,
+      "hitRate": 84.0,
+      "unitProfit": 9.91,
+      "roi": 39.64,
+      "avgAmerican": -151.2
+    },
+    {
+      "bucket": "-161 to -200",
+      "n": 51,
+      "wins": 36,
+      "hitRate": 70.59,
+      "unitProfit": 5.15,
+      "roi": 10.09,
+      "avgAmerican": -179.3
+    },
+    {
+      "bucket": "-201 to -250",
+      "n": 25,
+      "wins": 21,
+      "hitRate": 84.0,
+      "unitProfit": 5.73,
+      "roi": 22.92,
+      "avgAmerican": -215.7
+    },
+    {
+      "bucket": "-251 or shorter",
+      "n": 16,
+      "wins": 16,
+      "hitRate": 100.0,
+      "unitProfit": 5.42,
+      "roi": 33.86,
+      "avgAmerican": -302.3
+    }
+  ],
+  "bucketsPublicMl": [
+    {
+      "bucket": "+100 up (dogs)",
+      "n": 1,
+      "wins": 1,
+      "hitRate": 100.0,
+      "unitProfit": 1.4,
+      "roi": 140.0,
+      "avgAmerican": 140.0
+    },
+    {
+      "bucket": "-110 to +99",
+      "n": 4,
+      "wins": 2,
+      "hitRate": 50.0,
+      "unitProfit": -0.13,
+      "roi": -3.23,
+      "avgAmerican": -108.5
+    },
+    {
+      "bucket": "-111 to -149",
+      "n": 19,
+      "wins": 11,
+      "hitRate": 57.89,
+      "unitProfit": 0.75,
+      "roi": 3.94,
+      "avgAmerican": -129.7
+    },
+    {
+      "bucket": "-150 to -160",
+      "n": 4,
+      "wins": 2,
+      "hitRate": 50.0,
+      "unitProfit": -0.7,
+      "roi": -17.41,
+      "avgAmerican": -153.0
+    },
+    {
+      "bucket": "-161 to -200",
+      "n": 12,
+      "wins": 10,
+      "hitRate": 83.33,
+      "unitProfit": 3.3,
+      "roi": 27.52,
+      "avgAmerican": -189.0
+    },
+    {
+      "bucket": "-201 to -250",
+      "n": 5,
+      "wins": 3,
+      "hitRate": 60.0,
+      "unitProfit": -0.59,
+      "roi": -11.86,
+      "avgAmerican": -216.0
+    },
+    {
+      "bucket": "-251 or shorter",
+      "n": 8,
+      "wins": 8,
+      "hitRate": 100.0,
+      "unitProfit": 2.52,
+      "roi": 31.49,
+      "avgAmerican": -326.8
+    }
+  ],
+  "policiesTest": [
+    {
+      "policy": "bet_all_flat1u",
+      "description": "Bet every priced ML day at 1u risk",
+      "n": 337,
+      "wins": 277,
+      "hitRate": 82.2,
+      "unitProfit": 165.31,
+      "roi": 49.05,
+      "avgAmerican": -105.3
+    },
+    {
+      "policy": "skip_ml_leq_-140",
+      "description": "Skip ML favorites -140 or shorter; bet the rest at 1u",
+      "threshold": -140,
+      "n": 197,
+      "wins": 164,
+      "hitRate": 83.25,
+      "unitProfit": 130.0,
+      "roi": 65.99,
+      "avgAmerican": -45.7,
+      "skipped": {
+        "n": 140,
+        "wins": 113,
+        "hitRate": 80.71,
+        "unitProfit": 35.31,
+        "roi": 25.22,
+        "avgAmerican": -189.2
+      },
+      "deltaUnitProfitVsAll": -35.31,
+      "deltaRoiVsAll": 16.94
+    },
+    {
+      "policy": "skip_ml_leq_-150",
+      "description": "Skip ML favorites -150 or shorter; bet the rest at 1u",
+      "threshold": -150,
+      "n": 220,
+      "wins": 183,
+      "hitRate": 83.18,
+      "unitProfit": 139.1,
+      "roi": 63.23,
+      "avgAmerican": -56.1,
+      "skipped": {
+        "n": 117,
+        "wins": 94,
+        "hitRate": 80.34,
+        "unitProfit": 26.2,
+        "roi": 22.4,
+        "avgAmerican": -197.9
+      },
+      "deltaUnitProfitVsAll": -26.21,
+      "deltaRoiVsAll": 14.18
+    },
+    {
+      "policy": "skip_ml_leq_-160",
+      "description": "Skip ML favorites -160 or shorter; bet the rest at 1u",
+      "threshold": -160,
+      "n": 245,
+      "wins": 204,
+      "hitRate": 83.27,
+      "unitProfit": 149.01,
+      "roi": 60.82,
+      "avgAmerican": -65.8,
+      "skipped": {
+        "n": 92,
+        "wins": 73,
+        "hitRate": 79.35,
+        "unitProfit": 16.29,
+        "roi": 17.71,
+        "avgAmerican": -210.6
+      },
+      "deltaUnitProfitVsAll": -16.3,
+      "deltaRoiVsAll": 11.77
+    },
+    {
+      "policy": "skip_ml_leq_-180",
+      "description": "Skip ML favorites -180 or shorter; bet the rest at 1u",
+      "threshold": -180,
+      "n": 272,
+      "wins": 222,
+      "hitRate": 81.62,
+      "unitProfit": 150.63,
+      "roi": 55.38,
+      "avgAmerican": -76.2,
+      "skipped": {
+        "n": 65,
+        "wins": 55,
+        "hitRate": 84.62,
+        "unitProfit": 14.68,
+        "roi": 22.58,
+        "avgAmerican": -227.3
+      },
+      "deltaUnitProfitVsAll": -14.68,
+      "deltaRoiVsAll": 6.33
+    },
+    {
+      "policy": "skip_ml_leq_-200",
+      "description": "Skip ML favorites -200 or shorter; bet the rest at 1u",
+      "threshold": -200,
+      "n": 296,
+      "wins": 240,
+      "hitRate": 81.08,
+      "unitProfit": 154.16,
+      "roi": 52.08,
+      "avgAmerican": -85.3,
+      "skipped": {
+        "n": 41,
+        "wins": 37,
+        "hitRate": 90.24,
+        "unitProfit": 11.15,
+        "roi": 27.19,
+        "avgAmerican": -249.5
+      },
+      "deltaUnitProfitVsAll": -11.15,
+      "deltaRoiVsAll": 3.03
+    },
+    {
+      "policy": "skip_ml_leq_-250",
+      "description": "Skip ML favorites -250 or shorter; bet the rest at 1u",
+      "threshold": -250,
+      "n": 321,
+      "wins": 261,
+      "hitRate": 81.31,
+      "unitProfit": 159.89,
+      "roi": 49.81,
+      "avgAmerican": -95.5,
+      "skipped": {
+        "n": 16,
+        "wins": 16,
+        "hitRate": 100.0,
+        "unitProfit": 5.42,
+        "roi": 33.86,
+        "avgAmerican": -302.3
+      },
+      "deltaUnitProfitVsAll": -5.42,
+      "deltaRoiVsAll": 0.76
+    },
+    {
+      "policy": "half_size_leq_m160",
+      "description": "Bet all; 0.5u risk on ML favorites -160 or shorter",
+      "n": 337,
+      "effectiveUnitsRisked": 291.0,
+      "wins": null,
+      "hitRate": null,
+      "unitProfit": 157.16,
+      "roi": 54.01,
+      "avgAmerican": -105.3,
+      "deltaUnitProfitVsAll": -8.15
+    }
+  ],
+  "policiesAllSample": [
+    {
+      "policy": "bet_all_flat1u",
+      "description": "Bet every priced ML day at 1u risk",
+      "n": 804,
+      "wins": 608,
+      "hitRate": 75.62,
+      "unitProfit": 294.37,
+      "roi": 36.61,
+      "avgAmerican": -105.6
+    },
+    {
+      "policy": "skip_ml_leq_-140",
+      "description": "Skip ML favorites -140 or shorter; bet the rest at 1u",
+      "threshold": -140,
+      "n": 505,
+      "wins": 373,
+      "hitRate": 73.86,
+      "unitProfit": 227.11,
+      "roi": 44.97,
+      "avgAmerican": -58.7,
+      "skipped": {
+        "n": 299,
+        "wins": 235,
+        "hitRate": 78.6,
+        "unitProfit": 67.26,
+        "roi": 22.49,
+        "avgAmerican": -184.8
+      },
+      "deltaUnitProfitVsAll": -67.26,
+      "deltaRoiVsAll": 8.36
+    },
+    {
+      "policy": "skip_ml_leq_-150",
+      "description": "Skip ML favorites -150 or shorter; bet the rest at 1u",
+      "threshold": -150,
+      "n": 552,
+      "wins": 411,
+      "hitRate": 74.46,
+      "unitProfit": 244.5,
+      "roi": 44.29,
+      "avgAmerican": -66.0,
+      "skipped": {
+        "n": 252,
+        "wins": 197,
+        "hitRate": 78.17,
+        "unitProfit": 49.87,
+        "roi": 19.79,
+        "avgAmerican": -192.4
+      },
+      "deltaUnitProfitVsAll": -49.87,
+      "deltaRoiVsAll": 7.68
+    },
+    {
+      "policy": "skip_ml_leq_-160",
+      "description": "Skip ML favorites -160 or shorter; bet the rest at 1u",
+      "threshold": -160,
+      "n": 611,
+      "wins": 452,
+      "hitRate": 73.98,
+      "unitProfit": 253.53,
+      "roi": 41.49,
+      "avgAmerican": -74.3,
+      "skipped": {
+        "n": 193,
+        "wins": 156,
+        "hitRate": 80.83,
+        "unitProfit": 40.84,
+        "roi": 21.16,
+        "avgAmerican": -204.7
+      },
+      "deltaUnitProfitVsAll": -40.84,
+      "deltaRoiVsAll": 4.88
+    },
+    {
+      "policy": "skip_ml_leq_-180",
+      "description": "Skip ML favorites -180 or shorter; bet the rest at 1u",
+      "threshold": -180,
+      "n": 673,
+      "wins": 500,
+      "hitRate": 74.29,
+      "unitProfit": 267.66,
+      "roi": 39.77,
+      "avgAmerican": -83.2,
+      "skipped": {
+        "n": 131,
+        "wins": 108,
+        "hitRate": 82.44,
+        "unitProfit": 26.7,
+        "roi": 20.38,
+        "avgAmerican": -220.9
+      },
+      "deltaUnitProfitVsAll": -26.71,
+      "deltaRoiVsAll": 3.16
+    },
+    {
+      "policy": "skip_ml_leq_-200",
+      "description": "Skip ML favorites -200 or shorter; bet the rest at 1u",
+      "threshold": -200,
+      "n": 723,
+      "wins": 538,
+      "hitRate": 74.41,
+      "unitProfit": 275.63,
+      "roi": 38.12,
+      "avgAmerican": -90.5,
+      "skipped": {
+        "n": 81,
+        "wins": 70,
+        "hitRate": 86.42,
+        "unitProfit": 18.73,
+        "roi": 23.13,
+        "avgAmerican": -240.2
+      },
+      "deltaUnitProfitVsAll": -18.74,
+      "deltaRoiVsAll": 1.51
+    },
+    {
+      "policy": "skip_ml_leq_-250",
+      "description": "Skip ML favorites -250 or shorter; bet the rest at 1u",
+      "threshold": -250,
+      "n": 783,
+      "wins": 588,
+      "hitRate": 75.1,
+      "unitProfit": 288.65,
+      "roi": 36.86,
+      "avgAmerican": -100.3,
+      "skipped": {
+        "n": 21,
+        "wins": 20,
+        "hitRate": 95.24,
+        "unitProfit": 5.71,
+        "roi": 27.21,
+        "avgAmerican": -303.2
+      },
+      "deltaUnitProfitVsAll": -5.72,
+      "deltaRoiVsAll": 0.25
+    },
+    {
+      "policy": "half_size_leq_m160",
+      "description": "Bet all; 0.5u risk on ML favorites -160 or shorter",
+      "n": 804,
+      "effectiveUnitsRisked": 707.5,
+      "wins": null,
+      "hitRate": null,
+      "unitProfit": 273.95,
+      "roi": 38.72,
+      "avgAmerican": -105.6,
+      "deltaUnitProfitVsAll": -20.42
+    }
+  ],
+  "practical": {
+    "recommend": "skip_ml_leq_-160",
+    "rulePlain": "Skip moneyline favorites at -160 or shorter. Keep totals, spreads, and MLs from about -110 through -150 at normal sit-out sizing. If you insist on heavier chalk, use half size \u2014 never the full 2\u20133u tag.",
+    "thresholdAmerican": -160,
+    "testBetAll": {
+      "policy": "bet_all_flat1u",
+      "description": "Bet every priced ML day at 1u risk",
+      "n": 337,
+      "wins": 277,
+      "hitRate": 82.2,
+      "unitProfit": 165.31,
+      "roi": 49.05,
+      "avgAmerican": -105.3
+    },
+    "testRecommended": {
+      "policy": "skip_ml_leq_-160",
+      "description": "Skip ML favorites -160 or shorter; bet the rest at 1u",
+      "threshold": -160,
+      "n": 245,
+      "wins": 204,
+      "hitRate": 83.27,
+      "unitProfit": 149.01,
+      "roi": 60.82,
+      "avgAmerican": -65.8,
+      "skipped": {
+        "n": 92,
+        "wins": 73,
+        "hitRate": 79.35,
+        "unitProfit": 16.29,
+        "roi": 17.71,
+        "avgAmerican": -210.6
+      },
+      "deltaUnitProfitVsAll": -16.3,
+      "deltaRoiVsAll": 11.77
+    },
+    "testHalfSize": {
+      "policy": "half_size_leq_m160",
+      "description": "Bet all; 0.5u risk on ML favorites -160 or shorter",
+      "n": 337,
+      "effectiveUnitsRisked": 291.0,
+      "wins": null,
+      "hitRate": null,
+      "unitProfit": 157.16,
+      "roi": 54.01,
+      "avgAmerican": -105.3,
+      "deltaUnitProfitVsAll": -8.15
+    },
+    "skippedBucketRoi": {
+      "n": 92,
+      "wins": 73,
+      "hitRate": 79.35,
+      "unitProfit": 16.29,
+      "roi": 17.71,
+      "avgAmerican": -210.6
+    },
+    "why": "On chronological ML holdout after 20260908, betting all made 165.31u @ 49.05% ROI. skip_ml_leq_-160 made 149.01u @ 60.82% ROI (skipped chalk bucket ROI 17.71% on 92 bets). Half-size \u2264-160: 157.16u @ 54.01%."
+  }
+}

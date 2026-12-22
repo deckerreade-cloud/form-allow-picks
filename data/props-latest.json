@@ -1,0 +1,31 @@
+{
+  "builtAt": "2026-12-21T20:29:41.341291+00:00",
+  "source": "https://api.linemate.io",
+  "rules": {
+    "stored": "every LineMate straight; qualified75 is a filter, not a delete",
+    "minRecentHitRate": 75.0,
+    "minRecentGames": 5,
+    "bounce": "recent hit rate >= 70 over 5+ games and last game missed",
+    "streak": "last 3 games all hit or all miss",
+    "flip": "last 4 games alternate hit and miss",
+    "matchup": "league rank for this prop's stat on both sides, plus head-to-head",
+    "onePer": "player + market + side + line"
+  },
+  "leagues": [
+    {
+      "league": "NFL",
+      "count": 0,
+      "props": []
+    },
+    {
+      "league": "NCAAF",
+      "count": 0,
+      "props": []
+    },
+    {
+      "league": "MLB",
+      "count": 0,
+      "props": []
+    }
+  ]
+}

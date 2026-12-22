@@ -1,0 +1,1926 @@
+{
+  "date": "2026-09-11",
+  "label": "Friday, September 11",
+  "builtAt": "2026-09-11T03:34:48.218805+00:00",
+  "strategy": "sit-out-thin-sample",
+  "gameCount": 20,
+  "pickCount": 20,
+  "playCount": 14,
+  "unitTotal": 28,
+  "playCard": [
+    {
+      "units": 3,
+      "bet": "Over 54.5 (-122)",
+      "game": "Norfolk St at Virginia",
+      "sport": "NCAAF",
+      "start": "2026-09-11T23:00Z",
+      "system": "Favored by Over 32 Points with Low Totals",
+      "trendId": "favored-by-over-32-points-with-low-totals",
+      "gameId": "401858220",
+      "betType": "Over",
+      "games": 433,
+      "winRate": 64.2,
+      "roi": 22.2
+    },
+    {
+      "units": 3,
+      "bet": "Over 50.5 (-105)",
+      "game": "Richmond at NC State",
+      "sport": "NCAAF",
+      "start": "2026-09-11T23:00Z",
+      "system": "Favored by Over 32 Points with Low Totals",
+      "trendId": "favored-by-over-32-points-with-low-totals",
+      "gameId": "401858222",
+      "betType": "Over",
+      "games": 433,
+      "winRate": 64.2,
+      "roi": 22.2
+    },
+    {
+      "units": 3,
+      "bet": "Under 7.5 (-105)",
+      "game": "Astros at Rays",
+      "sport": "MLB",
+      "start": "2026-09-11T23:10Z",
+      "system": "🌟Astros Road Under’s After All Star Break | O/U: <= 7.5",
+      "trendId": "astros-road-unders-after-all-star-break-ou-75",
+      "gameId": "401816891",
+      "betType": "Under",
+      "games": 153,
+      "winRate": 66.7,
+      "roi": 25.7
+    },
+    {
+      "units": 2,
+      "bet": "Nationals ML -156",
+      "game": "Angels at Nationals",
+      "sport": "MLB",
+      "start": "2026-09-11T22:45Z",
+      "system": "Astros Face Angels After a Loss, ML Under 170",
+      "trendId": "astros-face-angels-after-a-loss-ml-under-170",
+      "gameId": "401816888",
+      "betType": "Money line",
+      "games": 88,
+      "winRate": 77.3,
+      "roi": 36.6
+    },
+    {
+      "units": 2,
+      "bet": "Over 56.5 (-108)",
+      "game": "Villanova at Louisville",
+      "sport": "NCAAF",
+      "start": "2026-09-11T23:00Z",
+      "system": "Non divisional overs after week 1",
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401858215",
+      "betType": "Over",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8
+    },
+    {
+      "units": 2,
+      "bet": "Yankees ML -142",
+      "game": "Mets at Yankees",
+      "sport": "MLB",
+      "start": "2026-09-11T23:05Z",
+      "system": "Fade Mets G2 Road Night",
+      "trendId": "fade-mets-g2-road-night",
+      "gameId": "401816894",
+      "betType": "Money line",
+      "games": 373,
+      "winRate": 57.9,
+      "roi": 10.0
+    },
+    {
+      "units": 2,
+      "bet": "Under 8.5 (-111)",
+      "game": "Royals at Red Sox",
+      "sport": "MLB",
+      "start": "2026-09-11T23:10Z",
+      "system": "👑 Royals Road Dog Under’s vs LHP",
+      "trendId": "royals-road-dog-unders-vs-lhp",
+      "gameId": "401816892",
+      "betType": "Under",
+      "games": 430,
+      "winRate": 57.2,
+      "roi": 8.8
+    },
+    {
+      "units": 2,
+      "bet": "Boston College -3.5 -102",
+      "game": "Rutgers at Boston College",
+      "sport": "NCAAF",
+      "start": "2026-09-11T23:30Z",
+      "system": "Home Single Digit Favorites in Ranked Matchup",
+      "trendId": "home-single-digit-favorites-in-ranked-matchup",
+      "gameId": "401858214",
+      "betType": "Spread",
+      "games": 131,
+      "winRate": 71.4,
+      "roi": 35.0
+    },
+    {
+      "units": 2,
+      "bet": "Over 54.5 (-105)",
+      "game": "Rutgers at Boston College",
+      "sport": "NCAAF",
+      "start": "2026-09-11T23:30Z",
+      "system": "Non divisional overs after week 1",
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401858214",
+      "betType": "Over",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8
+    },
+    {
+      "units": 2,
+      "bet": "Kansas +5.5 -115",
+      "game": "Missouri at Kansas",
+      "sport": "NCAAF",
+      "start": "2026-09-12T00:00Z",
+      "system": "Home Single Digit Favorites in Ranked Matchup",
+      "trendId": "home-single-digit-favorites-in-ranked-matchup",
+      "gameId": "401856678",
+      "betType": "Spread",
+      "games": 131,
+      "winRate": 71.4,
+      "roi": 35.0
+    },
+    {
+      "units": 2,
+      "bet": "Over 51.5 (-112)",
+      "game": "Missouri at Kansas",
+      "sport": "NCAAF",
+      "start": "2026-09-12T00:00Z",
+      "system": "Non divisional overs after week 1",
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401856678",
+      "betType": "Over",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8
+    },
+    {
+      "units": 1,
+      "bet": "Virginia ML",
+      "game": "Norfolk St at Virginia",
+      "sport": "NCAAF",
+      "start": "2026-09-11T23:00Z",
+      "system": "NCAAF Ranked vs Unranked (-20.5 spread or bigger)",
+      "trendId": "ncaaf-ranked-vs-unranked-205-spread-or-bigger",
+      "gameId": "401858220",
+      "betType": "Money line",
+      "games": 97,
+      "winRate": 100.0,
+      "roi": 0.4
+    },
+    {
+      "units": 1,
+      "bet": "Louisville ML",
+      "game": "Villanova at Louisville",
+      "sport": "NCAAF",
+      "start": "2026-09-11T23:00Z",
+      "system": "NCAAF Ranked vs Unranked (-20.5 spread or bigger)",
+      "trendId": "ncaaf-ranked-vs-unranked-205-spread-or-bigger",
+      "gameId": "401858215",
+      "betType": "Money line",
+      "games": 97,
+      "winRate": 100.0,
+      "roi": 0.4
+    },
+    {
+      "units": 1,
+      "bet": "Missouri ML -205",
+      "game": "Missouri at Kansas",
+      "sport": "NCAAF",
+      "start": "2026-09-12T00:00Z",
+      "system": "Ncaaf tester",
+      "trendId": "ncaaf-tester",
+      "gameId": "401856678",
+      "betType": "Money line",
+      "games": 54,
+      "winRate": 100.0,
+      "roi": 0.3
+    }
+  ],
+  "games": [
+    {
+      "id": "401816899",
+      "sport": "MLB",
+      "start": "2026-09-11T18:20Z",
+      "name": "Pittsburgh Pirates at Chicago Cubs",
+      "home": {
+        "id": "16",
+        "abbr": "CHC",
+        "name": "Chicago Cubs",
+        "short": "Cubs",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "23",
+        "abbr": "PIT",
+        "name": "Pittsburgh Pirates",
+        "short": "Pirates",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401816890",
+      "sport": "MLB",
+      "start": "2026-09-11T22:40Z",
+      "name": "Colorado Rockies at Detroit Tigers",
+      "home": {
+        "id": "6",
+        "abbr": "DET",
+        "name": "Detroit Tigers",
+        "short": "Tigers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "27",
+        "abbr": "COL",
+        "name": "Colorado Rockies",
+        "short": "Rockies",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-191",
+        "mlAway": "+157",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+119"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-143"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-108"
+        },
+        "spreadHomeNum": -191.0
+      }
+    },
+    {
+      "id": "401816888",
+      "sport": "MLB",
+      "start": "2026-09-11T22:45Z",
+      "name": "Los Angeles Angels at Washington Nationals",
+      "home": {
+        "id": "20",
+        "abbr": "WSH",
+        "name": "Washington Nationals",
+        "short": "Nationals",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "3",
+        "abbr": "LAA",
+        "name": "Los Angeles Angels",
+        "short": "Angels",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-156",
+        "mlAway": "+129",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+136"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-164"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-117"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-103"
+        },
+        "spreadHomeNum": -156.0
+      }
+    },
+    {
+      "id": "401816894",
+      "sport": "MLB",
+      "start": "2026-09-11T23:05Z",
+      "name": "New York Mets at New York Yankees",
+      "home": {
+        "id": "10",
+        "abbr": "NYY",
+        "name": "New York Yankees",
+        "short": "Yankees",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "21",
+        "abbr": "NYM",
+        "name": "New York Mets",
+        "short": "Mets",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-142",
+        "mlAway": "+118",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+153"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-186"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-119"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-102"
+        },
+        "spreadHomeNum": -142.0
+      }
+    },
+    {
+      "id": "401816889",
+      "sport": "MLB",
+      "start": "2026-09-11T23:07Z",
+      "name": "Baltimore Orioles at Toronto Blue Jays",
+      "home": {
+        "id": "14",
+        "abbr": "TOR",
+        "name": "Toronto Blue Jays",
+        "short": "Blue Jays",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "1",
+        "abbr": "BAL",
+        "name": "Baltimore Orioles",
+        "short": "Orioles",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.5,
+        "mlHome": "-126",
+        "mlAway": "+105",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+163"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-199"
+        },
+        "over": {
+          "line": "o8.5",
+          "odds": "-113"
+        },
+        "under": {
+          "line": "u8.5",
+          "odds": "-107"
+        },
+        "spreadHomeNum": -126.0
+      }
+    },
+    {
+      "id": "401816891",
+      "sport": "MLB",
+      "start": "2026-09-11T23:10Z",
+      "name": "Houston Astros at Tampa Bay Rays",
+      "home": {
+        "id": "30",
+        "abbr": "TB",
+        "name": "Tampa Bay Rays",
+        "short": "Rays",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "18",
+        "abbr": "HOU",
+        "name": "Houston Astros",
+        "short": "Astros",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-174",
+        "mlAway": "+143",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+123"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-149"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": -174.0
+      }
+    },
+    {
+      "id": "401816892",
+      "sport": "MLB",
+      "start": "2026-09-11T23:10Z",
+      "name": "Kansas City Royals at Boston Red Sox",
+      "home": {
+        "id": "2",
+        "abbr": "BOS",
+        "name": "Boston Red Sox",
+        "short": "Red Sox",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "7",
+        "abbr": "KC",
+        "name": "Kansas City Royals",
+        "short": "Royals",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.5,
+        "mlHome": "-205",
+        "mlAway": "+168",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+109"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-131"
+        },
+        "over": {
+          "line": "o8.5",
+          "odds": "-109"
+        },
+        "under": {
+          "line": "u8.5",
+          "odds": "-111"
+        },
+        "spreadHomeNum": -205.0
+      }
+    },
+    {
+      "id": "401816893",
+      "sport": "MLB",
+      "start": "2026-09-11T23:10Z",
+      "name": "Los Angeles Dodgers at Miami Marlins",
+      "home": {
+        "id": "28",
+        "abbr": "MIA",
+        "name": "Miami Marlins",
+        "short": "Marlins",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "19",
+        "abbr": "LAD",
+        "name": "Los Angeles Dodgers",
+        "short": "Dodgers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401816895",
+      "sport": "MLB",
+      "start": "2026-09-11T23:15Z",
+      "name": "Philadelphia Phillies at Atlanta Braves",
+      "home": {
+        "id": "15",
+        "abbr": "ATL",
+        "name": "Atlanta Braves",
+        "short": "Braves",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "22",
+        "abbr": "PHI",
+        "name": "Philadelphia Phillies",
+        "short": "Phillies",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-185",
+        "mlAway": "+152",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+118"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-142"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-107"
+        },
+        "spreadHomeNum": -185.0
+      }
+    },
+    {
+      "id": "401816897",
+      "sport": "MLB",
+      "start": "2026-09-11T23:40Z",
+      "name": "Cincinnati Reds at Milwaukee Brewers",
+      "home": {
+        "id": "8",
+        "abbr": "MIL",
+        "name": "Milwaukee Brewers",
+        "short": "Brewers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "17",
+        "abbr": "CIN",
+        "name": "Cincinnati Reds",
+        "short": "Reds",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-191",
+        "mlAway": "+157",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+119"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-143"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-109"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -191.0
+      }
+    },
+    {
+      "id": "401816898",
+      "sport": "MLB",
+      "start": "2026-09-12T00:10Z",
+      "name": "Cleveland Guardians at Minnesota Twins",
+      "home": {
+        "id": "9",
+        "abbr": "MIN",
+        "name": "Minnesota Twins",
+        "short": "Twins",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "5",
+        "abbr": "CLE",
+        "name": "Cleveland Guardians",
+        "short": "Guardians",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "+101",
+        "mlAway": "-122",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-171"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+141"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": 122.0
+      }
+    },
+    {
+      "id": "401816896",
+      "sport": "MLB",
+      "start": "2026-09-12T00:15Z",
+      "name": "Chicago White Sox at St. Louis Cardinals",
+      "home": {
+        "id": "24",
+        "abbr": "STL",
+        "name": "St. Louis Cardinals",
+        "short": "Cardinals",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHW",
+        "name": "Chicago White Sox",
+        "short": "White Sox",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.5,
+        "mlHome": "-107",
+        "mlAway": "-112",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-180"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+148"
+        },
+        "over": {
+          "line": "o8.5",
+          "odds": "-102"
+        },
+        "under": {
+          "line": "u8.5",
+          "odds": "-118"
+        },
+        "spreadHomeNum": 112.0
+      }
+    },
+    {
+      "id": "401816901",
+      "sport": "MLB",
+      "start": "2026-09-12T01:40Z",
+      "name": "Seattle Mariners at Athletics Athletics",
+      "home": {
+        "id": "11",
+        "abbr": "ATH",
+        "name": "Athletics",
+        "short": "Athletics",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "12",
+        "abbr": "SEA",
+        "name": "Seattle Mariners",
+        "short": "Mariners",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 10.0,
+        "mlHome": "+137",
+        "mlAway": "-166",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-114"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o10",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u10",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 166.0
+      }
+    },
+    {
+      "id": "401816902",
+      "sport": "MLB",
+      "start": "2026-09-12T01:40Z",
+      "name": "Texas Rangers at Arizona Diamondbacks",
+      "home": {
+        "id": "29",
+        "abbr": "ARI",
+        "name": "Arizona Diamondbacks",
+        "short": "Diamondbacks",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "13",
+        "abbr": "TEX",
+        "name": "Texas Rangers",
+        "short": "Rangers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401816900",
+      "sport": "MLB",
+      "start": "2026-09-12T02:15Z",
+      "name": "San Diego Padres at San Francisco Giants",
+      "home": {
+        "id": "26",
+        "abbr": "SF",
+        "name": "San Francisco Giants",
+        "short": "Giants",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "25",
+        "abbr": "SD",
+        "name": "San Diego Padres",
+        "short": "Padres",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "+118",
+        "mlAway": "-143",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-142"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+118"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-107"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-112"
+        },
+        "spreadHomeNum": 143.0
+      }
+    },
+    {
+      "id": "401858215",
+      "sport": "NCAAF",
+      "start": "2026-09-11T23:00Z",
+      "name": "Villanova Wildcats at Louisville Cardinals",
+      "home": {
+        "id": "97",
+        "abbr": "LOU",
+        "name": "Louisville Cardinals",
+        "short": "Louisville",
+        "rank": 24,
+        "conf": "1"
+      },
+      "away": {
+        "id": "222",
+        "abbr": "VILL",
+        "name": "Villanova Wildcats",
+        "short": "Villanova",
+        "rank": null,
+        "conf": "27"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 56.5,
+        "mlHome": "OFF",
+        "mlAway": "OFF",
+        "spreadHome": {
+          "line": "-36.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+36.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o56.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u56.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": -36.5
+      }
+    },
+    {
+      "id": "401858220",
+      "sport": "NCAAF",
+      "start": "2026-09-11T23:00Z",
+      "name": "Norfolk State Spartans at Virginia Cavaliers",
+      "home": {
+        "id": "258",
+        "abbr": "UVA",
+        "name": "Virginia Cavaliers",
+        "short": "Virginia",
+        "rank": 25,
+        "conf": "1"
+      },
+      "away": {
+        "id": "2450",
+        "abbr": "NORF",
+        "name": "Norfolk State Spartans",
+        "short": "Norfolk St",
+        "rank": null,
+        "conf": "24"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 54.5,
+        "mlHome": "OFF",
+        "mlAway": "OFF",
+        "spreadHome": {
+          "line": "-45.5",
+          "odds": "-102"
+        },
+        "spreadAway": {
+          "line": "+45.5",
+          "odds": "-118"
+        },
+        "over": {
+          "line": "o54.5",
+          "odds": "-122"
+        },
+        "under": {
+          "line": "u54.5",
+          "odds": "+102"
+        },
+        "spreadHomeNum": -45.5
+      }
+    },
+    {
+      "id": "401858222",
+      "sport": "NCAAF",
+      "start": "2026-09-11T23:00Z",
+      "name": "Richmond Spiders at NC State Wolfpack",
+      "home": {
+        "id": "152",
+        "abbr": "NCSU",
+        "name": "NC State Wolfpack",
+        "short": "NC State",
+        "rank": null,
+        "conf": "1"
+      },
+      "away": {
+        "id": "257",
+        "abbr": "RICH",
+        "name": "Richmond Spiders",
+        "short": "Richmond",
+        "rank": null,
+        "conf": "27"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 50.5,
+        "mlHome": "-8000",
+        "mlAway": "+2200",
+        "spreadHome": {
+          "line": "-32.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+32.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o50.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u50.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": -32.5
+      }
+    },
+    {
+      "id": "401858214",
+      "sport": "NCAAF",
+      "start": "2026-09-11T23:30Z",
+      "name": "Rutgers Scarlet Knights at Boston College Eagles",
+      "home": {
+        "id": "103",
+        "abbr": "BC",
+        "name": "Boston College Eagles",
+        "short": "Boston College",
+        "rank": null,
+        "conf": "1"
+      },
+      "away": {
+        "id": "164",
+        "abbr": "RUTG",
+        "name": "Rutgers Scarlet Knights",
+        "short": "Rutgers",
+        "rank": null,
+        "conf": "5"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 54.5,
+        "mlHome": "-166",
+        "mlAway": "+140",
+        "spreadHome": {
+          "line": "-3.5",
+          "odds": "-102"
+        },
+        "spreadAway": {
+          "line": "+3.5",
+          "odds": "-118"
+        },
+        "over": {
+          "line": "o54.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u54.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": -3.5
+      }
+    },
+    {
+      "id": "401856678",
+      "sport": "NCAAF",
+      "start": "2026-09-12T00:00Z",
+      "name": "Missouri Tigers at Kansas Jayhawks",
+      "home": {
+        "id": "2305",
+        "abbr": "KU",
+        "name": "Kansas Jayhawks",
+        "short": "Kansas",
+        "rank": null,
+        "conf": "4"
+      },
+      "away": {
+        "id": "142",
+        "abbr": "MIZ",
+        "name": "Missouri Tigers",
+        "short": "Missouri",
+        "rank": 23,
+        "conf": "8"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 51.5,
+        "mlHome": "+170",
+        "mlAway": "-205",
+        "spreadHome": {
+          "line": "+5.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "-5.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o51.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u51.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": 5.5
+      }
+    }
+  ],
+  "picks": [
+    {
+      "trendId": "astros-road-unders-after-all-star-break-ou-75",
+      "gameId": "401816891",
+      "sport": "MLB",
+      "game": "Astros at Rays",
+      "start": "2026-09-11T23:10Z",
+      "home": "Tampa Bay Rays",
+      "away": "Houston Astros",
+      "team": "Astros",
+      "pick": "Under 7.5 (-105)",
+      "bet": "Under 7.5 (-105)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-174",
+        "mlAway": "+143",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+123"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-149"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": -174.0
+      },
+      "suggestedUnits": 3,
+      "system": "🌟Astros Road Under’s After All Star Break | O/U: <= 7.5",
+      "games": 153,
+      "winRate": 66.7,
+      "roi": 25.7,
+      "subject": "Astros",
+      "opponent": null
+    },
+    {
+      "trendId": "favored-by-over-32-points-with-low-totals",
+      "gameId": "401858220",
+      "sport": "NCAAF",
+      "game": "Norfolk St at Virginia",
+      "start": "2026-09-11T23:00Z",
+      "home": "Virginia Cavaliers",
+      "away": "Norfolk State Spartans",
+      "team": "Virginia",
+      "pick": "Over 54.5 (-122)",
+      "bet": "Over 54.5 (-122)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 54.5,
+        "mlHome": "OFF",
+        "mlAway": "OFF",
+        "spreadHome": {
+          "line": "-45.5",
+          "odds": "-102"
+        },
+        "spreadAway": {
+          "line": "+45.5",
+          "odds": "-118"
+        },
+        "over": {
+          "line": "o54.5",
+          "odds": "-122"
+        },
+        "under": {
+          "line": "u54.5",
+          "odds": "+102"
+        },
+        "spreadHomeNum": -45.5
+      },
+      "suggestedUnits": 3,
+      "system": "Favored by Over 32 Points with Low Totals",
+      "games": 433,
+      "winRate": 64.2,
+      "roi": 22.2,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "favored-by-over-32-points-with-low-totals",
+      "gameId": "401858222",
+      "sport": "NCAAF",
+      "game": "Richmond at NC State",
+      "start": "2026-09-11T23:00Z",
+      "home": "NC State Wolfpack",
+      "away": "Richmond Spiders",
+      "team": "NC State",
+      "pick": "Over 50.5 (-105)",
+      "bet": "Over 50.5 (-105)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 50.5,
+        "mlHome": "-8000",
+        "mlAway": "+2200",
+        "spreadHome": {
+          "line": "-32.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+32.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o50.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u50.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": -32.5
+      },
+      "suggestedUnits": 3,
+      "system": "Favored by Over 32 Points with Low Totals",
+      "games": 433,
+      "winRate": 64.2,
+      "roi": 22.2,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "astros-face-angels-after-a-loss-ml-under-170",
+      "gameId": "401816888",
+      "sport": "MLB",
+      "game": "Angels at Nationals",
+      "start": "2026-09-11T22:45Z",
+      "home": "Washington Nationals",
+      "away": "Los Angeles Angels",
+      "team": "Nationals",
+      "pick": "Nationals ML -156",
+      "bet": "Nationals ML -156",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-156",
+        "mlAway": "+129",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+136"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-164"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-117"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-103"
+        },
+        "spreadHomeNum": -156.0
+      },
+      "suggestedUnits": 2,
+      "system": "Astros Face Angels After a Loss, ML Under 170",
+      "games": 88,
+      "winRate": 77.3,
+      "roi": 36.6,
+      "subject": null,
+      "opponent": "Angels"
+    },
+    {
+      "trendId": "fade-mets-g2-road-night",
+      "gameId": "401816894",
+      "sport": "MLB",
+      "game": "Mets at Yankees",
+      "start": "2026-09-11T23:05Z",
+      "home": "New York Yankees",
+      "away": "New York Mets",
+      "team": "Yankees",
+      "pick": "Yankees ML -142",
+      "bet": "Yankees ML -142",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-142",
+        "mlAway": "+118",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+153"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-186"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-119"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-102"
+        },
+        "spreadHomeNum": -142.0
+      },
+      "suggestedUnits": 2,
+      "system": "Fade Mets G2 Road Night",
+      "games": 373,
+      "winRate": 57.9,
+      "roi": 10.0,
+      "subject": null,
+      "opponent": "Mets"
+    },
+    {
+      "trendId": "royals-road-dog-unders-vs-lhp",
+      "gameId": "401816892",
+      "sport": "MLB",
+      "game": "Royals at Red Sox",
+      "start": "2026-09-11T23:10Z",
+      "home": "Boston Red Sox",
+      "away": "Kansas City Royals",
+      "team": "Royals",
+      "pick": "Under 8.5 (-111)",
+      "bet": "Under 8.5 (-111)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.5,
+        "mlHome": "-205",
+        "mlAway": "+168",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+109"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-131"
+        },
+        "over": {
+          "line": "o8.5",
+          "odds": "-109"
+        },
+        "under": {
+          "line": "u8.5",
+          "odds": "-111"
+        },
+        "spreadHomeNum": -205.0
+      },
+      "suggestedUnits": 2,
+      "system": "👑 Royals Road Dog Under’s vs LHP",
+      "games": 430,
+      "winRate": 57.2,
+      "roi": 8.8,
+      "subject": "Royals",
+      "opponent": null
+    },
+    {
+      "trendId": "home-single-digit-favorites-in-ranked-matchup",
+      "gameId": "401856678",
+      "sport": "NCAAF",
+      "game": "Missouri at Kansas",
+      "start": "2026-09-12T00:00Z",
+      "home": "Kansas Jayhawks",
+      "away": "Missouri Tigers",
+      "team": "Kansas",
+      "pick": "Kansas +5.5 -115",
+      "bet": "Kansas +5.5 -115",
+      "betType": "Spread",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 51.5,
+        "mlHome": "+170",
+        "mlAway": "-205",
+        "spreadHome": {
+          "line": "+5.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "-5.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o51.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u51.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": 5.5
+      },
+      "suggestedUnits": 2,
+      "system": "Home Single Digit Favorites in Ranked Matchup",
+      "games": 131,
+      "winRate": 71.4,
+      "roi": 35.0,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401856678",
+      "sport": "NCAAF",
+      "game": "Missouri at Kansas",
+      "start": "2026-09-12T00:00Z",
+      "home": "Kansas Jayhawks",
+      "away": "Missouri Tigers",
+      "team": "Kansas",
+      "pick": "Over 51.5 (-112)",
+      "bet": "Over 51.5 (-112)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 51.5,
+        "mlHome": "+170",
+        "mlAway": "-205",
+        "spreadHome": {
+          "line": "+5.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "-5.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o51.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u51.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": 5.5
+      },
+      "suggestedUnits": 2,
+      "system": "Non divisional overs after week 1",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401858220",
+      "sport": "NCAAF",
+      "game": "Norfolk St at Virginia",
+      "start": "2026-09-11T23:00Z",
+      "home": "Virginia Cavaliers",
+      "away": "Norfolk State Spartans",
+      "team": "Virginia",
+      "pick": "Over 54.5 (-122)",
+      "bet": "Over 54.5 (-122)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 54.5,
+        "mlHome": "OFF",
+        "mlAway": "OFF",
+        "spreadHome": {
+          "line": "-45.5",
+          "odds": "-102"
+        },
+        "spreadAway": {
+          "line": "+45.5",
+          "odds": "-118"
+        },
+        "over": {
+          "line": "o54.5",
+          "odds": "-122"
+        },
+        "under": {
+          "line": "u54.5",
+          "odds": "+102"
+        },
+        "spreadHomeNum": -45.5
+      },
+      "suggestedUnits": 2,
+      "system": "Non divisional overs after week 1",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401858222",
+      "sport": "NCAAF",
+      "game": "Richmond at NC State",
+      "start": "2026-09-11T23:00Z",
+      "home": "NC State Wolfpack",
+      "away": "Richmond Spiders",
+      "team": "NC State",
+      "pick": "Over 50.5 (-105)",
+      "bet": "Over 50.5 (-105)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 50.5,
+        "mlHome": "-8000",
+        "mlAway": "+2200",
+        "spreadHome": {
+          "line": "-32.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+32.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o50.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u50.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": -32.5
+      },
+      "suggestedUnits": 2,
+      "system": "Non divisional overs after week 1",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "home-single-digit-favorites-in-ranked-matchup",
+      "gameId": "401858214",
+      "sport": "NCAAF",
+      "game": "Rutgers at Boston College",
+      "start": "2026-09-11T23:30Z",
+      "home": "Boston College Eagles",
+      "away": "Rutgers Scarlet Knights",
+      "team": "Boston College",
+      "pick": "Boston College -3.5 -102",
+      "bet": "Boston College -3.5 -102",
+      "betType": "Spread",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 54.5,
+        "mlHome": "-166",
+        "mlAway": "+140",
+        "spreadHome": {
+          "line": "-3.5",
+          "odds": "-102"
+        },
+        "spreadAway": {
+          "line": "+3.5",
+          "odds": "-118"
+        },
+        "over": {
+          "line": "o54.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u54.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": -3.5
+      },
+      "suggestedUnits": 2,
+      "system": "Home Single Digit Favorites in Ranked Matchup",
+      "games": 131,
+      "winRate": 71.4,
+      "roi": 35.0,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401858214",
+      "sport": "NCAAF",
+      "game": "Rutgers at Boston College",
+      "start": "2026-09-11T23:30Z",
+      "home": "Boston College Eagles",
+      "away": "Rutgers Scarlet Knights",
+      "team": "Boston College",
+      "pick": "Over 54.5 (-105)",
+      "bet": "Over 54.5 (-105)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 54.5,
+        "mlHome": "-166",
+        "mlAway": "+140",
+        "spreadHome": {
+          "line": "-3.5",
+          "odds": "-102"
+        },
+        "spreadAway": {
+          "line": "+3.5",
+          "odds": "-118"
+        },
+        "over": {
+          "line": "o54.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u54.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": -3.5
+      },
+      "suggestedUnits": 2,
+      "system": "Non divisional overs after week 1",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401858215",
+      "sport": "NCAAF",
+      "game": "Villanova at Louisville",
+      "start": "2026-09-11T23:00Z",
+      "home": "Louisville Cardinals",
+      "away": "Villanova Wildcats",
+      "team": "Louisville",
+      "pick": "Over 56.5 (-108)",
+      "bet": "Over 56.5 (-108)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 56.5,
+        "mlHome": "OFF",
+        "mlAway": "OFF",
+        "spreadHome": {
+          "line": "-36.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+36.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o56.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u56.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": -36.5
+      },
+      "suggestedUnits": 2,
+      "system": "Non divisional overs after week 1",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "ncaaf-tester",
+      "gameId": "401856678",
+      "sport": "NCAAF",
+      "game": "Missouri at Kansas",
+      "start": "2026-09-12T00:00Z",
+      "home": "Kansas Jayhawks",
+      "away": "Missouri Tigers",
+      "team": "Missouri",
+      "pick": "Missouri ML -205",
+      "bet": "Missouri ML -205",
+      "betType": "Money line",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 51.5,
+        "mlHome": "+170",
+        "mlAway": "-205",
+        "spreadHome": {
+          "line": "+5.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "-5.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o51.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u51.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": 5.5
+      },
+      "suggestedUnits": 1,
+      "system": "Ncaaf tester",
+      "games": 54,
+      "winRate": 100.0,
+      "roi": 0.3,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "ncaaf-ranked-vs-unranked-205-spread-or-bigger",
+      "gameId": "401858220",
+      "sport": "NCAAF",
+      "game": "Norfolk St at Virginia",
+      "start": "2026-09-11T23:00Z",
+      "home": "Virginia Cavaliers",
+      "away": "Norfolk State Spartans",
+      "team": "Virginia",
+      "pick": "Virginia ML",
+      "bet": "Virginia ML",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 54.5,
+        "mlHome": "OFF",
+        "mlAway": "OFF",
+        "spreadHome": {
+          "line": "-45.5",
+          "odds": "-102"
+        },
+        "spreadAway": {
+          "line": "+45.5",
+          "odds": "-118"
+        },
+        "over": {
+          "line": "o54.5",
+          "odds": "-122"
+        },
+        "under": {
+          "line": "u54.5",
+          "odds": "+102"
+        },
+        "spreadHomeNum": -45.5
+      },
+      "suggestedUnits": 1,
+      "system": "NCAAF Ranked vs Unranked (-20.5 spread or bigger)",
+      "games": 97,
+      "winRate": 100.0,
+      "roi": 0.4,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "ncaaf-tester",
+      "gameId": "401858220",
+      "sport": "NCAAF",
+      "game": "Norfolk St at Virginia",
+      "start": "2026-09-11T23:00Z",
+      "home": "Virginia Cavaliers",
+      "away": "Norfolk State Spartans",
+      "team": "Virginia",
+      "pick": "Virginia ML",
+      "bet": "Virginia ML",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 54.5,
+        "mlHome": "OFF",
+        "mlAway": "OFF",
+        "spreadHome": {
+          "line": "-45.5",
+          "odds": "-102"
+        },
+        "spreadAway": {
+          "line": "+45.5",
+          "odds": "-118"
+        },
+        "over": {
+          "line": "o54.5",
+          "odds": "-122"
+        },
+        "under": {
+          "line": "u54.5",
+          "odds": "+102"
+        },
+        "spreadHomeNum": -45.5
+      },
+      "suggestedUnits": 1,
+      "system": "Ncaaf tester",
+      "games": 54,
+      "winRate": 100.0,
+      "roi": 0.3,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "ncaaf-ranked-vs-unranked-205-spread-or-bigger",
+      "gameId": "401858215",
+      "sport": "NCAAF",
+      "game": "Villanova at Louisville",
+      "start": "2026-09-11T23:00Z",
+      "home": "Louisville Cardinals",
+      "away": "Villanova Wildcats",
+      "team": "Louisville",
+      "pick": "Louisville ML",
+      "bet": "Louisville ML",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 56.5,
+        "mlHome": "OFF",
+        "mlAway": "OFF",
+        "spreadHome": {
+          "line": "-36.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+36.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o56.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u56.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": -36.5
+      },
+      "suggestedUnits": 1,
+      "system": "NCAAF Ranked vs Unranked (-20.5 spread or bigger)",
+      "games": 97,
+      "winRate": 100.0,
+      "roi": 0.4,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "ncaaf-tester",
+      "gameId": "401858215",
+      "sport": "NCAAF",
+      "game": "Villanova at Louisville",
+      "start": "2026-09-11T23:00Z",
+      "home": "Louisville Cardinals",
+      "away": "Villanova Wildcats",
+      "team": "Louisville",
+      "pick": "Louisville ML",
+      "bet": "Louisville ML",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 56.5,
+        "mlHome": "OFF",
+        "mlAway": "OFF",
+        "spreadHome": {
+          "line": "-36.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+36.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o56.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u56.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": -36.5
+      },
+      "suggestedUnits": 1,
+      "system": "Ncaaf tester",
+      "games": 54,
+      "winRate": 100.0,
+      "roi": 0.3,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "fade-nats-home-series-openers-1",
+      "gameId": "401816888",
+      "sport": "MLB",
+      "game": "Angels at Nationals",
+      "start": "2026-09-11T22:45Z",
+      "home": "Washington Nationals",
+      "away": "Los Angeles Angels",
+      "team": "Angels",
+      "pick": "Angels ML +129",
+      "bet": "Angels ML +129",
+      "betType": "Money line",
+      "homeAway": "away",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-156",
+        "mlAway": "+129",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+136"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-164"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-117"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-103"
+        },
+        "spreadHomeNum": -156.0
+      },
+      "suggestedUnits": 0,
+      "system": "Fade Nats Home Series Openers",
+      "games": 0,
+      "winRate": 73.6,
+      "roi": 36.6,
+      "subject": null,
+      "opponent": "Nationals"
+    },
+    {
+      "trendId": "undefeated-ranked-away-teams-facing-unranked-conference-riva",
+      "gameId": "401856678",
+      "sport": "NCAAF",
+      "game": "Missouri at Kansas",
+      "start": "2026-09-12T00:00Z",
+      "home": "Kansas Jayhawks",
+      "away": "Missouri Tigers",
+      "team": "Missouri",
+      "pick": "Missouri ML -205",
+      "bet": "Missouri ML -205",
+      "betType": "Money line",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 51.5,
+        "mlHome": "+170",
+        "mlAway": "-205",
+        "spreadHome": {
+          "line": "+5.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "-5.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o51.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u51.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": 5.5
+      },
+      "suggestedUnits": 0,
+      "system": "Undefeated Ranked Away Teams Facing Unranked Conference Riva",
+      "games": 17,
+      "winRate": 100.0,
+      "roi": 16.6,
+      "subject": null,
+      "opponent": null
+    }
+  ]
+}

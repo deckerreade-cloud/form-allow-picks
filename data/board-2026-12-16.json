@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-16",
+  "label": "Wednesday, December 16",
+  "builtAt": "2026-12-14T20:56:25.865283+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 1 unit per play",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 0,
+  "gameBets": [],
+  "propBets": [],
+  "sits": [],
+  "unitTotal": 0,
+  "games": []
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "game": "NO@CIN",
+    "away": "NO",
+    "home": "CIN",
+    "spread": "CIN -9.5",
+    "tot": 48.5,
+    "eid": "401873087"
+  },
+  {
+    "game": "NYG@IND",
+    "away": "NYG",
+    "home": "IND",
+    "spread": "NYG -5.5",
+    "tot": 41.5,
+    "eid": "401873088"
+  },
+  {
+    "game": "NYJ@MIA",
+    "away": "NYJ",
+    "home": "MIA",
+    "spread": "NYJ -5.5",
+    "tot": 39.5,
+    "eid": "401873089"
+  },
+  {
+    "game": "ATL@MIN",
+    "away": "ATL",
+    "home": "MIN",
+    "spread": "MIN -6.5",
+    "tot": 41.5,
+    "eid": "401873084"
+  },
+  {
+    "game": "TEN@JAX",
+    "away": "TEN",
+    "home": "JAX",
+    "spread": "JAX -14",
+    "tot": 48.5,
+    "eid": "401873090"
+  },
+  {
+    "game": "BAL@HOU",
+    "away": "BAL",
+    "home": "HOU",
+    "spread": "HOU -6.5",
+    "tot": 47.5,
+    "eid": "401873085"
+  },
+  {
+    "game": "NE@LAC",
+    "away": "NE",
+    "home": "LAC",
+    "spread": "NE -3",
+    "tot": 35.5,
+    "eid": "401873093"
+  },
+  {
+    "game": "WSH@ARI",
+    "away": "WSH",
+    "home": "ARI",
+    "spread": "WSH -6.5",
+    "tot": 41.5,
+    "eid": "401873092"
+  },
+  {
+    "game": "SEA@SF",
+    "away": "SEA",
+    "home": "SF",
+    "spread": "SEA -1.5",
+    "tot": 41.5,
+    "eid": "401873091"
+  },
+  {
+    "game": "LV@CLE",
+    "away": "LV",
+    "home": "CLE",
+    "spread": "CLE -6",
+    "tot": 38.5,
+    "eid": "401873086"
+  }
+]

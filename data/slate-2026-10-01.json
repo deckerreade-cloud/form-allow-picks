@@ -1,0 +1,3045 @@
+{
+  "date": "2026-10-01",
+  "label": "Thursday, October 1",
+  "builtAt": "2026-09-30T19:02:09.689709+00:00",
+  "strategy": "sit-out-thin-core",
+  "ops": {
+    "strategy": "sit-out-thin-core",
+    "coreMinUnits": 2,
+    "dailyUnitCap": 12,
+    "unitOfBankroll": "0.5-1%",
+    "juiceSkipMlAtOrShorterThan": -160,
+    "rules": [
+      "Bet only the core card (sit-out-thin 2–3u).",
+      "Skip 1u rows and juice sits (ML ≤ -160).",
+      "One primary ticket per game (no spread+ML+total stacks by default).",
+      "Soft daily stake cap ~12u.",
+      "Size 1u as 0.5-1% of bankroll."
+    ]
+  },
+  "juiceRule": {
+    "skipMlAmericanAtOrShorterThan": -160,
+    "source": "backtest_juice.py"
+  },
+  "gameCount": 15,
+  "pickCount": 37,
+  "playCount": 4,
+  "unitTotal": 8,
+  "fullPlayCount": 19,
+  "fullUnitTotal": 30,
+  "playCard": [
+    {
+      "units": 2,
+      "bet": "Tulsa ML -120",
+      "game": "North Texas at Tulsa",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "system": "Favored NCAAF Teams Against Weaker Opponents",
+      "trendId": "ablHoDnB0CPvhPp3jBP8",
+      "gameId": "401862786",
+      "betType": "Money line",
+      "games": 150,
+      "winRate": 60.7,
+      "roi": 38.5,
+      "record": "91-59",
+      "last10record": "5-5-0",
+      "last10profit": -0.9,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Under 57.5 (-110)",
+      "game": "Western KY at New Mexico St",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "system": "Conference USA Primetime Home Under’s (O/U: 49-58)",
+      "trendId": "Yget7hGJ5Ke0kS94iUnG",
+      "gameId": "401871049",
+      "betType": "Under",
+      "games": 133,
+      "winRate": 65.9,
+      "roi": 25.0,
+      "record": "85-44-4",
+      "last10record": "4-5-1",
+      "last10profit": -1.5,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Browns +2.5 +100",
+      "game": "Steelers at Browns",
+      "sport": "NFL",
+      "start": "2026-10-02T00:15Z",
+      "system": "Home Dogs Low Total Prior to Halloween 🎃",
+      "trendId": "5FDdeZ6TK97PSYQ2yDMB",
+      "gameId": "401872964",
+      "betType": "Spread",
+      "games": 82,
+      "winRate": 68.8,
+      "roi": 29.5,
+      "record": "53-24-5",
+      "last10record": "2-8-0",
+      "last10profit": -6.8,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Wild ML -142",
+      "game": "Wild at Predators",
+      "sport": "NHL",
+      "start": "2026-10-02T00:00Z",
+      "system": "Fade the Preds",
+      "trendId": "z5ma6RtxkVdFjbxC4iaT",
+      "gameId": "401891816",
+      "betType": "Money line",
+      "games": 81,
+      "winRate": 63.0,
+      "roi": 19.6,
+      "record": "51-30",
+      "last10record": "7-3-0",
+      "last10profit": 2.1,
+      "juicePass": null
+    }
+  ],
+  "coreCard": [
+    {
+      "units": 2,
+      "bet": "Tulsa ML -120",
+      "game": "North Texas at Tulsa",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "system": "Favored NCAAF Teams Against Weaker Opponents",
+      "trendId": "ablHoDnB0CPvhPp3jBP8",
+      "gameId": "401862786",
+      "betType": "Money line",
+      "games": 150,
+      "winRate": 60.7,
+      "roi": 38.5,
+      "record": "91-59",
+      "last10record": "5-5-0",
+      "last10profit": -0.9,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Under 57.5 (-110)",
+      "game": "Western KY at New Mexico St",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "system": "Conference USA Primetime Home Under’s (O/U: 49-58)",
+      "trendId": "Yget7hGJ5Ke0kS94iUnG",
+      "gameId": "401871049",
+      "betType": "Under",
+      "games": 133,
+      "winRate": 65.9,
+      "roi": 25.0,
+      "record": "85-44-4",
+      "last10record": "4-5-1",
+      "last10profit": -1.5,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Browns +2.5 +100",
+      "game": "Steelers at Browns",
+      "sport": "NFL",
+      "start": "2026-10-02T00:15Z",
+      "system": "Home Dogs Low Total Prior to Halloween 🎃",
+      "trendId": "5FDdeZ6TK97PSYQ2yDMB",
+      "gameId": "401872964",
+      "betType": "Spread",
+      "games": 82,
+      "winRate": 68.8,
+      "roi": 29.5,
+      "record": "53-24-5",
+      "last10record": "2-8-0",
+      "last10profit": -6.8,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Wild ML -142",
+      "game": "Wild at Predators",
+      "sport": "NHL",
+      "start": "2026-10-02T00:00Z",
+      "system": "Fade the Preds",
+      "trendId": "z5ma6RtxkVdFjbxC4iaT",
+      "gameId": "401891816",
+      "betType": "Money line",
+      "games": 81,
+      "winRate": 63.0,
+      "roi": 19.6,
+      "record": "51-30",
+      "last10record": "7-3-0",
+      "last10profit": 2.1,
+      "juicePass": null
+    }
+  ],
+  "fullPlayCard": [
+    {
+      "units": 2,
+      "bet": "New Mexico St -2.5 -112",
+      "game": "Western KY at New Mexico St",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "system": "Home Single Digit Favorites in Ranked Matchup",
+      "trendId": "home-single-digit-favorites-in-ranked-matchup",
+      "gameId": "401871049",
+      "betType": "Spread",
+      "games": 131,
+      "winRate": 71.4,
+      "roi": 35.0,
+      "record": "90-36-5",
+      "last10record": "5-4-1",
+      "last10profit": 0.6,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Over 57.5 (-110)",
+      "game": "Western KY at New Mexico St",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "system": "Non divisional overs after week 1",
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401871049",
+      "betType": "Over",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8,
+      "record": "83-19-3",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Under 57.5 (-110)",
+      "game": "Western KY at New Mexico St",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "system": "Sun Belt Primetime Dog Under’s since 2019",
+      "trendId": "jSQDw3qK4a77eA7dRZgC",
+      "gameId": "401871049",
+      "betType": "Under",
+      "games": 115,
+      "winRate": 67.8,
+      "roi": 29.5,
+      "record": "78-37",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Under 57.5 (-110)",
+      "game": "Western KY at New Mexico St",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "system": "Conference USA Primetime Home Under’s (O/U: 49-58)",
+      "trendId": "Yget7hGJ5Ke0kS94iUnG",
+      "gameId": "401871049",
+      "betType": "Under",
+      "games": 133,
+      "winRate": 65.9,
+      "roi": 25.0,
+      "record": "85-44-4",
+      "last10record": "4-5-1",
+      "last10profit": -1.5,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Wild ML -142",
+      "game": "Wild at Predators",
+      "sport": "NHL",
+      "start": "2026-10-02T00:00Z",
+      "system": "Fade the Preds",
+      "trendId": "z5ma6RtxkVdFjbxC4iaT",
+      "gameId": "401891816",
+      "betType": "Money line",
+      "games": 81,
+      "winRate": 63.0,
+      "roi": 19.6,
+      "record": "51-30",
+      "last10record": "7-3-0",
+      "last10profit": 2.1,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Browns +2.5 +100",
+      "game": "Steelers at Browns",
+      "sport": "NFL",
+      "start": "2026-10-02T00:15Z",
+      "system": "Home Dogs Low Total Prior to Halloween 🎃",
+      "trendId": "5FDdeZ6TK97PSYQ2yDMB",
+      "gameId": "401872964",
+      "betType": "Spread",
+      "games": 82,
+      "winRate": 68.8,
+      "roi": 29.5,
+      "record": "53-24-5",
+      "last10record": "2-8-0",
+      "last10profit": -6.8,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Over 57.5 (-110)",
+      "game": "North Texas at Tulsa",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "system": "Non divisional overs after week 1",
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401862786",
+      "betType": "Over",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8,
+      "record": "83-19-3",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Tulsa -1.5 -108",
+      "game": "North Texas at Tulsa",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "system": "Home Single Digit Favorites in Ranked Matchup",
+      "trendId": "home-single-digit-favorites-in-ranked-matchup",
+      "gameId": "401862786",
+      "betType": "Spread",
+      "games": 131,
+      "winRate": 71.4,
+      "roi": 35.0,
+      "record": "90-36-5",
+      "last10record": "5-4-1",
+      "last10profit": 0.6,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Tulsa ML -120",
+      "game": "North Texas at Tulsa",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "system": "Favored NCAAF Teams Against Weaker Opponents",
+      "trendId": "ablHoDnB0CPvhPp3jBP8",
+      "gameId": "401862786",
+      "betType": "Money line",
+      "games": 150,
+      "winRate": 60.7,
+      "roi": 38.5,
+      "record": "91-59",
+      "last10record": "5-5-0",
+      "last10profit": -0.9,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Under 57.5 (-110)",
+      "game": "North Texas at Tulsa",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "system": "Sun Belt Primetime Dog Under’s since 2019",
+      "trendId": "jSQDw3qK4a77eA7dRZgC",
+      "gameId": "401862786",
+      "betType": "Under",
+      "games": 115,
+      "winRate": 67.8,
+      "roi": 29.5,
+      "record": "78-37",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "juicePass": null
+    },
+    {
+      "units": 2,
+      "bet": "Under 57.5 (-110)",
+      "game": "North Texas at Tulsa",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "system": "Conference USA Primetime Home Under’s (O/U: 49-58)",
+      "trendId": "Yget7hGJ5Ke0kS94iUnG",
+      "gameId": "401862786",
+      "betType": "Under",
+      "games": 133,
+      "winRate": 65.9,
+      "roi": 25.0,
+      "record": "85-44-4",
+      "last10record": "4-5-1",
+      "last10profit": -1.5,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Over",
+      "game": "Phillies at Braves",
+      "sport": "MLB",
+      "start": "2026-10-01T18:00Z",
+      "system": "Braves Face Teams with Winning Records in 2023, Starter ERA >= 3.0",
+      "trendId": "yjJwj9XugDtTac0chR2j",
+      "gameId": "401907973",
+      "betType": "Over",
+      "games": 54,
+      "winRate": 59.3,
+      "roi": 13.1,
+      "record": "32-22",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Phillies ML",
+      "game": "Phillies at Braves",
+      "sport": "MLB",
+      "start": "2026-10-01T18:00Z",
+      "system": "🪓Fade Braves 2025",
+      "trendId": "xgANrUU0FW2A1yMAnTQR",
+      "gameId": "401907973",
+      "betType": "Money line",
+      "games": 162,
+      "winRate": 53.1,
+      "roi": 12.0,
+      "record": "86-76",
+      "last10record": "3-7-0",
+      "last10profit": -3,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Astros ML",
+      "game": "White Sox at Astros",
+      "sport": "MLB",
+      "start": "2026-10-01T21:00Z",
+      "system": "White Sox on the road vs a rightie",
+      "trendId": "6uIOIlv1SorDsqfHHIYT",
+      "gameId": "401907898",
+      "betType": "Money line",
+      "games": 249,
+      "winRate": 65.1,
+      "roi": 5.5,
+      "record": "162-87",
+      "last10record": "7-3-0",
+      "last10profit": 3.14,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Under",
+      "game": "White Sox at Astros",
+      "sport": "MLB",
+      "start": "2026-10-01T21:00Z",
+      "system": "Astros with Hunter Brown as Favorite, Moneyline ≤ -110",
+      "trendId": "BHWcJ6rqP0JlR9rXBDBo",
+      "gameId": "401907898",
+      "betType": "Under",
+      "games": 88,
+      "winRate": 58.0,
+      "roi": 10.6,
+      "record": "51-37",
+      "last10record": "7-3-0",
+      "last10profit": 3.7,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "New Mexico St ML -135",
+      "game": "Western KY at New Mexico St",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "system": "Ranked SEC Home Teams vs Struggling Opponents",
+      "trendId": "ranked-sec-home-teams-vs-struggling-opponents",
+      "gameId": "401871049",
+      "betType": "Money line",
+      "games": 57,
+      "winRate": 100.0,
+      "roi": 0.4,
+      "record": "57-0",
+      "last10record": null,
+      "last10profit": null,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Browns ML +124",
+      "game": "Steelers at Browns",
+      "sport": "NFL",
+      "start": "2026-10-02T00:15Z",
+      "system": "NFL Early Season Underdogs With Tight Spreads",
+      "trendId": "fPiIjlUAvRptcwlQZ152",
+      "gameId": "401872964",
+      "betType": "Money line",
+      "games": 631,
+      "winRate": 46.0,
+      "roi": 5.4,
+      "record": "289-339-3",
+      "last10record": "2-8-0",
+      "last10profit": -5.75,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Steelers ML -148",
+      "game": "Steelers at Browns",
+      "sport": "NFL",
+      "start": "2026-10-02T00:15Z",
+      "system": "Favorites (>= -200) with Low Totals of (O/U: < 50)",
+      "trendId": "xqLii21ivAQaHtFqHh2J",
+      "gameId": "401872964",
+      "betType": "Money line",
+      "games": 382,
+      "winRate": 64.1,
+      "roi": 7.4,
+      "record": "245-137",
+      "last10record": "7-3-0",
+      "last10profit": 2.57,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Under 38.5 (-115)",
+      "game": "Steelers at Browns",
+      "sport": "NFL",
+      "start": "2026-10-02T00:15Z",
+      "system": "🟡Tomlin Under's as a Road Favorite",
+      "trendId": "Axa3Ct4LJHs69LkaW1lK",
+      "gameId": "401872964",
+      "betType": "Under",
+      "games": 45,
+      "winRate": 75.0,
+      "roi": 42.2,
+      "record": "33-11-1",
+      "last10record": "5-5-0",
+      "last10profit": -0.5,
+      "juicePass": null
+    }
+  ],
+  "deferred": [
+    {
+      "units": 2,
+      "bet": "Over 57.5 (-110)",
+      "game": "Western KY at New Mexico St",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "system": "Non divisional overs after week 1",
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401871049",
+      "betType": "Over",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8,
+      "record": "83-19-3",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null,
+      "coreSkip": "same-game secondary"
+    },
+    {
+      "units": 2,
+      "bet": "Under 57.5 (-110)",
+      "game": "Western KY at New Mexico St",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "system": "Sun Belt Primetime Dog Under’s since 2019",
+      "trendId": "jSQDw3qK4a77eA7dRZgC",
+      "gameId": "401871049",
+      "betType": "Under",
+      "games": 115,
+      "winRate": 67.8,
+      "roi": 29.5,
+      "record": "78-37",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "juicePass": null,
+      "coreSkip": "same-game secondary"
+    },
+    {
+      "units": 2,
+      "bet": "New Mexico St -2.5 -112",
+      "game": "Western KY at New Mexico St",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "system": "Home Single Digit Favorites in Ranked Matchup",
+      "trendId": "home-single-digit-favorites-in-ranked-matchup",
+      "gameId": "401871049",
+      "betType": "Spread",
+      "games": 131,
+      "winRate": 71.4,
+      "roi": 35.0,
+      "record": "90-36-5",
+      "last10record": "5-4-1",
+      "last10profit": 0.6,
+      "juicePass": null,
+      "coreSkip": "same-game secondary"
+    },
+    {
+      "units": 2,
+      "bet": "Over 57.5 (-110)",
+      "game": "North Texas at Tulsa",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "system": "Non divisional overs after week 1",
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401862786",
+      "betType": "Over",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8,
+      "record": "83-19-3",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null,
+      "coreSkip": "same-game secondary"
+    },
+    {
+      "units": 2,
+      "bet": "Tulsa -1.5 -108",
+      "game": "North Texas at Tulsa",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "system": "Home Single Digit Favorites in Ranked Matchup",
+      "trendId": "home-single-digit-favorites-in-ranked-matchup",
+      "gameId": "401862786",
+      "betType": "Spread",
+      "games": 131,
+      "winRate": 71.4,
+      "roi": 35.0,
+      "record": "90-36-5",
+      "last10record": "5-4-1",
+      "last10profit": 0.6,
+      "juicePass": null,
+      "coreSkip": "same-game secondary"
+    },
+    {
+      "units": 2,
+      "bet": "Under 57.5 (-110)",
+      "game": "North Texas at Tulsa",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "system": "Sun Belt Primetime Dog Under’s since 2019",
+      "trendId": "jSQDw3qK4a77eA7dRZgC",
+      "gameId": "401862786",
+      "betType": "Under",
+      "games": 115,
+      "winRate": 67.8,
+      "roi": 29.5,
+      "record": "78-37",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "juicePass": null,
+      "coreSkip": "same-game secondary"
+    },
+    {
+      "units": 2,
+      "bet": "Under 57.5 (-110)",
+      "game": "North Texas at Tulsa",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "system": "Conference USA Primetime Home Under’s (O/U: 49-58)",
+      "trendId": "Yget7hGJ5Ke0kS94iUnG",
+      "gameId": "401862786",
+      "betType": "Under",
+      "games": 133,
+      "winRate": 65.9,
+      "roi": 25.0,
+      "record": "85-44-4",
+      "last10record": "4-5-1",
+      "last10profit": -1.5,
+      "juicePass": null,
+      "coreSkip": "same-game secondary"
+    },
+    {
+      "units": 1,
+      "bet": "Over",
+      "game": "Phillies at Braves",
+      "sport": "MLB",
+      "start": "2026-10-01T18:00Z",
+      "system": "Braves Face Teams with Winning Records in 2023, Starter ERA >= 3.0",
+      "trendId": "yjJwj9XugDtTac0chR2j",
+      "gameId": "401907973",
+      "betType": "Over",
+      "games": 54,
+      "winRate": 59.3,
+      "roi": 13.1,
+      "record": "32-22",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Phillies ML",
+      "game": "Phillies at Braves",
+      "sport": "MLB",
+      "start": "2026-10-01T18:00Z",
+      "system": "🪓Fade Braves 2025",
+      "trendId": "xgANrUU0FW2A1yMAnTQR",
+      "gameId": "401907973",
+      "betType": "Money line",
+      "games": 162,
+      "winRate": 53.1,
+      "roi": 12.0,
+      "record": "86-76",
+      "last10record": "3-7-0",
+      "last10profit": -3,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Astros ML",
+      "game": "White Sox at Astros",
+      "sport": "MLB",
+      "start": "2026-10-01T21:00Z",
+      "system": "White Sox on the road vs a rightie",
+      "trendId": "6uIOIlv1SorDsqfHHIYT",
+      "gameId": "401907898",
+      "betType": "Money line",
+      "games": 249,
+      "winRate": 65.1,
+      "roi": 5.5,
+      "record": "162-87",
+      "last10record": "7-3-0",
+      "last10profit": 3.14,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Under",
+      "game": "White Sox at Astros",
+      "sport": "MLB",
+      "start": "2026-10-01T21:00Z",
+      "system": "Astros with Hunter Brown as Favorite, Moneyline ≤ -110",
+      "trendId": "BHWcJ6rqP0JlR9rXBDBo",
+      "gameId": "401907898",
+      "betType": "Under",
+      "games": 88,
+      "winRate": 58.0,
+      "roi": 10.6,
+      "record": "51-37",
+      "last10record": "7-3-0",
+      "last10profit": 3.7,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "New Mexico St ML -135",
+      "game": "Western KY at New Mexico St",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "system": "Ranked SEC Home Teams vs Struggling Opponents",
+      "trendId": "ranked-sec-home-teams-vs-struggling-opponents",
+      "gameId": "401871049",
+      "betType": "Money line",
+      "games": 57,
+      "winRate": 100.0,
+      "roi": 0.4,
+      "record": "57-0",
+      "last10record": null,
+      "last10profit": null,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Browns ML +124",
+      "game": "Steelers at Browns",
+      "sport": "NFL",
+      "start": "2026-10-02T00:15Z",
+      "system": "NFL Early Season Underdogs With Tight Spreads",
+      "trendId": "fPiIjlUAvRptcwlQZ152",
+      "gameId": "401872964",
+      "betType": "Money line",
+      "games": 631,
+      "winRate": 46.0,
+      "roi": 5.4,
+      "record": "289-339-3",
+      "last10record": "2-8-0",
+      "last10profit": -5.75,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Steelers ML -148",
+      "game": "Steelers at Browns",
+      "sport": "NFL",
+      "start": "2026-10-02T00:15Z",
+      "system": "Favorites (>= -200) with Low Totals of (O/U: < 50)",
+      "trendId": "xqLii21ivAQaHtFqHh2J",
+      "gameId": "401872964",
+      "betType": "Money line",
+      "games": 382,
+      "winRate": 64.1,
+      "roi": 7.4,
+      "record": "245-137",
+      "last10record": "7-3-0",
+      "last10profit": 2.57,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Under 38.5 (-115)",
+      "game": "Steelers at Browns",
+      "sport": "NFL",
+      "start": "2026-10-02T00:15Z",
+      "system": "🟡Tomlin Under's as a Road Favorite",
+      "trendId": "Axa3Ct4LJHs69LkaW1lK",
+      "gameId": "401872964",
+      "betType": "Under",
+      "games": 45,
+      "winRate": 75.0,
+      "roi": 42.2,
+      "record": "33-11-1",
+      "last10record": "5-5-0",
+      "last10profit": -0.5,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    }
+  ],
+  "juiceSits": [],
+  "games": [
+    {
+      "id": "401907973",
+      "sport": "MLB",
+      "start": "2026-10-01T18:00Z",
+      "name": "Philadelphia Phillies at Atlanta Braves",
+      "home": {
+        "id": "15",
+        "abbr": "ATL",
+        "name": "Atlanta Braves",
+        "short": "Braves",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "22",
+        "abbr": "PHI",
+        "name": "Philadelphia Phillies",
+        "short": "Phillies",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": null
+    },
+    {
+      "id": "401907898",
+      "sport": "MLB",
+      "start": "2026-10-01T21:00Z",
+      "name": "Chicago White Sox at Houston Astros",
+      "home": {
+        "id": "18",
+        "abbr": "HOU",
+        "name": "Houston Astros",
+        "short": "Astros",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHW",
+        "name": "Chicago White Sox",
+        "short": "White Sox",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401907964",
+      "sport": "MLB",
+      "start": "2026-10-02T00:00Z",
+      "name": "Boston Red Sox at New York Yankees",
+      "home": {
+        "id": "10",
+        "abbr": "NYY",
+        "name": "New York Yankees",
+        "short": "Yankees",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "2",
+        "abbr": "BOS",
+        "name": "Boston Red Sox",
+        "short": "Red Sox",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401907976",
+      "sport": "MLB",
+      "start": "2026-10-02T02:00Z",
+      "name": "Chicago Cubs at San Diego Padres",
+      "home": {
+        "id": "25",
+        "abbr": "SD",
+        "name": "San Diego Padres",
+        "short": "Padres",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "16",
+        "abbr": "CHC",
+        "name": "Chicago Cubs",
+        "short": "Cubs",
+        "rank": null,
+        "conf": null
+      },
+      "odds": null
+    },
+    {
+      "id": "401871049",
+      "sport": "NCAAF",
+      "start": "2026-10-02T00:00Z",
+      "name": "Western Kentucky Hilltoppers at New Mexico State Aggies",
+      "home": {
+        "id": "166",
+        "abbr": "NMSU",
+        "name": "New Mexico State Aggies",
+        "short": "New Mexico St",
+        "rank": null,
+        "conf": "12"
+      },
+      "away": {
+        "id": "98",
+        "abbr": "WKU",
+        "name": "Western Kentucky Hilltoppers",
+        "short": "Western KY",
+        "rank": null,
+        "conf": "12"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-135",
+        "mlAway": "+114",
+        "spreadHome": {
+          "line": "-2.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+2.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -2.5
+      }
+    },
+    {
+      "id": "401862786",
+      "sport": "NCAAF",
+      "start": "2026-10-02T01:00Z",
+      "name": "North Texas Mean Green at Tulsa Golden Hurricane",
+      "home": {
+        "id": "202",
+        "abbr": "TLSA",
+        "name": "Tulsa Golden Hurricane",
+        "short": "Tulsa",
+        "rank": null,
+        "conf": "151"
+      },
+      "away": {
+        "id": "249",
+        "abbr": "UNT",
+        "name": "North Texas Mean Green",
+        "short": "North Texas",
+        "rank": null,
+        "conf": "151"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      }
+    },
+    {
+      "id": "401872964",
+      "sport": "NFL",
+      "start": "2026-10-02T00:15Z",
+      "name": "Pittsburgh Steelers at Cleveland Browns",
+      "home": {
+        "id": "5",
+        "abbr": "CLE",
+        "name": "Cleveland Browns",
+        "short": "Browns",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "away": {
+        "id": "23",
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers",
+        "short": "Steelers",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 38.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+2.5",
+          "odds": "+100"
+        },
+        "spreadAway": {
+          "line": "-2.5",
+          "odds": "-120"
+        },
+        "over": {
+          "line": "o38.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u38.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 2.5
+      }
+    },
+    {
+      "id": "401891781",
+      "sport": "NHL",
+      "start": "2026-10-01T23:00Z",
+      "name": "Buffalo Sabres at Columbus Blue Jackets",
+      "home": {
+        "id": "29",
+        "abbr": "CBJ",
+        "name": "Columbus Blue Jackets",
+        "short": "Blue Jackets",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "2",
+        "abbr": "BUF",
+        "name": "Buffalo Sabres",
+        "short": "Sabres",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-115",
+        "mlAway": "-105",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+205"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-250"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+114"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-135"
+        },
+        "spreadHomeNum": -115.0
+      }
+    },
+    {
+      "id": "401891817",
+      "sport": "NHL",
+      "start": "2026-10-01T23:00Z",
+      "name": "Philadelphia Flyers at New Jersey Devils",
+      "home": {
+        "id": "11",
+        "abbr": "NJ",
+        "name": "New Jersey Devils",
+        "short": "Devils",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "15",
+        "abbr": "PHI",
+        "name": "Philadelphia Flyers",
+        "short": "Flyers",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-162",
+        "mlAway": "+136",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+160"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-192"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": -162.0
+      }
+    },
+    {
+      "id": "401891819",
+      "sport": "NHL",
+      "start": "2026-10-01T23:00Z",
+      "name": "Tampa Bay Lightning at New York Rangers",
+      "home": {
+        "id": "13",
+        "abbr": "NYR",
+        "name": "New York Rangers",
+        "short": "Rangers",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "20",
+        "abbr": "TB",
+        "name": "Tampa Bay Lightning",
+        "short": "Lightning",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "+120",
+        "mlAway": "-142",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-218"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+180"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-135"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+114"
+        },
+        "spreadHomeNum": 142.0
+      }
+    },
+    {
+      "id": "401891816",
+      "sport": "NHL",
+      "start": "2026-10-02T00:00Z",
+      "name": "Minnesota Wild at Nashville Predators",
+      "home": {
+        "id": "27",
+        "abbr": "NSH",
+        "name": "Nashville Predators",
+        "short": "Predators",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "30",
+        "abbr": "MIN",
+        "name": "Minnesota Wild",
+        "short": "Wild",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+120",
+        "mlAway": "-142",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-205"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+170"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+110"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-130"
+        },
+        "spreadHomeNum": 142.0
+      }
+    },
+    {
+      "id": "401891777",
+      "sport": "NHL",
+      "start": "2026-10-02T01:00Z",
+      "name": "Seattle Kraken at Calgary Flames",
+      "home": {
+        "id": "3",
+        "abbr": "CGY",
+        "name": "Calgary Flames",
+        "short": "Flames",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "124292",
+        "abbr": "SEA",
+        "name": "Seattle Kraken",
+        "short": "Kraken",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-115",
+        "mlAway": "-105",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+210"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-258"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-130"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+110"
+        },
+        "spreadHomeNum": -115.0
+      }
+    },
+    {
+      "id": "401891828",
+      "sport": "NHL",
+      "start": "2026-10-02T01:30Z",
+      "name": "Chicago Blackhawks at Utah Mammoth",
+      "home": {
+        "id": "129764",
+        "abbr": "UTA",
+        "name": "Utah Mammoth",
+        "short": "Mammoth",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHI",
+        "name": "Chicago Blackhawks",
+        "short": "Blackhawks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-218",
+        "mlAway": "+180",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+124"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-148"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-130"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+110"
+        },
+        "spreadHomeNum": 218.0
+      }
+    },
+    {
+      "id": "401891823",
+      "sport": "NHL",
+      "start": "2026-10-02T02:00Z",
+      "name": "Florida Panthers at San Jose Sharks",
+      "home": {
+        "id": "18",
+        "abbr": "SJ",
+        "name": "San Jose Sharks",
+        "short": "Sharks",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "26",
+        "abbr": "FLA",
+        "name": "Florida Panthers",
+        "short": "Panthers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+120",
+        "mlAway": "-142",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-198"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+164"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+102"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-122"
+        },
+        "spreadHomeNum": 142.0
+      }
+    },
+    {
+      "id": "401891829",
+      "sport": "NHL",
+      "start": "2026-10-02T02:00Z",
+      "name": "Edmonton Oilers at Vancouver Canucks",
+      "home": {
+        "id": "22",
+        "abbr": "VAN",
+        "name": "Vancouver Canucks",
+        "short": "Canucks",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "6",
+        "abbr": "EDM",
+        "name": "Edmonton Oilers",
+        "short": "Oilers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+164",
+        "mlAway": "-198",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-142"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+120"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": 198.0
+      }
+    }
+  ],
+  "picks": [
+    {
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Over 57.5 (-110)",
+      "bet": "Over 57.5 (-110)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Non divisional overs after week 1",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8,
+      "record": "83-19-3",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "home-single-digit-favorites-in-ranked-matchup",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa -1.5 -108",
+      "bet": "Tulsa -1.5 -108",
+      "betType": "Spread",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Home Single Digit Favorites in Ranked Matchup",
+      "games": 131,
+      "winRate": 71.4,
+      "roi": 35.0,
+      "record": "90-36-5",
+      "last10record": "5-4-1",
+      "last10profit": 0.6,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "fHIkOyrIsPiiEQBrDwk1",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa ML -120",
+      "bet": "Tulsa ML -120",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "NCAAF Favored Teams vs. Sub-.500 Opponents",
+      "games": 101,
+      "winRate": 65.3,
+      "roi": 58.9,
+      "record": "66-35",
+      "last10record": "7-3-0",
+      "last10profit": 5.85,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "FBr2tcf7ucYAotTIX2sY",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa ML -120",
+      "bet": "Tulsa ML -120",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "NCAAF Favored Teams vs. Weaker Opponents Since 2011",
+      "games": 101,
+      "winRate": 65.3,
+      "roi": 58.9,
+      "record": "66-35",
+      "last10record": "7-3-0",
+      "last10profit": 5.85,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "n1S7YeoZby2SxBIwPDIg",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa ML -120",
+      "bet": "Tulsa ML -120",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Favored NCAAF Teams vs. Sub-.500 Opponents",
+      "games": 112,
+      "winRate": 63.4,
+      "roi": 51.5,
+      "record": "71-41",
+      "last10record": "7-3-0",
+      "last10profit": 5.85,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "yh4DL9aRPbxK58tmKlCS",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa ML -120",
+      "bet": "Tulsa ML -120",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Favored NCAAF Teams vs. Weaker Conference Rivals",
+      "games": 101,
+      "winRate": 64.4,
+      "roi": 51.1,
+      "record": "65-36",
+      "last10record": "6-4-0",
+      "last10profit": 1.3,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "Z2bEb09kOnf4av5mLiQ8",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa ML -120",
+      "bet": "Tulsa ML -120",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Good Line Buys O50% W",
+      "games": 137,
+      "winRate": 62.8,
+      "roi": 45.0,
+      "record": "86-51",
+      "last10record": "5-5-0",
+      "last10profit": -0.9,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "3to3aI5zCrYPTBd4MW9V",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa ML -120",
+      "bet": "Tulsa ML -120",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Tightly Favored NCAAF Teams Against Sub-.500 Opponents",
+      "games": 137,
+      "winRate": 62.8,
+      "roi": 45.0,
+      "record": "86-51",
+      "last10record": "5-5-0",
+      "last10profit": -0.9,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "ablHoDnB0CPvhPp3jBP8",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa ML -120",
+      "bet": "Tulsa ML -120",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Favored NCAAF Teams Against Weaker Opponents",
+      "games": 150,
+      "winRate": 60.7,
+      "roi": 38.5,
+      "record": "91-59",
+      "last10record": "5-5-0",
+      "last10profit": -0.9,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "07DGgZQMTys2xlWx522P",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa ML -120",
+      "bet": "Tulsa ML -120",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Above .500 Home Favorites (>= -200) vs Below .500 Road Dogs",
+      "games": 83,
+      "winRate": 66.3,
+      "roi": 16.1,
+      "record": "55-28",
+      "last10record": "5-5-0",
+      "last10profit": -2,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "jSQDw3qK4a77eA7dRZgC",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "North Texas",
+      "pick": "Under 57.5 (-110)",
+      "bet": "Under 57.5 (-110)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Sun Belt Primetime Dog Under’s since 2019",
+      "games": 115,
+      "winRate": 67.8,
+      "roi": 29.5,
+      "record": "78-37",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "Yget7hGJ5Ke0kS94iUnG",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Under 57.5 (-110)",
+      "bet": "Under 57.5 (-110)",
+      "betType": "Under",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Conference USA Primetime Home Under’s (O/U: 49-58)",
+      "games": 133,
+      "winRate": 65.9,
+      "roi": 25.0,
+      "record": "85-44-4",
+      "last10record": "4-5-1",
+      "last10profit": -1.5,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "home-single-digit-favorites-in-ranked-matchup",
+      "gameId": "401871049",
+      "sport": "NCAAF",
+      "game": "Western KY at New Mexico St",
+      "start": "2026-10-02T00:00Z",
+      "home": "New Mexico State Aggies",
+      "away": "Western Kentucky Hilltoppers",
+      "team": "New Mexico St",
+      "pick": "New Mexico St -2.5 -112",
+      "bet": "New Mexico St -2.5 -112",
+      "betType": "Spread",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-135",
+        "mlAway": "+114",
+        "spreadHome": {
+          "line": "-2.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+2.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -2.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Home Single Digit Favorites in Ranked Matchup",
+      "games": 131,
+      "winRate": 71.4,
+      "roi": 35.0,
+      "record": "90-36-5",
+      "last10record": "5-4-1",
+      "last10profit": 0.6,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "non-divisional-overs-after-week-1",
+      "gameId": "401871049",
+      "sport": "NCAAF",
+      "game": "Western KY at New Mexico St",
+      "start": "2026-10-02T00:00Z",
+      "home": "New Mexico State Aggies",
+      "away": "Western Kentucky Hilltoppers",
+      "team": "New Mexico St",
+      "pick": "Over 57.5 (-110)",
+      "bet": "Over 57.5 (-110)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-135",
+        "mlAway": "+114",
+        "spreadHome": {
+          "line": "-2.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+2.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -2.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Non divisional overs after week 1",
+      "games": 105,
+      "winRate": 81.4,
+      "roi": 53.8,
+      "record": "83-19-3",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "jSQDw3qK4a77eA7dRZgC",
+      "gameId": "401871049",
+      "sport": "NCAAF",
+      "game": "Western KY at New Mexico St",
+      "start": "2026-10-02T00:00Z",
+      "home": "New Mexico State Aggies",
+      "away": "Western Kentucky Hilltoppers",
+      "team": "Western KY",
+      "pick": "Under 57.5 (-110)",
+      "bet": "Under 57.5 (-110)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-135",
+        "mlAway": "+114",
+        "spreadHome": {
+          "line": "-2.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+2.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -2.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Sun Belt Primetime Dog Under’s since 2019",
+      "games": 115,
+      "winRate": 67.8,
+      "roi": 29.5,
+      "record": "78-37",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "Yget7hGJ5Ke0kS94iUnG",
+      "gameId": "401871049",
+      "sport": "NCAAF",
+      "game": "Western KY at New Mexico St",
+      "start": "2026-10-02T00:00Z",
+      "home": "New Mexico State Aggies",
+      "away": "Western Kentucky Hilltoppers",
+      "team": "New Mexico St",
+      "pick": "Under 57.5 (-110)",
+      "bet": "Under 57.5 (-110)",
+      "betType": "Under",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-135",
+        "mlAway": "+114",
+        "spreadHome": {
+          "line": "-2.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+2.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -2.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Conference USA Primetime Home Under’s (O/U: 49-58)",
+      "games": 133,
+      "winRate": 65.9,
+      "roi": 25.0,
+      "record": "85-44-4",
+      "last10record": "4-5-1",
+      "last10profit": -1.5,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "5FDdeZ6TK97PSYQ2yDMB",
+      "gameId": "401872964",
+      "sport": "NFL",
+      "game": "Steelers at Browns",
+      "start": "2026-10-02T00:15Z",
+      "home": "Cleveland Browns",
+      "away": "Pittsburgh Steelers",
+      "team": "Browns",
+      "pick": "Browns +2.5 +100",
+      "bet": "Browns +2.5 +100",
+      "betType": "Spread",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 38.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+2.5",
+          "odds": "+100"
+        },
+        "spreadAway": {
+          "line": "-2.5",
+          "odds": "-120"
+        },
+        "over": {
+          "line": "o38.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u38.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 2.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Home Dogs Low Total Prior to Halloween 🎃",
+      "games": 82,
+      "winRate": 68.8,
+      "roi": 29.5,
+      "record": "53-24-5",
+      "last10record": "2-8-0",
+      "last10profit": -6.8,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "z5ma6RtxkVdFjbxC4iaT",
+      "gameId": "401891816",
+      "sport": "NHL",
+      "game": "Wild at Predators",
+      "start": "2026-10-02T00:00Z",
+      "home": "Nashville Predators",
+      "away": "Minnesota Wild",
+      "team": "Wild",
+      "pick": "Wild ML -142",
+      "bet": "Wild ML -142",
+      "betType": "Money line",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+120",
+        "mlAway": "-142",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-205"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+170"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "+110"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-130"
+        },
+        "spreadHomeNum": 142.0
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Fade the Preds",
+      "games": 81,
+      "winRate": 63.0,
+      "roi": 19.6,
+      "record": "51-30",
+      "last10record": "7-3-0",
+      "last10profit": 2.1,
+      "subject": null,
+      "opponent": "Predators"
+    },
+    {
+      "trendId": "yjJwj9XugDtTac0chR2j",
+      "gameId": "401907973",
+      "sport": "MLB",
+      "game": "Phillies at Braves",
+      "start": "2026-10-01T18:00Z",
+      "home": "Atlanta Braves",
+      "away": "Philadelphia Phillies",
+      "team": "Braves",
+      "pick": "Over",
+      "bet": "Over",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": null,
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "Braves Face Teams with Winning Records in 2023, Starter ERA >= 3.0",
+      "games": 54,
+      "winRate": 59.3,
+      "roi": 13.1,
+      "record": "32-22",
+      "last10record": "6-4-0",
+      "last10profit": 1.6,
+      "subject": "Braves",
+      "opponent": null
+    },
+    {
+      "trendId": "xgANrUU0FW2A1yMAnTQR",
+      "gameId": "401907973",
+      "sport": "MLB",
+      "game": "Phillies at Braves",
+      "start": "2026-10-01T18:00Z",
+      "home": "Atlanta Braves",
+      "away": "Philadelphia Phillies",
+      "team": "Phillies",
+      "pick": "Phillies ML",
+      "bet": "Phillies ML",
+      "betType": "Money line",
+      "homeAway": "away",
+      "odds": null,
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "🪓Fade Braves 2025",
+      "games": 162,
+      "winRate": 53.1,
+      "roi": 12.0,
+      "record": "86-76",
+      "last10record": "3-7-0",
+      "last10profit": -3,
+      "subject": null,
+      "opponent": "Braves"
+    },
+    {
+      "trendId": "6uIOIlv1SorDsqfHHIYT",
+      "gameId": "401907898",
+      "sport": "MLB",
+      "game": "White Sox at Astros",
+      "start": "2026-10-01T21:00Z",
+      "home": "Houston Astros",
+      "away": "Chicago White Sox",
+      "team": "Astros",
+      "pick": "Astros ML",
+      "bet": "Astros ML",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": null,
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "White Sox on the road vs a rightie",
+      "games": 249,
+      "winRate": 65.1,
+      "roi": 5.5,
+      "record": "162-87",
+      "last10record": "7-3-0",
+      "last10profit": 3.14,
+      "subject": null,
+      "opponent": "White Sox"
+    },
+    {
+      "trendId": "BHWcJ6rqP0JlR9rXBDBo",
+      "gameId": "401907898",
+      "sport": "MLB",
+      "game": "White Sox at Astros",
+      "start": "2026-10-01T21:00Z",
+      "home": "Houston Astros",
+      "away": "Chicago White Sox",
+      "team": "Astros",
+      "pick": "Under",
+      "bet": "Under",
+      "betType": "Under",
+      "homeAway": "home",
+      "odds": null,
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "Astros with Hunter Brown as Favorite, Moneyline ≤ -110",
+      "games": 88,
+      "winRate": 58.0,
+      "roi": 10.6,
+      "record": "51-37",
+      "last10record": "7-3-0",
+      "last10profit": 3.7,
+      "subject": "Astros",
+      "opponent": null
+    },
+    {
+      "trendId": "ranked-sec-home-teams-vs-struggling-opponents",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa ML -120",
+      "bet": "Tulsa ML -120",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "Ranked SEC Home Teams vs Struggling Opponents",
+      "games": 57,
+      "winRate": 100.0,
+      "roi": 0.4,
+      "record": "57-0",
+      "last10record": null,
+      "last10profit": null,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "qQyGQtsbOztORThynkys",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa ML -120",
+      "bet": "Tulsa ML -120",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "Home Favorites Against Sub-.500 Teams Shine",
+      "games": 52,
+      "winRate": 67.3,
+      "roi": 95.7,
+      "record": "35-17",
+      "last10record": "7-3-0",
+      "last10profit": 10.65,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "ranked-sec-home-teams-vs-struggling-opponents",
+      "gameId": "401871049",
+      "sport": "NCAAF",
+      "game": "Western KY at New Mexico St",
+      "start": "2026-10-02T00:00Z",
+      "home": "New Mexico State Aggies",
+      "away": "Western Kentucky Hilltoppers",
+      "team": "New Mexico St",
+      "pick": "New Mexico St ML -135",
+      "bet": "New Mexico St ML -135",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-135",
+        "mlAway": "+114",
+        "spreadHome": {
+          "line": "-2.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+2.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -2.5
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "Ranked SEC Home Teams vs Struggling Opponents",
+      "games": 57,
+      "winRate": 100.0,
+      "roi": 0.4,
+      "record": "57-0",
+      "last10record": null,
+      "last10profit": null,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "fPiIjlUAvRptcwlQZ152",
+      "gameId": "401872964",
+      "sport": "NFL",
+      "game": "Steelers at Browns",
+      "start": "2026-10-02T00:15Z",
+      "home": "Cleveland Browns",
+      "away": "Pittsburgh Steelers",
+      "team": "Browns",
+      "pick": "Browns ML +124",
+      "bet": "Browns ML +124",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 38.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+2.5",
+          "odds": "+100"
+        },
+        "spreadAway": {
+          "line": "-2.5",
+          "odds": "-120"
+        },
+        "over": {
+          "line": "o38.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u38.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 2.5
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "NFL Early Season Underdogs With Tight Spreads",
+      "games": 631,
+      "winRate": 46.0,
+      "roi": 5.4,
+      "record": "289-339-3",
+      "last10record": "2-8-0",
+      "last10profit": -5.75,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "xqLii21ivAQaHtFqHh2J",
+      "gameId": "401872964",
+      "sport": "NFL",
+      "game": "Steelers at Browns",
+      "start": "2026-10-02T00:15Z",
+      "home": "Cleveland Browns",
+      "away": "Pittsburgh Steelers",
+      "team": "Steelers",
+      "pick": "Steelers ML -148",
+      "bet": "Steelers ML -148",
+      "betType": "Money line",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 38.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+2.5",
+          "odds": "+100"
+        },
+        "spreadAway": {
+          "line": "-2.5",
+          "odds": "-120"
+        },
+        "over": {
+          "line": "o38.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u38.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 2.5
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "Favorites (>= -200) with Low Totals of (O/U: < 50)",
+      "games": 382,
+      "winRate": 64.1,
+      "roi": 7.4,
+      "record": "245-137",
+      "last10record": "7-3-0",
+      "last10profit": 2.57,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "Axa3Ct4LJHs69LkaW1lK",
+      "gameId": "401872964",
+      "sport": "NFL",
+      "game": "Steelers at Browns",
+      "start": "2026-10-02T00:15Z",
+      "home": "Cleveland Browns",
+      "away": "Pittsburgh Steelers",
+      "team": "Steelers",
+      "pick": "Under 38.5 (-115)",
+      "bet": "Under 38.5 (-115)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 38.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+2.5",
+          "odds": "+100"
+        },
+        "spreadAway": {
+          "line": "-2.5",
+          "odds": "-120"
+        },
+        "over": {
+          "line": "o38.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u38.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 2.5
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "🟡Tomlin Under's as a Road Favorite",
+      "games": 45,
+      "winRate": 75.0,
+      "roi": 42.2,
+      "record": "33-11-1",
+      "last10record": "5-5-0",
+      "last10profit": -0.5,
+      "subject": "Steelers",
+      "opponent": null
+    },
+    {
+      "trendId": "rfvWK9xbJTPjytyVQX7N",
+      "gameId": "401907973",
+      "sport": "MLB",
+      "game": "Phillies at Braves",
+      "start": "2026-10-01T18:00Z",
+      "home": "Atlanta Braves",
+      "away": "Philadelphia Phillies",
+      "team": "Braves",
+      "pick": "Braves ML",
+      "bet": "Braves ML",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": null,
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "Lefty Aces Dominate Phillies with Sub-3.5 ERA",
+      "games": 16,
+      "winRate": 68.8,
+      "roi": 33.0,
+      "record": "11-5",
+      "last10record": "6-4-0",
+      "last10profit": 1.8,
+      "subject": null,
+      "opponent": "Phillies"
+    },
+    {
+      "trendId": "8UPcNXVb89xSx0Ua7cS5",
+      "gameId": "401907973",
+      "sport": "MLB",
+      "game": "Phillies at Braves",
+      "start": "2026-10-01T18:00Z",
+      "home": "Atlanta Braves",
+      "away": "Philadelphia Phillies",
+      "team": "Braves",
+      "pick": "Over",
+      "bet": "Over",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": null,
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "2023 MLB: Spencer Strider Starts at Home for Braves",
+      "games": 17,
+      "winRate": 70.6,
+      "roi": 34.8,
+      "record": "12-5",
+      "last10record": "5-5-0",
+      "last10profit": -0.5,
+      "subject": "Braves",
+      "opponent": null
+    },
+    {
+      "trendId": "ncaaf-home-favorites-bounce-back-in-night-games",
+      "gameId": "401862786",
+      "sport": "NCAAF",
+      "game": "North Texas at Tulsa",
+      "start": "2026-10-02T01:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "North Texas Mean Green",
+      "team": "Tulsa",
+      "pick": "Tulsa ML -120",
+      "bet": "Tulsa ML -120",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -1.5
+      },
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "NCAAF Home Favorites Bounce Back in Night Games",
+      "games": 33,
+      "winRate": 100.0,
+      "roi": 12.4,
+      "record": "33-0",
+      "last10record": null,
+      "last10profit": null,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "ncaaf-home-favorites-bounce-back-in-night-games",
+      "gameId": "401871049",
+      "sport": "NCAAF",
+      "game": "Western KY at New Mexico St",
+      "start": "2026-10-02T00:00Z",
+      "home": "New Mexico State Aggies",
+      "away": "Western Kentucky Hilltoppers",
+      "team": "New Mexico St",
+      "pick": "New Mexico St ML -135",
+      "bet": "New Mexico St ML -135",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 57.5,
+        "mlHome": "-135",
+        "mlAway": "+114",
+        "spreadHome": {
+          "line": "-2.5",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+2.5",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o57.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u57.5",
+          "odds": "-110"
+        },
+        "spreadHomeNum": -2.5
+      },
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "NCAAF Home Favorites Bounce Back in Night Games",
+      "games": 33,
+      "winRate": 100.0,
+      "roi": 12.4,
+      "record": "33-0",
+      "last10record": null,
+      "last10profit": null,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "AKAsFSSqksa7ef2pp115",
+      "gameId": "401872964",
+      "sport": "NFL",
+      "game": "Steelers at Browns",
+      "start": "2026-10-02T00:15Z",
+      "home": "Cleveland Browns",
+      "away": "Pittsburgh Steelers",
+      "team": "Browns",
+      "pick": "Browns +2.5 +100",
+      "bet": "Browns +2.5 +100",
+      "betType": "Spread",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 38.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+2.5",
+          "odds": "+100"
+        },
+        "spreadAway": {
+          "line": "-2.5",
+          "odds": "-120"
+        },
+        "over": {
+          "line": "o38.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u38.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 2.5
+      },
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "NFL Wild Card Playoffs: Recent Underdogs with Tight Spreads",
+      "games": 21,
+      "winRate": 80.0,
+      "roi": 50.2,
+      "record": "16-4-1",
+      "last10record": "8-2-0",
+      "last10profit": 5.8,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "steelers-vs-browns-in-regular-season",
+      "gameId": "401872964",
+      "sport": "NFL",
+      "game": "Steelers at Browns",
+      "start": "2026-10-02T00:15Z",
+      "home": "Cleveland Browns",
+      "away": "Pittsburgh Steelers",
+      "team": "Browns",
+      "pick": "Browns ML +124",
+      "bet": "Browns ML +124",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 38.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+2.5",
+          "odds": "+100"
+        },
+        "spreadAway": {
+          "line": "-2.5",
+          "odds": "-120"
+        },
+        "over": {
+          "line": "o38.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u38.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 2.5
+      },
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "Steelers vs Browns in Regular Season",
+      "games": 19,
+      "winRate": 100.0,
+      "roi": 25.6,
+      "record": "19-0",
+      "last10record": null,
+      "last10profit": null,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "nfl-away-favorites-rebound-against-struggling-teams",
+      "gameId": "401872964",
+      "sport": "NFL",
+      "game": "Steelers at Browns",
+      "start": "2026-10-02T00:15Z",
+      "home": "Cleveland Browns",
+      "away": "Pittsburgh Steelers",
+      "team": "Steelers",
+      "pick": "Steelers ML -148",
+      "bet": "Steelers ML -148",
+      "betType": "Money line",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 38.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+2.5",
+          "odds": "+100"
+        },
+        "spreadAway": {
+          "line": "-2.5",
+          "odds": "-120"
+        },
+        "over": {
+          "line": "o38.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u38.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 2.5
+      },
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "NFL Away Favorites Rebound Against Struggling Teams",
+      "games": 14,
+      "winRate": 100.0,
+      "roi": 25.1,
+      "record": "14-0",
+      "last10record": null,
+      "last10profit": null,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "wt6GL1h6EG0WtomOwJAZ",
+      "gameId": "401872964",
+      "sport": "NFL",
+      "game": "Steelers at Browns",
+      "start": "2026-10-02T00:15Z",
+      "home": "Cleveland Browns",
+      "away": "Pittsburgh Steelers",
+      "team": "Steelers",
+      "pick": "Under 38.5 (-115)",
+      "bet": "Under 38.5 (-115)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 38.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+2.5",
+          "odds": "+100"
+        },
+        "spreadAway": {
+          "line": "-2.5",
+          "odds": "-120"
+        },
+        "over": {
+          "line": "o38.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u38.5",
+          "odds": "-115"
+        },
+        "spreadHomeNum": 2.5
+      },
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "Steelers early season (Healthy defense) unders since 2021",
+      "games": 29,
+      "winRate": 67.9,
+      "roi": 28.5,
+      "record": "19-9-1",
+      "last10record": "5-5-0",
+      "last10profit": -0.5,
+      "subject": "Steelers",
+      "opponent": null
+    },
+    {
+      "trendId": "panthers-favored-against-rangers-in-recent-seasons",
+      "gameId": "401891819",
+      "sport": "NHL",
+      "game": "Lightning at Rangers",
+      "start": "2026-10-01T23:00Z",
+      "home": "New York Rangers",
+      "away": "Tampa Bay Lightning",
+      "team": "Lightning",
+      "pick": "Over 5.5 (-135)",
+      "bet": "Over 5.5 (-135)",
+      "betType": "Over",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "+120",
+        "mlAway": "-142",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-218"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+180"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-135"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+114"
+        },
+        "spreadHomeNum": 142.0
+      },
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "Panthers Favored Against Rangers in Recent Seasons",
+      "games": 18,
+      "winRate": 100.0,
+      "roi": 85.9,
+      "record": "17-0-1",
+      "last10record": null,
+      "last10profit": null,
+      "subject": null,
+      "opponent": "Rangers"
+    }
+  ]
+}

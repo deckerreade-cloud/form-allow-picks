@@ -1,0 +1,530 @@
+{
+  "date": "2026-12-03",
+  "label": "Thursday, December 3",
+  "builtAt": "2026-12-03T20:36:17.848005+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 1 unit per play",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 0,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-03",
+      "gameId": "401873096",
+      "game": "Chiefs at Rams",
+      "start": "2026-12-04T01:15Z",
+      "team": "Rams",
+      "opponent": "Chiefs",
+      "betType": "Spread",
+      "bet": "Rams 2.5 (-113)",
+      "price": "-113",
+      "total": 43.5,
+      "spread": 2.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.6,
+      "weightedRoi": 42.4,
+      "systems": [
+        {
+          "id": "F9QN32jl378I7G037njJ",
+          "name": "Short Dogs vs Poor Teams ",
+          "record": "44-15-1",
+          "games": 60,
+          "winRate": 74.6,
+          "roi": 42.4,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The opponent won < 7 regular season games in their previous season.",
+            "The team is the underdog.",
+            "The team's spread is >= 2.5",
+            "The team's spread is <= 3",
+            "The O/U total is set at >= 42.",
+            "The O/U total is set at <= 44.5.",
+            "The season is >= 2015."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-03",
+      "gameId": null,
+      "game": "Cavaliers vs Bulls",
+      "start": null,
+      "team": "Cavaliers",
+      "opponent": "Bulls",
+      "betType": "Spread",
+      "bet": "Cavaliers -4 (-175)",
+      "price": "-175",
+      "total": 237,
+      "spread": -4,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 3,
+      "angles": 3,
+      "weightedWinRate": 68.4,
+      "weightedRoi": 30.7,
+      "systems": [
+        {
+          "id": "95aRD452dqIyVAZGD8AC",
+          "name": "NBA Away Favorites on Losing Streak After Rest",
+          "record": "96-38-3",
+          "games": 137,
+          "winRate": 71.6,
+          "roi": 36.8,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team is favored to win.",
+            "The team is on > 0 days rest.",
+            "The team is away.",
+            "The season is >= 2006.",
+            "The game number of the season is > 15.",
+            "The team's spread is < 0",
+            "The opponent's losing streak is <= 4 at the time of the game.",
+            "The team's losing streak is > 3 at the time of the game."
+          ]
+        },
+        {
+          "id": "Zw6UoRarf6hXVs6XROO1",
+          "name": "NBA Away Team Faces Opponent After Three Losses",
+          "record": "108-48-3",
+          "games": 159,
+          "winRate": 69.2,
+          "roi": 32.2,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team's spread is < 3.0",
+            "The team lost their previous matchup against this opponent.",
+            "The team is away.",
+            "The team's losing streak is > 3 at the time of the game.",
+            "The season is >= 2000.",
+            "The O/U total is set at >= 182."
+          ]
+        },
+        {
+          "id": "q3xyBpjyVsG5OFChFQj0",
+          "name": "Road teams fighting back after tough skid \u2708\ufe0f",
+          "record": "117-62-4",
+          "games": 183,
+          "winRate": 65.4,
+          "roi": 24.8,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team's spread is < 3.0",
+            "The team lost their previous matchup against this opponent.",
+            "The team is away.",
+            "The team's losing streak is > 3 at the time of the game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-03",
+      "gameId": null,
+      "game": "Cavaliers vs Bulls",
+      "start": null,
+      "team": "Cavaliers",
+      "opponent": "Bulls",
+      "betType": "Spread",
+      "bet": "Cavaliers -3.5 (-160)",
+      "price": "-160",
+      "total": 237,
+      "spread": -3.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 5,
+      "angles": 5,
+      "weightedWinRate": 67.6,
+      "weightedRoi": 29.0,
+      "systems": [
+        {
+          "id": "cMl5lZJ6FPWP2i5W7JSa",
+          "name": "NBA Away Teams on Losing Streak Facing Fresher Opponents",
+          "record": "109-48-3",
+          "games": 160,
+          "winRate": 69.4,
+          "roi": 32.5,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team's losing streak is > 3 at the time of the game.",
+            "The opponent's losing streak is < 4 at the time of the game.",
+            "The team's spread is < 0.0",
+            "The O/U total is set at > 181.0.",
+            "The O/U total is set at < 250.0.",
+            "The team is away.",
+            "The team is on > 0 days rest.",
+            "The season is > 1999."
+          ]
+        },
+        {
+          "id": "DhfgR9moa4LtLLKjgRPJ",
+          "name": "Favored NBA Away Team on Rest, Losing Streak >3",
+          "record": "97-44-3",
+          "games": 144,
+          "winRate": 68.8,
+          "roi": 31.3,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The opponent's losing streak is <= 4 at the time of the game.",
+            "The team is favored to win.",
+            "The team is on > 0 days rest.",
+            "The team is away.",
+            "The season is >= 2006.",
+            "The game number of the season is > 15.",
+            "The team's losing streak is > 3 at the time of the game."
+          ]
+        },
+        {
+          "id": "f8SdNUj5ylOhiZXijucI",
+          "name": "Favored Away Teams Reeling from Losses \u2708\ufe0f",
+          "record": "121-55-3",
+          "games": 179,
+          "winRate": 68.8,
+          "roi": 31.2,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team is favored to win.",
+            "The team is on > 0 days rest.",
+            "The team is away.",
+            "The game number of the season is > 15.",
+            "The team's spread is < 0",
+            "The opponent's losing streak is <= 4 at the time of the game.",
+            "The team's losing streak is > 3 at the time of the game."
+          ]
+        },
+        {
+          "id": "IhouYrHQ3nmvYWR5dcyO",
+          "name": "Road Big loser vs home little loser ",
+          "record": "123-63-3",
+          "games": 189,
+          "winRate": 66.1,
+          "roi": 26.2,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is away.",
+            "The team is on > 0 days rest.",
+            "The opponent's losing streak is < 4 at the time of the game.",
+            "The team's losing streak is > 3 at the time of the game.",
+            "The team's spread is < 0"
+          ]
+        },
+        {
+          "id": "75XvHfF7wuAwtUm2uQ0e",
+          "name": "Road Team on a Losing Streak Revenge Game",
+          "record": "117-62-4",
+          "games": 183,
+          "winRate": 65.4,
+          "roi": 24.8,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team's spread is < 3.0",
+            "The team lost their previous matchup against this opponent.",
+            "The team is away.",
+            "The team's losing streak is > 3 at the time of the game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-03",
+      "gameId": null,
+      "game": "MSU vs ARKST",
+      "start": null,
+      "team": "MSU",
+      "opponent": "ARKST",
+      "betType": "Spread",
+      "bet": "MSU 10.5 (+425)",
+      "price": "+425",
+      "total": 158.5,
+      "spread": 10.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.3,
+      "weightedRoi": 26.5,
+      "systems": [
+        {
+          "id": "uHwfqjWFAthQWPVCNfPh",
+          "name": "Extreme buy low, sell high",
+          "record": "114-58-4",
+          "games": 176,
+          "winRate": 66.3,
+          "roi": 26.5,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team's previous game's ATS margin of victory < -30",
+            "The team's spread is > 3",
+            "The opponent won their previous game."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-03",
+      "gameId": null,
+      "game": "Cavaliers vs Bulls",
+      "start": null,
+      "team": "Cavaliers",
+      "opponent": "Bulls",
+      "betType": "Spread",
+      "bet": "Cavaliers -4 (-175)",
+      "price": "-175",
+      "total": 237,
+      "spread": -4,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 3,
+      "angles": 3,
+      "weightedWinRate": 68.4,
+      "weightedRoi": 30.7,
+      "systems": [
+        {
+          "id": "95aRD452dqIyVAZGD8AC",
+          "name": "NBA Away Favorites on Losing Streak After Rest",
+          "record": "96-38-3",
+          "games": 137,
+          "winRate": 71.6,
+          "roi": 36.8,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team is favored to win.",
+            "The team is on > 0 days rest.",
+            "The team is away.",
+            "The season is >= 2006.",
+            "The game number of the season is > 15.",
+            "The team's spread is < 0",
+            "The opponent's losing streak is <= 4 at the time of the game.",
+            "The team's losing streak is > 3 at the time of the game."
+          ]
+        },
+        {
+          "id": "Zw6UoRarf6hXVs6XROO1",
+          "name": "NBA Away Team Faces Opponent After Three Losses",
+          "record": "108-48-3",
+          "games": 159,
+          "winRate": 69.2,
+          "roi": 32.2,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team's spread is < 3.0",
+            "The team lost their previous matchup against this opponent.",
+            "The team is away.",
+            "The team's losing streak is > 3 at the time of the game.",
+            "The season is >= 2000.",
+            "The O/U total is set at >= 182."
+          ]
+        },
+        {
+          "id": "q3xyBpjyVsG5OFChFQj0",
+          "name": "Road teams fighting back after tough skid \u2708\ufe0f",
+          "record": "117-62-4",
+          "games": 183,
+          "winRate": 65.4,
+          "roi": 24.8,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team's spread is < 3.0",
+            "The team lost their previous matchup against this opponent.",
+            "The team is away.",
+            "The team's losing streak is > 3 at the time of the game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-03",
+      "gameId": null,
+      "game": "Cavaliers vs Bulls",
+      "start": null,
+      "team": "Cavaliers",
+      "opponent": "Bulls",
+      "betType": "Spread",
+      "bet": "Cavaliers -3.5 (-160)",
+      "price": "-160",
+      "total": 237,
+      "spread": -3.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 5,
+      "angles": 5,
+      "weightedWinRate": 67.6,
+      "weightedRoi": 29.0,
+      "systems": [
+        {
+          "id": "cMl5lZJ6FPWP2i5W7JSa",
+          "name": "NBA Away Teams on Losing Streak Facing Fresher Opponents",
+          "record": "109-48-3",
+          "games": 160,
+          "winRate": 69.4,
+          "roi": 32.5,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team's losing streak is > 3 at the time of the game.",
+            "The opponent's losing streak is < 4 at the time of the game.",
+            "The team's spread is < 0.0",
+            "The O/U total is set at > 181.0.",
+            "The O/U total is set at < 250.0.",
+            "The team is away.",
+            "The team is on > 0 days rest.",
+            "The season is > 1999."
+          ]
+        },
+        {
+          "id": "DhfgR9moa4LtLLKjgRPJ",
+          "name": "Favored NBA Away Team on Rest, Losing Streak >3",
+          "record": "97-44-3",
+          "games": 144,
+          "winRate": 68.8,
+          "roi": 31.3,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The opponent's losing streak is <= 4 at the time of the game.",
+            "The team is favored to win.",
+            "The team is on > 0 days rest.",
+            "The team is away.",
+            "The season is >= 2006.",
+            "The game number of the season is > 15.",
+            "The team's losing streak is > 3 at the time of the game."
+          ]
+        },
+        {
+          "id": "f8SdNUj5ylOhiZXijucI",
+          "name": "Favored Away Teams Reeling from Losses \u2708\ufe0f",
+          "record": "121-55-3",
+          "games": 179,
+          "winRate": 68.8,
+          "roi": 31.2,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The team is favored to win.",
+            "The team is on > 0 days rest.",
+            "The team is away.",
+            "The game number of the season is > 15.",
+            "The team's spread is < 0",
+            "The opponent's losing streak is <= 4 at the time of the game.",
+            "The team's losing streak is > 3 at the time of the game."
+          ]
+        },
+        {
+          "id": "IhouYrHQ3nmvYWR5dcyO",
+          "name": "Road Big loser vs home little loser ",
+          "record": "123-63-3",
+          "games": 189,
+          "winRate": 66.1,
+          "roi": 26.2,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is away.",
+            "The team is on > 0 days rest.",
+            "The opponent's losing streak is < 4 at the time of the game.",
+            "The team's losing streak is > 3 at the time of the game.",
+            "The team's spread is < 0"
+          ]
+        },
+        {
+          "id": "75XvHfF7wuAwtUm2uQ0e",
+          "name": "Road Team on a Losing Streak Revenge Game",
+          "record": "117-62-4",
+          "games": 183,
+          "winRate": 65.4,
+          "roi": 24.8,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team's spread is < 3.0",
+            "The team lost their previous matchup against this opponent.",
+            "The team is away.",
+            "The team's losing streak is > 3 at the time of the game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-03",
+      "gameId": null,
+      "game": "MSU vs ARKST",
+      "start": null,
+      "team": "MSU",
+      "opponent": "ARKST",
+      "betType": "Spread",
+      "bet": "MSU 10.5 (+425)",
+      "price": "+425",
+      "total": 158.5,
+      "spread": 10.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.3,
+      "weightedRoi": 26.5,
+      "systems": [
+        {
+          "id": "uHwfqjWFAthQWPVCNfPh",
+          "name": "Extreme buy low, sell high",
+          "record": "114-58-4",
+          "games": 176,
+          "winRate": 66.3,
+          "roi": 26.5,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team's previous game's ATS margin of victory < -30",
+            "The team's spread is > 3",
+            "The opponent won their previous game."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 1.0,
+  "games": []
+}

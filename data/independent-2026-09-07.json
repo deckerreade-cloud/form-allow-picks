@@ -1,0 +1,41 @@
+{
+  "date": "2026-09-07",
+  "source": "Independent Week 0/1 systems applied to ESPN lines",
+  "games": [
+    {
+      "id": "401858212",
+      "start": "2026-09-07T23:30Z",
+      "game": "SMU at Florida St",
+      "home": "Florida St",
+      "away": "SMU",
+      "homeConf": "1",
+      "awayConf": "1",
+      "homeBand": "P4",
+      "awayBand": "P4",
+      "spreadHome": 3.0,
+      "overUnder": 52.5,
+      "underOdds": "-105",
+      "overOdds": "-115",
+      "details": "SMU -3"
+    }
+  ],
+  "plays": [
+    {
+      "units": 1,
+      "bet": "Under 52.5",
+      "side": "under",
+      "record": "14-6 Under",
+      "winRate": 70.0,
+      "sample": 20,
+      "source": "VSiN Makinen Week 0/1 #6 P4 conference since 2021",
+      "note": "Books mark these games as low-scoring; unders hit 69% in week 0/1 when the total is 48.5 or lower with a favorite of 4+.",
+      "game": "SMU at Florida St",
+      "start": "2026-09-07T23:30Z",
+      "homeBand": "P4",
+      "awayBand": "P4",
+      "spreadHome": 3.0,
+      "overUnder": 52.5
+    }
+  ],
+  "passes": []
+}

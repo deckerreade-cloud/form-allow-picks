@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-12",
+  "savedAt": "2026-11-12T20:35:43.949556+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-11-12",
+      "gameId": "401873052",
+      "game": "Commanders at Giants",
+      "start": "2026-11-13T01:15Z",
+      "team": "Giants",
+      "opponent": "Commanders",
+      "betType": "Spread",
+      "bet": "Giants -1.5 (-110)",
+      "price": "-110",
+      "total": 43,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 78.0,
+      "weightedRoi": 48.0,
+      "systems": [
+        {
+          "id": "UMr29m6u2XM995skfXAB",
+          "name": "NFL Thursday Night: Teams on a Two-Game Win Streak, Low Tota",
+          "record": "39-11-1",
+          "games": 51,
+          "winRate": 78.0,
+          "roi": 48.0,
+          "last10record": "9-0-1",
+          "last10profit": 9,
+          "conditions": [
+            "The game is played on Thursday night.",
+            "The team's winning streak is = 2 at the time of the game.",
+            "The O/U total is set at < 49.",
+            "The week of the season is < 15."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-11-12",
+      "gameId": "401909978",
+      "game": "Mavericks at Timberwolves",
+      "start": "2026-11-13T01:00Z",
+      "team": "Mavericks",
+      "opponent": "Timberwolves",
+      "betType": "Spread",
+      "bet": "Mavericks 5.5 (-106)",
+      "price": "-106",
+      "total": 226.5,
+      "spread": 5.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.3,
+      "weightedRoi": 43.8,
+      "systems": [
+        {
+          "id": "nSCi7UQtGM9rcxlIWAO9",
+          "name": "ATS regression spot",
+          "record": "55-18-1",
+          "games": 74,
+          "winRate": 75.3,
+          "roi": 43.8,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The opponent covered the spread in their previous game.",
+            "The O/U total is set at > 190.5.",
+            "The game number of the season is > 7.",
+            "The game number of the season is < 15.",
+            "The season is > 1997.",
+            "The opponent's ATS win percentage is > 80.0 for the season at the time of the game.",
+            "The opponent is on <= 3 days rest.",
+            "The team has played their last <= 4 games at home.",
+            "The team's win percentage is > 16.0 for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

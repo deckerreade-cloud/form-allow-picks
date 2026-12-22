@@ -1,0 +1,180 @@
+{
+  "date": "2026-11-28",
+  "savedAt": "2026-11-28T20:20:38.266935+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-28",
+      "gameId": "401858538",
+      "game": "Purdue at Indiana",
+      "start": "2026-11-29T00:00Z",
+      "team": "PUR",
+      "opponent": "IND",
+      "betType": "Spread",
+      "bet": "PUR 22.5 (-108)",
+      "price": "-108",
+      "total": 52.5,
+      "spread": 22.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 77.0,
+      "weightedRoi": 47.1,
+      "systems": [
+        {
+          "id": "Cj6cnsLLgZORjjx9NVjJ",
+          "name": "Unranked teams fade after home blowout loss",
+          "record": "47-14-4",
+          "games": 65,
+          "winRate": 77.0,
+          "roi": 47.1,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The opponent is ranked.",
+            "The opponent lost their previous game.",
+            "The team's spread is > 10.5",
+            "The week of the season is < 15.",
+            "The week of the season is > 6.",
+            "The team is unranked.",
+            "The team's previous game was at home.",
+            "The previous game went over the point total."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-28",
+      "gameId": "401856763",
+      "game": "Oklahoma at Missouri",
+      "start": "2026-11-28T21:15Z",
+      "team": "MIZ",
+      "opponent": "OKLA",
+      "betType": "Spread",
+      "bet": "MIZ -2.5 (-105)",
+      "price": "-105",
+      "total": 41.5,
+      "spread": -2.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.7,
+      "weightedRoi": 44.5,
+      "systems": [
+        {
+          "id": "yyADJq1PYMEV0VjY6UuL",
+          "name": "Top-10 Home Teams Edge Over Higher-Ranked Visitors",
+          "record": "53-17-2",
+          "games": 72,
+          "winRate": 75.7,
+          "roi": 44.5,
+          "last10record": "4-5-1",
+          "last10profit": -1.5,
+          "conditions": [
+            "The team is at home.",
+            "The team's spread is >= -10",
+            "The season is > 2010.",
+            "The team's spread is < -1",
+            "The opponent is ranked >= 9.",
+            "The team is ranked >= 10.",
+            "The team is ranked higher than their opponent."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-28",
+      "gameId": "401856877",
+      "game": "Kansas at Oklahoma St",
+      "start": "2026-11-28T23:15Z",
+      "team": "OKST",
+      "opponent": "KAN",
+      "betType": "Over",
+      "bet": "Over 64.5 (-115)",
+      "price": "-115",
+      "total": 64.5,
+      "spread": -6.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.5,
+      "weightedRoi": 42.2,
+      "systems": [
+        {
+          "id": "gDc5olw57e7bnDazY2wn",
+          "name": "Oklahoma State Overs After Under (O/U: >= 54) ",
+          "record": "35-12-3",
+          "games": 50,
+          "winRate": 74.5,
+          "roi": 42.2,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team's spread is <= 1.5",
+            "The O/U total is set at >= 54.0.",
+            "The team is OKST.",
+            "The previous game went under the point total."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-28",
+      "gameId": "401864550",
+      "game": "UTEP at N Illinois",
+      "start": "2026-11-28T20:30Z",
+      "team": "UTEP",
+      "opponent": "NIL",
+      "betType": "Spread",
+      "bet": "UTEP 5.5 (-108)",
+      "price": "-108",
+      "total": 51.5,
+      "spread": 5.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.4,
+      "weightedRoi": 43.9,
+      "systems": [
+        {
+          "id": "aCAa9uFLHSsv38bbPdqk",
+          "name": "Underdogs Rally on Road After a Loss",
+          "record": "52-17-1",
+          "games": 70,
+          "winRate": 75.4,
+          "roi": 43.9,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is the underdog.",
+            "The team's winning percentage is less than 50%.",
+            "The opponent's winning percentage is less than 50%.",
+            "The week of the season is > 3.",
+            "The week of the season is < 14.",
+            "The team lost their previous game.",
+            "The team was an underdog in their previous game.",
+            "The O/U total is set at > 51.",
+            "The O/U total is set at < 56.5.",
+            "The team is away.",
+            "The team's spread is < 6"
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

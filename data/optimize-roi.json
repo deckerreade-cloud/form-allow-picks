@@ -1,0 +1,309 @@
+{
+  "window": [
+    20251005,
+    20261004
+  ],
+  "split": 20260801,
+  "logBets": 35161,
+  "settledBets": 67,
+  "currentSettled": {
+    "bets": 67,
+    "record": "37-29-1",
+    "profit": 3.05,
+    "risked": 126.52,
+    "roi": 2.4
+  },
+  "flat1Test": {
+    "bets": 226,
+    "wins": 131,
+    "losses": 92,
+    "pushes": 3,
+    "profit": 33.84,
+    "risked": 245.2,
+    "roi": 13.8,
+    "winRate": 58.7,
+    "maxDrawdown": 9.0
+  },
+  "live3bandTest": {
+    "bets": 226,
+    "wins": 131,
+    "losses": 92,
+    "pushes": 3,
+    "profit": 70.8,
+    "risked": 446.72,
+    "roi": 15.85,
+    "winRate": 58.7,
+    "maxDrawdown": 14.6
+  },
+  "note": "Logged P&L is the flat-1u baseline. live_3band scales logged stake x3 when prior ROI is 45-55. Winner must beat current settled profit+ROI with >=40 bets and keep >=90% of flat1 later-half walk-forward ROI. Default preference: flat1 when it qualifies. Saturday/NCAAF cuts need more settled sample before going live.",
+  "winner": "flat1",
+  "rows": [
+    {
+      "id": "live_3band",
+      "name": "Live qualify + 3u on 45-55 ROI",
+      "policy": {
+        "rank": "roi",
+        "minN": 40,
+        "minRoi": 40.0,
+        "minWr": 65.0,
+        "pick": "all",
+        "stake": "live3band",
+        "sports": null,
+        "noSatNcaaf": false
+      },
+      "train": {
+        "bets": 379,
+        "wins": 220,
+        "losses": 150,
+        "pushes": 9,
+        "profit": 113.54,
+        "risked": 700.31,
+        "roi": 16.21,
+        "winRate": 59.5,
+        "maxDrawdown": 18.37
+      },
+      "test": {
+        "bets": 226,
+        "wins": 131,
+        "losses": 92,
+        "pushes": 3,
+        "profit": 70.8,
+        "risked": 446.72,
+        "roi": 15.85,
+        "winRate": 58.7,
+        "maxDrawdown": 14.6
+      },
+      "settled": {
+        "bets": 67,
+        "record": "37-29-1",
+        "profit": 3.05,
+        "risked": 126.52,
+        "roi": 2.4
+      },
+      "clearsAnalysisVsCurrent": false
+    },
+    {
+      "id": "flat1",
+      "name": "Live qualify + flat 1u",
+      "policy": {
+        "rank": "roi",
+        "minN": 40,
+        "minRoi": 40.0,
+        "minWr": 65.0,
+        "pick": "all",
+        "stake": "flat1",
+        "sports": null,
+        "noSatNcaaf": false
+      },
+      "train": {
+        "bets": 379,
+        "wins": 220,
+        "losses": 150,
+        "pushes": 9,
+        "profit": 65.52,
+        "risked": 409.73,
+        "roi": 15.99,
+        "winRate": 59.5,
+        "maxDrawdown": 11.9
+      },
+      "test": {
+        "bets": 226,
+        "wins": 131,
+        "losses": 92,
+        "pushes": 3,
+        "profit": 33.84,
+        "risked": 245.2,
+        "roi": 13.8,
+        "winRate": 58.7,
+        "maxDrawdown": 9.0
+      },
+      "settled": {
+        "bets": 67,
+        "record": "37-29-1",
+        "profit": 4.93,
+        "risked": 73.66,
+        "roi": 6.7
+      },
+      "clearsAnalysisVsCurrent": true
+    },
+    {
+      "id": "roi45_flat1",
+      "name": "ROI>=45 + flat 1u",
+      "policy": {
+        "rank": "roi",
+        "minN": 40,
+        "minRoi": 45.0,
+        "minWr": 65.0,
+        "pick": "all",
+        "stake": "flat1",
+        "sports": null,
+        "noSatNcaaf": false
+      },
+      "train": {
+        "bets": 200,
+        "wins": 116,
+        "losses": 78,
+        "pushes": 6,
+        "profit": 38.15,
+        "risked": 212.23,
+        "roi": 17.98,
+        "winRate": 59.8,
+        "maxDrawdown": 6.05
+      },
+      "test": {
+        "bets": 151,
+        "wins": 90,
+        "losses": 60,
+        "pushes": 1,
+        "profit": 27.01,
+        "risked": 164.97,
+        "roi": 16.37,
+        "winRate": 60.0,
+        "maxDrawdown": 5.36
+      },
+      "settled": {
+        "bets": 36,
+        "record": "20-15-1",
+        "profit": 3.85,
+        "risked": 38.74,
+        "roi": 9.9
+      },
+      "clearsAnalysisVsCurrent": false
+    },
+    {
+      "id": "nfl_mlb_flat1",
+      "name": "NFL+MLB only + flat 1u",
+      "policy": {
+        "rank": "roi",
+        "minN": 40,
+        "minRoi": 40.0,
+        "minWr": 65.0,
+        "pick": "all",
+        "stake": "flat1",
+        "sports": [
+          "NFL",
+          "MLB"
+        ],
+        "noSatNcaaf": false
+      },
+      "train": {
+        "bets": 268,
+        "wins": 157,
+        "losses": 106,
+        "pushes": 5,
+        "profit": 51.27,
+        "risked": 291.49,
+        "roi": 17.59,
+        "winRate": 59.7,
+        "maxDrawdown": 10.0
+      },
+      "test": {
+        "bets": 119,
+        "wins": 68,
+        "losses": 49,
+        "pushes": 2,
+        "profit": 18.19,
+        "risked": 128.5,
+        "roi": 14.16,
+        "winRate": 58.1,
+        "maxDrawdown": 6.8
+      },
+      "settled": {
+        "bets": 32,
+        "record": "19-13",
+        "profit": 4.68,
+        "risked": 36.08,
+        "roi": 13.0
+      },
+      "clearsAnalysisVsCurrent": false
+    },
+    {
+      "id": "no_sat_ncaaf_flat1",
+      "name": "No Saturday NCAAF + flat 1u",
+      "policy": {
+        "rank": "roi",
+        "minN": 40,
+        "minRoi": 40.0,
+        "minWr": 65.0,
+        "pick": "all",
+        "stake": "flat1",
+        "sports": null,
+        "noSatNcaaf": true
+      },
+      "train": {
+        "bets": 307,
+        "wins": 176,
+        "losses": 125,
+        "pushes": 6,
+        "profit": 49.22,
+        "risked": 333.44,
+        "roi": 14.76,
+        "winRate": 58.5,
+        "maxDrawdown": 12.9
+      },
+      "test": {
+        "bets": 131,
+        "wins": 75,
+        "losses": 54,
+        "pushes": 2,
+        "profit": 19.64,
+        "risked": 141.75,
+        "roi": 13.86,
+        "winRate": 58.1,
+        "maxDrawdown": 8.41
+      },
+      "settled": {
+        "bets": 37,
+        "record": "23-14",
+        "profit": 7.56,
+        "risked": 41.76,
+        "roi": 18.1
+      },
+      "clearsAnalysisVsCurrent": false
+    },
+    {
+      "id": "never3_ncaaf",
+      "name": "3u band except NCAAF stays 1u",
+      "policy": {
+        "rank": "roi",
+        "minN": 40,
+        "minRoi": 40.0,
+        "minWr": 65.0,
+        "pick": "all",
+        "stake": "never3_ncaaf",
+        "sports": null,
+        "noSatNcaaf": false
+      },
+      "train": {
+        "bets": 379,
+        "wins": 220,
+        "losses": 150,
+        "pushes": 9,
+        "profit": 92.14,
+        "risked": 616.71,
+        "roi": 14.94,
+        "winRate": 59.5,
+        "maxDrawdown": 18.37
+      },
+      "test": {
+        "bets": 226,
+        "wins": 131,
+        "losses": 92,
+        "pushes": 3,
+        "profit": 61.8,
+        "risked": 367.52,
+        "roi": 16.82,
+        "winRate": 58.7,
+        "maxDrawdown": 13.2
+      },
+      "settled": {
+        "bets": 67,
+        "record": "37-29-1",
+        "profit": 4.53,
+        "risked": 91.32,
+        "roi": 5.0
+      },
+      "clearsAnalysisVsCurrent": true
+    }
+  ]
+}

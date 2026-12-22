@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-08",
+  "savedAt": "2026-12-08T20:26:34.476976+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-08",
+      "gameId": "401937080",
+      "game": "Spurs at Grizzlies",
+      "start": "2026-12-09T02:30Z",
+      "team": "Grizzlies",
+      "opponent": "Spurs",
+      "betType": "Spread",
+      "bet": "Grizzlies 7.5 (-105)",
+      "price": "-105",
+      "total": 220.5,
+      "spread": 7.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 82.0,
+      "weightedRoi": 56.6,
+      "systems": [
+        {
+          "id": "YxXQZYMCKRMi9VNF2Z1m",
+          "name": "Home dogs rested and stingy beat soft opponents",
+          "record": "32-7-1",
+          "games": 40,
+          "winRate": 82.0,
+          "roi": 56.6,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is at home.",
+            "The team's ATS win percentage is >= 60.0 for the season at the time of the game.",
+            "The opponent's ATS win percentage is <= 45 for the season at the time of the game.",
+            "The team allows less points per game than the league average for the season at the time of the game.",
+            "The team is on >= 1 days rest.",
+            "The season is >= 2021.",
+            "The team is the underdog."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

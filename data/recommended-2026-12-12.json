@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-12",
+  "savedAt": "2026-12-13T01:03:56.065398+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-12",
+      "gameId": "401910096",
+      "game": "Nuggets at Jazz",
+      "start": "2026-12-13T02:30Z",
+      "team": "Jazz",
+      "opponent": "Nuggets",
+      "betType": "Over",
+      "bet": "Over 231.5 (-110)",
+      "price": "-110",
+      "total": 231.5,
+      "spread": 6.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.3,
+      "weightedRoi": 43.8,
+      "systems": [
+        {
+          "id": "V2D3uOo5I5a4cmxrJRwL",
+          "name": "Jazz Games with High Totals After Opponent's Over",
+          "record": "58-19-1",
+          "games": 78,
+          "winRate": 75.3,
+          "roi": 43.8,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The season is >= 2022.",
+            "The O/U total is set at >= 221.",
+            "The team is the Jazz.",
+            "The opponent's previous game went over the point total.",
+            "The team's previous points allowed <= 120.",
+            "The opponent's previous game's over/under is <= 242.",
+            "The team's previous points scored <= 128.",
+            "The opponent's previous points scored <= 140."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-12-12",
+      "gameId": "401910093",
+      "game": "Warriors at Cavaliers",
+      "start": "2026-12-13T01:00Z",
+      "team": "Warriors",
+      "opponent": "Cavaliers",
+      "betType": "Over",
+      "bet": "Over 234.5 (-110)",
+      "price": "-110",
+      "total": 234.5,
+      "spread": 3,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.2,
+      "weightedRoi": 43.5,
+      "systems": [
+        {
+          "id": "tveLBkzLtmtgJcJleJBL",
+          "name": "\ud83c\udfc4\ud83c\udffd\u200d\u2642\ufe0f\u2728 QFlow Overs (Holds true for Last 3,5,10 seasons)",
+          "record": "109-36-1",
+          "games": 146,
+          "winRate": 75.2,
+          "roi": 43.5,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team has the same number of days of rest as their opponent.",
+            "The previous game went over the point total.",
+            "The team was an underdog in their previous game.",
+            "The team is playing against an opponent in another conference.",
+            "The team's spread is >= 2",
+            "The team's previous game's over/under is < 242.",
+            "The team's previous game's spread is < 16.",
+            "The opponent's ATS win streak is < 5 at the time of the game.",
+            "The opponent's over streak is < 6 at the time of the game.",
+            "The O/U total is set at >= 228.5.",
+            "The game begins after 7 PM EST.",
+            "The game number of the season is >= 11."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

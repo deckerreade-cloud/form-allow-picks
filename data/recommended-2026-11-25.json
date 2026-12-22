@@ -1,0 +1,151 @@
+{
+  "date": "2026-11-25",
+  "savedAt": "2026-11-25T20:16:03.757554+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-11-25",
+      "gameId": "401873079",
+      "game": "Packers at Rams",
+      "start": "2026-11-26T01:00Z",
+      "team": "Packers",
+      "opponent": "Rams",
+      "betType": "Spread",
+      "bet": "Packers 3.5 (-112)",
+      "price": "-112",
+      "total": 45.5,
+      "spread": 3.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.0,
+      "weightedRoi": 45.0,
+      "systems": [
+        {
+          "id": "z66XbZzJJgAX3RQCfY8Z",
+          "name": "NFL Regular Season Favorites with Tight Win Margins",
+          "record": "79-25-4",
+          "games": 108,
+          "winRate": 76.0,
+          "roi": 45.0,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team was a favorite in their previous game.",
+            "The team's previous game's spread is > -15.0.",
+            "The team's spread is >= -10.0",
+            "The opponent scores more points per game than the league average for the season at the time of the game.",
+            "The team's win percentage is >= 50.0 for the season at the time of the game.",
+            "The team's win percentage differential over their opponent is < 21.0 for the season at the time of the game.",
+            "The team's losing streak is < 3 at the time of the game.",
+            "The team's winning streak is < 6 at the time of the game.",
+            "The opponent's win percentage is > 35.0 for the season at the time of the game.",
+            "The game is in the regular season.",
+            "The week of the season is <= 15.",
+            "The team won <= 14 regular season games in their previous season.",
+            "The opponent won their previous game.",
+            "The opponent's previous points allowed <= 7.",
+            "The opponent's previous points scored <= 45.",
+            "The opponent's ATS win percentage is >= 25.0 for the season at the time of the game.",
+            "The O/U total is set at > 41.",
+            "The O/U total is set at <= 49.5."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-11-25",
+      "gameId": "401909319",
+      "game": "Cavaliers at Knicks",
+      "start": "2026-11-26T00:30Z",
+      "team": "Cavaliers",
+      "opponent": "Knicks",
+      "betType": "Spread",
+      "bet": "Cavaliers 1.5 (-105)",
+      "price": "-105",
+      "total": 216.5,
+      "spread": 1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 77.8,
+      "weightedRoi": 48.5,
+      "systems": [
+        {
+          "id": "rEoWp5uc27Mtic3YtKwO",
+          "name": "Road teams reeling from loss face rested rivals \u2708\ufe0f",
+          "record": "56-16-1",
+          "games": 73,
+          "winRate": 77.8,
+          "roi": 48.5,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The game number of the season is < 41.",
+            "The team's winning percentage is less than or equal to their opponent's.",
+            "The team is playing against an opponent in the same conference.",
+            "The team lost their previous game.",
+            "The opponent's previous game went over the point total.",
+            "The team has less days of rest than their opponent.",
+            "The team failed to cover the spread in their previous game.",
+            "The team is away.",
+            "The season is > 2018.",
+            "The team's spread is < 17",
+            "The O/U total is set at < 242.",
+            "The team's spread is < 13"
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-11-25",
+      "gameId": "401873079",
+      "game": "Packers at Rams",
+      "start": "2026-11-26T01:00Z",
+      "team": "Packers",
+      "opponent": "Rams",
+      "betType": "Under",
+      "bet": "Under 43.5 (-107)",
+      "price": "-107",
+      "total": 43.5,
+      "spread": 2.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.3,
+      "weightedRoi": 45.7,
+      "systems": [
+        {
+          "id": "3MAHGvATvQTnTrgYMtge",
+          "name": "Both Teams on Extended Rest Under\u2019s (O/U: 40.5-46.5)",
+          "record": "58-18-3",
+          "games": 79,
+          "winRate": 76.3,
+          "roi": 45.7,
+          "last10record": "4-5-1",
+          "last10profit": -1.5,
+          "conditions": [
+            "The team is on > 6 days rest.",
+            "The opponent is on > 6 days rest.",
+            "The O/U total is set at <= 46.5.",
+            "The O/U total is set at >= 40.5.",
+            "The team's spread is >= -6",
+            "The team's spread is <= 6.5",
+            "The season is >= 2018."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

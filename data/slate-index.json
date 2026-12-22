@@ -1,0 +1,51 @@
+{
+  "dates": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26"
+  ],
+  "days": [
+    {
+      "date": "2026-12-21",
+      "label": "Monday, December 21",
+      "bets": 4,
+      "units": 4.0
+    },
+    {
+      "date": "2026-12-22",
+      "label": "Tuesday, December 22",
+      "bets": 1,
+      "units": 1.0
+    },
+    {
+      "date": "2026-12-23",
+      "label": "Wednesday, December 23",
+      "bets": 0,
+      "units": 0
+    },
+    {
+      "date": "2026-12-24",
+      "label": "Thursday, December 24",
+      "bets": 1,
+      "units": 1.0
+    },
+    {
+      "date": "2026-12-25",
+      "label": "Friday, December 25",
+      "bets": 2,
+      "units": 2.0
+    },
+    {
+      "date": "2026-12-26",
+      "label": "Saturday, December 26",
+      "bets": 1,
+      "units": 1.0
+    }
+  ],
+  "today": "2026-12-21",
+  "tomorrow": "2026-12-22",
+  "horizon": 5
+}

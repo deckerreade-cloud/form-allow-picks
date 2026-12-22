@@ -1,0 +1,656 @@
+{
+  "date": "2026-09-28",
+  "label": "Monday, September 28",
+  "builtAt": "2026-09-28T19:04:35.508713+00:00",
+  "strategy": "sit-out-thin-core",
+  "ops": {
+    "strategy": "sit-out-thin-core",
+    "coreMinUnits": 2,
+    "dailyUnitCap": 12,
+    "unitOfBankroll": "0.5-1%",
+    "juiceSkipMlAtOrShorterThan": -160,
+    "rules": [
+      "Bet only the core card (sit-out-thin 2–3u).",
+      "Skip 1u rows and juice sits (ML ≤ -160).",
+      "One primary ticket per game (no spread+ML+total stacks by default).",
+      "Soft daily stake cap ~12u.",
+      "Size 1u as 0.5-1% of bankroll."
+    ]
+  },
+  "juiceRule": {
+    "skipMlAmericanAtOrShorterThan": -160,
+    "source": "backtest_juice.py"
+  },
+  "gameCount": 1,
+  "pickCount": 8,
+  "playCount": 1,
+  "unitTotal": 2,
+  "fullPlayCount": 4,
+  "fullUnitTotal": 5,
+  "playCard": [
+    {
+      "units": 2,
+      "bet": "Bears +3.5 -105",
+      "game": "Eagles at Bears",
+      "sport": "NFL",
+      "start": "2026-09-29T00:15Z",
+      "system": "Home Dogs Low Total Prior to Halloween 🎃",
+      "trendId": "5FDdeZ6TK97PSYQ2yDMB",
+      "gameId": "401872963",
+      "betType": "Spread",
+      "games": 82,
+      "winRate": 68.8,
+      "roi": 29.5,
+      "record": "53-24-5",
+      "last10record": "2-8-0",
+      "last10profit": -6.8,
+      "juicePass": null
+    }
+  ],
+  "coreCard": [
+    {
+      "units": 2,
+      "bet": "Bears +3.5 -105",
+      "game": "Eagles at Bears",
+      "sport": "NFL",
+      "start": "2026-09-29T00:15Z",
+      "system": "Home Dogs Low Total Prior to Halloween 🎃",
+      "trendId": "5FDdeZ6TK97PSYQ2yDMB",
+      "gameId": "401872963",
+      "betType": "Spread",
+      "games": 82,
+      "winRate": 68.8,
+      "roi": 29.5,
+      "record": "53-24-5",
+      "last10record": "2-8-0",
+      "last10profit": -6.8,
+      "juicePass": null
+    }
+  ],
+  "fullPlayCard": [
+    {
+      "units": 2,
+      "bet": "Bears +3.5 -105",
+      "game": "Eagles at Bears",
+      "sport": "NFL",
+      "start": "2026-09-29T00:15Z",
+      "system": "Home Dogs Low Total Prior to Halloween 🎃",
+      "trendId": "5FDdeZ6TK97PSYQ2yDMB",
+      "gameId": "401872963",
+      "betType": "Spread",
+      "games": 82,
+      "winRate": 68.8,
+      "roi": 29.5,
+      "record": "53-24-5",
+      "last10record": "2-8-0",
+      "last10profit": -6.8,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Bears ML +160",
+      "game": "Eagles at Bears",
+      "sport": "NFL",
+      "start": "2026-09-29T00:15Z",
+      "system": "NFL Early Season Underdogs With Tight Spreads",
+      "trendId": "fPiIjlUAvRptcwlQZ152",
+      "gameId": "401872963",
+      "betType": "Money line",
+      "games": 631,
+      "winRate": 46.0,
+      "roi": 5.4,
+      "record": "289-339-3",
+      "last10record": "2-8-0",
+      "last10profit": -5.75,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Under 41.5 (-105)",
+      "game": "Eagles at Bears",
+      "sport": "NFL",
+      "start": "2026-09-29T00:15Z",
+      "system": "MNF Under 44 since 2013",
+      "trendId": "2IrNZnqBQ4iwWn1ncsdS",
+      "gameId": "401872963",
+      "betType": "Under",
+      "games": 88,
+      "winRate": 57.5,
+      "roi": 9.6,
+      "record": "50-37-1",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null
+    },
+    {
+      "units": 1,
+      "bet": "Under 41.5 (-105)",
+      "game": "Eagles at Bears",
+      "sport": "NFL",
+      "start": "2026-09-29T00:15Z",
+      "system": "MNF Under 44 since 2013",
+      "trendId": "2IrNZnqBQ4iwWn1ncsdS",
+      "gameId": "401872963",
+      "betType": "Under",
+      "games": 88,
+      "winRate": 57.5,
+      "roi": 9.6,
+      "record": "50-37-1",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null
+    }
+  ],
+  "deferred": [
+    {
+      "units": 1,
+      "bet": "Bears ML +160",
+      "game": "Eagles at Bears",
+      "sport": "NFL",
+      "start": "2026-09-29T00:15Z",
+      "system": "NFL Early Season Underdogs With Tight Spreads",
+      "trendId": "fPiIjlUAvRptcwlQZ152",
+      "gameId": "401872963",
+      "betType": "Money line",
+      "games": 631,
+      "winRate": 46.0,
+      "roi": 5.4,
+      "record": "289-339-3",
+      "last10record": "2-8-0",
+      "last10profit": -5.75,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Under 41.5 (-105)",
+      "game": "Eagles at Bears",
+      "sport": "NFL",
+      "start": "2026-09-29T00:15Z",
+      "system": "MNF Under 44 since 2013",
+      "trendId": "2IrNZnqBQ4iwWn1ncsdS",
+      "gameId": "401872963",
+      "betType": "Under",
+      "games": 88,
+      "winRate": 57.5,
+      "roi": 9.6,
+      "record": "50-37-1",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    },
+    {
+      "units": 1,
+      "bet": "Under 41.5 (-105)",
+      "game": "Eagles at Bears",
+      "sport": "NFL",
+      "start": "2026-09-29T00:15Z",
+      "system": "MNF Under 44 since 2013",
+      "trendId": "2IrNZnqBQ4iwWn1ncsdS",
+      "gameId": "401872963",
+      "betType": "Under",
+      "games": 88,
+      "winRate": 57.5,
+      "roi": 9.6,
+      "record": "50-37-1",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "juicePass": null,
+      "coreSkip": "below 2u core minimum"
+    }
+  ],
+  "juiceSits": [
+    {
+      "units": 0,
+      "bet": "Eagles ML -192",
+      "game": "Eagles at Bears",
+      "sport": "NFL",
+      "start": "2026-09-29T00:15Z",
+      "system": "Favorites (>= -200) with Low Totals of (O/U: < 50)",
+      "trendId": "xqLii21ivAQaHtFqHh2J",
+      "gameId": "401872963",
+      "betType": "Money line",
+      "games": 382,
+      "winRate": 64.1,
+      "roi": 7.4,
+      "record": "245-137",
+      "last10record": "7-3-0",
+      "last10profit": 2.57,
+      "juicePass": "ML -192 ≤ -160 juice cap"
+    }
+  ],
+  "games": [
+    {
+      "id": "401872963",
+      "sport": "NFL",
+      "start": "2026-09-29T00:15Z",
+      "name": "Philadelphia Eagles at Chicago Bears",
+      "home": {
+        "id": "3",
+        "abbr": "CHI",
+        "name": "Chicago Bears",
+        "short": "Bears",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "21",
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles",
+        "short": "Eagles",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 41.5,
+        "mlHome": "+160",
+        "mlAway": "-192",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o41.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u41.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": 3.5
+      }
+    }
+  ],
+  "picks": [
+    {
+      "trendId": "5FDdeZ6TK97PSYQ2yDMB",
+      "gameId": "401872963",
+      "sport": "NFL",
+      "game": "Eagles at Bears",
+      "start": "2026-09-29T00:15Z",
+      "home": "Chicago Bears",
+      "away": "Philadelphia Eagles",
+      "team": "Bears",
+      "pick": "Bears +3.5 -105",
+      "bet": "Bears +3.5 -105",
+      "betType": "Spread",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 41.5,
+        "mlHome": "+160",
+        "mlAway": "-192",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o41.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u41.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": 3.5
+      },
+      "suggestedUnits": 2,
+      "juicePass": null,
+      "system": "Home Dogs Low Total Prior to Halloween 🎃",
+      "games": 82,
+      "winRate": 68.8,
+      "roi": 29.5,
+      "record": "53-24-5",
+      "last10record": "2-8-0",
+      "last10profit": -6.8,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "58oJb9ps6HI6Pn1Oif5c",
+      "gameId": "401872963",
+      "sport": "NFL",
+      "game": "Eagles at Bears",
+      "start": "2026-09-29T00:15Z",
+      "home": "Chicago Bears",
+      "away": "Philadelphia Eagles",
+      "team": "Bears",
+      "pick": "Bears +3.5 -105",
+      "bet": "Bears +3.5 -105",
+      "betType": "Spread",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 41.5,
+        "mlHome": "+160",
+        "mlAway": "-192",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o41.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u41.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": 3.5
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "Teams vs undefeated opps",
+      "games": 302,
+      "winRate": 55.8,
+      "roi": 6.3,
+      "record": "163-129-10",
+      "last10record": "5-4-1",
+      "last10profit": 0.6,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "fPiIjlUAvRptcwlQZ152",
+      "gameId": "401872963",
+      "sport": "NFL",
+      "game": "Eagles at Bears",
+      "start": "2026-09-29T00:15Z",
+      "home": "Chicago Bears",
+      "away": "Philadelphia Eagles",
+      "team": "Bears",
+      "pick": "Bears ML +160",
+      "bet": "Bears ML +160",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 41.5,
+        "mlHome": "+160",
+        "mlAway": "-192",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o41.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u41.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": 3.5
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "NFL Early Season Underdogs With Tight Spreads",
+      "games": 631,
+      "winRate": 46.0,
+      "roi": 5.4,
+      "record": "289-339-3",
+      "last10record": "2-8-0",
+      "last10profit": -5.75,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "2IrNZnqBQ4iwWn1ncsdS",
+      "gameId": "401872963",
+      "sport": "NFL",
+      "game": "Eagles at Bears",
+      "start": "2026-09-29T00:15Z",
+      "home": "Chicago Bears",
+      "away": "Philadelphia Eagles",
+      "team": "Bears",
+      "pick": "Under 41.5 (-105)",
+      "bet": "Under 41.5 (-105)",
+      "betType": "Under",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 41.5,
+        "mlHome": "+160",
+        "mlAway": "-192",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o41.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u41.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": 3.5
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "MNF Under 44 since 2013",
+      "games": 88,
+      "winRate": 57.5,
+      "roi": 9.6,
+      "record": "50-37-1",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "2IrNZnqBQ4iwWn1ncsdS",
+      "gameId": "401872963",
+      "sport": "NFL",
+      "game": "Eagles at Bears",
+      "start": "2026-09-29T00:15Z",
+      "home": "Chicago Bears",
+      "away": "Philadelphia Eagles",
+      "team": "Eagles",
+      "pick": "Under 41.5 (-105)",
+      "bet": "Under 41.5 (-105)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 41.5,
+        "mlHome": "+160",
+        "mlAway": "-192",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o41.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u41.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": 3.5
+      },
+      "suggestedUnits": 1,
+      "juicePass": null,
+      "system": "MNF Under 44 since 2013",
+      "games": 88,
+      "winRate": 57.5,
+      "roi": 9.6,
+      "record": "50-37-1",
+      "last10record": "6-3-1",
+      "last10profit": 2.7,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "FjWwoj4W0ljh3Z3ZYCtt",
+      "gameId": "401872963",
+      "sport": "NFL",
+      "game": "Eagles at Bears",
+      "start": "2026-09-29T00:15Z",
+      "home": "Chicago Bears",
+      "away": "Philadelphia Eagles",
+      "team": "Bears",
+      "pick": "Bears ML +160",
+      "bet": "Bears ML +160",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 41.5,
+        "mlHome": "+160",
+        "mlAway": "-192",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o41.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u41.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": 3.5
+      },
+      "suggestedUnits": 0,
+      "juicePass": null,
+      "system": "Conf Champ: Home teams vs team with >72% w/r",
+      "games": 24,
+      "winRate": 87.5,
+      "roi": 30.6,
+      "record": "21-3",
+      "last10record": "8-2-0",
+      "last10profit": 5.3,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "nfl-away-favorites-rebound-against-struggling-teams",
+      "gameId": "401872963",
+      "sport": "NFL",
+      "game": "Eagles at Bears",
+      "start": "2026-09-29T00:15Z",
+      "home": "Chicago Bears",
+      "away": "Philadelphia Eagles",
+      "team": "Eagles",
+      "pick": "Eagles ML -192",
+      "bet": "Eagles ML -192",
+      "betType": "Money line",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 41.5,
+        "mlHome": "+160",
+        "mlAway": "-192",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o41.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u41.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": 3.5
+      },
+      "suggestedUnits": 0,
+      "juicePass": "ML -192 ≤ -160 juice cap",
+      "system": "NFL Away Favorites Rebound Against Struggling Teams",
+      "games": 14,
+      "winRate": 100.0,
+      "roi": 25.1,
+      "record": "14-0",
+      "last10record": null,
+      "last10profit": null,
+      "subject": null,
+      "opponent": null
+    },
+    {
+      "trendId": "xqLii21ivAQaHtFqHh2J",
+      "gameId": "401872963",
+      "sport": "NFL",
+      "game": "Eagles at Bears",
+      "start": "2026-09-29T00:15Z",
+      "home": "Chicago Bears",
+      "away": "Philadelphia Eagles",
+      "team": "Eagles",
+      "pick": "Eagles ML -192",
+      "bet": "Eagles ML -192",
+      "betType": "Money line",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 41.5,
+        "mlHome": "+160",
+        "mlAway": "-192",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o41.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u41.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": 3.5
+      },
+      "suggestedUnits": 0,
+      "juicePass": "ML -192 ≤ -160 juice cap",
+      "system": "Favorites (>= -200) with Low Totals of (O/U: < 50)",
+      "games": 382,
+      "winRate": 64.1,
+      "roi": 7.4,
+      "record": "245-137",
+      "last10record": "7-3-0",
+      "last10profit": 2.57,
+      "subject": null,
+      "opponent": null
+    }
+  ]
+}

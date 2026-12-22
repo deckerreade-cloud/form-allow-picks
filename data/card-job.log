@@ -1,0 +1,8 @@
+wrote /Users/readed./trendscenter-daily/card.html and /Users/readed./trendscenter-daily/data/cards/2026-12-20.txt
+Traceback (most recent call last):
+  File "/Users/readed./trendscenter-daily/build_card_page.py", line 128, in <module>
+    main()
+  File "/Users/readed./trendscenter-daily/build_card_page.py", line 115, in main
+    slip_nfl, slip_cbb, killed, passed_notes = scan.run_scan(date_str)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 4)

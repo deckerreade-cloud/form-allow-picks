@@ -1,0 +1,41 @@
+{
+  "date": "2026-09-10",
+  "source": "Independent Week 0/1 systems applied to ESPN lines",
+  "games": [
+    {
+      "id": "401858213",
+      "start": "2026-09-11T00:00Z",
+      "game": "Florida A&M at Miami",
+      "home": "Miami",
+      "away": "Florida A&M",
+      "homeConf": "1",
+      "awayConf": "31",
+      "homeBand": "P4",
+      "awayBand": "FCS",
+      "spreadHome": -59.5,
+      "overUnder": 65.5,
+      "underOdds": "-102",
+      "overOdds": "-118",
+      "details": "MIA -59.5"
+    }
+  ],
+  "plays": [],
+  "passes": [
+    {
+      "units": 0,
+      "bet": "Pass Miami ML / huge number",
+      "side": "pass",
+      "record": null,
+      "winRate": null,
+      "sample": null,
+      "source": "Independent",
+      "note": "FCS visitor. The 78% week-1 cover trend is FBS vs FBS only. Juice on the moneyline is unusable.",
+      "game": "Florida A&M at Miami",
+      "start": "2026-09-11T00:00Z",
+      "homeBand": "P4",
+      "awayBand": "FCS",
+      "spreadHome": -59.5,
+      "overUnder": 65.5
+    }
+  ]
+}

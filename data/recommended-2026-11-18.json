@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-18",
+  "savedAt": "2026-11-18T20:31:06.616090+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-11-18",
+      "gameId": "401910012",
+      "game": "Wizards at Raptors",
+      "start": "2026-11-19T00:30Z",
+      "team": "Raptors",
+      "opponent": "Wizards",
+      "betType": "Spread",
+      "bet": "Raptors -4.5 (-110)",
+      "price": "-110",
+      "total": 225.5,
+      "spread": -4.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 73.5,
+      "weightedRoi": 40.4,
+      "systems": [
+        {
+          "id": "xzNqLgQAykzqRD9vt7Cy",
+          "name": "5+ losing streak over",
+          "record": "89-32-2",
+          "games": 123,
+          "winRate": 73.5,
+          "roi": 40.4,
+          "last10record": "6-3-1",
+          "last10profit": 2.7,
+          "conditions": [
+            "The team's losing streak is > 4 at the time of the game.",
+            "The team's win percentage is > 13.0 for the season at the time of the game.",
+            "The team's win percentage is < 63.0 for the season at the time of the game.",
+            "The opponent is on < 5 days rest.",
+            "The team's previous matchup against this opponent's spread was < 2.0.",
+            "The team's previous matchup against this opponent's spread was > -16.0.",
+            "The opponent's ATS win percentage is < 62.0 for the season at the time of the game.",
+            "The opponent's ATS win streak is < 6 at the time of the game.",
+            "The team's ATS loss streak is > 1 at the time of the game.",
+            "The team is favored to win.",
+            "The team's spread is > -7.0",
+            "The O/U total is set at > 189.5.",
+            "The team's spread is < 1.0",
+            "The opponent has played their last < 6 games at home.",
+            "The team's previous game's spread is > -4.0."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

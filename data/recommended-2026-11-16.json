@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-16",
+  "savedAt": "2026-11-16T21:39:43.184093+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-11-16",
+      "gameId": "401873065",
+      "game": "Chargers at Ravens",
+      "start": "2026-11-17T01:15Z",
+      "team": "Chargers",
+      "opponent": "Ravens",
+      "betType": "Spread",
+      "bet": "Chargers 4.5 (-112)",
+      "price": "-112",
+      "total": 38.5,
+      "spread": 4.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.1,
+      "weightedRoi": 45.3,
+      "systems": [
+        {
+          "id": "cMfGyg2KRzu5F2Y0FJIo",
+          "name": "Road dog in bad ATS battle",
+          "record": "86-27-1",
+          "games": 114,
+          "winRate": 76.1,
+          "roi": 45.3,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The opponent's previous points scored <= 33.",
+            "The opponent's ATS win percentage is < 33.3 for the season at the time of the game.",
+            "The opponent's ATS win percentage is < 35.0 for the season at the time of the game.",
+            "The team's spread is > 3.0",
+            "The team's spread is <= 13.0",
+            "The O/U total is set at >= 33.5.",
+            "The O/U total is set at <= 51.5.",
+            "The team's ATS win percentage is < 33.3 for the season at the time of the game.",
+            "The opponent's over streak is <= 3 at the time of the game.",
+            "The team's previous points scored <= 29.",
+            "The team won >= 1 regular season games in their previous season.",
+            "The team won <= 11 regular season games in their previous season.",
+            "The team is away.",
+            "The week of the season is <= 12."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-11-16",
+      "gameId": "401873065",
+      "game": "Chargers at Ravens",
+      "start": "2026-11-17T01:15Z",
+      "team": "Ravens",
+      "opponent": "Chargers",
+      "betType": "Under",
+      "bet": "Under 38.5 (-110)",
+      "price": "-110",
+      "total": 38.5,
+      "spread": -4.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 73.8,
+      "weightedRoi": 41.0,
+      "systems": [
+        {
+          "id": "b4Ye0RezWsdTw2fn136Z",
+          "name": "Rested Teams vs Well Rested Teams Under\u2019s ",
+          "record": "48-17-1",
+          "games": 66,
+          "winRate": 73.8,
+          "roi": 41.0,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": [
+            "The team is on > 7 days rest.",
+            "The opponent is on > 6 days rest.",
+            "The season is >= 2019.",
+            "The team's spread is >= -6",
+            "The team's spread is <= 5"
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

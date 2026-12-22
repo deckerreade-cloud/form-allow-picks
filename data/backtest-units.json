@@ -1,0 +1,624 @@
+{
+  "catalog": {
+    "n": 304,
+    "totalPublishedUnits": 9325.1,
+    "medianGames": 118.0,
+    "medianWinRate": 68.7,
+    "medianRoi": 26.6,
+    "bySport": {
+      "MLB": 77,
+      "NCAAF": 32,
+      "NFL": 49,
+      "NCAAB": 59,
+      "NBA": 62,
+      "NHL": 25
+    },
+    "sampleBuckets": {
+      "<40": 96,
+      "40-79": 13,
+      "80-149": 82,
+      "150+": 113
+    },
+    "winRateBuckets": {
+      "<55": 7,
+      "55-61": 61,
+      "62-69": 100,
+      "70+": 136
+    },
+    "smallSample": 96,
+    "perfectRecords": 100
+  },
+  "backtest": {
+    "shuffles": 60,
+    "trainFrac": 0.7,
+    "minGamesHoldout": 30,
+    "holdoutSystems": 214,
+    "observations": 12840,
+    "rules": [
+      {
+        "rule": "bayes_quarter_kelly",
+        "holdoutProfit": 37.38,
+        "holdoutRoi": 29.86,
+        "medianHoldoutProfit": 38.53,
+        "walkForwardProfit": 101.12,
+        "walkForwardMaxDd": 27.13,
+        "profitPerDrawdown": 3.73,
+        "avgStake": 2.86,
+        "stakeSharePct": {
+          "0": 0.0,
+          "1": 4.1,
+          "2": 6.2,
+          "3": 89.7
+        },
+        "holdoutRoiByAssignedUnits": [
+          {
+            "units": 1,
+            "holdoutRoi": 52.59,
+            "assignments": 526
+          },
+          {
+            "units": 2,
+            "holdoutRoi": 23.6,
+            "assignments": 798
+          },
+          {
+            "units": 3,
+            "holdoutRoi": 29.25,
+            "assignments": 11516
+          }
+        ],
+        "profitVsFlat": 26.27
+      },
+      {
+        "rule": "greedy_wr",
+        "holdoutProfit": 35.04,
+        "holdoutRoi": 29.86,
+        "medianHoldoutProfit": 36.38,
+        "walkForwardProfit": 108.4,
+        "walkForwardMaxDd": 26.68,
+        "profitPerDrawdown": 4.06,
+        "avgStake": 2.76,
+        "stakeSharePct": {
+          "0": 0.0,
+          "1": 2.7,
+          "2": 18.2,
+          "3": 79.2
+        },
+        "holdoutRoiByAssignedUnits": [
+          {
+            "units": 1,
+            "holdoutRoi": 12.91,
+            "assignments": 344
+          },
+          {
+            "units": 2,
+            "holdoutRoi": 21.23,
+            "assignments": 2332
+          },
+          {
+            "units": 3,
+            "holdoutRoi": 32.41,
+            "assignments": 10164
+          }
+        ],
+        "profitVsFlat": 23.93
+      },
+      {
+        "rule": "skip_thin_sample",
+        "holdoutProfit": 25.9,
+        "holdoutRoi": 27.44,
+        "medianHoldoutProfit": 22.98,
+        "walkForwardProfit": 59.73,
+        "walkForwardMaxDd": 11.47,
+        "profitPerDrawdown": 5.21,
+        "avgStake": 1.77,
+        "stakeSharePct": {
+          "0": 6.2,
+          "1": 27.9,
+          "2": 48.8,
+          "3": 17.0
+        },
+        "holdoutRoiByAssignedUnits": [
+          {
+            "units": 1,
+            "holdoutRoi": 37.47,
+            "assignments": 3585
+          },
+          {
+            "units": 2,
+            "holdoutRoi": 25.99,
+            "assignments": 6270
+          },
+          {
+            "units": 3,
+            "holdoutRoi": 15.15,
+            "assignments": 2187
+          }
+        ],
+        "profitVsFlat": 14.8
+      },
+      {
+        "rule": "current_score",
+        "holdoutProfit": 24.18,
+        "holdoutRoi": 29.86,
+        "medianHoldoutProfit": 25.23,
+        "walkForwardProfit": 63.89,
+        "walkForwardMaxDd": 22.06,
+        "profitPerDrawdown": 2.9,
+        "avgStake": 1.94,
+        "stakeSharePct": {
+          "0": 0.0,
+          "1": 16.6,
+          "2": 72.8,
+          "3": 10.6
+        },
+        "holdoutRoiByAssignedUnits": [
+          {
+            "units": 1,
+            "holdoutRoi": 42.32,
+            "assignments": 2132
+          },
+          {
+            "units": 2,
+            "holdoutRoi": 28.82,
+            "assignments": 9350
+          },
+          {
+            "units": 3,
+            "holdoutRoi": 17.41,
+            "assignments": 1358
+          }
+        ],
+        "profitVsFlat": 13.08
+      },
+      {
+        "rule": "conservative",
+        "holdoutProfit": 23.39,
+        "holdoutRoi": 29.86,
+        "medianHoldoutProfit": 23.07,
+        "walkForwardProfit": 62.08,
+        "walkForwardMaxDd": 22.2,
+        "profitPerDrawdown": 2.8,
+        "avgStake": 1.83,
+        "stakeSharePct": {
+          "0": 0.0,
+          "1": 34.1,
+          "2": 48.8,
+          "3": 17.0
+        },
+        "holdoutRoiByAssignedUnits": [
+          {
+            "units": 1,
+            "holdoutRoi": 42.74,
+            "assignments": 4383
+          },
+          {
+            "units": 2,
+            "holdoutRoi": 25.99,
+            "assignments": 6270
+          },
+          {
+            "units": 3,
+            "holdoutRoi": 15.15,
+            "assignments": 2187
+          }
+        ],
+        "profitVsFlat": 12.28
+      },
+      {
+        "rule": "two_unit_max",
+        "holdoutProfit": 18.4,
+        "holdoutRoi": 29.86,
+        "medianHoldoutProfit": 17.48,
+        "walkForwardProfit": 52.0,
+        "walkForwardMaxDd": 20.03,
+        "profitPerDrawdown": 2.6,
+        "avgStake": 1.48,
+        "stakeSharePct": {
+          "0": 0.0,
+          "1": 51.9,
+          "2": 48.1,
+          "3": 0.0
+        },
+        "holdoutRoiByAssignedUnits": [
+          {
+            "units": 1,
+            "holdoutRoi": 39.04,
+            "assignments": 6666
+          },
+          {
+            "units": 2,
+            "holdoutRoi": 19.95,
+            "assignments": 6174
+          }
+        ],
+        "profitVsFlat": 7.3
+      },
+      {
+        "rule": "flat_1u",
+        "holdoutProfit": 11.11,
+        "holdoutRoi": 29.86,
+        "medianHoldoutProfit": 13.18,
+        "walkForwardProfit": 36.14,
+        "walkForwardMaxDd": 16.76,
+        "profitPerDrawdown": 2.16,
+        "avgStake": 1.0,
+        "stakeSharePct": {
+          "0": 0.0,
+          "1": 100.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "holdoutRoiByAssignedUnits": [
+          {
+            "units": 1,
+            "holdoutRoi": 29.86,
+            "assignments": 12840
+          }
+        ],
+        "profitVsFlat": 0.0
+      }
+    ],
+    "winner": "skip_thin_sample",
+    "winnerWhy": "Highest walk-forward profit per unit of drawdown among rules that do not put 3u on most of the catalog. Greedy/Kelly win raw units only by betting bigger on a list of already-winning systems, including 14-0 samples.",
+    "calibration": {
+      "systems": 179,
+      "quartiles": [
+        {
+          "label": "coldest train WR",
+          "n": 44,
+          "avgTrainWr": 57.3,
+          "avgHoldoutRoi": 14.6
+        },
+        {
+          "label": "Q2",
+          "n": 44,
+          "avgTrainWr": 62.0,
+          "avgHoldoutRoi": 19.6
+        },
+        {
+          "label": "Q3",
+          "n": 44,
+          "avgTrainWr": 66.2,
+          "avgHoldoutRoi": 27.9
+        },
+        {
+          "label": "hottest train WR",
+          "n": 47,
+          "avgTrainWr": 70.9,
+          "avgHoldoutRoi": 35.2
+        }
+      ],
+      "note": "100+ game systems only. Hottest published rates still win later \u2014 but the gap is much smaller than the raw 70% vs 57% split implies."
+    }
+  },
+  "daily": [
+    {
+      "date": "2026-08-29",
+      "label": "Saturday, August 29",
+      "sport": "MLB",
+      "game": "Royals at Guardians",
+      "bet": "Under 8 (-114)",
+      "start": "2026-08-29T20:10Z",
+      "system": "\ud83d\udc51 Royals Road Dog Under\u2019s vs LHP",
+      "games": 430,
+      "winRate": 57.2,
+      "roi": 8.8,
+      "record": "234-175",
+      "publishedUnits": 41.5,
+      "oldUnits": 1,
+      "newUnits": 2,
+      "shrunkWinRate": 56.4,
+      "shrunkEdgePct": 8.67,
+      "why": "The opposing starting pitcher throws left handed. \u00b7 The team is the Royals.",
+      "ticketKey": "401816720|Under|Under 8 (-11",
+      "action": "bet"
+    },
+    {
+      "date": "2026-08-29",
+      "label": "Saturday, August 29",
+      "sport": "MLB",
+      "game": "Diamondbacks at Giants",
+      "bet": "Under 8.5 (-112)",
+      "start": "2026-08-29T20:05Z",
+      "system": "Giants Under\u2019s After Extra Innings",
+      "games": 279,
+      "winRate": 60.9,
+      "roi": 15.8,
+      "record": "165-106",
+      "publishedUnits": 48.4,
+      "oldUnits": 2,
+      "newUnits": 3,
+      "shrunkWinRate": 59.0,
+      "shrunkEdgePct": 14.22,
+      "why": "The team is the Giants. \u00b7 The team's previous game went to extra innings.",
+      "ticketKey": "401816744|Under|Under 8.5 (-",
+      "action": "bet"
+    },
+    {
+      "date": "2026-08-29",
+      "label": "Saturday, August 29",
+      "sport": "MLB",
+      "game": "Padres at Rays",
+      "bet": "Rays ML -128",
+      "start": "2026-08-29T20:10Z",
+      "system": "\ud83d\udc19Rays in the Trop vs Division Opponents | 2018",
+      "games": 266,
+      "winRate": 62.4,
+      "roi": 11.6,
+      "record": "166-100",
+      "publishedUnits": 44.1,
+      "oldUnits": 2,
+      "newUnits": 2,
+      "shrunkWinRate": 60.1,
+      "shrunkEdgePct": 12.25,
+      "why": "The team is the Rays. \u00b7 The season is >= 2018.",
+      "ticketKey": "401816723|Money line|Rays ML -128",
+      "action": "bet"
+    },
+    {
+      "date": "2026-08-29",
+      "label": "Saturday, August 29",
+      "sport": "MLB",
+      "game": "Astros at Mets",
+      "bet": "Under 8 (-105)",
+      "start": "2026-08-29T20:10Z",
+      "system": "\ud83c\udf1fAstros Road Under\u2019s After All Star Break | O/U: <= 7.5",
+      "games": 153,
+      "winRate": 66.7,
+      "roi": 25.7,
+      "record": "96-48",
+      "publishedUnits": 43.2,
+      "oldUnits": 3,
+      "newUnits": 3,
+      "shrunkWinRate": 61.8,
+      "shrunkEdgePct": 20.49,
+      "why": "The team is the Astros. \u00b7 The team is away.",
+      "ticketKey": "401816719|Under|Under 8 (-10",
+      "action": "bet"
+    },
+    {
+      "date": "2026-08-29",
+      "label": "Saturday, August 29",
+      "sport": "MLB",
+      "game": "Reds at Cubs",
+      "bet": "Under 9.5 (-113)",
+      "start": "2026-08-29T18:20Z",
+      "system": "\ud83d\udd34 Reds Under\u2019s After 3 Game Losing Streak",
+      "games": 140,
+      "winRate": 67.2,
+      "roi": 27.0,
+      "record": "90-44",
+      "publishedUnits": 41.6,
+      "oldUnits": 2,
+      "newUnits": 2,
+      "shrunkWinRate": 61.8,
+      "shrunkEdgePct": 20.61,
+      "why": "The season is >= 2011. \u00b7 The team is the Reds.",
+      "ticketKey": "401816726|Under|Under 9.5 (-",
+      "action": "bet"
+    },
+    {
+      "date": "2026-08-29",
+      "label": "Saturday, August 29",
+      "sport": "MLB",
+      "game": "White Sox at Twins",
+      "bet": "Over 9 (-113)",
+      "start": "2026-08-29T18:10Z",
+      "system": "Twins Overs After 1 Run Win (>-140)",
+      "games": 118,
+      "winRate": 67.8,
+      "roi": 28.7,
+      "record": "78-37",
+      "publishedUnits": 37.3,
+      "oldUnits": 2,
+      "newUnits": 2,
+      "shrunkWinRate": 61.6,
+      "shrunkEdgePct": 20.23,
+      "why": "The team is the Twins. \u00b7 The team's money line is < -140",
+      "ticketKey": "401816725|Over|Over 9 (-113",
+      "action": "bet"
+    },
+    {
+      "date": "2026-08-29",
+      "label": "Saturday, August 29",
+      "sport": "MLB",
+      "game": "Diamondbacks at Giants",
+      "bet": "Under 8.5 (-112)",
+      "start": "2026-08-29T20:05Z",
+      "system": "Giants Favored After Extra Innings, Total 7.5+",
+      "games": 120,
+      "winRate": 67.2,
+      "roi": 27.4,
+      "record": "78-38",
+      "publishedUnits": 36.2,
+      "oldUnits": 2,
+      "newUnits": 0,
+      "shrunkWinRate": 61.3,
+      "shrunkEdgePct": 19.57,
+      "why": "The team is the Giants. \u00b7 The team's previous game went to extra innings.",
+      "ticketKey": "401816744|Under|Under 8.5 (-",
+      "action": "stack-skip"
+    },
+    {
+      "date": "2026-08-29",
+      "label": "Saturday, August 29",
+      "sport": "NFL",
+      "game": "Lions at Colts",
+      "bet": "Over 36.5 (-108)",
+      "start": "2026-08-29T17:00Z",
+      "system": "Lions Favored Rest Advantage Overs",
+      "games": 15,
+      "winRate": 100.0,
+      "roi": 90.9,
+      "record": "15-0",
+      "publishedUnits": 15.0,
+      "oldUnits": 1,
+      "newUnits": 0,
+      "shrunkWinRate": 59.9,
+      "shrunkEdgePct": 19.83,
+      "why": "The team is the Lions. \u00b7 The team has more days of rest than their opponent.",
+      "ticketKey": "401873308|Over|Over 36.5 (-",
+      "action": "skip"
+    },
+    {
+      "date": "2026-08-29",
+      "label": "Saturday, August 29",
+      "sport": "MLB",
+      "game": "Diamondbacks at Giants",
+      "bet": "Over 8.5 (-107)",
+      "start": "2026-08-29T20:05Z",
+      "system": "JonnyNYC Dbacks Over (BankrollBandits)",
+      "games": 14,
+      "winRate": 100.0,
+      "roi": 90.9,
+      "record": "14-0",
+      "publishedUnits": 14.0,
+      "oldUnits": 1,
+      "newUnits": 0,
+      "shrunkWinRate": 59.5,
+      "shrunkEdgePct": 18.98,
+      "why": "The team is the Diamondbacks. \u00b7 The team's previous runs scored < 6.",
+      "ticketKey": "401816744|Over|Over 8.5 (-1",
+      "action": "skip"
+    },
+    {
+      "date": "2026-08-29",
+      "label": "Saturday, August 29",
+      "sport": "NFL",
+      "game": "Lions at Colts",
+      "bet": "Over 36.5 (-108)",
+      "start": "2026-08-29T17:00Z",
+      "system": "Colts Score Under 20 and were dogs of 3+",
+      "games": 14,
+      "winRate": 100.0,
+      "roi": 90.9,
+      "record": "14-0",
+      "publishedUnits": 14.0,
+      "oldUnits": 1,
+      "newUnits": 0,
+      "shrunkWinRate": 59.5,
+      "shrunkEdgePct": 18.98,
+      "why": "The season is >= 2021. \u00b7 The team is the Colts.",
+      "ticketKey": "401873308|Over|Over 36.5 (-",
+      "action": "skip"
+    },
+    {
+      "date": "2026-08-30",
+      "label": "Sunday, August 30",
+      "sport": "MLB",
+      "game": "Royals at Guardians",
+      "bet": "Under 7.5 (-118)",
+      "start": "2026-08-30T17:40Z",
+      "system": "\ud83d\udc51 Royals Road Dog Under\u2019s vs LHP",
+      "games": 430,
+      "winRate": 57.2,
+      "roi": 8.8,
+      "record": "234-175",
+      "publishedUnits": 41.5,
+      "oldUnits": 1,
+      "newUnits": 2,
+      "shrunkWinRate": 56.4,
+      "shrunkEdgePct": 8.67,
+      "why": "The opposing starting pitcher throws left handed. \u00b7 The team is the Royals.",
+      "ticketKey": "401816735|Under|Under 7.5 (-",
+      "action": "bet"
+    },
+    {
+      "date": "2026-08-30",
+      "label": "Sunday, August 30",
+      "sport": "MLB",
+      "game": "Padres at Rays",
+      "bet": "Rays ML -175",
+      "start": "2026-08-30T17:40Z",
+      "system": "\ud83d\udc19Rays in the Trop vs Division Opponents | 2018",
+      "games": 266,
+      "winRate": 62.4,
+      "roi": 11.6,
+      "record": "166-100",
+      "publishedUnits": 44.1,
+      "oldUnits": 2,
+      "newUnits": 2,
+      "shrunkWinRate": 60.1,
+      "shrunkEdgePct": 12.25,
+      "why": "The team is the Rays. \u00b7 The season is >= 2018.",
+      "ticketKey": "401816738|Money line|Rays ML -175",
+      "action": "bet"
+    },
+    {
+      "date": "2026-08-30",
+      "label": "Sunday, August 30",
+      "sport": "MLB",
+      "game": "Astros at Mets",
+      "bet": "Under 9 (-118)",
+      "start": "2026-08-30T19:10Z",
+      "system": "\ud83c\udf1fAstros Road Under\u2019s After All Star Break | O/U: <= 7.5",
+      "games": 153,
+      "winRate": 66.7,
+      "roi": 25.7,
+      "record": "96-48",
+      "publishedUnits": 43.2,
+      "oldUnits": 3,
+      "newUnits": 3,
+      "shrunkWinRate": 61.8,
+      "shrunkEdgePct": 20.49,
+      "why": "The team is the Astros. \u00b7 The team is away.",
+      "ticketKey": "401816734|Under|Under 9 (-11",
+      "action": "bet"
+    },
+    {
+      "date": "2026-08-30",
+      "label": "Sunday, August 30",
+      "sport": "MLB",
+      "game": "Reds at Cubs",
+      "bet": "Under 9 (-120)",
+      "start": "2026-08-30T23:20Z",
+      "system": "\ud83d\udd34 Reds Under\u2019s After 3 Game Losing Streak",
+      "games": 140,
+      "winRate": 67.2,
+      "roi": 27.0,
+      "record": "90-44",
+      "publishedUnits": 41.6,
+      "oldUnits": 2,
+      "newUnits": 2,
+      "shrunkWinRate": 61.8,
+      "shrunkEdgePct": 20.61,
+      "why": "The season is >= 2011. \u00b7 The team is the Reds.",
+      "ticketKey": "401816741|Under|Under 9 (-12",
+      "action": "bet"
+    },
+    {
+      "date": "2026-08-30",
+      "label": "Sunday, August 30",
+      "sport": "MLB",
+      "game": "White Sox at Twins",
+      "bet": "Over",
+      "start": "2026-08-30T18:10Z",
+      "system": "Twins Overs After 1 Run Win (>-140)",
+      "games": 118,
+      "winRate": 67.8,
+      "roi": 28.7,
+      "record": "78-37",
+      "publishedUnits": 37.3,
+      "oldUnits": 2,
+      "newUnits": 2,
+      "shrunkWinRate": 61.6,
+      "shrunkEdgePct": 20.23,
+      "why": "The team is the Twins. \u00b7 The team's money line is < -140",
+      "ticketKey": "401816740|Over|Over",
+      "action": "bet"
+    }
+  ],
+  "dailySummary": {
+    "winner": "skip_thin_sample",
+    "betCount": 11,
+    "unitTotal": 25,
+    "oldUnitTotal": 25
+  },
+  "notes": [
+    "Holdout: shuffle each system's W\u2013L, size from first 70%, settle last 30%.",
+    "Win rate is shrunk toward 52.4% with an 80-game prior so 14-0 is not treated as a 3u lock.",
+    "Same game + same side is only bet once (highest shrunk edge keeps the ticket).",
+    "Public catalog is a list of systems that already look good. That inflates every rule, including flat 1u."
+  ]
+}

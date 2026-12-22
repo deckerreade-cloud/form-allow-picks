@@ -1,0 +1,151 @@
+{
+  "date": "2026-10-23",
+  "savedAt": "2026-10-22T19:37:11.971113+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-23",
+      "gameId": "401864525",
+      "game": "Air Force at Wyoming",
+      "start": "2026-10-24T01:00Z",
+      "team": "AIR",
+      "opponent": "WYO",
+      "betType": "Spread",
+      "bet": "AIR -7 (-105)",
+      "price": "-105",
+      "total": 44.5,
+      "spread": -7.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 82.0,
+      "weightedRoi": 55.3,
+      "systems": [
+        {
+          "id": "ObTrK9US78j384PldzYH",
+          "name": "Fade Home Dogs who Covered as a Favorite the Prev Week",
+          "record": "73-16-2",
+          "games": 91,
+          "winRate": 82.0,
+          "roi": 55.3,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is away.",
+            "The week of the season is <= 12.",
+            "The season is >= 2009.",
+            "The team's spread is <= -6.5",
+            "The team's spread is >= -19.0",
+            "The opponent missed the playoffs in their previous season.",
+            "The team won >= 3 regular season games in their previous season.",
+            "The opponent won > 0 regular season games in their previous season.",
+            "The opponent won <= 10 regular season games in their previous season.",
+            "The opponent's previous game was at home.",
+            "The opponent covered the spread in their previous game.",
+            "The opponent was a favorite in their previous game.",
+            "The opponent's previous game's spread is >= -39.0.",
+            "The team's previous game's spread is >= -41.0.",
+            "The opponent's ATS win streak is <= 4 at the time of the game."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-23",
+      "gameId": "401909096",
+      "game": "Rockets at Spurs",
+      "start": "2026-10-24T01:30Z",
+      "team": "Rockets",
+      "opponent": "Spurs",
+      "betType": "Spread",
+      "bet": "Rockets 7.5 (-115)",
+      "price": "-115",
+      "total": 225.5,
+      "spread": 7.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.0,
+      "weightedRoi": 43.9,
+      "systems": [
+        {
+          "id": "3WRmr2TGixpXeG2X44ao",
+          "name": "Underdogs Strike Early Season Upset",
+          "record": "57-18-2",
+          "games": 77,
+          "winRate": 76.0,
+          "roi": 43.9,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team was an underdog in their previous matchup against this opponent.",
+            "The team's spread is < 10",
+            "The O/U total is set at > 217.",
+            "The team won less regular season games than their opponent in their previous season.",
+            "The team made the playoffs in their previous season.",
+            "The game number of the season is < 5.",
+            "The team's spread is > -8",
+            "The O/U total is set at < 236.",
+            "The season is > 2016."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-10-23",
+      "gameId": "401909844",
+      "game": "Mavericks at Pacers",
+      "start": "2026-10-23T23:00Z",
+      "team": "Mavericks",
+      "opponent": "Pacers",
+      "betType": "Over",
+      "bet": "Over 236.5 (-108)",
+      "price": "-108",
+      "total": 236.5,
+      "spread": 5.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.7,
+      "weightedRoi": 42.4,
+      "systems": [
+        {
+          "id": "dcQaAML1dFaznERTz7I2",
+          "name": "Equal rest interconference night over 228.5 +",
+          "record": "127-43-1",
+          "games": 171,
+          "winRate": 74.7,
+          "roi": 42.4,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team has the same number of days of rest as their opponent.",
+            "The team is the underdog.",
+            "The previous game went over the point total.",
+            "The team was an underdog in their previous game.",
+            "The team is playing against an opponent in another conference.",
+            "The team's spread is >= 1.5",
+            "The team's spread is >= 2",
+            "The team's previous game's over/under is < 242.",
+            "The team's previous game's spread is < 16.",
+            "The opponent's ATS win streak is < 5 at the time of the game.",
+            "The opponent's over streak is < 6 at the time of the game.",
+            "The game begins after 7 PM EST.",
+            "The O/U total is set at >= 228.5."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

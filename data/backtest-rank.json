@@ -1,0 +1,1559 @@
+{
+  "builtAt": "2026-09-30",
+  "method": {
+    "shuffles": 60,
+    "train_frac": 0.7,
+    "min_decisions": 40,
+    "top_k": [
+      10,
+      25,
+      50
+    ],
+    "top_frac": [
+      0.1,
+      0.25
+    ],
+    "stake": "flat 1u on holdout",
+    "toggles": [
+      "win_rate",
+      "roi",
+      "most_units",
+      "most_games",
+      "score",
+      "random",
+      "all_systems"
+    ],
+    "score_definition": "composite from size_current sample+WR+ROI points (API score field is unused; always ~100)"
+  },
+  "practical_rule": {
+    "recommend": "most_units",
+    "recommend_mean_profit": 508.59,
+    "recommend_mean_roi": 15.37,
+    "avoid": "most_games",
+    "notes": [
+      "On public-catalog holdout top-25, most_units led with mean profit 508.59u and mean ROI 15.37%.",
+      "Vs random top-25, edge was +315.8u mean profit (15.37% vs 16.86% ROI).",
+      "Weakest toggle was most_games (-140.06u / -0.95% ROI).",
+      "Practical rule: sort the public catalog by the recommended toggle, require train/sample n\u226580 when possible, flat 1u (or your sit-out-thin sizing), and do not chase raw win rate or most-games alone if they lose the holdout board.",
+      "API/app library (noisier, mostly unverified) top toggle was most_units (842.43u / 18.66% ROI)."
+    ]
+  },
+  "public_html": {
+    "label": "public_html",
+    "path": "/Users/readed./trendscenter-daily/data/latest.json",
+    "n_systems": 210,
+    "shuffles": 60,
+    "train_frac": 0.7,
+    "min_decisions": 40,
+    "caveats": [
+      "Outcomes shuffled; not true chronological bet order.",
+      "Catalog systems are pre-selected for looking good (publication bias).",
+      "Relative toggle quality only \u2014 not live sports P&L."
+    ],
+    "beat_random_top25": {
+      "win_rate": {
+        "cut": "top_25",
+        "baseline": "random",
+        "beat_pct": 40.0,
+        "n": 60
+      },
+      "roi": {
+        "cut": "top_25",
+        "baseline": "random",
+        "beat_pct": 26.7,
+        "n": 60
+      },
+      "most_units": {
+        "cut": "top_25",
+        "baseline": "random",
+        "beat_pct": 100.0,
+        "n": 60
+      },
+      "most_games": {
+        "cut": "top_25",
+        "baseline": "random",
+        "beat_pct": 25.0,
+        "n": 60
+      },
+      "score": {
+        "cut": "top_25",
+        "baseline": "random",
+        "beat_pct": 43.3,
+        "n": 60
+      }
+    },
+    "leaderboard_top25": [
+      {
+        "toggle": "most_units",
+        "mean_profit": 508.59,
+        "median_profit": 507.41,
+        "mean_roi": 15.37,
+        "median_roi": 15.32,
+        "mean_hit_rate": 59.94,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "score",
+        "mean_profit": 331.98,
+        "median_profit": 331.0,
+        "mean_roi": 18.56,
+        "median_roi": 17.96,
+        "mean_hit_rate": 62.29,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "win_rate",
+        "mean_profit": 329.35,
+        "median_profit": 329.91,
+        "mean_roi": 41.4,
+        "median_roi": 41.34,
+        "mean_hit_rate": 74.28,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "roi",
+        "mean_profit": 300.16,
+        "median_profit": 298.19,
+        "mean_roi": 42.81,
+        "median_roi": 42.88,
+        "mean_hit_rate": 71.82,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "random",
+        "mean_profit": 192.8,
+        "median_profit": 350.13,
+        "mean_roi": 16.86,
+        "median_roi": 21.4,
+        "mean_hit_rate": 60.54,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "most_games",
+        "mean_profit": -140.06,
+        "median_profit": -149.42,
+        "mean_roi": -0.95,
+        "median_roi": -1.01,
+        "mean_hit_rate": 52.08,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      }
+    ],
+    "leaderboard_top25_min_train_80": [
+      {
+        "toggle": "most_units",
+        "mean_profit": 476.5,
+        "median_profit": 478.45,
+        "mean_roi": 13.42,
+        "median_roi": 13.33,
+        "mean_hit_rate": 58.9,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "score",
+        "mean_profit": 332.83,
+        "median_profit": 330.49,
+        "mean_roi": 17.98,
+        "median_roi": 17.86,
+        "mean_hit_rate": 61.87,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "win_rate",
+        "mean_profit": 302.41,
+        "median_profit": 304.12,
+        "mean_roi": 24.85,
+        "median_roi": 24.85,
+        "mean_hit_rate": 66.79,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "roi",
+        "mean_profit": 281.46,
+        "median_profit": 283.15,
+        "mean_roi": 25.54,
+        "median_roi": 25.44,
+        "mean_hit_rate": 63.46,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "random",
+        "mean_profit": 269.09,
+        "median_profit": 370.91,
+        "mean_roi": 16.09,
+        "median_roi": 19.2,
+        "mean_hit_rate": 60.13,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "most_games",
+        "mean_profit": -121.59,
+        "median_profit": -118.5,
+        "mean_roi": -0.82,
+        "median_roi": -0.8,
+        "mean_hit_rate": 52.15,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      }
+    ],
+    "by_toggle": {
+      "win_rate": {
+        "top_10": {
+          "mean_profit": 175.31,
+          "median_profit": 171.82,
+          "mean_roi": 72.93,
+          "median_roi": 74.1,
+          "mean_hit_rate": 88.08,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 329.35,
+          "median_profit": 329.91,
+          "mean_roi": 41.4,
+          "median_roi": 41.34,
+          "mean_hit_rate": 74.28,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 593.77,
+          "median_profit": 598.44,
+          "mean_roi": 34.0,
+          "median_roi": 33.96,
+          "mean_hit_rate": 70.03,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 292.26,
+          "median_profit": 289.29,
+          "mean_roi": 44.43,
+          "median_roi": 44.33,
+          "mean_hit_rate": 75.98,
+          "mean_systems": 21.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 618.26,
+          "median_profit": 620.57,
+          "mean_roi": 33.92,
+          "median_roi": 33.87,
+          "mean_hit_rate": 69.96,
+          "mean_systems": 52.0,
+          "shuffles": 60
+        }
+      },
+      "roi": {
+        "top_10": {
+          "mean_profit": 171.77,
+          "median_profit": 174.08,
+          "mean_roi": 78.05,
+          "median_roi": 78.36,
+          "mean_hit_rate": 88.83,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 300.16,
+          "median_profit": 298.19,
+          "mean_roi": 42.81,
+          "median_roi": 42.88,
+          "mean_hit_rate": 71.82,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 571.42,
+          "median_profit": 576.15,
+          "mean_roi": 35.35,
+          "median_roi": 35.49,
+          "mean_hit_rate": 68.44,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 262.1,
+          "median_profit": 261.04,
+          "mean_roi": 46.42,
+          "median_roi": 46.4,
+          "mean_hit_rate": 73.48,
+          "mean_systems": 21.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 593.72,
+          "median_profit": 597.04,
+          "mean_roi": 35.03,
+          "median_roi": 35.04,
+          "mean_hit_rate": 68.3,
+          "mean_systems": 52.0,
+          "shuffles": 60
+        }
+      },
+      "most_units": {
+        "top_10": {
+          "mean_profit": 222.59,
+          "median_profit": 217.15,
+          "mean_roi": 14.59,
+          "median_roi": 14.71,
+          "mean_hit_rate": 60.24,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 508.59,
+          "median_profit": 507.41,
+          "mean_roi": 15.37,
+          "median_roi": 15.32,
+          "mean_hit_rate": 59.94,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 873.97,
+          "median_profit": 880.43,
+          "mean_roi": 16.22,
+          "median_roi": 16.13,
+          "mean_hit_rate": 60.01,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 440.12,
+          "median_profit": 443.45,
+          "mean_roi": 15.45,
+          "median_roi": 15.47,
+          "mean_hit_rate": 60.15,
+          "mean_systems": 21.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 903.72,
+          "median_profit": 907.31,
+          "mean_roi": 16.36,
+          "median_roi": 16.24,
+          "mean_hit_rate": 60.08,
+          "mean_systems": 52.0,
+          "shuffles": 60
+        }
+      },
+      "most_games": {
+        "top_10": {
+          "mean_profit": -429.28,
+          "median_profit": -437.15,
+          "mean_roi": -3.37,
+          "median_roi": -3.44,
+          "mean_hit_rate": 50.86,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": -140.06,
+          "median_profit": -149.42,
+          "mean_roi": -0.95,
+          "median_roi": -1.01,
+          "mean_hit_rate": 52.08,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 297.02,
+          "median_profit": 283.29,
+          "mean_roi": 1.72,
+          "median_roi": 1.64,
+          "mean_hit_rate": 53.33,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": -198.24,
+          "median_profit": -201.58,
+          "mean_roi": -1.39,
+          "median_roi": -1.41,
+          "mean_hit_rate": 51.87,
+          "mean_systems": 21.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 337.65,
+          "median_profit": 334.06,
+          "mean_roi": 1.94,
+          "median_roi": 1.92,
+          "mean_hit_rate": 53.4,
+          "mean_systems": 52.0,
+          "shuffles": 60
+        }
+      },
+      "score": {
+        "top_10": {
+          "mean_profit": 147.09,
+          "median_profit": 146.77,
+          "mean_roi": 21.66,
+          "median_roi": 21.86,
+          "mean_hit_rate": 62.88,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 331.98,
+          "median_profit": 331.0,
+          "mean_roi": 18.56,
+          "median_roi": 17.96,
+          "mean_hit_rate": 62.29,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 672.71,
+          "median_profit": 677.03,
+          "mean_roi": 25.28,
+          "median_roi": 24.82,
+          "mean_hit_rate": 65.1,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 284.95,
+          "median_profit": 280.93,
+          "mean_roi": 18.23,
+          "median_roi": 17.86,
+          "mean_hit_rate": 62.0,
+          "mean_systems": 21.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 698.24,
+          "median_profit": 702.95,
+          "mean_roi": 25.59,
+          "median_roi": 24.94,
+          "mean_hit_rate": 65.23,
+          "mean_systems": 52.0,
+          "shuffles": 60
+        }
+      },
+      "random": {
+        "top_10": {
+          "mean_profit": 62.79,
+          "median_profit": 138.62,
+          "mean_roi": 20.38,
+          "median_roi": 21.3,
+          "mean_hit_rate": 62.18,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 192.8,
+          "median_profit": 350.13,
+          "mean_roi": 16.86,
+          "median_roi": 21.4,
+          "mean_hit_rate": 60.54,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 501.97,
+          "median_profit": 674.59,
+          "mean_roi": 15.61,
+          "median_roi": 21.26,
+          "mean_hit_rate": 59.92,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 154.58,
+          "median_profit": 284.0,
+          "mean_roi": 17.53,
+          "median_roi": 21.01,
+          "mean_hit_rate": 60.83,
+          "mean_systems": 21.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 517.24,
+          "median_profit": 695.41,
+          "mean_roi": 15.23,
+          "median_roi": 21.15,
+          "mean_hit_rate": 59.74,
+          "mean_systems": 52.0,
+          "shuffles": 60
+        }
+      },
+      "all_systems": {
+        "all": {
+          "mean_profit": 2322.76,
+          "median_profit": 2318.76,
+          "mean_roi": 9.6,
+          "median_roi": 9.59,
+          "mean_hit_rate": 57.04,
+          "mean_systems": 210.0,
+          "shuffles": 60
+        }
+      }
+    },
+    "by_toggle_min_train_80": {
+      "win_rate": {
+        "top_10": {
+          "mean_profit": 124.82,
+          "median_profit": 122.68,
+          "mean_roi": 24.71,
+          "median_roi": 24.63,
+          "mean_hit_rate": 68.47,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 302.41,
+          "median_profit": 304.12,
+          "mean_roi": 24.85,
+          "median_roi": 24.85,
+          "mean_hit_rate": 66.79,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 618.25,
+          "median_profit": 619.59,
+          "mean_roi": 25.33,
+          "median_roi": 25.33,
+          "mean_hit_rate": 66.27,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 193.23,
+          "median_profit": 190.33,
+          "mean_roi": 24.81,
+          "median_roi": 24.7,
+          "mean_hit_rate": 67.38,
+          "mean_systems": 16.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 475.02,
+          "median_profit": 473.04,
+          "mean_roi": 25.21,
+          "median_roi": 25.2,
+          "mean_hit_rate": 66.44,
+          "mean_systems": 39.0,
+          "shuffles": 60
+        }
+      },
+      "roi": {
+        "top_10": {
+          "mean_profit": 97.52,
+          "median_profit": 96.11,
+          "mean_roi": 23.07,
+          "median_roi": 22.92,
+          "mean_hit_rate": 62.16,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 281.46,
+          "median_profit": 283.15,
+          "mean_roi": 25.54,
+          "median_roi": 25.44,
+          "mean_hit_rate": 63.46,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 640.54,
+          "median_profit": 641.69,
+          "mean_roi": 27.66,
+          "median_roi": 27.57,
+          "mean_hit_rate": 64.89,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 168.92,
+          "median_profit": 168.36,
+          "mean_roi": 24.61,
+          "median_roi": 24.29,
+          "mean_hit_rate": 63.02,
+          "mean_systems": 16.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 477.68,
+          "median_profit": 475.06,
+          "mean_roi": 26.96,
+          "median_roi": 27.08,
+          "mean_hit_rate": 64.43,
+          "mean_systems": 39.0,
+          "shuffles": 60
+        }
+      },
+      "most_units": {
+        "top_10": {
+          "mean_profit": 207.01,
+          "median_profit": 209.34,
+          "mean_roi": 12.92,
+          "median_roi": 12.85,
+          "mean_hit_rate": 59.21,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 476.5,
+          "median_profit": 478.45,
+          "mean_roi": 13.42,
+          "median_roi": 13.33,
+          "mean_hit_rate": 58.9,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 828.46,
+          "median_profit": 826.58,
+          "mean_roi": 14.8,
+          "median_roi": 14.77,
+          "mean_hit_rate": 59.33,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 320.99,
+          "median_profit": 320.38,
+          "mean_roi": 12.98,
+          "median_roi": 12.88,
+          "mean_hit_rate": 58.91,
+          "mean_systems": 16.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 675.49,
+          "median_profit": 671.89,
+          "mean_roi": 14.12,
+          "median_roi": 14.0,
+          "mean_hit_rate": 59.07,
+          "mean_systems": 39.0,
+          "shuffles": 60
+        }
+      },
+      "most_games": {
+        "top_10": {
+          "mean_profit": -419.42,
+          "median_profit": -420.52,
+          "mean_roi": -3.3,
+          "median_roi": -3.31,
+          "mean_hit_rate": 50.9,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": -121.59,
+          "median_profit": -118.5,
+          "mean_roi": -0.82,
+          "median_roi": -0.8,
+          "mean_hit_rate": 52.15,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 306.2,
+          "median_profit": 309.13,
+          "mean_roi": 1.78,
+          "median_roi": 1.79,
+          "mean_hit_rate": 53.35,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": -303.55,
+          "median_profit": -300.33,
+          "mean_roi": -2.22,
+          "median_roi": -2.2,
+          "mean_hit_rate": 51.36,
+          "mean_systems": 16.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 136.31,
+          "median_profit": 136.73,
+          "mean_roi": 0.84,
+          "median_roi": 0.84,
+          "mean_hit_rate": 52.98,
+          "mean_systems": 39.0,
+          "shuffles": 60
+        }
+      },
+      "score": {
+        "top_10": {
+          "mean_profit": 147.92,
+          "median_profit": 148.26,
+          "mean_roi": 22.22,
+          "median_roi": 22.08,
+          "mean_hit_rate": 63.09,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 332.83,
+          "median_profit": 330.49,
+          "mean_roi": 17.98,
+          "median_roi": 17.86,
+          "mean_hit_rate": 61.87,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 720.86,
+          "median_profit": 723.33,
+          "mean_roi": 24.15,
+          "median_roi": 24.34,
+          "mean_hit_rate": 63.59,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 223.06,
+          "median_profit": 219.76,
+          "mean_roi": 18.8,
+          "median_roi": 18.82,
+          "mean_hit_rate": 61.57,
+          "mean_systems": 16.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 549.62,
+          "median_profit": 552.48,
+          "mean_roi": 22.13,
+          "median_roi": 22.16,
+          "mean_hit_rate": 63.07,
+          "mean_systems": 39.0,
+          "shuffles": 60
+        }
+      },
+      "random": {
+        "top_10": {
+          "mean_profit": 86.12,
+          "median_profit": 148.61,
+          "mean_roi": 17.97,
+          "median_roi": 18.75,
+          "mean_hit_rate": 61.19,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 269.09,
+          "median_profit": 370.91,
+          "mean_roi": 16.09,
+          "median_roi": 19.2,
+          "mean_hit_rate": 60.13,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 563.09,
+          "median_profit": 724.47,
+          "mean_roi": 13.95,
+          "median_roi": 18.28,
+          "mean_hit_rate": 59.1,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 159.56,
+          "median_profit": 235.81,
+          "mean_roi": 16.96,
+          "median_roi": 19.06,
+          "mean_hit_rate": 60.7,
+          "mean_systems": 16.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 428.3,
+          "median_profit": 570.0,
+          "mean_roi": 14.63,
+          "median_roi": 19.02,
+          "mean_hit_rate": 59.44,
+          "mean_systems": 39.0,
+          "shuffles": 60
+        }
+      },
+      "all_systems": {
+        "all": {
+          "mean_profit": 1708.59,
+          "median_profit": 1713.58,
+          "mean_roi": 7.53,
+          "median_roi": 7.55,
+          "mean_hit_rate": 56.06,
+          "mean_systems": 155.0,
+          "shuffles": 60
+        }
+      }
+    }
+  },
+  "api_library": {
+    "label": "api_library",
+    "path": "/Users/readed./trendscenter-daily/data/api-latest.json",
+    "n_systems": 2222,
+    "shuffles": 60,
+    "train_frac": 0.7,
+    "min_decisions": 40,
+    "caveats": [
+      "Outcomes shuffled; not true chronological bet order.",
+      "Catalog systems are pre-selected for looking good (publication bias).",
+      "Relative toggle quality only \u2014 not live sports P&L."
+    ],
+    "beat_random_top25": {
+      "win_rate": {
+        "cut": "top_25",
+        "baseline": "random",
+        "beat_pct": 83.3,
+        "n": 60
+      },
+      "roi": {
+        "cut": "top_25",
+        "baseline": "random",
+        "beat_pct": 31.7,
+        "n": 60
+      },
+      "most_units": {
+        "cut": "top_25",
+        "baseline": "random",
+        "beat_pct": 100.0,
+        "n": 60
+      },
+      "most_games": {
+        "cut": "top_25",
+        "baseline": "random",
+        "beat_pct": 100.0,
+        "n": 60
+      },
+      "score": {
+        "cut": "top_25",
+        "baseline": "random",
+        "beat_pct": 100.0,
+        "n": 60
+      }
+    },
+    "leaderboard_top25": [
+      {
+        "toggle": "most_units",
+        "mean_profit": 842.43,
+        "median_profit": 850.61,
+        "mean_roi": 18.66,
+        "median_roi": 18.56,
+        "mean_hit_rate": 61.95,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "most_games",
+        "mean_profit": 766.38,
+        "median_profit": 771.43,
+        "mean_roi": 8.83,
+        "median_roi": 8.89,
+        "mean_hit_rate": 56.55,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "score",
+        "mean_profit": 605.27,
+        "median_profit": 605.19,
+        "mean_roi": 43.61,
+        "median_roi": 43.59,
+        "mean_hit_rate": 73.48,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "win_rate",
+        "mean_profit": 390.84,
+        "median_profit": 391.48,
+        "mean_roi": 61.74,
+        "median_roi": 62.06,
+        "mean_hit_rate": 85.08,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "random",
+        "mean_profit": 349.91,
+        "median_profit": 355.69,
+        "mean_roi": 23.98,
+        "median_roi": 24.09,
+        "mean_hit_rate": 63.95,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "roi",
+        "mean_profit": 321.97,
+        "median_profit": 320.39,
+        "mean_roi": 57.51,
+        "median_roi": 58.23,
+        "mean_hit_rate": 78.97,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      }
+    ],
+    "leaderboard_top25_min_train_80": [
+      {
+        "toggle": "most_units",
+        "mean_profit": 842.24,
+        "median_profit": 844.82,
+        "mean_roi": 18.58,
+        "median_roi": 18.63,
+        "mean_hit_rate": 62.0,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "most_games",
+        "mean_profit": 771.56,
+        "median_profit": 771.1,
+        "mean_roi": 8.89,
+        "median_roi": 8.89,
+        "mean_hit_rate": 56.59,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "score",
+        "mean_profit": 608.04,
+        "median_profit": 607.51,
+        "mean_roi": 43.9,
+        "median_roi": 43.78,
+        "mean_hit_rate": 73.6,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "win_rate",
+        "mean_profit": 549.58,
+        "median_profit": 551.88,
+        "mean_roi": 48.5,
+        "median_roi": 48.59,
+        "mean_hit_rate": 79.86,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "roi",
+        "mean_profit": 507.37,
+        "median_profit": 509.8,
+        "mean_roi": 49.83,
+        "median_roi": 49.9,
+        "mean_hit_rate": 77.49,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      },
+      {
+        "toggle": "random",
+        "mean_profit": 440.86,
+        "median_profit": 448.87,
+        "mean_roi": 21.19,
+        "median_roi": 20.73,
+        "mean_hit_rate": 62.72,
+        "mean_systems": 25.0,
+        "shuffles": 60
+      }
+    ],
+    "by_toggle": {
+      "win_rate": {
+        "top_10": {
+          "mean_profit": 157.11,
+          "median_profit": 159.48,
+          "mean_roi": 62.21,
+          "median_roi": 62.8,
+          "mean_hit_rate": 85.42,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 390.84,
+          "median_profit": 391.48,
+          "mean_roi": 61.74,
+          "median_roi": 62.06,
+          "mean_hit_rate": 85.08,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 671.11,
+          "median_profit": 672.71,
+          "mean_roi": 54.96,
+          "median_roi": 55.21,
+          "mean_hit_rate": 81.12,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 2699.3,
+          "median_profit": 2698.64,
+          "mean_roi": 41.12,
+          "median_roi": 41.19,
+          "mean_hit_rate": 74.79,
+          "mean_systems": 222.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 6637.27,
+          "median_profit": 6639.8,
+          "mean_roi": 34.99,
+          "median_roi": 34.96,
+          "mean_hit_rate": 71.12,
+          "mean_systems": 556.0,
+          "shuffles": 60
+        }
+      },
+      "roi": {
+        "top_10": {
+          "mean_profit": 119.86,
+          "median_profit": 118.23,
+          "mean_roi": 57.64,
+          "median_roi": 58.44,
+          "mean_hit_rate": 78.43,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 321.97,
+          "median_profit": 320.39,
+          "mean_roi": 57.51,
+          "median_roi": 58.23,
+          "mean_hit_rate": 78.97,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 629.67,
+          "median_profit": 626.9,
+          "mean_roi": 54.84,
+          "median_roi": 54.9,
+          "mean_hit_rate": 77.68,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 2630.48,
+          "median_profit": 2625.96,
+          "mean_roi": 45.28,
+          "median_roi": 45.29,
+          "mean_hit_rate": 73.24,
+          "mean_systems": 222.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 6605.03,
+          "median_profit": 6612.74,
+          "mean_roi": 38.21,
+          "median_roi": 38.17,
+          "mean_hit_rate": 69.69,
+          "mean_systems": 556.0,
+          "shuffles": 60
+        }
+      },
+      "most_units": {
+        "top_10": {
+          "mean_profit": 387.48,
+          "median_profit": 385.22,
+          "mean_roi": 20.67,
+          "median_roi": 20.14,
+          "mean_hit_rate": 63.76,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 842.43,
+          "median_profit": 850.61,
+          "mean_roi": 18.66,
+          "median_roi": 18.56,
+          "mean_hit_rate": 61.95,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 1490.95,
+          "median_profit": 1496.38,
+          "mean_roi": 17.81,
+          "median_roi": 17.77,
+          "mean_hit_rate": 61.2,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 5468.06,
+          "median_profit": 5480.3,
+          "mean_roi": 18.61,
+          "median_roi": 18.71,
+          "mean_hit_rate": 61.6,
+          "mean_systems": 222.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 11206.56,
+          "median_profit": 11223.05,
+          "mean_roi": 19.44,
+          "median_roi": 19.49,
+          "mean_hit_rate": 61.86,
+          "mean_systems": 556.0,
+          "shuffles": 60
+        }
+      },
+      "most_games": {
+        "top_10": {
+          "mean_profit": 313.9,
+          "median_profit": 319.49,
+          "mean_roi": 6.46,
+          "median_roi": 6.57,
+          "mean_hit_rate": 55.48,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 766.38,
+          "median_profit": 771.43,
+          "mean_roi": 8.83,
+          "median_roi": 8.89,
+          "mean_hit_rate": 56.55,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 1408.2,
+          "median_profit": 1402.9,
+          "mean_roi": 10.15,
+          "median_roi": 10.11,
+          "mean_hit_rate": 56.92,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 5324.82,
+          "median_profit": 5313.31,
+          "mean_roi": 13.56,
+          "median_roi": 13.53,
+          "mean_hit_rate": 59.33,
+          "mean_systems": 222.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 11369.39,
+          "median_profit": 11353.81,
+          "mean_roi": 15.68,
+          "median_roi": 15.66,
+          "mean_hit_rate": 60.4,
+          "mean_systems": 556.0,
+          "shuffles": 60
+        }
+      },
+      "score": {
+        "top_10": {
+          "mean_profit": 245.51,
+          "median_profit": 244.31,
+          "mean_roi": 48.03,
+          "median_roi": 47.78,
+          "mean_hit_rate": 75.58,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 605.27,
+          "median_profit": 605.19,
+          "mean_roi": 43.61,
+          "median_roi": 43.59,
+          "mean_hit_rate": 73.48,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 1049.1,
+          "median_profit": 1048.76,
+          "mean_roi": 37.89,
+          "median_roi": 37.87,
+          "mean_hit_rate": 70.26,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 4631.8,
+          "median_profit": 4639.03,
+          "mean_roi": 25.33,
+          "median_roi": 25.35,
+          "mean_hit_rate": 64.58,
+          "mean_systems": 222.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 9655.65,
+          "median_profit": 9652.51,
+          "mean_roi": 29.26,
+          "median_roi": 29.19,
+          "mean_hit_rate": 66.99,
+          "mean_systems": 556.0,
+          "shuffles": 60
+        }
+      },
+      "random": {
+        "top_10": {
+          "mean_profit": 137.81,
+          "median_profit": 138.82,
+          "mean_roi": 24.16,
+          "median_roi": 23.76,
+          "mean_hit_rate": 63.95,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 349.91,
+          "median_profit": 355.69,
+          "mean_roi": 23.98,
+          "median_roi": 24.09,
+          "mean_hit_rate": 63.95,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 679.52,
+          "median_profit": 673.05,
+          "mean_roi": 22.84,
+          "median_roi": 22.95,
+          "mean_hit_rate": 63.37,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 3097.18,
+          "median_profit": 3076.65,
+          "mean_roi": 22.85,
+          "median_roi": 22.98,
+          "mean_hit_rate": 63.4,
+          "mean_systems": 222.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 7736.19,
+          "median_profit": 7743.1,
+          "mean_roi": 22.98,
+          "median_roi": 23.13,
+          "mean_hit_rate": 63.46,
+          "mean_systems": 556.0,
+          "shuffles": 60
+        }
+      },
+      "all_systems": {
+        "all": {
+          "mean_profit": 30915.99,
+          "median_profit": 30839.2,
+          "mean_roi": 23.0,
+          "median_roi": 22.95,
+          "mean_hit_rate": 63.44,
+          "mean_systems": 2222.0,
+          "shuffles": 60
+        }
+      }
+    },
+    "by_toggle_min_train_80": {
+      "win_rate": {
+        "top_10": {
+          "mean_profit": 229.04,
+          "median_profit": 227.64,
+          "mean_roi": 62.48,
+          "median_roi": 62.06,
+          "mean_hit_rate": 86.15,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 549.58,
+          "median_profit": 551.88,
+          "mean_roi": 48.5,
+          "median_roi": 48.59,
+          "mean_hit_rate": 79.86,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 1030.72,
+          "median_profit": 1025.57,
+          "mean_roi": 37.25,
+          "median_roi": 37.2,
+          "mean_hit_rate": 76.04,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 2271.8,
+          "median_profit": 2276.54,
+          "mean_roi": 30.84,
+          "median_roi": 30.94,
+          "mean_hit_rate": 71.11,
+          "mean_systems": 138.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 5493.58,
+          "median_profit": 5497.75,
+          "mean_roi": 29.38,
+          "median_roi": 29.39,
+          "mean_hit_rate": 68.98,
+          "mean_systems": 344.0,
+          "shuffles": 60
+        }
+      },
+      "roi": {
+        "top_10": {
+          "mean_profit": 228.47,
+          "median_profit": 228.96,
+          "mean_roi": 60.62,
+          "median_roi": 60.71,
+          "mean_hit_rate": 83.66,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 507.37,
+          "median_profit": 509.8,
+          "mean_roi": 49.83,
+          "median_roi": 49.9,
+          "mean_hit_rate": 77.49,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 890.2,
+          "median_profit": 887.75,
+          "mean_roi": 41.95,
+          "median_roi": 41.85,
+          "mean_hit_rate": 72.29,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 2130.92,
+          "median_profit": 2127.65,
+          "mean_roi": 34.73,
+          "median_roi": 34.72,
+          "mean_hit_rate": 67.96,
+          "mean_systems": 138.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 5255.49,
+          "median_profit": 5250.6,
+          "mean_roi": 31.93,
+          "median_roi": 31.87,
+          "mean_hit_rate": 66.58,
+          "mean_systems": 344.0,
+          "shuffles": 60
+        }
+      },
+      "most_units": {
+        "top_10": {
+          "mean_profit": 388.31,
+          "median_profit": 391.24,
+          "mean_roi": 21.03,
+          "median_roi": 21.37,
+          "mean_hit_rate": 64.22,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 842.24,
+          "median_profit": 844.82,
+          "mean_roi": 18.58,
+          "median_roi": 18.63,
+          "mean_hit_rate": 62.0,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 1493.14,
+          "median_profit": 1497.1,
+          "mean_roi": 17.79,
+          "median_roi": 17.52,
+          "mean_hit_rate": 61.16,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 3699.69,
+          "median_profit": 3705.54,
+          "mean_roi": 18.55,
+          "median_roi": 18.61,
+          "mean_hit_rate": 61.63,
+          "mean_systems": 138.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 7802.9,
+          "median_profit": 7826.89,
+          "mean_roi": 19.01,
+          "median_roi": 19.03,
+          "mean_hit_rate": 61.73,
+          "mean_systems": 344.0,
+          "shuffles": 60
+        }
+      },
+      "most_games": {
+        "top_10": {
+          "mean_profit": 320.76,
+          "median_profit": 324.17,
+          "mean_roi": 6.6,
+          "median_roi": 6.67,
+          "mean_hit_rate": 55.56,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 771.56,
+          "median_profit": 771.1,
+          "mean_roi": 8.89,
+          "median_roi": 8.89,
+          "mean_hit_rate": 56.59,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 1404.64,
+          "median_profit": 1407.95,
+          "mean_roi": 10.13,
+          "median_roi": 10.15,
+          "mean_hit_rate": 56.91,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 3413.47,
+          "median_profit": 3410.11,
+          "mean_roi": 12.14,
+          "median_roi": 12.13,
+          "mean_hit_rate": 58.2,
+          "mean_systems": 138.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 7693.43,
+          "median_profit": 7706.58,
+          "mean_roi": 14.49,
+          "median_roi": 14.51,
+          "mean_hit_rate": 59.84,
+          "mean_systems": 344.0,
+          "shuffles": 60
+        }
+      },
+      "score": {
+        "top_10": {
+          "mean_profit": 245.18,
+          "median_profit": 247.41,
+          "mean_roi": 48.14,
+          "median_roi": 48.59,
+          "mean_hit_rate": 75.58,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 608.04,
+          "median_profit": 607.51,
+          "mean_roi": 43.9,
+          "median_roi": 43.78,
+          "mean_hit_rate": 73.6,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 1055.49,
+          "median_profit": 1055.29,
+          "mean_roi": 37.95,
+          "median_roi": 37.99,
+          "mean_hit_rate": 70.28,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 3132.2,
+          "median_profit": 3134.97,
+          "mean_roi": 31.78,
+          "median_roi": 31.77,
+          "mean_hit_rate": 67.59,
+          "mean_systems": 138.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 6765.99,
+          "median_profit": 6774.69,
+          "mean_roi": 25.23,
+          "median_roi": 25.4,
+          "mean_hit_rate": 65.54,
+          "mean_systems": 344.0,
+          "shuffles": 60
+        }
+      },
+      "random": {
+        "top_10": {
+          "mean_profit": 180.29,
+          "median_profit": 186.46,
+          "mean_roi": 21.61,
+          "median_roi": 21.28,
+          "mean_hit_rate": 63.0,
+          "mean_systems": 10.0,
+          "shuffles": 60
+        },
+        "top_25": {
+          "mean_profit": 440.86,
+          "median_profit": 448.87,
+          "mean_roi": 21.19,
+          "median_roi": 20.73,
+          "mean_hit_rate": 62.72,
+          "mean_systems": 25.0,
+          "shuffles": 60
+        },
+        "top_50": {
+          "mean_profit": 857.12,
+          "median_profit": 866.5,
+          "mean_roi": 21.01,
+          "median_roi": 20.99,
+          "mean_hit_rate": 62.6,
+          "mean_systems": 50.0,
+          "shuffles": 60
+        },
+        "top_10pct": {
+          "mean_profit": 2359.29,
+          "median_profit": 2353.34,
+          "mean_roi": 20.9,
+          "median_roi": 20.88,
+          "mean_hit_rate": 62.56,
+          "mean_systems": 138.0,
+          "shuffles": 60
+        },
+        "top_25pct": {
+          "mean_profit": 5854.91,
+          "median_profit": 5840.85,
+          "mean_roi": 20.66,
+          "median_roi": 20.68,
+          "mean_hit_rate": 62.42,
+          "mean_systems": 344.0,
+          "shuffles": 60
+        }
+      },
+      "all_systems": {
+        "all": {
+          "mean_profit": 23312.76,
+          "median_profit": 23341.76,
+          "mean_roi": 20.55,
+          "median_roi": 20.58,
+          "mean_hit_rate": 62.34,
+          "mean_systems": 1377.0,
+          "shuffles": 60
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-22",
+  "savedAt": "2026-12-21T20:33:13.342344+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-22",
+      "gameId": "401874409",
+      "game": "Delaware at Miami OH",
+      "start": "2026-12-22T18:30Z",
+      "team": "DEL",
+      "opponent": "MIAO",
+      "betType": "Under",
+      "bet": "Under 55.5 (-108)",
+      "price": "-108",
+      "total": 55.5,
+      "spread": -3,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.0,
+      "weightedRoi": 43.2,
+      "systems": [
+        {
+          "id": "LQp1xmzp5cMK75kc4Ikm",
+          "name": "Neutral Site NCAAF Games with Mixed Defensive Trends",
+          "record": "39-13-1",
+          "games": 53,
+          "winRate": 75.0,
+          "roi": 43.2,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The game is at a neutral site.",
+            "The season is >= 2000.",
+            "The previous game went under the point total.",
+            "The team's percentage for going under the point total is <= 55 for the season at the time of the game.",
+            "The opponent's percentage for going under the point total is <= 55 for the season at the time of the game.",
+            "The team allows more points per game than the league average for the season at the time of the game.",
+            "The opponent allows less points per game than the league average for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

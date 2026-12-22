@@ -1,0 +1,1610 @@
+{
+  "date": "2026-08-29",
+  "label": "Saturday, August 29",
+  "builtAt": "2026-08-29T22:01:48.046110+00:00",
+  "strategy": "sit-out-thin-sample",
+  "gameCount": 27,
+  "pickCount": 10,
+  "playCount": 6,
+  "unitTotal": 14,
+  "playCard": [
+    {
+      "units": 3,
+      "bet": "Under 8.5 (-112)",
+      "game": "Diamondbacks at Giants",
+      "sport": "MLB",
+      "start": "2026-08-29T20:05Z",
+      "system": "Giants Under’s After Extra Innings",
+      "trendId": "giants-unders-after-extra-innings",
+      "gameId": "401816744",
+      "betType": "Under",
+      "games": 279,
+      "winRate": 60.9,
+      "roi": 15.8
+    },
+    {
+      "units": 3,
+      "bet": "Under 8 (-105)",
+      "game": "Astros at Mets",
+      "sport": "MLB",
+      "start": "2026-08-29T20:10Z",
+      "system": "🌟Astros Road Under’s After All Star Break | O/U: <= 7.5",
+      "trendId": "astros-road-unders-after-all-star-break-ou-75",
+      "gameId": "401816719",
+      "betType": "Under",
+      "games": 153,
+      "winRate": 66.7,
+      "roi": 25.7
+    },
+    {
+      "units": 2,
+      "bet": "Over 9 (-113)",
+      "game": "White Sox at Twins",
+      "sport": "MLB",
+      "start": "2026-08-29T18:10Z",
+      "system": "Twins Overs After 1 Run Win (>-140)",
+      "trendId": "twins-overs-after-1-run-win-140",
+      "gameId": "401816725",
+      "betType": "Over",
+      "games": 118,
+      "winRate": 67.8,
+      "roi": 28.7
+    },
+    {
+      "units": 2,
+      "bet": "Under 9.5 (-113)",
+      "game": "Reds at Cubs",
+      "sport": "MLB",
+      "start": "2026-08-29T18:20Z",
+      "system": "🔴 Reds Under’s After 3 Game Losing Streak",
+      "trendId": "reds-unders-after-3-game-losing-streak",
+      "gameId": "401816726",
+      "betType": "Under",
+      "games": 140,
+      "winRate": 67.2,
+      "roi": 27.0
+    },
+    {
+      "units": 2,
+      "bet": "Rays ML -128",
+      "game": "Padres at Rays",
+      "sport": "MLB",
+      "start": "2026-08-29T20:10Z",
+      "system": "🐙Rays in the Trop vs Division Opponents | 2018",
+      "trendId": "rays-in-the-trop-vs-division-opponents-2018",
+      "gameId": "401816723",
+      "betType": "Money line",
+      "games": 266,
+      "winRate": 62.4,
+      "roi": 11.6
+    },
+    {
+      "units": 2,
+      "bet": "Under 8 (-114)",
+      "game": "Royals at Guardians",
+      "sport": "MLB",
+      "start": "2026-08-29T20:10Z",
+      "system": "👑 Royals Road Dog Under’s vs LHP",
+      "trendId": "royals-road-dog-unders-vs-lhp",
+      "gameId": "401816720",
+      "betType": "Under",
+      "games": 430,
+      "winRate": 57.2,
+      "roi": 8.8
+    }
+  ],
+  "games": [
+    {
+      "id": "401874913",
+      "sport": "MLB",
+      "start": "2026-08-29T17:05Z",
+      "name": "Boston Red Sox at New York Yankees",
+      "home": {
+        "id": "10",
+        "abbr": "NYY",
+        "name": "New York Yankees",
+        "short": "Yankees"
+      },
+      "away": {
+        "id": "2",
+        "abbr": "BOS",
+        "name": "Boston Red Sox",
+        "short": "Red Sox"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-104",
+        "mlAway": "-103",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-195"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+160"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401816721",
+      "sport": "MLB",
+      "start": "2026-08-29T17:10Z",
+      "name": "Los Angeles Dodgers at Detroit Tigers",
+      "home": {
+        "id": "6",
+        "abbr": "DET",
+        "name": "Detroit Tigers",
+        "short": "Tigers"
+      },
+      "away": {
+        "id": "19",
+        "abbr": "LAD",
+        "name": "Los Angeles Dodgers",
+        "short": "Dodgers"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.0,
+        "mlHome": "+168",
+        "mlAway": "-181",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-117"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "-103"
+        },
+        "over": {
+          "line": "o7.0",
+          "odds": "-120"
+        },
+        "under": {
+          "line": "u7.0",
+          "odds": "+100"
+        }
+      }
+    },
+    {
+      "id": "401816725",
+      "sport": "MLB",
+      "start": "2026-08-29T18:10Z",
+      "name": "Chicago White Sox at Minnesota Twins",
+      "home": {
+        "id": "9",
+        "abbr": "MIN",
+        "name": "Minnesota Twins",
+        "short": "Twins"
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHW",
+        "name": "Chicago White Sox",
+        "short": "White Sox"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 9.0,
+        "mlHome": "-105",
+        "mlAway": "-102",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-184"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+151"
+        },
+        "over": {
+          "line": "o9.0",
+          "odds": "-113"
+        },
+        "under": {
+          "line": "u9.0",
+          "odds": "-106"
+        }
+      }
+    },
+    {
+      "id": "401816727",
+      "sport": "MLB",
+      "start": "2026-08-29T18:15Z",
+      "name": "Pittsburgh Pirates at St. Louis Cardinals",
+      "home": {
+        "id": "24",
+        "abbr": "STL",
+        "name": "St. Louis Cardinals",
+        "short": "Cardinals"
+      },
+      "away": {
+        "id": "23",
+        "abbr": "PIT",
+        "name": "Pittsburgh Pirates",
+        "short": "Pirates"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-123",
+        "mlAway": "+114",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+163"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-199"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-114"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-106"
+        }
+      }
+    },
+    {
+      "id": "401816726",
+      "sport": "MLB",
+      "start": "2026-08-29T18:20Z",
+      "name": "Cincinnati Reds at Chicago Cubs",
+      "home": {
+        "id": "16",
+        "abbr": "CHC",
+        "name": "Chicago Cubs",
+        "short": "Cubs"
+      },
+      "away": {
+        "id": "17",
+        "abbr": "CIN",
+        "name": "Cincinnati Reds",
+        "short": "Reds"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 9.5,
+        "mlHome": "-204",
+        "mlAway": "+189",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-101"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-120"
+        },
+        "over": {
+          "line": "o9.5",
+          "odds": "-107"
+        },
+        "under": {
+          "line": "u9.5",
+          "odds": "-113"
+        }
+      }
+    },
+    {
+      "id": "401816724",
+      "sport": "MLB",
+      "start": "2026-08-29T19:07Z",
+      "name": "Seattle Mariners at Toronto Blue Jays",
+      "home": {
+        "id": "14",
+        "abbr": "TOR",
+        "name": "Toronto Blue Jays",
+        "short": "Blue Jays"
+      },
+      "away": {
+        "id": "12",
+        "abbr": "SEA",
+        "name": "Seattle Mariners",
+        "short": "Mariners"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.5,
+        "mlHome": "-117",
+        "mlAway": "+109",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-213"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+174"
+        },
+        "over": {
+          "line": "o7.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u7.5",
+          "odds": "-110"
+        }
+      }
+    },
+    {
+      "id": "401816722",
+      "sport": "MLB",
+      "start": "2026-08-29T20:05Z",
+      "name": "Miami Marlins at Washington Nationals",
+      "home": {
+        "id": "20",
+        "abbr": "WSH",
+        "name": "Washington Nationals",
+        "short": "Nationals"
+      },
+      "away": {
+        "id": "28",
+        "abbr": "MIA",
+        "name": "Miami Marlins",
+        "short": "Marlins"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "+101",
+        "mlAway": "-109",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-179"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+147"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-111"
+        }
+      }
+    },
+    {
+      "id": "401816744",
+      "sport": "MLB",
+      "start": "2026-08-29T20:05Z",
+      "name": "Arizona Diamondbacks at San Francisco Giants",
+      "home": {
+        "id": "26",
+        "abbr": "SF",
+        "name": "San Francisco Giants",
+        "short": "Giants"
+      },
+      "away": {
+        "id": "29",
+        "abbr": "ARI",
+        "name": "Arizona Diamondbacks",
+        "short": "Diamondbacks"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.5,
+        "mlHome": "+106",
+        "mlAway": "-114",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-167"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+138"
+        },
+        "over": {
+          "line": "o8.5",
+          "odds": "-107"
+        },
+        "under": {
+          "line": "u8.5",
+          "odds": "-112"
+        }
+      }
+    },
+    {
+      "id": "401816718",
+      "sport": "MLB",
+      "start": "2026-08-29T20:10Z",
+      "name": "Colorado Rockies at Atlanta Braves",
+      "home": {
+        "id": "15",
+        "abbr": "ATL",
+        "name": "Atlanta Braves",
+        "short": "Braves"
+      },
+      "away": {
+        "id": "27",
+        "abbr": "COL",
+        "name": "Colorado Rockies",
+        "short": "Rockies"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.5,
+        "mlHome": "-233",
+        "mlAway": "+216",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-118"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-102"
+        },
+        "over": {
+          "line": "o8.5",
+          "odds": "-120"
+        },
+        "under": {
+          "line": "u8.5",
+          "odds": "+100"
+        }
+      }
+    },
+    {
+      "id": "401816719",
+      "sport": "MLB",
+      "start": "2026-08-29T20:10Z",
+      "name": "Houston Astros at New York Mets",
+      "home": {
+        "id": "21",
+        "abbr": "NYM",
+        "name": "New York Mets",
+        "short": "Mets"
+      },
+      "away": {
+        "id": "18",
+        "abbr": "HOU",
+        "name": "Houston Astros",
+        "short": "Astros"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-154",
+        "mlAway": "+143",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+134"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-162"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-114"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-105"
+        }
+      }
+    },
+    {
+      "id": "401816720",
+      "sport": "MLB",
+      "start": "2026-08-29T20:10Z",
+      "name": "Kansas City Royals at Cleveland Guardians",
+      "home": {
+        "id": "5",
+        "abbr": "CLE",
+        "name": "Cleveland Guardians",
+        "short": "Guardians"
+      },
+      "away": {
+        "id": "7",
+        "abbr": "KC",
+        "name": "Kansas City Royals",
+        "short": "Royals"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-159",
+        "mlAway": "+148",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+129"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-155"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-114"
+        }
+      }
+    },
+    {
+      "id": "401816723",
+      "sport": "MLB",
+      "start": "2026-08-29T20:10Z",
+      "name": "San Diego Padres at Tampa Bay Rays",
+      "home": {
+        "id": "30",
+        "abbr": "TB",
+        "name": "Tampa Bay Rays",
+        "short": "Rays"
+      },
+      "away": {
+        "id": "25",
+        "abbr": "SD",
+        "name": "San Diego Padres",
+        "short": "Padres"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-128",
+        "mlAway": "+119",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+158"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-193"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-112"
+        }
+      }
+    },
+    {
+      "id": "401816717",
+      "sport": "MLB",
+      "start": "2026-08-29T23:15Z",
+      "name": "Boston Red Sox at New York Yankees",
+      "home": {
+        "id": "10",
+        "abbr": "NYY",
+        "name": "New York Yankees",
+        "short": "Yankees"
+      },
+      "away": {
+        "id": "2",
+        "abbr": "BOS",
+        "name": "Boston Red Sox",
+        "short": "Red Sox"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 7.0,
+        "mlHome": "-140",
+        "mlAway": "+130",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+154"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-187"
+        },
+        "over": {
+          "line": "o7",
+          "odds": "-124"
+        },
+        "under": {
+          "line": "u7",
+          "odds": "+103"
+        }
+      }
+    },
+    {
+      "id": "401816728",
+      "sport": "MLB",
+      "start": "2026-08-29T23:15Z",
+      "name": "Texas Rangers at Milwaukee Brewers",
+      "home": {
+        "id": "8",
+        "abbr": "MIL",
+        "name": "Milwaukee Brewers",
+        "short": "Brewers"
+      },
+      "away": {
+        "id": "13",
+        "abbr": "TEX",
+        "name": "Texas Rangers",
+        "short": "Rangers"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-166",
+        "mlAway": "+154",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+124"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-150"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401816729",
+      "sport": "MLB",
+      "start": "2026-08-30T02:05Z",
+      "name": "Arizona Diamondbacks at San Francisco Giants",
+      "home": {
+        "id": "26",
+        "abbr": "SF",
+        "name": "San Francisco Giants",
+        "short": "Giants"
+      },
+      "away": {
+        "id": "29",
+        "abbr": "ARI",
+        "name": "Arizona Diamondbacks",
+        "short": "Diamondbacks"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "+114",
+        "mlAway": "-123",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-162"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+134"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-106"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-113"
+        }
+      }
+    },
+    {
+      "id": "401816730",
+      "sport": "MLB",
+      "start": "2026-08-30T02:05Z",
+      "name": "Baltimore Orioles at Athletics Athletics",
+      "home": {
+        "id": "11",
+        "abbr": "ATH",
+        "name": "Athletics",
+        "short": "Athletics"
+      },
+      "away": {
+        "id": "1",
+        "abbr": "BAL",
+        "name": "Baltimore Orioles",
+        "short": "Orioles"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 10.0,
+        "mlHome": "+135",
+        "mlAway": "-145",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-122"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+101"
+        },
+        "over": {
+          "line": "o10",
+          "odds": "-104"
+        },
+        "under": {
+          "line": "u10",
+          "odds": "-115"
+        }
+      }
+    },
+    {
+      "id": "401816731",
+      "sport": "MLB",
+      "start": "2026-08-30T02:07Z",
+      "name": "Philadelphia Phillies at Los Angeles Angels",
+      "home": {
+        "id": "3",
+        "abbr": "LAA",
+        "name": "Los Angeles Angels",
+        "short": "Angels"
+      },
+      "away": {
+        "id": "22",
+        "abbr": "PHI",
+        "name": "Philadelphia Phillies",
+        "short": "Phillies"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "+212",
+        "mlAway": "-229",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "+114"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "-137"
+        },
+        "over": {
+          "line": "o8",
+          "odds": "-109"
+        },
+        "under": {
+          "line": "u8",
+          "odds": "-111"
+        }
+      }
+    },
+    {
+      "id": "401864494",
+      "sport": "NCAAF",
+      "start": "2026-08-29T19:00Z",
+      "name": "San José State Spartans at USC Trojans",
+      "home": {
+        "id": "30",
+        "abbr": "USC",
+        "name": "USC Trojans",
+        "short": "USC"
+      },
+      "away": {
+        "id": "23",
+        "abbr": "SJSU",
+        "name": "San José State Spartans",
+        "short": "San José St"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 61.5,
+        "mlHome": "-100000",
+        "mlAway": "+5000",
+        "spreadHome": {
+          "line": "-37.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+37.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o61.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u61.5",
+          "odds": "-115"
+        }
+      }
+    },
+    {
+      "id": "401858202",
+      "sport": "NCAAF",
+      "start": "2026-08-29T19:30Z",
+      "name": "NC State Wolfpack at Virginia Cavaliers",
+      "home": {
+        "id": "258",
+        "abbr": "UVA",
+        "name": "Virginia Cavaliers",
+        "short": "Virginia"
+      },
+      "away": {
+        "id": "152",
+        "abbr": "NCSU",
+        "name": "NC State Wolfpack",
+        "short": "NC State"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 50.5,
+        "mlHome": "-175",
+        "mlAway": "+145",
+        "spreadHome": {
+          "line": "-4",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+4",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o50.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u50.5",
+          "odds": "-105"
+        }
+      }
+    },
+    {
+      "id": "401864577",
+      "sport": "NCAAF",
+      "start": "2026-08-29T21:30Z",
+      "name": "Jacksonville State Gamecocks at North Dakota State Bison",
+      "home": {
+        "id": "2449",
+        "abbr": "NDSU",
+        "name": "North Dakota State Bison",
+        "short": "N Dakota St"
+      },
+      "away": {
+        "id": "55",
+        "abbr": "JVST",
+        "name": "Jacksonville State Gamecocks",
+        "short": "Jax State"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 46.5,
+        "mlHome": "-285",
+        "mlAway": "+230",
+        "spreadHome": {
+          "line": "-6.5",
+          "odds": "-120"
+        },
+        "spreadAway": {
+          "line": "+6.5",
+          "odds": "+100"
+        },
+        "over": {
+          "line": "o46.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u46.5",
+          "odds": "-112"
+        }
+      }
+    },
+    {
+      "id": "401856766",
+      "sport": "NCAAF",
+      "start": "2026-08-29T16:00Z",
+      "name": "North Carolina Tar Heels at TCU Horned Frogs",
+      "home": {
+        "id": "2628",
+        "abbr": "TCU",
+        "name": "TCU Horned Frogs",
+        "short": "TCU"
+      },
+      "away": {
+        "id": "153",
+        "abbr": "UNC",
+        "name": "North Carolina Tar Heels",
+        "short": "North Carolina"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 46.5,
+        "mlHome": "-305",
+        "mlAway": "+245",
+        "spreadHome": {
+          "line": "-7.5",
+          "odds": "-102"
+        },
+        "spreadAway": {
+          "line": "+7.5",
+          "odds": "-118"
+        },
+        "over": {
+          "line": "o46.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u46.5",
+          "odds": "-112"
+        }
+      }
+    },
+    {
+      "id": "401866408",
+      "sport": "NCAAF",
+      "start": "2026-08-29T22:30Z",
+      "name": "Sacramento State Hornets at Eastern Michigan Eagles",
+      "home": {
+        "id": "2199",
+        "abbr": "EMU",
+        "name": "Eastern Michigan Eagles",
+        "short": "E Michigan"
+      },
+      "away": {
+        "id": "16",
+        "abbr": "SAC",
+        "name": "Sacramento State Hornets",
+        "short": "Sacramento St"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 52.5,
+        "mlHome": "-355",
+        "mlAway": "+280",
+        "spreadHome": {
+          "line": "-8.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+8.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o52.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u52.5",
+          "odds": "-112"
+        }
+      }
+    },
+    {
+      "id": "401858201",
+      "sport": "NCAAF",
+      "start": "2026-08-29T23:00Z",
+      "name": "Hawai'i Rainbow Warriors at Stanford Cardinal",
+      "home": {
+        "id": "24",
+        "abbr": "STAN",
+        "name": "Stanford Cardinal",
+        "short": "Stanford"
+      },
+      "away": {
+        "id": "62",
+        "abbr": "HAW",
+        "name": "Hawai'i Rainbow Warriors",
+        "short": "Hawai'i"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 48.5,
+        "mlHome": "-198",
+        "mlAway": "+164",
+        "spreadHome": {
+          "line": "-4.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+4.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o48.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u48.5",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401864570",
+      "sport": "NCAAF",
+      "start": "2026-08-29T23:00Z",
+      "name": "New Mexico State Aggies at Florida State Seminoles",
+      "home": {
+        "id": "52",
+        "abbr": "FSU",
+        "name": "Florida State Seminoles",
+        "short": "Florida St"
+      },
+      "away": {
+        "id": "166",
+        "abbr": "NMSU",
+        "name": "New Mexico State Aggies",
+        "short": "New Mexico St"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 53.5,
+        "mlHome": "-6500",
+        "mlAway": "+2000",
+        "spreadHome": {
+          "line": "-30.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "+30.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o53.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u53.5",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401862693",
+      "sport": "NCAAF",
+      "start": "2026-08-30T02:00Z",
+      "name": "Memphis Tigers at UNLV Rebels",
+      "home": {
+        "id": "2439",
+        "abbr": "UNLV",
+        "name": "UNLV Rebels",
+        "short": "UNLV"
+      },
+      "away": {
+        "id": "235",
+        "abbr": "MEM",
+        "name": "Memphis Tigers",
+        "short": "Memphis"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 55.5,
+        "mlHome": "-198",
+        "mlAway": "+164",
+        "spreadHome": {
+          "line": "-4",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+4",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o55.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u55.5",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401873308",
+      "sport": "NFL",
+      "start": "2026-08-29T17:00Z",
+      "name": "Detroit Lions at Indianapolis Colts",
+      "home": {
+        "id": "11",
+        "abbr": "IND",
+        "name": "Indianapolis Colts",
+        "short": "Colts"
+      },
+      "away": {
+        "id": "8",
+        "abbr": "DET",
+        "name": "Detroit Lions",
+        "short": "Lions"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 36.5,
+        "mlHome": "-130",
+        "mlAway": "+107",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o36.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u36.5",
+          "odds": "-112"
+        }
+      }
+    },
+    {
+      "id": "401874394",
+      "sport": "NFL",
+      "start": "2026-08-29T22:00Z",
+      "name": "Chicago Bears at Tennessee Titans",
+      "home": {
+        "id": "10",
+        "abbr": "TEN",
+        "name": "Tennessee Titans",
+        "short": "Titans"
+      },
+      "away": {
+        "id": "3",
+        "abbr": "CHI",
+        "name": "Chicago Bears",
+        "short": "Bears"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 36.5,
+        "mlHome": "-105",
+        "mlAway": "-115",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-125"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+105"
+        },
+        "over": {
+          "line": "o36.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u36.5",
+          "odds": "-108"
+        }
+      }
+    }
+  ],
+  "picks": [
+    {
+      "trendId": "astros-road-unders-after-all-star-break-ou-75",
+      "gameId": "401816719",
+      "sport": "MLB",
+      "game": "Astros at Mets",
+      "start": "2026-08-29T20:10Z",
+      "home": "New York Mets",
+      "away": "Houston Astros",
+      "team": "Astros",
+      "pick": "Under 8 (-105)",
+      "bet": "Under 8 (-105)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-154",
+        "mlAway": "+143",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+134"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-162"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-114"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-105"
+        }
+      },
+      "suggestedUnits": 3,
+      "system": "🌟Astros Road Under’s After All Star Break | O/U: <= 7.5",
+      "games": 153,
+      "winRate": 66.7,
+      "roi": 25.7,
+      "subject": "Astros",
+      "opponent": null
+    },
+    {
+      "trendId": "giants-unders-after-extra-innings",
+      "gameId": "401816744",
+      "sport": "MLB",
+      "game": "Diamondbacks at Giants",
+      "start": "2026-08-29T20:05Z",
+      "home": "San Francisco Giants",
+      "away": "Arizona Diamondbacks",
+      "team": "Giants",
+      "pick": "Under 8.5 (-112)",
+      "bet": "Under 8.5 (-112)",
+      "betType": "Under",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.5,
+        "mlHome": "+106",
+        "mlAway": "-114",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-167"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+138"
+        },
+        "over": {
+          "line": "o8.5",
+          "odds": "-107"
+        },
+        "under": {
+          "line": "u8.5",
+          "odds": "-112"
+        }
+      },
+      "suggestedUnits": 3,
+      "system": "Giants Under’s After Extra Innings",
+      "games": 279,
+      "winRate": 60.9,
+      "roi": 15.8,
+      "subject": "Giants",
+      "opponent": null
+    },
+    {
+      "trendId": "giants-favored-after-extra-innings-total-75",
+      "gameId": "401816744",
+      "sport": "MLB",
+      "game": "Diamondbacks at Giants",
+      "start": "2026-08-29T20:05Z",
+      "home": "San Francisco Giants",
+      "away": "Arizona Diamondbacks",
+      "team": "Giants",
+      "pick": "Under 8.5 (-112)",
+      "bet": "Under 8.5 (-112)",
+      "betType": "Under",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.5,
+        "mlHome": "+106",
+        "mlAway": "-114",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-167"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+138"
+        },
+        "over": {
+          "line": "o8.5",
+          "odds": "-107"
+        },
+        "under": {
+          "line": "u8.5",
+          "odds": "-112"
+        }
+      },
+      "suggestedUnits": 2,
+      "system": "Giants Favored After Extra Innings, Total 7.5+",
+      "games": 120,
+      "winRate": 67.2,
+      "roi": 27.4,
+      "subject": "Giants",
+      "opponent": null
+    },
+    {
+      "trendId": "rays-in-the-trop-vs-division-opponents-2018",
+      "gameId": "401816723",
+      "sport": "MLB",
+      "game": "Padres at Rays",
+      "start": "2026-08-29T20:10Z",
+      "home": "Tampa Bay Rays",
+      "away": "San Diego Padres",
+      "team": "Rays",
+      "pick": "Rays ML -128",
+      "bet": "Rays ML -128",
+      "betType": "Money line",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-128",
+        "mlAway": "+119",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+158"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-193"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-112"
+        }
+      },
+      "suggestedUnits": 2,
+      "system": "🐙Rays in the Trop vs Division Opponents | 2018",
+      "games": 266,
+      "winRate": 62.4,
+      "roi": 11.6,
+      "subject": "Rays",
+      "opponent": null
+    },
+    {
+      "trendId": "reds-unders-after-3-game-losing-streak",
+      "gameId": "401816726",
+      "sport": "MLB",
+      "game": "Reds at Cubs",
+      "start": "2026-08-29T18:20Z",
+      "home": "Chicago Cubs",
+      "away": "Cincinnati Reds",
+      "team": "Reds",
+      "pick": "Under 9.5 (-113)",
+      "bet": "Under 9.5 (-113)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 9.5,
+        "mlHome": "-204",
+        "mlAway": "+189",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-101"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-120"
+        },
+        "over": {
+          "line": "o9.5",
+          "odds": "-107"
+        },
+        "under": {
+          "line": "u9.5",
+          "odds": "-113"
+        }
+      },
+      "suggestedUnits": 2,
+      "system": "🔴 Reds Under’s After 3 Game Losing Streak",
+      "games": 140,
+      "winRate": 67.2,
+      "roi": 27.0,
+      "subject": "Reds",
+      "opponent": null
+    },
+    {
+      "trendId": "royals-road-dog-unders-vs-lhp",
+      "gameId": "401816720",
+      "sport": "MLB",
+      "game": "Royals at Guardians",
+      "start": "2026-08-29T20:10Z",
+      "home": "Cleveland Guardians",
+      "away": "Kansas City Royals",
+      "team": "Royals",
+      "pick": "Under 8 (-114)",
+      "bet": "Under 8 (-114)",
+      "betType": "Under",
+      "homeAway": "away",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.0,
+        "mlHome": "-159",
+        "mlAway": "+148",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+129"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-155"
+        },
+        "over": {
+          "line": "o8.0",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u8.0",
+          "odds": "-114"
+        }
+      },
+      "suggestedUnits": 2,
+      "system": "👑 Royals Road Dog Under’s vs LHP",
+      "games": 430,
+      "winRate": 57.2,
+      "roi": 8.8,
+      "subject": "Royals",
+      "opponent": null
+    },
+    {
+      "trendId": "twins-overs-after-1-run-win-140",
+      "gameId": "401816725",
+      "sport": "MLB",
+      "game": "White Sox at Twins",
+      "start": "2026-08-29T18:10Z",
+      "home": "Minnesota Twins",
+      "away": "Chicago White Sox",
+      "team": "Twins",
+      "pick": "Over 9 (-113)",
+      "bet": "Over 9 (-113)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 9.0,
+        "mlHome": "-105",
+        "mlAway": "-102",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-184"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+151"
+        },
+        "over": {
+          "line": "o9.0",
+          "odds": "-113"
+        },
+        "under": {
+          "line": "u9.0",
+          "odds": "-106"
+        }
+      },
+      "suggestedUnits": 2,
+      "system": "Twins Overs After 1 Run Win (>-140)",
+      "games": 118,
+      "winRate": 67.8,
+      "roi": 28.7,
+      "subject": "Twins",
+      "opponent": null
+    },
+    {
+      "trendId": "jonnynyc-dbacks-over-bankrollbandits",
+      "gameId": "401816744",
+      "sport": "MLB",
+      "game": "Diamondbacks at Giants",
+      "start": "2026-08-29T20:05Z",
+      "home": "San Francisco Giants",
+      "away": "Arizona Diamondbacks",
+      "team": "Diamondbacks",
+      "pick": "Over 8.5 (-107)",
+      "bet": "Over 8.5 (-107)",
+      "betType": "Over",
+      "homeAway": "away",
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 8.5,
+        "mlHome": "+106",
+        "mlAway": "-114",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-167"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+138"
+        },
+        "over": {
+          "line": "o8.5",
+          "odds": "-107"
+        },
+        "under": {
+          "line": "u8.5",
+          "odds": "-112"
+        }
+      },
+      "suggestedUnits": 0,
+      "system": "JonnyNYC Dbacks Over (BankrollBandits)",
+      "games": 14,
+      "winRate": 100.0,
+      "roi": 90.9,
+      "subject": "Diamondbacks",
+      "opponent": null
+    },
+    {
+      "trendId": "colts-score-under-20-and-were-dogs-of-3",
+      "gameId": "401873308",
+      "sport": "NFL",
+      "game": "Lions at Colts",
+      "start": "2026-08-29T17:00Z",
+      "home": "Indianapolis Colts",
+      "away": "Detroit Lions",
+      "team": "Colts",
+      "pick": "Over 36.5 (-108)",
+      "bet": "Over 36.5 (-108)",
+      "betType": "Over",
+      "homeAway": "home",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 36.5,
+        "mlHome": "-130",
+        "mlAway": "+107",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o36.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u36.5",
+          "odds": "-112"
+        }
+      },
+      "suggestedUnits": 0,
+      "system": "Colts Score Under 20 and were dogs of 3+",
+      "games": 14,
+      "winRate": 100.0,
+      "roi": 90.9,
+      "subject": "Colts",
+      "opponent": null
+    },
+    {
+      "trendId": "lions-favored-rest-advantage-overs",
+      "gameId": "401873308",
+      "sport": "NFL",
+      "game": "Lions at Colts",
+      "start": "2026-08-29T17:00Z",
+      "home": "Indianapolis Colts",
+      "away": "Detroit Lions",
+      "team": "Lions",
+      "pick": "Over 36.5 (-108)",
+      "bet": "Over 36.5 (-108)",
+      "betType": "Over",
+      "homeAway": "away",
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 36.5,
+        "mlHome": "-130",
+        "mlAway": "+107",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o36.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u36.5",
+          "odds": "-112"
+        }
+      },
+      "suggestedUnits": 0,
+      "system": "Lions Favored Rest Advantage Overs",
+      "games": 15,
+      "winRate": 100.0,
+      "roi": 90.9,
+      "subject": "Lions",
+      "opponent": null
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-15",
+  "savedAt": "2026-10-16T16:22:50.135871+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "MLB",
+      "date": "2026-10-15",
+      "gameId": "401908025",
+      "game": "Rays at Guardians",
+      "start": "2026-10-15T17:00Z",
+      "team": "Guardians",
+      "opponent": "Rays",
+      "betType": "Money line",
+      "bet": "Guardians ML (-133)",
+      "price": "-133",
+      "total": 6.5,
+      "spread": -1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 70.0,
+      "weightedRoi": 60.8,
+      "systems": [
+        {
+          "id": "SxVJ20CMiKTIXT7DL4AZ",
+          "name": "Rested playoff Teams with <56% win rate during day",
+          "record": "28-12-0",
+          "games": 40,
+          "winRate": 70.0,
+          "roi": 60.8,
+          "last10record": "5-5-0",
+          "last10profit": 0.52,
+          "conditions": [
+            "The team's win percentage is <= 56.0 for the season at the time of the game.",
+            "The team's losing streak is <= 1 at the time of the game.",
+            "The game is begins before 7 PM EST.",
+            "The team's previous game's moneyline is >= -165.0.",
+            "The team's money line is > -140",
+            "The opponent has a slugging percentage <= 0.43 for the season at the time of the game.",
+            "The game is in the playoffs.",
+            "The team is playing against an opponent in the same league.",
+            "The team is on > 0 days rest.",
+            "The opponent's win percentage is > 56.0 for the season at the time of the game.",
+            "The opponent's win percentage is < 64.0 for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

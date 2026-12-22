@@ -1,0 +1,1304 @@
+{
+  "date": "2026-10-09",
+  "label": "Friday, October 9",
+  "builtAt": "2026-10-09T23:30:39.374498+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 3 units when that system's ROI is 45% to 55%, otherwise 1",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 11,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401858487",
+      "game": "Iowa at Washington",
+      "start": "2026-10-10T01:00Z",
+      "team": "IOWA",
+      "opponent": "WAS",
+      "betType": "Over",
+      "bet": "Over 40.5 (-118)",
+      "price": "-118",
+      "total": 40.5,
+      "spread": 3,
+      "units": 3.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.9,
+      "weightedRoi": 46.9,
+      "systems": [
+        {
+          "id": "mOoJyVYsXdQ08mrOxLPA",
+          "name": "Conference Low Total Low Fav Overs After Loss and Under ",
+          "record": "60-18-0",
+          "games": 78,
+          "winRate": 76.9,
+          "roi": 46.9,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401858254",
+      "game": "Florida St at Louisville",
+      "start": "2026-10-09T23:00Z",
+      "team": "LOU",
+      "opponent": "FLST",
+      "betType": "Spread",
+      "bet": "LOU -4 (-112)",
+      "price": "-112",
+      "total": 60.5,
+      "spread": -4.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.3,
+      "weightedRoi": 41.3,
+      "systems": [
+        {
+          "id": "g8215MfUmRP9AGkpq9Sf",
+          "name": "Home Favorites Rebound, Same Rest, Mid-Season",
+          "record": "55-19-1",
+          "games": 75,
+          "winRate": 74.3,
+          "roi": 41.3,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": []
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401858487",
+      "game": "Iowa at Washington",
+      "start": "2026-10-10T01:00Z",
+      "team": "IOWA",
+      "opponent": "WAS",
+      "betType": "Over",
+      "bet": "Over 40.5 (-118)",
+      "price": "-118",
+      "total": 40.5,
+      "spread": 3,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 68.6,
+      "weightedRoi": 30.8,
+      "systems": [
+        {
+          "id": "zLCqF6F0gdI7UMCa8MWJ",
+          "name": "Low Total Games with Close Away Team Spreads Since 2023",
+          "record": "89-36-0",
+          "games": 125,
+          "winRate": 71.2,
+          "roi": 35.9,
+          "last10record": "4-6-0",
+          "last10profit": -2.6,
+          "conditions": []
+        },
+        {
+          "id": "bOOJLsGF2Al1stnUgqXU",
+          "name": "Divisional Small Total Overs After Loss and Under",
+          "record": "110-55-2",
+          "games": 167,
+          "winRate": 66.7,
+          "roi": 26.9,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401858487",
+      "game": "Iowa at Washington",
+      "start": "2026-10-10T01:00Z",
+      "team": "IOWA",
+      "opponent": "WAS",
+      "betType": "Spread",
+      "bet": "IOWA 3 (-115)",
+      "price": "-115",
+      "total": 41.5,
+      "spread": 3.0,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 71.9,
+      "weightedRoi": 36.4,
+      "systems": [
+        {
+          "id": "lQdFwh1fvQWxIDG5eldl",
+          "name": "NCAAF Big Ten Road Off ATS Loss",
+          "record": "82-32-3",
+          "games": 117,
+          "winRate": 71.9,
+          "roi": 36.4,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": null,
+      "game": "SJST vs WYO",
+      "start": null,
+      "team": "SJST",
+      "opponent": "WYO",
+      "betType": "Under",
+      "bet": "Under 42.5 (-180)",
+      "price": "-180",
+      "total": 42.5,
+      "spread": -4,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 69.6,
+      "weightedRoi": 32.5,
+      "systems": [
+        {
+          "id": "QqENKo7oQ0wYn5O9Jo3X",
+          "name": "Prime Time Small Home Fav Low Total Under\u2019s (42.5-46.5)",
+          "record": "94-41-2",
+          "games": 137,
+          "winRate": 69.6,
+          "roi": 32.5,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401860922",
+      "game": "Washington St at Utah State",
+      "start": "2026-10-10T01:00Z",
+      "team": "UTST",
+      "opponent": "WAST",
+      "betType": "Under",
+      "bet": "Under 43.5 (-105)",
+      "price": "-105",
+      "total": 43.5,
+      "spread": -3.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 69.6,
+      "weightedRoi": 32.5,
+      "systems": [
+        {
+          "id": "QqENKo7oQ0wYn5O9Jo3X",
+          "name": "Prime Time Small Home Fav Low Total Under\u2019s (42.5-46.5)",
+          "record": "94-41-2",
+          "games": 137,
+          "winRate": 69.6,
+          "roi": 32.5,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": null,
+      "game": "IWST vs BYU",
+      "start": null,
+      "team": "IWST",
+      "opponent": "BYU",
+      "betType": "Spread",
+      "bet": "IWST 11.5 (+360)",
+      "price": "+360",
+      "total": 46.5,
+      "spread": 11.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.4,
+      "weightedRoi": 30.6,
+      "systems": [
+        {
+          "id": "mW5SFgPNRIc2DdTIyADI",
+          "name": "Late-Season NCAAF Away Underdogs in Low-Scoring Conference Clashes",
+          "record": "93-43-0",
+          "games": 136,
+          "winRate": 68.4,
+          "roi": 30.6,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": null,
+      "game": "BYU vs IWST",
+      "start": null,
+      "team": "BYU",
+      "opponent": "IWST",
+      "betType": "Over",
+      "bet": "Over 46.5 (-460)",
+      "price": "-460",
+      "total": 46.5,
+      "spread": -11.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 3,
+      "angles": 3,
+      "weightedWinRate": 67.6,
+      "weightedRoi": 28.6,
+      "systems": [
+        {
+          "id": "Zds3OxhmKzwNdiO6kFB9",
+          "name": "NCAAF Home Favorites vs Unranked Non-Playoff Teams",
+          "record": "92-36-0",
+          "games": 128,
+          "winRate": 71.9,
+          "roi": 37.2,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        },
+        {
+          "id": "nGfjWRkpEVoeUcpCCocx",
+          "name": "Primetime Non-Playoff vs Playoff Home Fav Overs After Under",
+          "record": "92-37-0",
+          "games": 129,
+          "winRate": 71.3,
+          "roi": 36.1,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        },
+        {
+          "id": "ox5EMh6phviAppxVV3ft",
+          "name": "Big 12 Mid to Large Favorite Overs After Win and Under",
+          "record": "158-91-7",
+          "games": 256,
+          "winRate": 63.5,
+          "roi": 20.6,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401858254",
+      "game": "Florida St at Louisville",
+      "start": "2026-10-09T23:00Z",
+      "team": "LOU",
+      "opponent": "FLST",
+      "betType": "Spread",
+      "bet": "LOU -4 (-112)",
+      "price": "-112",
+      "total": 60.5,
+      "spread": -4.0,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.3,
+      "weightedRoi": 27.8,
+      "systems": [
+        {
+          "id": "Cgyk6BV2fW4JNgShpye4",
+          "name": "Friday Night Lights, Road Team Returns Home ",
+          "record": "99-48-4",
+          "games": 151,
+          "winRate": 67.3,
+          "roi": 27.8,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": null,
+      "game": "WYO vs SJST",
+      "start": null,
+      "team": "WYO",
+      "opponent": "SJST",
+      "betType": "Over",
+      "bet": "Over 42.5 (+151)",
+      "price": "+151",
+      "total": 42.5,
+      "spread": 4,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 26.9,
+      "systems": [
+        {
+          "id": "bOOJLsGF2Al1stnUgqXU",
+          "name": "Divisional Small Total Overs After Loss and Under",
+          "record": "110-55-2",
+          "games": 167,
+          "winRate": 66.7,
+          "roi": 26.9,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401858254",
+      "game": "Florida St at Louisville",
+      "start": "2026-10-09T23:00Z",
+      "team": "LOU",
+      "opponent": "FLST",
+      "betType": "Under",
+      "bet": "Under 60.5 (-108)",
+      "price": "-108",
+      "total": 60.5,
+      "spread": -4,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 65.1,
+      "weightedRoi": 23.8,
+      "systems": [
+        {
+          "id": "nALCMYw64gFGEVZk0IEj",
+          "name": "ACC Home Night Games Go Under After High-Scoring Outing",
+          "record": "84-45-3",
+          "games": 132,
+          "winRate": 65.1,
+          "roi": 23.8,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": null,
+      "game": "IWST vs BYU",
+      "start": null,
+      "team": "IWST",
+      "opponent": "BYU",
+      "betType": "Under",
+      "bet": "Under 46.5 (+360)",
+      "price": "+360",
+      "total": 46.5,
+      "spread": 11.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 63.1,
+      "weightedRoi": 20.5,
+      "systems": [
+        {
+          "id": "1BIhWTL1cNSzLbHtMCTO",
+          "name": "CFB Dog Under\u2019s After Allowing 42+ Points in Prev Game",
+          "record": "238-139-1",
+          "games": 378,
+          "winRate": 63.1,
+          "roi": 20.5,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401858487",
+      "game": "Iowa at Washington",
+      "start": "2026-10-10T01:00Z",
+      "team": "IOWA",
+      "opponent": "WAS",
+      "betType": "Spread",
+      "bet": "IOWA 3 (-115)",
+      "price": "-115",
+      "total": 41.5,
+      "spread": 3.0,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 71.9,
+      "weightedRoi": 36.4,
+      "systems": [
+        {
+          "id": "lQdFwh1fvQWxIDG5eldl",
+          "name": "NCAAF Big Ten Road Off ATS Loss",
+          "record": "82-32-3",
+          "games": 117,
+          "winRate": 71.9,
+          "roi": 36.4,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": null,
+      "game": "SJST vs WYO",
+      "start": null,
+      "team": "SJST",
+      "opponent": "WYO",
+      "betType": "Under",
+      "bet": "Under 42.5 (-180)",
+      "price": "-180",
+      "total": 42.5,
+      "spread": -4,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 69.6,
+      "weightedRoi": 32.5,
+      "systems": [
+        {
+          "id": "QqENKo7oQ0wYn5O9Jo3X",
+          "name": "Prime Time Small Home Fav Low Total Under\u2019s (42.5-46.5)",
+          "record": "94-41-2",
+          "games": 137,
+          "winRate": 69.6,
+          "roi": 32.5,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401860922",
+      "game": "Washington St at Utah State",
+      "start": "2026-10-10T01:00Z",
+      "team": "UTST",
+      "opponent": "WAST",
+      "betType": "Under",
+      "bet": "Under 43.5 (-105)",
+      "price": "-105",
+      "total": 43.5,
+      "spread": -3.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 69.6,
+      "weightedRoi": 32.5,
+      "systems": [
+        {
+          "id": "QqENKo7oQ0wYn5O9Jo3X",
+          "name": "Prime Time Small Home Fav Low Total Under\u2019s (42.5-46.5)",
+          "record": "94-41-2",
+          "games": 137,
+          "winRate": 69.6,
+          "roi": 32.5,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": null,
+      "game": "IWST vs BYU",
+      "start": null,
+      "team": "IWST",
+      "opponent": "BYU",
+      "betType": "Spread",
+      "bet": "IWST 11.5 (+360)",
+      "price": "+360",
+      "total": 46.5,
+      "spread": 11.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 68.4,
+      "weightedRoi": 30.6,
+      "systems": [
+        {
+          "id": "mW5SFgPNRIc2DdTIyADI",
+          "name": "Late-Season NCAAF Away Underdogs in Low-Scoring Conference Clashes",
+          "record": "93-43-0",
+          "games": 136,
+          "winRate": 68.4,
+          "roi": 30.6,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": null,
+      "game": "BYU vs IWST",
+      "start": null,
+      "team": "BYU",
+      "opponent": "IWST",
+      "betType": "Over",
+      "bet": "Over 46.5 (-460)",
+      "price": "-460",
+      "total": 46.5,
+      "spread": -11.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 3,
+      "angles": 3,
+      "weightedWinRate": 67.6,
+      "weightedRoi": 28.6,
+      "systems": [
+        {
+          "id": "Zds3OxhmKzwNdiO6kFB9",
+          "name": "NCAAF Home Favorites vs Unranked Non-Playoff Teams",
+          "record": "92-36-0",
+          "games": 128,
+          "winRate": 71.9,
+          "roi": 37.2,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        },
+        {
+          "id": "nGfjWRkpEVoeUcpCCocx",
+          "name": "Primetime Non-Playoff vs Playoff Home Fav Overs After Under",
+          "record": "92-37-0",
+          "games": 129,
+          "winRate": 71.3,
+          "roi": 36.1,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        },
+        {
+          "id": "ox5EMh6phviAppxVV3ft",
+          "name": "Big 12 Mid to Large Favorite Overs After Win and Under",
+          "record": "158-91-7",
+          "games": 256,
+          "winRate": 63.5,
+          "roi": 20.6,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401858254",
+      "game": "Florida St at Louisville",
+      "start": "2026-10-09T23:00Z",
+      "team": "LOU",
+      "opponent": "FLST",
+      "betType": "Spread",
+      "bet": "LOU -4 (-112)",
+      "price": "-112",
+      "total": 60.5,
+      "spread": -4.0,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 67.3,
+      "weightedRoi": 27.8,
+      "systems": [
+        {
+          "id": "Cgyk6BV2fW4JNgShpye4",
+          "name": "Friday Night Lights, Road Team Returns Home ",
+          "record": "99-48-4",
+          "games": 151,
+          "winRate": 67.3,
+          "roi": 27.8,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": null,
+      "game": "WYO vs SJST",
+      "start": null,
+      "team": "WYO",
+      "opponent": "SJST",
+      "betType": "Over",
+      "bet": "Over 42.5 (+151)",
+      "price": "+151",
+      "total": 42.5,
+      "spread": 4,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 26.9,
+      "systems": [
+        {
+          "id": "bOOJLsGF2Al1stnUgqXU",
+          "name": "Divisional Small Total Overs After Loss and Under",
+          "record": "110-55-2",
+          "games": 167,
+          "winRate": 66.7,
+          "roi": 26.9,
+          "last10record": "5-5-0",
+          "last10profit": -0.5,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": "401858254",
+      "game": "Florida St at Louisville",
+      "start": "2026-10-09T23:00Z",
+      "team": "LOU",
+      "opponent": "FLST",
+      "betType": "Under",
+      "bet": "Under 60.5 (-108)",
+      "price": "-108",
+      "total": 60.5,
+      "spread": -4,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 65.1,
+      "weightedRoi": 23.8,
+      "systems": [
+        {
+          "id": "nALCMYw64gFGEVZk0IEj",
+          "name": "ACC Home Night Games Go Under After High-Scoring Outing",
+          "record": "84-45-3",
+          "games": 132,
+          "winRate": 65.1,
+          "roi": 23.8,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "gameId": null,
+      "game": "IWST vs BYU",
+      "start": null,
+      "team": "IWST",
+      "opponent": "BYU",
+      "betType": "Under",
+      "bet": "Under 46.5 (+360)",
+      "price": "+360",
+      "total": 46.5,
+      "spread": 11.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 63.1,
+      "weightedRoi": 20.5,
+      "systems": [
+        {
+          "id": "1BIhWTL1cNSzLbHtMCTO",
+          "name": "CFB Dog Under\u2019s After Allowing 42+ Points in Prev Game",
+          "record": "238-139-1",
+          "games": 378,
+          "winRate": 63.1,
+          "roi": 20.5,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": []
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 4.0,
+  "games": [
+    {
+      "id": "401858254",
+      "sport": "NCAAF",
+      "start": "2026-10-09T23:00Z",
+      "name": "Florida State Seminoles at Louisville Cardinals",
+      "home": {
+        "id": "97",
+        "abbr": "LOU",
+        "name": "Louisville Cardinals",
+        "short": "Louisville",
+        "rank": null,
+        "conf": "1"
+      },
+      "away": {
+        "id": "52",
+        "abbr": "FSU",
+        "name": "Florida State Seminoles",
+        "short": "Florida St",
+        "rank": null,
+        "conf": "1"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 60.5,
+        "mlHome": "-192",
+        "mlAway": "+160",
+        "spreadHome": {
+          "line": "-4",
+          "odds": "-112"
+        },
+        "spreadAway": {
+          "line": "+4",
+          "odds": "-108"
+        },
+        "over": {
+          "line": "o60.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u60.5",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401858487",
+      "sport": "NCAAF",
+      "start": "2026-10-10T01:00Z",
+      "name": "Iowa Hawkeyes at Washington Huskies",
+      "home": {
+        "id": "264",
+        "abbr": "WASH",
+        "name": "Washington Huskies",
+        "short": "Washington",
+        "rank": null,
+        "conf": "5"
+      },
+      "away": {
+        "id": "2294",
+        "abbr": "IOWA",
+        "name": "Iowa Hawkeyes",
+        "short": "Iowa",
+        "rank": 20,
+        "conf": "5"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 40.5,
+        "mlHome": "-155",
+        "mlAway": "+130",
+        "spreadHome": {
+          "line": "-3",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+3",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o40.5",
+          "odds": "-118"
+        },
+        "under": {
+          "line": "u40.5",
+          "odds": "-102"
+        },
+        "spreadHomeNum": -3.0
+      }
+    },
+    {
+      "id": "401860922",
+      "sport": "NCAAF",
+      "start": "2026-10-10T01:00Z",
+      "name": "Washington State Cougars at Utah State Aggies",
+      "home": {
+        "id": "328",
+        "abbr": "USU",
+        "name": "Utah State Aggies",
+        "short": "Utah State",
+        "rank": null,
+        "conf": "9"
+      },
+      "away": {
+        "id": "265",
+        "abbr": "WSU",
+        "name": "Washington State Cougars",
+        "short": "Washington St",
+        "rank": null,
+        "conf": "9"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 43.5,
+        "mlHome": "-185",
+        "mlAway": "+154",
+        "spreadHome": {
+          "line": "-4",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+4",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o43.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u43.5",
+          "odds": "-105"
+        },
+        "spreadHomeNum": -4.0
+      }
+    },
+    {
+      "id": "401864519",
+      "sport": "NCAAF",
+      "start": "2026-10-10T01:00Z",
+      "name": "Wyoming Cowboys at San Jos\u00e9 State Spartans",
+      "home": {
+        "id": "23",
+        "abbr": "SJSU",
+        "name": "San Jos\u00e9 State Spartans",
+        "short": "San Jos\u00e9 St",
+        "rank": null,
+        "conf": "17"
+      },
+      "away": {
+        "id": "2751",
+        "abbr": "WYO",
+        "name": "Wyoming Cowboys",
+        "short": "Wyoming",
+        "rank": null,
+        "conf": "17"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 42.5,
+        "mlHome": "-185",
+        "mlAway": "+154",
+        "spreadHome": {
+          "line": "-4.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+4.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o42.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u42.5",
+          "odds": "-108"
+        },
+        "spreadHomeNum": -4.5
+      }
+    },
+    {
+      "id": "401856826",
+      "sport": "NCAAF",
+      "start": "2026-10-10T02:15Z",
+      "name": "Iowa State Cyclones at BYU Cougars",
+      "home": {
+        "id": "252",
+        "abbr": "BYU",
+        "name": "BYU Cougars",
+        "short": "BYU",
+        "rank": 8,
+        "conf": "4"
+      },
+      "away": {
+        "id": "66",
+        "abbr": "ISU",
+        "name": "Iowa State Cyclones",
+        "short": "Iowa State",
+        "rank": null,
+        "conf": "4"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 46.5,
+        "mlHome": "-470",
+        "mlAway": "+360",
+        "spreadHome": {
+          "line": "-11.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+11.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o46.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u46.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": -11.5
+      }
+    },
+    {
+      "id": "401898395",
+      "sport": "NBA",
+      "start": "2026-10-09T12:00Z",
+      "name": "Houston Rockets at Dallas Mavericks",
+      "home": {
+        "id": "6",
+        "abbr": "DAL",
+        "name": "Dallas Mavericks",
+        "short": "Mavericks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "10",
+        "abbr": "HOU",
+        "name": "Houston Rockets",
+        "short": "Rockets",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 231.5,
+        "mlHome": "+124",
+        "mlAway": "-148",
+        "spreadHome": {
+          "line": "+3.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "-3.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o231.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u231.5",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401908940",
+      "sport": "NBA",
+      "start": "2026-10-10T00:00Z",
+      "name": "Memphis Grizzlies at Chicago Bulls",
+      "home": {
+        "id": "4",
+        "abbr": "CHI",
+        "name": "Chicago Bulls",
+        "short": "Bulls",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "29",
+        "abbr": "MEM",
+        "name": "Memphis Grizzlies",
+        "short": "Grizzlies",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 239.5,
+        "mlHome": "-130",
+        "mlAway": "+110",
+        "spreadHome": {
+          "line": "-2.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "+2.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o239.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u239.5",
+          "odds": "-112"
+        },
+        "spreadHomeNum": -2.5
+      }
+    },
+    {
+      "id": "401892465",
+      "sport": "NHL",
+      "start": "2026-10-09T23:00Z",
+      "name": "Seattle Kraken at Detroit Red Wings",
+      "home": {
+        "id": "5",
+        "abbr": "DET",
+        "name": "Detroit Red Wings",
+        "short": "Red Wings",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "124292",
+        "abbr": "SEA",
+        "name": "Seattle Kraken",
+        "short": "Kraken",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 5.5,
+        "mlHome": "-155",
+        "mlAway": "+130",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+170"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-205"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-135"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+114"
+        }
+      }
+    },
+    {
+      "id": "401892466",
+      "sport": "NHL",
+      "start": "2026-10-09T23:00Z",
+      "name": "New York Rangers at Washington Capitals",
+      "home": {
+        "id": "23",
+        "abbr": "WSH",
+        "name": "Washington Capitals",
+        "short": "Capitals",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "13",
+        "abbr": "NYR",
+        "name": "New York Rangers",
+        "short": "Rangers",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 5.5,
+        "mlHome": "-142",
+        "mlAway": "+120",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+180"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-218"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-118"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "-102"
+        }
+      }
+    },
+    {
+      "id": "401892467",
+      "sport": "NHL",
+      "start": "2026-10-09T23:00Z",
+      "name": "Pittsburgh Penguins at Columbus Blue Jackets",
+      "home": {
+        "id": "29",
+        "abbr": "CBJ",
+        "name": "Columbus Blue Jackets",
+        "short": "Blue Jackets",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "16",
+        "abbr": "PIT",
+        "name": "Pittsburgh Penguins",
+        "short": "Penguins",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-112",
+        "mlAway": "-108",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+205"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-250"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-130"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+110"
+        }
+      }
+    },
+    {
+      "id": "401892468",
+      "sport": "NHL",
+      "start": "2026-10-10T00:00Z",
+      "name": "Anaheim Ducks at Winnipeg Jets",
+      "home": {
+        "id": "28",
+        "abbr": "WPG",
+        "name": "Winnipeg Jets",
+        "short": "Jets",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "25",
+        "abbr": "ANA",
+        "name": "Anaheim Ducks",
+        "short": "Ducks",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "mlHome": "-125",
+        "mlAway": "+105",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+205"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-250"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-102"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-118"
+        },
+        "spreadHomeNum": -125.0
+      }
+    }
+  ]
+}

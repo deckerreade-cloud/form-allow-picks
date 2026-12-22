@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-06",
+  "savedAt": "2026-11-06T20:19:23.565466+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-06",
+      "gameId": "401858510",
+      "game": "Nebraska at Illinois",
+      "start": "2026-11-07T01:00Z",
+      "team": "ILL",
+      "opponent": "NEB",
+      "betType": "Under",
+      "bet": "Under 49.5 (-108)",
+      "price": "-108",
+      "total": 49.5,
+      "spread": 4.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.6,
+      "weightedRoi": 44.2,
+      "systems": [
+        {
+          "id": "d5Muwzf8w4O3IKCCkrAF",
+          "name": "Illinois Home Dog Under\u2019s",
+          "record": "34-11-0",
+          "games": 45,
+          "winRate": 75.6,
+          "roi": 44.2,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The team is at home.",
+            "The team is ILL.",
+            "The team is the underdog.",
+            "The O/U total is set at >= 41.0.",
+            "The O/U total is set at <= 59.0."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

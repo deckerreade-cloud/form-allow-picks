@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-05",
+  "savedAt": "2026-11-04T20:29:27.737696+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-11-05",
+      "gameId": "401873037",
+      "game": "Jaguars at Ravens",
+      "start": "2026-11-06T01:15Z",
+      "team": "Ravens",
+      "opponent": "Jaguars",
+      "betType": "Spread",
+      "bet": "Ravens 8.5 (-115)",
+      "price": "-115",
+      "total": 43.5,
+      "spread": 8.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 77.4,
+      "weightedRoi": 46.3,
+      "systems": [
+        {
+          "id": "72aHV7jJY1KnD4bDRORo",
+          "name": "NFL Home Underdogs with Low Scoring Trend Against High Score",
+          "record": "48-14-2",
+          "games": 64,
+          "winRate": 77.4,
+          "roi": 46.3,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team's previous points scored < 20.",
+            "The opponent's previous points scored > 30.",
+            "The team is playing against an opponent in the same conference.",
+            "The team scores less points per game than the league average for the season at the time of the game.",
+            "The team's spread is < 11",
+            "The team is at home.",
+            "The opponent scores more points per game than the league average for the season at the time of the game.",
+            "The season is > 2013.",
+            "The team's spread is > -3",
+            "The team's winning percentage is less than their opponent's.",
+            "The team's win percentage is < 60 for the season at the time of the game.",
+            "The O/U total is set at < 49."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

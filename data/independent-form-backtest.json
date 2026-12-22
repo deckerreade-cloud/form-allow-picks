@@ -1,0 +1,1425 @@
+{
+  "builtAt": "2026-09-09T04:52:58.146820Z",
+  "method": "ESPN completed games. Last-game form only. Train=2025, holdout=2026. Keep if both splits lift, holdout n>=40, holdout lift>=5pp, shrunk edge>=2%.",
+  "soccer": {
+    "games": 5978,
+    "baselineO25": 54.7,
+    "baselineAway15": 77.6,
+    "kept": [
+      {
+        "name": "Home lost last by 3+ on the road \u2192 away +1.5",
+        "baseline": 0.7763466042154566,
+        "note": "Cologne setup. Result cover, not posted juice.",
+        "train": {
+          "name": "Home lost last by 3+ on the road \u2192 away +1.5",
+          "n": 258,
+          "wins": 209,
+          "losses": 49,
+          "winRate": 81.0,
+          "baseline": 77.6,
+          "lift": 3.4,
+          "shrunk": 80.2,
+          "shrunkEdge": 2.6,
+          "note": "Cologne setup. Result cover, not posted juice."
+        },
+        "holdout": {
+          "name": "Home lost last by 3+ on the road \u2192 away +1.5",
+          "n": 196,
+          "wins": 165,
+          "losses": 31,
+          "winRate": 84.2,
+          "baseline": 77.6,
+          "lift": 6.5,
+          "shrunk": 82.3,
+          "shrunkEdge": 4.7,
+          "note": "Cologne setup. Result cover, not posted juice."
+        },
+        "all": {
+          "name": "Home lost last by 3+ on the road \u2192 away +1.5",
+          "n": 454,
+          "wins": 374,
+          "losses": 80,
+          "winRate": 82.4,
+          "baseline": 77.6,
+          "lift": 4.7,
+          "shrunk": 81.7,
+          "shrunkEdge": 4.0,
+          "note": "Cologne setup. Result cover, not posted juice."
+        }
+      },
+      {
+        "name": "Home lost last by 3+ (any venue) \u2192 away +1.5",
+        "baseline": 0.7763466042154566,
+        "note": "Venue-blind blowout fade.",
+        "train": {
+          "name": "Home lost last by 3+ (any venue) \u2192 away +1.5",
+          "n": 292,
+          "wins": 237,
+          "losses": 55,
+          "winRate": 81.2,
+          "baseline": 77.6,
+          "lift": 3.5,
+          "shrunk": 80.4,
+          "shrunkEdge": 2.8,
+          "note": "Venue-blind blowout fade."
+        },
+        "holdout": {
+          "name": "Home lost last by 3+ (any venue) \u2192 away +1.5",
+          "n": 222,
+          "wins": 185,
+          "losses": 37,
+          "winRate": 83.3,
+          "baseline": 77.6,
+          "lift": 5.7,
+          "shrunk": 81.8,
+          "shrunkEdge": 4.2,
+          "note": "Venue-blind blowout fade."
+        },
+        "all": {
+          "name": "Home lost last by 3+ (any venue) \u2192 away +1.5",
+          "n": 514,
+          "wins": 422,
+          "losses": 92,
+          "winRate": 82.1,
+          "baseline": 77.6,
+          "lift": 4.5,
+          "shrunk": 81.5,
+          "shrunkEdge": 3.9,
+          "note": "Venue-blind blowout fade."
+        }
+      },
+      {
+        "name": "UCL only: both last over 2.5 \u2192 next over 2.5",
+        "baseline": 0.5466711274673804,
+        "note": "League-phase scoring after two overs.",
+        "train": {
+          "name": "UCL only: both last over 2.5 \u2192 next over 2.5",
+          "n": 64,
+          "wins": 38,
+          "losses": 26,
+          "winRate": 59.4,
+          "baseline": 54.7,
+          "lift": 4.7,
+          "shrunk": 56.8,
+          "shrunkEdge": 2.1,
+          "note": "League-phase scoring after two overs."
+        },
+        "holdout": {
+          "name": "UCL only: both last over 2.5 \u2192 next over 2.5",
+          "n": 40,
+          "wins": 29,
+          "losses": 11,
+          "winRate": 72.5,
+          "baseline": 54.7,
+          "lift": 17.8,
+          "shrunk": 60.6,
+          "shrunkEdge": 5.9,
+          "note": "League-phase scoring after two overs."
+        },
+        "all": {
+          "name": "UCL only: both last over 2.5 \u2192 next over 2.5",
+          "n": 104,
+          "wins": 67,
+          "losses": 37,
+          "winRate": 64.4,
+          "baseline": 54.7,
+          "lift": 9.8,
+          "shrunk": 60.2,
+          "shrunkEdge": 5.5,
+          "note": "League-phase scoring after two overs."
+        }
+      },
+      {
+        "name": "UCL only: next over 2.5 (no form filter)",
+        "baseline": 0.5466711274673804,
+        "note": "Raw UCL over 2.5 vs domestic baseline.",
+        "train": {
+          "name": "UCL only: next over 2.5 (no form filter)",
+          "n": 173,
+          "wins": 119,
+          "losses": 54,
+          "winRate": 68.8,
+          "baseline": 54.7,
+          "lift": 14.1,
+          "shrunk": 64.3,
+          "shrunkEdge": 9.7,
+          "note": "Raw UCL over 2.5 vs domestic baseline."
+        },
+        "holdout": {
+          "name": "UCL only: next over 2.5 (no form filter)",
+          "n": 86,
+          "wins": 55,
+          "losses": 31,
+          "winRate": 64.0,
+          "baseline": 54.7,
+          "lift": 9.3,
+          "shrunk": 59.5,
+          "shrunkEdge": 4.8,
+          "note": "Raw UCL over 2.5 vs domestic baseline."
+        },
+        "all": {
+          "name": "UCL only: next over 2.5 (no form filter)",
+          "n": 259,
+          "wins": 174,
+          "losses": 85,
+          "winRate": 67.2,
+          "baseline": 54.7,
+          "lift": 12.5,
+          "shrunk": 64.2,
+          "shrunkEdge": 9.6,
+          "note": "Raw UCL over 2.5 vs domestic baseline."
+        }
+      }
+    ],
+    "all": [
+      {
+        "name": "Home lost last by 3+ on the road \u2192 away +1.5",
+        "baseline": 0.7763466042154566,
+        "note": "Cologne setup. Result cover, not posted juice.",
+        "train": {
+          "name": "Home lost last by 3+ on the road \u2192 away +1.5",
+          "n": 258,
+          "wins": 209,
+          "losses": 49,
+          "winRate": 81.0,
+          "baseline": 77.6,
+          "lift": 3.4,
+          "shrunk": 80.2,
+          "shrunkEdge": 2.6,
+          "note": "Cologne setup. Result cover, not posted juice."
+        },
+        "holdout": {
+          "name": "Home lost last by 3+ on the road \u2192 away +1.5",
+          "n": 196,
+          "wins": 165,
+          "losses": 31,
+          "winRate": 84.2,
+          "baseline": 77.6,
+          "lift": 6.5,
+          "shrunk": 82.3,
+          "shrunkEdge": 4.7,
+          "note": "Cologne setup. Result cover, not posted juice."
+        },
+        "all": {
+          "name": "Home lost last by 3+ on the road \u2192 away +1.5",
+          "n": 454,
+          "wins": 374,
+          "losses": 80,
+          "winRate": 82.4,
+          "baseline": 77.6,
+          "lift": 4.7,
+          "shrunk": 81.7,
+          "shrunkEdge": 4.0,
+          "note": "Cologne setup. Result cover, not posted juice."
+        }
+      },
+      {
+        "name": "Home lost last by 3+ at home \u2192 away +1.5",
+        "baseline": 0.7763466042154566,
+        "note": "Same margin, previous game was at home.",
+        "train": {
+          "name": "Home lost last by 3+ at home \u2192 away +1.5",
+          "n": 34,
+          "wins": 28,
+          "losses": 6,
+          "winRate": 82.4,
+          "baseline": 77.6,
+          "lift": 4.7,
+          "shrunk": 79.0,
+          "shrunkEdge": 1.4,
+          "note": "Same margin, previous game was at home."
+        },
+        "holdout": {
+          "name": "Home lost last by 3+ at home \u2192 away +1.5",
+          "n": 26,
+          "wins": 20,
+          "losses": 6,
+          "winRate": 76.9,
+          "baseline": 77.6,
+          "lift": -0.7,
+          "shrunk": 77.5,
+          "shrunkEdge": -0.2,
+          "note": "Same margin, previous game was at home."
+        },
+        "all": {
+          "name": "Home lost last by 3+ at home \u2192 away +1.5",
+          "n": 60,
+          "wins": 48,
+          "losses": 12,
+          "winRate": 80.0,
+          "baseline": 77.6,
+          "lift": 2.4,
+          "shrunk": 78.6,
+          "shrunkEdge": 1.0,
+          "note": "Same margin, previous game was at home."
+        }
+      },
+      {
+        "name": "Home lost last by 3+ (any venue) \u2192 away +1.5",
+        "baseline": 0.7763466042154566,
+        "note": "Venue-blind blowout fade.",
+        "train": {
+          "name": "Home lost last by 3+ (any venue) \u2192 away +1.5",
+          "n": 292,
+          "wins": 237,
+          "losses": 55,
+          "winRate": 81.2,
+          "baseline": 77.6,
+          "lift": 3.5,
+          "shrunk": 80.4,
+          "shrunkEdge": 2.8,
+          "note": "Venue-blind blowout fade."
+        },
+        "holdout": {
+          "name": "Home lost last by 3+ (any venue) \u2192 away +1.5",
+          "n": 222,
+          "wins": 185,
+          "losses": 37,
+          "winRate": 83.3,
+          "baseline": 77.6,
+          "lift": 5.7,
+          "shrunk": 81.8,
+          "shrunkEdge": 4.2,
+          "note": "Venue-blind blowout fade."
+        },
+        "all": {
+          "name": "Home lost last by 3+ (any venue) \u2192 away +1.5",
+          "n": 514,
+          "wins": 422,
+          "losses": 92,
+          "winRate": 82.1,
+          "baseline": 77.6,
+          "lift": 4.5,
+          "shrunk": 81.5,
+          "shrunkEdge": 3.9,
+          "note": "Venue-blind blowout fade."
+        }
+      },
+      {
+        "name": "Away lost last by 3+ on the road \u2192 home +1.5",
+        "baseline": 0.8624958179993308,
+        "note": "Visitor just got smashed away; home +1.5.",
+        "train": {
+          "name": "Away lost last by 3+ on the road \u2192 home +1.5",
+          "n": 66,
+          "wins": 56,
+          "losses": 10,
+          "winRate": 84.8,
+          "baseline": 86.2,
+          "lift": -1.4,
+          "shrunk": 85.6,
+          "shrunkEdge": -0.6,
+          "note": "Visitor just got smashed away; home +1.5."
+        },
+        "holdout": {
+          "name": "Away lost last by 3+ on the road \u2192 home +1.5",
+          "n": 67,
+          "wins": 57,
+          "losses": 10,
+          "winRate": 85.1,
+          "baseline": 86.2,
+          "lift": -1.2,
+          "shrunk": 85.7,
+          "shrunkEdge": -0.5,
+          "note": "Visitor just got smashed away; home +1.5."
+        },
+        "all": {
+          "name": "Away lost last by 3+ on the road \u2192 home +1.5",
+          "n": 133,
+          "wins": 113,
+          "losses": 20,
+          "winRate": 85.0,
+          "baseline": 86.2,
+          "lift": -1.3,
+          "shrunk": 85.4,
+          "shrunkEdge": -0.8,
+          "note": "Visitor just got smashed away; home +1.5."
+        }
+      },
+      {
+        "name": "Both last under 2.5 \u2192 next over 2.5",
+        "baseline": 0.5466711274673804,
+        "note": "Mean reversion on quiet games.",
+        "train": {
+          "name": "Both last under 2.5 \u2192 next over 2.5",
+          "n": 757,
+          "wins": 387,
+          "losses": 370,
+          "winRate": 51.1,
+          "baseline": 54.7,
+          "lift": -3.5,
+          "shrunk": 51.5,
+          "shrunkEdge": -3.2,
+          "note": "Mean reversion on quiet games."
+        },
+        "holdout": {
+          "name": "Both last under 2.5 \u2192 next over 2.5",
+          "n": 483,
+          "wins": 272,
+          "losses": 211,
+          "winRate": 56.3,
+          "baseline": 54.7,
+          "lift": 1.6,
+          "shrunk": 56.1,
+          "shrunkEdge": 1.4,
+          "note": "Mean reversion on quiet games."
+        },
+        "all": {
+          "name": "Both last under 2.5 \u2192 next over 2.5",
+          "n": 1240,
+          "wins": 659,
+          "losses": 581,
+          "winRate": 53.1,
+          "baseline": 54.7,
+          "lift": -1.5,
+          "shrunk": 53.2,
+          "shrunkEdge": -1.4,
+          "note": "Mean reversion on quiet games."
+        }
+      },
+      {
+        "name": "Both last over 2.5 \u2192 next over 2.5",
+        "baseline": 0.5466711274673804,
+        "note": "Hot totals stay hot?",
+        "train": {
+          "name": "Both last over 2.5 \u2192 next over 2.5",
+          "n": 975,
+          "wins": 534,
+          "losses": 441,
+          "winRate": 54.8,
+          "baseline": 54.7,
+          "lift": 0.1,
+          "shrunk": 54.8,
+          "shrunkEdge": 0.1,
+          "note": "Hot totals stay hot?"
+        },
+        "holdout": {
+          "name": "Both last over 2.5 \u2192 next over 2.5",
+          "n": 777,
+          "wins": 453,
+          "losses": 324,
+          "winRate": 58.3,
+          "baseline": 54.7,
+          "lift": 3.6,
+          "shrunk": 58.0,
+          "shrunkEdge": 3.3,
+          "note": "Hot totals stay hot?"
+        },
+        "all": {
+          "name": "Both last over 2.5 \u2192 next over 2.5",
+          "n": 1752,
+          "wins": 987,
+          "losses": 765,
+          "winRate": 56.3,
+          "baseline": 54.7,
+          "lift": 1.7,
+          "shrunk": 56.3,
+          "shrunkEdge": 1.6,
+          "note": "Hot totals stay hot?"
+        }
+      },
+      {
+        "name": "Both last over 2.5 \u2192 next under 2.5",
+        "baseline": 0.45332887253261955,
+        "note": "Mean reversion the other way.",
+        "train": {
+          "name": "Both last over 2.5 \u2192 next under 2.5",
+          "n": 975,
+          "wins": 441,
+          "losses": 534,
+          "winRate": 45.2,
+          "baseline": 45.3,
+          "lift": -0.1,
+          "shrunk": 45.2,
+          "shrunkEdge": -0.1,
+          "note": "Mean reversion the other way."
+        },
+        "holdout": {
+          "name": "Both last over 2.5 \u2192 next under 2.5",
+          "n": 777,
+          "wins": 324,
+          "losses": 453,
+          "winRate": 41.7,
+          "baseline": 45.3,
+          "lift": -3.6,
+          "shrunk": 42.0,
+          "shrunkEdge": -3.3,
+          "note": "Mean reversion the other way."
+        },
+        "all": {
+          "name": "Both last over 2.5 \u2192 next under 2.5",
+          "n": 1752,
+          "wins": 765,
+          "losses": 987,
+          "winRate": 43.7,
+          "baseline": 45.3,
+          "lift": -1.7,
+          "shrunk": 43.7,
+          "shrunkEdge": -1.6,
+          "note": "Mean reversion the other way."
+        }
+      },
+      {
+        "name": "Home failed to score last \u2192 next over 2.5",
+        "baseline": 0.5466711274673804,
+        "note": "Blank then bounce in goals.",
+        "train": {
+          "name": "Home failed to score last \u2192 next over 2.5",
+          "n": 940,
+          "wins": 485,
+          "losses": 455,
+          "winRate": 51.6,
+          "baseline": 54.7,
+          "lift": -3.1,
+          "shrunk": 51.8,
+          "shrunkEdge": -2.8,
+          "note": "Blank then bounce in goals."
+        },
+        "holdout": {
+          "name": "Home failed to score last \u2192 next over 2.5",
+          "n": 629,
+          "wins": 344,
+          "losses": 285,
+          "winRate": 54.7,
+          "baseline": 54.7,
+          "lift": 0.0,
+          "shrunk": 54.7,
+          "shrunkEdge": 0.0,
+          "note": "Blank then bounce in goals."
+        },
+        "all": {
+          "name": "Home failed to score last \u2192 next over 2.5",
+          "n": 1569,
+          "wins": 829,
+          "losses": 740,
+          "winRate": 52.8,
+          "baseline": 54.7,
+          "lift": -1.8,
+          "shrunk": 52.9,
+          "shrunkEdge": -1.7,
+          "note": "Blank then bounce in goals."
+        }
+      },
+      {
+        "name": "Home failed to score last \u2192 next under 2.5",
+        "baseline": 0.45332887253261955,
+        "note": "The Genoa under that we scratched.",
+        "train": {
+          "name": "Home failed to score last \u2192 next under 2.5",
+          "n": 940,
+          "wins": 455,
+          "losses": 485,
+          "winRate": 48.4,
+          "baseline": 45.3,
+          "lift": 3.1,
+          "shrunk": 48.2,
+          "shrunkEdge": 2.8,
+          "note": "The Genoa under that we scratched."
+        },
+        "holdout": {
+          "name": "Home failed to score last \u2192 next under 2.5",
+          "n": 629,
+          "wins": 285,
+          "losses": 344,
+          "winRate": 45.3,
+          "baseline": 45.3,
+          "lift": -0.0,
+          "shrunk": 45.3,
+          "shrunkEdge": -0.0,
+          "note": "The Genoa under that we scratched."
+        },
+        "all": {
+          "name": "Home failed to score last \u2192 next under 2.5",
+          "n": 1569,
+          "wins": 740,
+          "losses": 829,
+          "winRate": 47.2,
+          "baseline": 45.3,
+          "lift": 1.8,
+          "shrunk": 47.1,
+          "shrunkEdge": 1.7,
+          "note": "The Genoa under that we scratched."
+        }
+      },
+      {
+        "name": "Away scored last \u2192 away ML / X2",
+        "baseline": 0.5675811308129809,
+        "note": "LOOK away-after-scoring. Club replication test.",
+        "train": {
+          "name": "Away scored last \u2192 away ML / X2",
+          "n": 2589,
+          "wins": 1477,
+          "losses": 1112,
+          "winRate": 57.0,
+          "baseline": 56.8,
+          "lift": 0.3,
+          "shrunk": 57.0,
+          "shrunkEdge": 0.3,
+          "note": "LOOK away-after-scoring. Club replication test."
+        },
+        "holdout": {
+          "name": "Away scored last \u2192 away ML / X2",
+          "n": 1849,
+          "wins": 1059,
+          "losses": 790,
+          "winRate": 57.3,
+          "baseline": 56.8,
+          "lift": 0.5,
+          "shrunk": 57.3,
+          "shrunkEdge": 0.5,
+          "note": "LOOK away-after-scoring. Club replication test."
+        },
+        "all": {
+          "name": "Away scored last \u2192 away ML / X2",
+          "n": 4438,
+          "wins": 2536,
+          "losses": 1902,
+          "winRate": 57.1,
+          "baseline": 56.8,
+          "lift": 0.4,
+          "shrunk": 57.1,
+          "shrunkEdge": 0.4,
+          "note": "LOOK away-after-scoring. Club replication test."
+        }
+      },
+      {
+        "name": "Away scored 2+ last \u2192 next over 2.5",
+        "baseline": 0.5466711274673804,
+        "note": "Visitor coming in hot in attack.",
+        "train": {
+          "name": "Away scored 2+ last \u2192 next over 2.5",
+          "n": 1446,
+          "wins": 781,
+          "losses": 665,
+          "winRate": 54.0,
+          "baseline": 54.7,
+          "lift": -0.7,
+          "shrunk": 54.0,
+          "shrunkEdge": -0.6,
+          "note": "Visitor coming in hot in attack."
+        },
+        "holdout": {
+          "name": "Away scored 2+ last \u2192 next over 2.5",
+          "n": 1068,
+          "wins": 605,
+          "losses": 463,
+          "winRate": 56.6,
+          "baseline": 54.7,
+          "lift": 2.0,
+          "shrunk": 56.5,
+          "shrunkEdge": 1.8,
+          "note": "Visitor coming in hot in attack."
+        },
+        "all": {
+          "name": "Away scored 2+ last \u2192 next over 2.5",
+          "n": 2514,
+          "wins": 1386,
+          "losses": 1128,
+          "winRate": 55.1,
+          "baseline": 54.7,
+          "lift": 0.5,
+          "shrunk": 55.1,
+          "shrunkEdge": 0.4,
+          "note": "Visitor coming in hot in attack."
+        }
+      },
+      {
+        "name": "Home kept a clean sheet last \u2192 next under 2.5",
+        "baseline": 0.45332887253261955,
+        "note": "Defensive hangover / form.",
+        "train": {
+          "name": "Home kept a clean sheet last \u2192 next under 2.5",
+          "n": 804,
+          "wins": 347,
+          "losses": 457,
+          "winRate": 43.2,
+          "baseline": 45.3,
+          "lift": -2.2,
+          "shrunk": 43.4,
+          "shrunkEdge": -2.0,
+          "note": "Defensive hangover / form."
+        },
+        "holdout": {
+          "name": "Home kept a clean sheet last \u2192 next under 2.5",
+          "n": 554,
+          "wins": 249,
+          "losses": 305,
+          "winRate": 44.9,
+          "baseline": 45.3,
+          "lift": -0.4,
+          "shrunk": 45.0,
+          "shrunkEdge": -0.3,
+          "note": "Defensive hangover / form."
+        },
+        "all": {
+          "name": "Home kept a clean sheet last \u2192 next under 2.5",
+          "n": 1358,
+          "wins": 596,
+          "losses": 762,
+          "winRate": 43.9,
+          "baseline": 45.3,
+          "lift": -1.4,
+          "shrunk": 44.0,
+          "shrunkEdge": -1.4,
+          "note": "Defensive hangover / form."
+        }
+      },
+      {
+        "name": "Both kept a clean sheet last \u2192 next under 2.5",
+        "baseline": 0.45332887253261955,
+        "note": "Two stingy last games.",
+        "train": {
+          "name": "Both kept a clean sheet last \u2192 next under 2.5",
+          "n": 216,
+          "wins": 89,
+          "losses": 127,
+          "winRate": 41.2,
+          "baseline": 45.3,
+          "lift": -4.1,
+          "shrunk": 42.3,
+          "shrunkEdge": -3.0,
+          "note": "Two stingy last games."
+        },
+        "holdout": {
+          "name": "Both kept a clean sheet last \u2192 next under 2.5",
+          "n": 158,
+          "wins": 78,
+          "losses": 80,
+          "winRate": 49.4,
+          "baseline": 45.3,
+          "lift": 4.0,
+          "shrunk": 48.0,
+          "shrunkEdge": 2.7,
+          "note": "Two stingy last games."
+        },
+        "all": {
+          "name": "Both kept a clean sheet last \u2192 next under 2.5",
+          "n": 374,
+          "wins": 167,
+          "losses": 207,
+          "winRate": 44.7,
+          "baseline": 45.3,
+          "lift": -0.7,
+          "shrunk": 44.8,
+          "shrunkEdge": -0.6,
+          "note": "Two stingy last games."
+        }
+      },
+      {
+        "name": "Home won last by 3+ away \u2192 next under 2.5",
+        "baseline": 0.45332887253261955,
+        "note": "Hangover after a road thrashing win.",
+        "train": {
+          "name": "Home won last by 3+ away \u2192 next under 2.5",
+          "n": 148,
+          "wins": 63,
+          "losses": 85,
+          "winRate": 42.6,
+          "baseline": 45.3,
+          "lift": -2.8,
+          "shrunk": 43.5,
+          "shrunkEdge": -1.8,
+          "note": "Hangover after a road thrashing win."
+        },
+        "holdout": {
+          "name": "Home won last by 3+ away \u2192 next under 2.5",
+          "n": 85,
+          "wins": 31,
+          "losses": 54,
+          "winRate": 36.5,
+          "baseline": 45.3,
+          "lift": -8.9,
+          "shrunk": 40.8,
+          "shrunkEdge": -4.6,
+          "note": "Hangover after a road thrashing win."
+        },
+        "all": {
+          "name": "Home won last by 3+ away \u2192 next under 2.5",
+          "n": 233,
+          "wins": 94,
+          "losses": 139,
+          "winRate": 40.3,
+          "baseline": 45.3,
+          "lift": -5.0,
+          "shrunk": 41.6,
+          "shrunkEdge": -3.7,
+          "note": "Hangover after a road thrashing win."
+        }
+      },
+      {
+        "name": "Home conceded 3+ last \u2192 next over 2.5",
+        "baseline": 0.5466711274673804,
+        "note": "Leaking side, next total.",
+        "train": {
+          "name": "Home conceded 3+ last \u2192 next over 2.5",
+          "n": 640,
+          "wins": 347,
+          "losses": 293,
+          "winRate": 54.2,
+          "baseline": 54.7,
+          "lift": -0.4,
+          "shrunk": 54.3,
+          "shrunkEdge": -0.4,
+          "note": "Leaking side, next total."
+        },
+        "holdout": {
+          "name": "Home conceded 3+ last \u2192 next over 2.5",
+          "n": 479,
+          "wins": 287,
+          "losses": 192,
+          "winRate": 59.9,
+          "baseline": 54.7,
+          "lift": 5.2,
+          "shrunk": 59.2,
+          "shrunkEdge": 4.5,
+          "note": "Leaking side, next total."
+        },
+        "all": {
+          "name": "Home conceded 3+ last \u2192 next over 2.5",
+          "n": 1119,
+          "wins": 634,
+          "losses": 485,
+          "winRate": 56.7,
+          "baseline": 54.7,
+          "lift": 2.0,
+          "shrunk": 56.5,
+          "shrunkEdge": 1.9,
+          "note": "Leaking side, next total."
+        }
+      },
+      {
+        "name": "Last two games for home both over 2.5 \u2192 next over 2.5",
+        "baseline": 0.5466711274673804,
+        "note": "Placeholder skipped in report if identical to weaker angle.",
+        "train": {
+          "name": "Last two games for home both over 2.5 \u2192 next over 2.5",
+          "n": 1853,
+          "wins": 999,
+          "losses": 854,
+          "winRate": 53.9,
+          "baseline": 54.7,
+          "lift": -0.8,
+          "shrunk": 53.9,
+          "shrunkEdge": -0.7,
+          "note": "Placeholder skipped in report if identical to weaker angle."
+        },
+        "holdout": {
+          "name": "Last two games for home both over 2.5 \u2192 next over 2.5",
+          "n": 1331,
+          "wins": 775,
+          "losses": 556,
+          "winRate": 58.2,
+          "baseline": 54.7,
+          "lift": 3.6,
+          "shrunk": 58.0,
+          "shrunkEdge": 3.4,
+          "note": "Placeholder skipped in report if identical to weaker angle."
+        },
+        "all": {
+          "name": "Last two games for home both over 2.5 \u2192 next over 2.5",
+          "n": 3184,
+          "wins": 1774,
+          "losses": 1410,
+          "winRate": 55.7,
+          "baseline": 54.7,
+          "lift": 1.0,
+          "shrunk": 55.7,
+          "shrunkEdge": 1.0,
+          "note": "Placeholder skipped in report if identical to weaker angle."
+        }
+      },
+      {
+        "name": "UCL only: both last over 2.5 \u2192 next over 2.5",
+        "baseline": 0.5466711274673804,
+        "note": "League-phase scoring after two overs.",
+        "train": {
+          "name": "UCL only: both last over 2.5 \u2192 next over 2.5",
+          "n": 64,
+          "wins": 38,
+          "losses": 26,
+          "winRate": 59.4,
+          "baseline": 54.7,
+          "lift": 4.7,
+          "shrunk": 56.8,
+          "shrunkEdge": 2.1,
+          "note": "League-phase scoring after two overs."
+        },
+        "holdout": {
+          "name": "UCL only: both last over 2.5 \u2192 next over 2.5",
+          "n": 40,
+          "wins": 29,
+          "losses": 11,
+          "winRate": 72.5,
+          "baseline": 54.7,
+          "lift": 17.8,
+          "shrunk": 60.6,
+          "shrunkEdge": 5.9,
+          "note": "League-phase scoring after two overs."
+        },
+        "all": {
+          "name": "UCL only: both last over 2.5 \u2192 next over 2.5",
+          "n": 104,
+          "wins": 67,
+          "losses": 37,
+          "winRate": 64.4,
+          "baseline": 54.7,
+          "lift": 9.8,
+          "shrunk": 60.2,
+          "shrunkEdge": 5.5,
+          "note": "League-phase scoring after two overs."
+        }
+      },
+      {
+        "name": "UCL only: next over 2.5 (no form filter)",
+        "baseline": 0.5466711274673804,
+        "note": "Raw UCL over 2.5 vs domestic baseline.",
+        "train": {
+          "name": "UCL only: next over 2.5 (no form filter)",
+          "n": 173,
+          "wins": 119,
+          "losses": 54,
+          "winRate": 68.8,
+          "baseline": 54.7,
+          "lift": 14.1,
+          "shrunk": 64.3,
+          "shrunkEdge": 9.7,
+          "note": "Raw UCL over 2.5 vs domestic baseline."
+        },
+        "holdout": {
+          "name": "UCL only: next over 2.5 (no form filter)",
+          "n": 86,
+          "wins": 55,
+          "losses": 31,
+          "winRate": 64.0,
+          "baseline": 54.7,
+          "lift": 9.3,
+          "shrunk": 59.5,
+          "shrunkEdge": 4.8,
+          "note": "Raw UCL over 2.5 vs domestic baseline."
+        },
+        "all": {
+          "name": "UCL only: next over 2.5 (no form filter)",
+          "n": 259,
+          "wins": 174,
+          "losses": 85,
+          "winRate": 67.2,
+          "baseline": 54.7,
+          "lift": 12.5,
+          "shrunk": 64.2,
+          "shrunkEdge": 9.6,
+          "note": "Raw UCL over 2.5 vs domestic baseline."
+        }
+      },
+      {
+        "name": "Home lost last on the road (any margin) \u2192 away +1.5",
+        "baseline": 0.7763466042154566,
+        "note": "Weaker version of Cologne.",
+        "train": {
+          "name": "Home lost last on the road (any margin) \u2192 away +1.5",
+          "n": 1182,
+          "wins": 970,
+          "losses": 212,
+          "winRate": 82.1,
+          "baseline": 77.6,
+          "lift": 4.4,
+          "shrunk": 81.8,
+          "shrunkEdge": 4.1,
+          "note": "Weaker version of Cologne."
+        },
+        "holdout": {
+          "name": "Home lost last on the road (any margin) \u2192 away +1.5",
+          "n": 773,
+          "wins": 628,
+          "losses": 145,
+          "winRate": 81.2,
+          "baseline": 77.6,
+          "lift": 3.6,
+          "shrunk": 80.9,
+          "shrunkEdge": 3.3,
+          "note": "Weaker version of Cologne."
+        },
+        "all": {
+          "name": "Home lost last on the road (any margin) \u2192 away +1.5",
+          "n": 1955,
+          "wins": 1598,
+          "losses": 357,
+          "winRate": 81.7,
+          "baseline": 77.6,
+          "lift": 4.1,
+          "shrunk": 81.6,
+          "shrunkEdge": 3.9,
+          "note": "Weaker version of Cologne."
+        }
+      },
+      {
+        "name": "Away failed to score last \u2192 next under 2.5",
+        "baseline": 0.45332887253261955,
+        "note": "Visitor just blanked.",
+        "train": {
+          "name": "Away failed to score last \u2192 next under 2.5",
+          "n": 833,
+          "wins": 388,
+          "losses": 445,
+          "winRate": 46.6,
+          "baseline": 45.3,
+          "lift": 1.2,
+          "shrunk": 46.5,
+          "shrunkEdge": 1.1,
+          "note": "Visitor just blanked."
+        },
+        "holdout": {
+          "name": "Away failed to score last \u2192 next under 2.5",
+          "n": 547,
+          "wins": 243,
+          "losses": 304,
+          "winRate": 44.4,
+          "baseline": 45.3,
+          "lift": -0.9,
+          "shrunk": 44.5,
+          "shrunkEdge": -0.8,
+          "note": "Visitor just blanked."
+        },
+        "all": {
+          "name": "Away failed to score last \u2192 next under 2.5",
+          "n": 1380,
+          "wins": 631,
+          "losses": 749,
+          "winRate": 45.7,
+          "baseline": 45.3,
+          "lift": 0.4,
+          "shrunk": 45.7,
+          "shrunkEdge": 0.4,
+          "note": "Visitor just blanked."
+        }
+      }
+    ]
+  },
+  "mlb": {
+    "games": 3860,
+    "baselineAwayRL": 64.0,
+    "baselineU85": 51.2,
+    "kept": [],
+    "all": [
+      {
+        "name": "Home won last by 5+ \u2192 visitor +1.5",
+        "baseline": 0.6398963730569949,
+        "note": "Known MLB setup. Home hangover on the run line.",
+        "train": {
+          "name": "Home won last by 5+ \u2192 visitor +1.5",
+          "n": 235,
+          "wins": 149,
+          "losses": 86,
+          "winRate": 63.4,
+          "baseline": 64.0,
+          "lift": -0.6,
+          "shrunk": 63.6,
+          "shrunkEdge": -0.4,
+          "note": "Known MLB setup. Home hangover on the run line."
+        },
+        "holdout": {
+          "name": "Home won last by 5+ \u2192 visitor +1.5",
+          "n": 217,
+          "wins": 151,
+          "losses": 66,
+          "winRate": 69.6,
+          "baseline": 64.0,
+          "lift": 5.6,
+          "shrunk": 68.1,
+          "shrunkEdge": 4.1,
+          "note": "Known MLB setup. Home hangover on the run line."
+        },
+        "all": {
+          "name": "Home won last by 5+ \u2192 visitor +1.5",
+          "n": 452,
+          "wins": 300,
+          "losses": 152,
+          "winRate": 66.4,
+          "baseline": 64.0,
+          "lift": 2.4,
+          "shrunk": 66.0,
+          "shrunkEdge": 2.0,
+          "note": "Known MLB setup. Home hangover on the run line."
+        }
+      },
+      {
+        "name": "Home won last by 5+ (any venue) \u2192 visitor +1.5",
+        "baseline": 0.6398963730569949,
+        "note": "Venue-blind version.",
+        "train": {
+          "name": "Home won last by 5+ (any venue) \u2192 visitor +1.5",
+          "n": 272,
+          "wins": 172,
+          "losses": 100,
+          "winRate": 63.2,
+          "baseline": 64.0,
+          "lift": -0.8,
+          "shrunk": 63.4,
+          "shrunkEdge": -0.6,
+          "note": "Venue-blind version."
+        },
+        "holdout": {
+          "name": "Home won last by 5+ (any venue) \u2192 visitor +1.5",
+          "n": 259,
+          "wins": 172,
+          "losses": 87,
+          "winRate": 66.4,
+          "baseline": 64.0,
+          "lift": 2.4,
+          "shrunk": 65.8,
+          "shrunkEdge": 1.8,
+          "note": "Venue-blind version."
+        },
+        "all": {
+          "name": "Home won last by 5+ (any venue) \u2192 visitor +1.5",
+          "n": 531,
+          "wins": 344,
+          "losses": 187,
+          "winRate": 64.8,
+          "baseline": 64.0,
+          "lift": 0.8,
+          "shrunk": 64.7,
+          "shrunkEdge": 0.7,
+          "note": "Venue-blind version."
+        }
+      },
+      {
+        "name": "Home lost last by 5+ at home \u2192 home +1.5",
+        "baseline": 0.6468911917098445,
+        "note": "Bounce-back after a home blowout loss.",
+        "train": {
+          "name": "Home lost last by 5+ at home \u2192 home +1.5",
+          "n": 236,
+          "wins": 145,
+          "losses": 91,
+          "winRate": 61.4,
+          "baseline": 64.7,
+          "lift": -3.2,
+          "shrunk": 62.3,
+          "shrunkEdge": -2.4,
+          "note": "Bounce-back after a home blowout loss."
+        },
+        "holdout": {
+          "name": "Home lost last by 5+ at home \u2192 home +1.5",
+          "n": 232,
+          "wins": 147,
+          "losses": 85,
+          "winRate": 63.4,
+          "baseline": 64.7,
+          "lift": -1.3,
+          "shrunk": 63.7,
+          "shrunkEdge": -1.0,
+          "note": "Bounce-back after a home blowout loss."
+        },
+        "all": {
+          "name": "Home lost last by 5+ at home \u2192 home +1.5",
+          "n": 468,
+          "wins": 292,
+          "losses": 176,
+          "winRate": 62.4,
+          "baseline": 64.7,
+          "lift": -2.3,
+          "shrunk": 62.7,
+          "shrunkEdge": -2.0,
+          "note": "Bounce-back after a home blowout loss."
+        }
+      },
+      {
+        "name": "Last game 12+ combined runs \u2192 next under 8.5",
+        "baseline": 0.5121761658031088,
+        "note": "Home team's last game was a track meet.",
+        "train": {
+          "name": "Last game 12+ combined runs \u2192 next under 8.5",
+          "n": 496,
+          "wins": 239,
+          "losses": 257,
+          "winRate": 48.2,
+          "baseline": 51.2,
+          "lift": -3.0,
+          "shrunk": 48.6,
+          "shrunkEdge": -2.6,
+          "note": "Home team's last game was a track meet."
+        },
+        "holdout": {
+          "name": "Last game 12+ combined runs \u2192 next under 8.5",
+          "n": 478,
+          "wins": 234,
+          "losses": 244,
+          "winRate": 49.0,
+          "baseline": 51.2,
+          "lift": -2.3,
+          "shrunk": 49.3,
+          "shrunkEdge": -1.9,
+          "note": "Home team's last game was a track meet."
+        },
+        "all": {
+          "name": "Last game 12+ combined runs \u2192 next under 8.5",
+          "n": 974,
+          "wins": 473,
+          "losses": 501,
+          "winRate": 48.6,
+          "baseline": 51.2,
+          "lift": -2.7,
+          "shrunk": 48.8,
+          "shrunkEdge": -2.5,
+          "note": "Home team's last game was a track meet."
+        }
+      },
+      {
+        "name": "Both last games 10+ runs \u2192 next under 8.5",
+        "baseline": 0.5121761658031088,
+        "note": "Dual hangover unders.",
+        "train": {
+          "name": "Both last games 10+ runs \u2192 next under 8.5",
+          "n": 627,
+          "wins": 297,
+          "losses": 330,
+          "winRate": 47.4,
+          "baseline": 51.2,
+          "lift": -3.8,
+          "shrunk": 47.8,
+          "shrunkEdge": -3.4,
+          "note": "Dual hangover unders."
+        },
+        "holdout": {
+          "name": "Both last games 10+ runs \u2192 next under 8.5",
+          "n": 589,
+          "wins": 293,
+          "losses": 296,
+          "winRate": 49.7,
+          "baseline": 51.2,
+          "lift": -1.5,
+          "shrunk": 49.9,
+          "shrunkEdge": -1.3,
+          "note": "Dual hangover unders."
+        },
+        "all": {
+          "name": "Both last games 10+ runs \u2192 next under 8.5",
+          "n": 1216,
+          "wins": 590,
+          "losses": 626,
+          "winRate": 48.5,
+          "baseline": 51.2,
+          "lift": -2.7,
+          "shrunk": 48.7,
+          "shrunkEdge": -2.5,
+          "note": "Dual hangover unders."
+        }
+      },
+      {
+        "name": "Both last games 6 or fewer runs \u2192 next over 8.5",
+        "baseline": 0.4878238341968912,
+        "note": "Quiet-quiet mean reversion.",
+        "train": {
+          "name": "Both last games 6 or fewer runs \u2192 next over 8.5",
+          "n": 506,
+          "wins": 222,
+          "losses": 284,
+          "winRate": 43.9,
+          "baseline": 48.8,
+          "lift": -4.9,
+          "shrunk": 44.5,
+          "shrunkEdge": -4.2,
+          "note": "Quiet-quiet mean reversion."
+        },
+        "holdout": {
+          "name": "Both last games 6 or fewer runs \u2192 next over 8.5",
+          "n": 467,
+          "wins": 204,
+          "losses": 263,
+          "winRate": 43.7,
+          "baseline": 48.8,
+          "lift": -5.1,
+          "shrunk": 44.4,
+          "shrunkEdge": -4.4,
+          "note": "Quiet-quiet mean reversion."
+        },
+        "all": {
+          "name": "Both last games 6 or fewer runs \u2192 next over 8.5",
+          "n": 973,
+          "wins": 426,
+          "losses": 547,
+          "winRate": 43.8,
+          "baseline": 48.8,
+          "lift": -5.0,
+          "shrunk": 44.2,
+          "shrunkEdge": -4.6,
+          "note": "Quiet-quiet mean reversion."
+        }
+      },
+      {
+        "name": "Home scored 8+ last \u2192 next under 8.5",
+        "baseline": 0.5121761658031088,
+        "note": "Offensive explosion, then regression.",
+        "train": {
+          "name": "Home scored 8+ last \u2192 next under 8.5",
+          "n": 301,
+          "wins": 159,
+          "losses": 142,
+          "winRate": 52.8,
+          "baseline": 51.2,
+          "lift": 1.6,
+          "shrunk": 52.5,
+          "shrunkEdge": 1.3,
+          "note": "Offensive explosion, then regression."
+        },
+        "holdout": {
+          "name": "Home scored 8+ last \u2192 next under 8.5",
+          "n": 292,
+          "wins": 145,
+          "losses": 147,
+          "winRate": 49.7,
+          "baseline": 51.2,
+          "lift": -1.6,
+          "shrunk": 50.0,
+          "shrunkEdge": -1.2,
+          "note": "Offensive explosion, then regression."
+        },
+        "all": {
+          "name": "Home scored 8+ last \u2192 next under 8.5",
+          "n": 593,
+          "wins": 304,
+          "losses": 289,
+          "winRate": 51.3,
+          "baseline": 51.2,
+          "lift": 0.0,
+          "shrunk": 51.3,
+          "shrunkEdge": 0.0,
+          "note": "Offensive explosion, then regression."
+        }
+      },
+      {
+        "name": "Visitor scored 8+ last \u2192 visitor +1.5",
+        "baseline": 0.6398963730569949,
+        "note": "Hot road bats on the run line.",
+        "train": {
+          "name": "Visitor scored 8+ last \u2192 visitor +1.5",
+          "n": 331,
+          "wins": 223,
+          "losses": 108,
+          "winRate": 67.4,
+          "baseline": 64.0,
+          "lift": 3.4,
+          "shrunk": 66.7,
+          "shrunkEdge": 2.7,
+          "note": "Hot road bats on the run line."
+        },
+        "holdout": {
+          "name": "Visitor scored 8+ last \u2192 visitor +1.5",
+          "n": 323,
+          "wins": 209,
+          "losses": 114,
+          "winRate": 64.7,
+          "baseline": 64.0,
+          "lift": 0.7,
+          "shrunk": 64.6,
+          "shrunkEdge": 0.6,
+          "note": "Hot road bats on the run line."
+        },
+        "all": {
+          "name": "Visitor scored 8+ last \u2192 visitor +1.5",
+          "n": 654,
+          "wins": 432,
+          "losses": 222,
+          "winRate": 66.1,
+          "baseline": 64.0,
+          "lift": 2.1,
+          "shrunk": 65.8,
+          "shrunkEdge": 1.8,
+          "note": "Hot road bats on the run line."
+        }
+      },
+      {
+        "name": "Home shut out last \u2192 next over 8.5",
+        "baseline": 0.4878238341968912,
+        "note": "Offense bounce.",
+        "train": {
+          "name": "Home shut out last \u2192 next over 8.5",
+          "n": 110,
+          "wins": 52,
+          "losses": 58,
+          "winRate": 47.3,
+          "baseline": 48.8,
+          "lift": -1.5,
+          "shrunk": 47.9,
+          "shrunkEdge": -0.9,
+          "note": "Offense bounce."
+        },
+        "holdout": {
+          "name": "Home shut out last \u2192 next over 8.5",
+          "n": 129,
+          "wins": 51,
+          "losses": 78,
+          "winRate": 39.5,
+          "baseline": 48.8,
+          "lift": -9.2,
+          "shrunk": 43.1,
+          "shrunkEdge": -5.7,
+          "note": "Offense bounce."
+        },
+        "all": {
+          "name": "Home shut out last \u2192 next over 8.5",
+          "n": 239,
+          "wins": 103,
+          "losses": 136,
+          "winRate": 43.1,
+          "baseline": 48.8,
+          "lift": -5.7,
+          "shrunk": 44.5,
+          "shrunkEdge": -4.3,
+          "note": "Offense bounce."
+        }
+      },
+      {
+        "name": "Away ML after scoring last",
+        "baseline": 0.46088082901554406,
+        "note": "LOOK analogue in baseball.",
+        "train": {
+          "name": "Away ML after scoring last",
+          "n": 1811,
+          "wins": 821,
+          "losses": 990,
+          "winRate": 45.3,
+          "baseline": 46.1,
+          "lift": -0.8,
+          "shrunk": 45.4,
+          "shrunkEdge": -0.7,
+          "note": "LOOK analogue in baseball."
+        },
+        "holdout": {
+          "name": "Away ML after scoring last",
+          "n": 1762,
+          "wins": 824,
+          "losses": 938,
+          "winRate": 46.8,
+          "baseline": 46.1,
+          "lift": 0.7,
+          "shrunk": 46.7,
+          "shrunkEdge": 0.6,
+          "note": "LOOK analogue in baseball."
+        },
+        "all": {
+          "name": "Away ML after scoring last",
+          "n": 3573,
+          "wins": 1645,
+          "losses": 1928,
+          "winRate": 46.0,
+          "baseline": 46.1,
+          "lift": -0.0,
+          "shrunk": 46.0,
+          "shrunkEdge": -0.0,
+          "note": "LOOK analogue in baseball."
+        }
+      }
+    ]
+  },
+  "nflWeek1": {
+    "n": 48,
+    "homeWinBy4plus": 23,
+    "homeWinBy4plusRate": 47.9,
+    "homeWinByMoreThan3": 23,
+    "over44": 18,
+    "under44": 30,
+    "over44Rate": 37.5,
+    "avgPts": 42.7
+  }
+}

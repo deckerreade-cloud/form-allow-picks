@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-14",
+  "savedAt": "2026-10-14T19:33:42.983613+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-14",
+      "gameId": "401871054",
+      "game": "Kennesaw St at Missouri St",
+      "start": "2026-10-14T23:30Z",
+      "team": "MZST",
+      "opponent": "KENN",
+      "betType": "Under",
+      "bet": "Under 51.5 (-108)",
+      "price": "-108",
+      "total": 51.5,
+      "spread": 3,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 82.5,
+      "weightedRoi": 57.5,
+      "systems": [
+        {
+          "id": "l4vbAA95xIbPRlmzi3xf",
+          "name": "Wednesday Night Dog Under\u2019s After Under (O/U: 44.5-57.5)",
+          "record": "33-7-0",
+          "games": 40,
+          "winRate": 82.5,
+          "roi": 57.5,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The game begins after 7 PM EST.",
+            "The game is played on Wednesday.",
+            "The previous game went under the point total.",
+            "The team is the underdog.",
+            "The O/U total is set at <= 57.5.",
+            "The O/U total is set at >= 44.5."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-10-14",
+      "gameId": "401871068",
+      "game": "Western KY at Sam Houston",
+      "start": "2026-10-15T00:00Z",
+      "team": "SHST",
+      "opponent": "WKY",
+      "betType": "Under",
+      "bet": "Under 53.5 (-112)",
+      "price": "-112",
+      "total": 53.5,
+      "spread": 1.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 82.5,
+      "weightedRoi": 57.5,
+      "systems": [
+        {
+          "id": "l4vbAA95xIbPRlmzi3xf",
+          "name": "Wednesday Night Dog Under\u2019s After Under (O/U: 44.5-57.5)",
+          "record": "33-7-0",
+          "games": 40,
+          "winRate": 82.5,
+          "roi": 57.5,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The game begins after 7 PM EST.",
+            "The game is played on Wednesday.",
+            "The previous game went under the point total.",
+            "The team is the underdog.",
+            "The O/U total is set at <= 57.5.",
+            "The O/U total is set at >= 44.5."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

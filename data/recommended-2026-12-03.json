@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-03",
+  "savedAt": "2026-12-03T20:36:17.848005+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-12-03",
+      "gameId": "401873096",
+      "game": "Chiefs at Rams",
+      "start": "2026-12-04T01:15Z",
+      "team": "Rams",
+      "opponent": "Chiefs",
+      "betType": "Spread",
+      "bet": "Rams 2.5 (-113)",
+      "price": "-113",
+      "total": 43.5,
+      "spread": 2.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.6,
+      "weightedRoi": 42.4,
+      "systems": [
+        {
+          "id": "F9QN32jl378I7G037njJ",
+          "name": "Short Dogs vs Poor Teams ",
+          "record": "44-15-1",
+          "games": 60,
+          "winRate": 74.6,
+          "roi": 42.4,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The opponent won < 7 regular season games in their previous season.",
+            "The team is the underdog.",
+            "The team's spread is >= 2.5",
+            "The team's spread is <= 3",
+            "The O/U total is set at >= 42.",
+            "The O/U total is set at <= 44.5.",
+            "The season is >= 2015."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-05",
+  "savedAt": "2026-12-05T20:13:00.334414+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-05",
+      "gameId": "401921812",
+      "game": "Hofstra at LSU",
+      "start": "2026-12-05T19:00Z",
+      "team": "LSU",
+      "opponent": "HOF",
+      "betType": "Under",
+      "bet": "Under 143.5 (-114)",
+      "price": "-114",
+      "total": 143.5,
+      "spread": -24.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 85.2,
+      "weightedRoi": 62.6,
+      "systems": [
+        {
+          "id": "vbTwaaIU0VE0MEnpXucC",
+          "name": "\ud83c\udfc6AP Ranked Killzone Under",
+          "record": "46-8-0",
+          "games": 54,
+          "winRate": 85.2,
+          "roi": 62.6,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The team is at home.",
+            "The team is ranked.",
+            "The opponent is unranked.",
+            "The opponent allows less points per game than the league average for the season at the time of the game.",
+            "The team scores more points per game than the league average for the season at the time of the game.",
+            "The team's spread is <= -12.5",
+            "The O/U total is set at >= 143.",
+            "The O/U total is set at <= 164.5.",
+            "The team's spread is >= -25",
+            "The season is >= 2025."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-05",
+      "gameId": "401869534",
+      "game": "UCLA at Indiana",
+      "start": "2026-12-06T01:00Z",
+      "team": "IND",
+      "opponent": "UCLA",
+      "betType": "Spread",
+      "bet": "IND -14 (-110)",
+      "price": "-110",
+      "total": 38.5,
+      "spread": -14.0,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.2,
+      "weightedRoi": 41.7,
+      "systems": [
+        {
+          "id": "HvA4Asu3kceD5XvgCCwN",
+          "name": "Fade Ranked Teams on Losing Streak",
+          "record": "49-17-0",
+          "games": 66,
+          "winRate": 74.2,
+          "roi": 41.7,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The opponent is ranked.",
+            "The opponent's losing streak is = 2 at the time of the game.",
+            "The season is >= 2012.",
+            "The team's spread is >= -18.5",
+            "The team's spread is <= 38"
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

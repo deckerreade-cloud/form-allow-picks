@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-17",
+  "savedAt": "2026-11-17T21:25:17.654482+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-11-17",
+      "gameId": "401916289",
+      "game": "Arkansas at Indiana",
+      "start": "2026-11-18T00:30Z",
+      "team": "ARK",
+      "opponent": "IND",
+      "betType": "Spread",
+      "bet": "ARK -2.5 (-108)",
+      "price": "-108",
+      "total": 154.5,
+      "spread": -2.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.0,
+      "weightedRoi": 45.1,
+      "systems": [
+        {
+          "id": "kBsIdiRSbTd99XyuUjXg",
+          "name": "Ranked NCAAB Teams with Tight Spreads Against Unranked Teams",
+          "record": "38-12-1",
+          "games": 51,
+          "winRate": 76.0,
+          "roi": 45.1,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The previous matchup against this opponent went under the point total.",
+            "The team's winning percentage is less than or equal to their opponent's.",
+            "The team is ranked.",
+            "The opponent is unranked.",
+            "The team's spread is > -7.5",
+            "The season is >= 2023."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-11-17",
+      "gameId": "401910006",
+      "game": "Jazz at Clippers",
+      "start": "2026-11-18T03:30Z",
+      "team": "Jazz",
+      "opponent": "Clippers",
+      "betType": "Over",
+      "bet": "Over 225.5 (-112)",
+      "price": "-112",
+      "total": 225.5,
+      "spread": 6.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.0,
+      "weightedRoi": 45.1,
+      "systems": [
+        {
+          "id": "V2D3uOo5I5a4cmxrJRwL",
+          "name": "Jazz Games with High Totals After Opponent's Over",
+          "record": "57-18-1",
+          "games": 76,
+          "winRate": 76.0,
+          "roi": 45.1,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The season is >= 2022.",
+            "The O/U total is set at >= 221.",
+            "The team is the Jazz.",
+            "The opponent's previous game went over the point total.",
+            "The team's previous points allowed <= 120.",
+            "The opponent's previous game's over/under is <= 242.",
+            "The team's previous points scored <= 128.",
+            "The opponent's previous points scored <= 140."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

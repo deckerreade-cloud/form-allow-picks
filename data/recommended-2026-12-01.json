@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-01",
+  "savedAt": "2026-12-01T20:13:43.874152+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-01",
+      "gameId": "401921875",
+      "game": "Oregon at UCLA",
+      "start": "2026-12-02T03:00Z",
+      "team": "UCLA",
+      "opponent": "ORE",
+      "betType": "Under",
+      "bet": "Under 148.5 (-110)",
+      "price": "-110",
+      "total": 148.5,
+      "spread": -12.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 84.6,
+      "weightedRoi": 61.5,
+      "systems": [
+        {
+          "id": "vbTwaaIU0VE0MEnpXucC",
+          "name": "\ud83c\udfc6AP Ranked Killzone Under",
+          "record": "44-8-0",
+          "games": 52,
+          "winRate": 84.6,
+          "roi": 61.5,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is at home.",
+            "The team is ranked.",
+            "The opponent is unranked.",
+            "The opponent allows less points per game than the league average for the season at the time of the game.",
+            "The team scores more points per game than the league average for the season at the time of the game.",
+            "The team's spread is <= -12.5",
+            "The O/U total is set at >= 143.",
+            "The O/U total is set at <= 164.5.",
+            "The team's spread is >= -25",
+            "The season is >= 2025."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

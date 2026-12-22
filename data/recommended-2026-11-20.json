@@ -1,0 +1,189 @@
+{
+  "date": "2026-11-20",
+  "savedAt": "2026-11-20T20:29:51.939995+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-20",
+      "gameId": "401858303",
+      "game": "Clemson at Duke",
+      "start": "2026-11-21T00:30Z",
+      "team": "CLEM",
+      "opponent": "DUKE",
+      "betType": "Over",
+      "bet": "Over 40.5 (-108)",
+      "price": "-108",
+      "total": 40.5,
+      "spread": 13,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.7,
+      "weightedRoi": 42.6,
+      "systems": [
+        {
+          "id": "mOoJyVYsXdQ08mrOxLPA",
+          "name": "Conference Low Total Low Fav Overs After Loss and Under ",
+          "record": "65-22-0",
+          "games": 87,
+          "winRate": 74.7,
+          "roi": 42.6,
+          "last10record": "6-4-0",
+          "last10profit": 1.6,
+          "conditions": [
+            "The season is >= 2023.",
+            "The O/U total is set at <= 42.0.",
+            "The team's spread is <= 18.0",
+            "The team's spread is >= -4.5",
+            "The team is playing against an opponent in the same conference.",
+            "The team lost their previous game.",
+            "The previous game went under the point total."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-11-20",
+      "gameId": "401858303",
+      "game": "Clemson at Duke",
+      "start": "2026-11-21T00:30Z",
+      "team": "CLEM",
+      "opponent": "DUKE",
+      "betType": "Under",
+      "bet": "Under 41.5 (-115)",
+      "price": "-115",
+      "total": 41.5,
+      "spread": 12.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 76.4,
+      "weightedRoi": 45.8,
+      "systems": [
+        {
+          "id": "FbKrgF3cY2y6Y89Llh1R",
+          "name": "Fallen Favorites Rebound on the Road",
+          "record": "55-17-2",
+          "games": 74,
+          "winRate": 76.4,
+          "roi": 45.8,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team was a favorite in their previous game.",
+            "The team lost their previous game.",
+            "The team's previous game was at home.",
+            "The O/U total is set at < 47.",
+            "The O/U total is set at > 41.",
+            "The opponent is unranked.",
+            "The opponent lost their previous game.",
+            "The team's spread is < 18.5",
+            "The team is unranked.",
+            "The week of the season is > 4.",
+            "The week of the season is < 14.",
+            "The team is away."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-11-20",
+      "gameId": "401909311",
+      "game": "Suns at Jazz",
+      "start": "2026-11-21T02:30Z",
+      "team": "Jazz",
+      "opponent": "Suns",
+      "betType": "Over",
+      "bet": "Over 225.5 (-110)",
+      "price": "-110",
+      "total": 225.5,
+      "spread": 4.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.7,
+      "weightedRoi": 42.5,
+      "systems": [
+        {
+          "id": "w20L6ujSLrH4VSKJ2ROx",
+          "name": "Jazz Face Teams with High Previous Points Allowed",
+          "record": "53-18-0",
+          "games": 71,
+          "winRate": 74.7,
+          "roi": 42.5,
+          "last10record": "3-7-0",
+          "last10profit": -4.7,
+          "conditions": [
+            "The team is the Jazz.",
+            "The team's previous points allowed <= 120.",
+            "The opponent's previous points allowed >= 107.",
+            "The opponent's previous game's over/under is <= 233.",
+            "The season is >= 2022.",
+            "The team's previous points scored <= 125."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NBA",
+      "date": "2026-11-20",
+      "gameId": "401909307",
+      "game": "Pacers at Cavaliers",
+      "start": "2026-11-21T00:30Z",
+      "team": "Pacers",
+      "opponent": "Cavaliers",
+      "betType": "Over",
+      "bet": "Over 234.5 (-107)",
+      "price": "-107",
+      "total": 234.5,
+      "spread": 6,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 74.0,
+      "weightedRoi": 41.4,
+      "systems": [
+        {
+          "id": "LOybvIReIngF5dDhqHei",
+          "name": "Pacers Rebound in Conference Clash After Not Covering \ud83c\udfce\ufe0f",
+          "record": "77-27-6",
+          "games": 110,
+          "winRate": 74.0,
+          "roi": 41.4,
+          "last10record": "3-7-0",
+          "last10profit": -4.7,
+          "conditions": [
+            "The team failed to cover the spread in their previous game.",
+            "The team failed to cover their previous game's spread by greater or equal to than 4.0.",
+            "The team's previous points scored > 87.",
+            "The team's previous points scored < 133.",
+            "The game is in the regular season.",
+            "The season is > 2018.",
+            "The game number of the season is > 3.",
+            "The team's spread is > -11.0",
+            "The team is playing against an opponent in the same conference.",
+            "The team is the Pacers.",
+            "The opponent has played their last < 5 games at home.",
+            "The opponent has played their last < 6 games away.",
+            "The team's under streak is < 5 at the time of the game.",
+            "The opponent's over streak is < 5 at the time of the game."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

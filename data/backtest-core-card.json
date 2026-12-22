@@ -1,0 +1,1134 @@
+{
+  "builtAt": "2026-09-30T19:04:36.470422+00:00",
+  "method": {
+    "slates": [
+      "2026-08-29",
+      "2026-08-30",
+      "2026-09-03",
+      "2026-09-04",
+      "2026-09-05",
+      "2026-09-07",
+      "2026-09-09",
+      "2026-09-10",
+      "2026-09-11",
+      "2026-09-12",
+      "2026-09-15",
+      "2026-09-16",
+      "2026-09-22",
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-25",
+      "2026-09-26",
+      "2026-09-27",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30"
+    ],
+    "settlement": "ESPN summary final scores",
+    "stake": "risk listed units at ticket american (default -110)",
+    "coreRules": {
+      "strategy": "sit-out-thin-core",
+      "coreMinUnits": 2,
+      "dailyUnitCap": 12,
+      "unitOfBankroll": "0.5-1%",
+      "juiceSkipMlAtOrShorterThan": -160,
+      "rules": [
+        "Bet only the core card (sit-out-thin 2\u20133u).",
+        "Skip 1u rows and juice sits (ML \u2264 -160).",
+        "One primary ticket per game (no spread+ML+total stacks by default).",
+        "Soft daily stake cap ~12u.",
+        "Size 1u as 0.5-1% of bankroll."
+      ]
+    },
+    "policies": {
+      "full": "All play-card tickets with units > 0",
+      "full_ge2": "Full card, drop 1u rows",
+      "one_per_game_ge2": "2\u20133u, one ticket per game, no daily cap",
+      "core": "Live board: 2\u20133u, one per game, soft daily unit cap"
+    },
+    "caveats": [
+      "Historical matching quality varies by slate vintage.",
+      "Only tickets with completed ESPN scores and parseable bets settle.",
+      "Catalog systems are pre-selected (publication bias).",
+      "Does not model closing-line value or juice moves after card build."
+    ]
+  },
+  "unsettledAttempts": 42,
+  "settledTickets": 1409,
+  "summary": {
+    "full": {
+      "tickets": 608,
+      "staked": 1133.0,
+      "profit": 28.61,
+      "roi": 2.53,
+      "record": "327-273-8",
+      "wins": 327,
+      "losses": 273,
+      "pushes": 8,
+      "maxDrawdown": 24.45,
+      "endingEquity": 28.61,
+      "avgDailyStake": 53.95,
+      "profitPerDrawdown": 1.17
+    },
+    "full_ge2": {
+      "tickets": 459,
+      "staked": 987.0,
+      "profit": 15.33,
+      "roi": 1.55,
+      "record": "241-213-5",
+      "wins": 241,
+      "losses": 213,
+      "pushes": 5,
+      "maxDrawdown": 27.5,
+      "endingEquity": 15.33,
+      "avgDailyStake": 47.0,
+      "profitPerDrawdown": 0.56
+    },
+    "one_per_game_ge2": {
+      "tickets": 269,
+      "staked": 601.0,
+      "profit": 30.72,
+      "roi": 5.11,
+      "record": "145-119-5",
+      "wins": 145,
+      "losses": 119,
+      "pushes": 5,
+      "maxDrawdown": 16.56,
+      "endingEquity": 30.72,
+      "avgDailyStake": 28.62,
+      "profitPerDrawdown": 1.86
+    },
+    "core": {
+      "tickets": 73,
+      "staked": 175.0,
+      "profit": 7.51,
+      "roi": 4.29,
+      "record": "39-31-3",
+      "wins": 39,
+      "losses": 31,
+      "pushes": 3,
+      "maxDrawdown": 23.11,
+      "endingEquity": 7.51,
+      "avgDailyStake": 8.33,
+      "profitPerDrawdown": 0.32
+    }
+  },
+  "winner": "one_per_game_ge2",
+  "winnerWhy": "one_per_game_ge2 leads on profit/drawdown among slate policies. Core profit 7.51u ROI 4.29% maxDD 23.11u vs full 28.61u ROI 2.53% maxDD 24.45u.",
+  "deltaCoreVsFull": {
+    "profit": -21.1,
+    "roiPctPoints": 1.76,
+    "maxDrawdown": -1.34,
+    "staked": -958.0
+  },
+  "days": [
+    {
+      "date": "2026-08-29",
+      "label": "Saturday, August 29",
+      "fullCount": 6,
+      "fullUnits": 14,
+      "policies": {
+        "full": {
+          "tickets": 6,
+          "unitsListed": 14,
+          "staked": 11.0,
+          "profit": -1.76,
+          "wins": 2,
+          "losses": 3,
+          "pushes": 1,
+          "roi": -15.99
+        },
+        "full_ge2": {
+          "tickets": 6,
+          "unitsListed": 14,
+          "staked": 11.0,
+          "profit": -1.76,
+          "wins": 2,
+          "losses": 3,
+          "pushes": 1,
+          "roi": -15.99
+        },
+        "one_per_game_ge2": {
+          "tickets": 6,
+          "unitsListed": 14,
+          "staked": 11.0,
+          "profit": -1.76,
+          "wins": 2,
+          "losses": 3,
+          "pushes": 1,
+          "roi": -15.99
+        },
+        "core": {
+          "tickets": 5,
+          "unitsListed": 12,
+          "staked": 9.0,
+          "profit": 0.24,
+          "wins": 2,
+          "losses": 2,
+          "pushes": 1,
+          "roi": 2.68
+        }
+      }
+    },
+    {
+      "date": "2026-08-30",
+      "label": "Sunday, August 30",
+      "fullCount": 5,
+      "fullUnits": 11,
+      "policies": {
+        "full": {
+          "tickets": 4,
+          "unitsListed": 11,
+          "staked": 6.0,
+          "profit": -2.86,
+          "wins": 1,
+          "losses": 2,
+          "pushes": 1,
+          "roi": -47.62
+        },
+        "full_ge2": {
+          "tickets": 4,
+          "unitsListed": 11,
+          "staked": 6.0,
+          "profit": -2.86,
+          "wins": 1,
+          "losses": 2,
+          "pushes": 1,
+          "roi": -47.62
+        },
+        "one_per_game_ge2": {
+          "tickets": 4,
+          "unitsListed": 11,
+          "staked": 6.0,
+          "profit": -2.86,
+          "wins": 1,
+          "losses": 2,
+          "pushes": 1,
+          "roi": -47.62
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 11,
+          "staked": 6.0,
+          "profit": -2.86,
+          "wins": 1,
+          "losses": 2,
+          "pushes": 1,
+          "roi": -47.62
+        }
+      }
+    },
+    {
+      "date": "2026-09-03",
+      "label": "Thursday, September 3",
+      "fullCount": 6,
+      "fullUnits": 12,
+      "policies": {
+        "full": {
+          "tickets": 6,
+          "unitsListed": 12,
+          "staked": 12.0,
+          "profit": 6.06,
+          "wins": 5,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 50.53
+        },
+        "full_ge2": {
+          "tickets": 4,
+          "unitsListed": 10,
+          "staked": 10.0,
+          "profit": 4.25,
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 42.45
+        },
+        "one_per_game_ge2": {
+          "tickets": 4,
+          "unitsListed": 10,
+          "staked": 10.0,
+          "profit": 4.25,
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 42.45
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 10,
+          "staked": 10.0,
+          "profit": 4.25,
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 42.45
+        }
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "label": "Friday, September 4",
+      "fullCount": 10,
+      "fullUnits": 20,
+      "policies": {
+        "full": {
+          "tickets": 9,
+          "unitsListed": 20,
+          "staked": 16.0,
+          "profit": 2.88,
+          "wins": 6,
+          "losses": 2,
+          "pushes": 1,
+          "roi": 18.03
+        },
+        "full_ge2": {
+          "tickets": 6,
+          "unitsListed": 17,
+          "staked": 13.0,
+          "profit": 1.9,
+          "wins": 3,
+          "losses": 2,
+          "pushes": 1,
+          "roi": 14.59
+        },
+        "one_per_game_ge2": {
+          "tickets": 6,
+          "unitsListed": 17,
+          "staked": 13.0,
+          "profit": 1.9,
+          "wins": 3,
+          "losses": 2,
+          "pushes": 1,
+          "roi": 14.59
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 11,
+          "staked": 11.0,
+          "profit": 3.9,
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 35.43
+        }
+      }
+    },
+    {
+      "date": "2026-09-05",
+      "label": "Saturday, September 5",
+      "fullCount": 39,
+      "fullUnits": 74,
+      "policies": {
+        "full": {
+          "tickets": 39,
+          "unitsListed": 74,
+          "staked": 74.0,
+          "profit": 31.65,
+          "wins": 32,
+          "losses": 7,
+          "pushes": 0,
+          "roi": 42.77
+        },
+        "full_ge2": {
+          "tickets": 24,
+          "unitsListed": 59,
+          "staked": 59.0,
+          "profit": 21.27,
+          "wins": 17,
+          "losses": 7,
+          "pushes": 0,
+          "roi": 36.06
+        },
+        "one_per_game_ge2": {
+          "tickets": 24,
+          "unitsListed": 59,
+          "staked": 59.0,
+          "profit": 21.27,
+          "wins": 17,
+          "losses": 7,
+          "pushes": 0,
+          "roi": 36.06
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 12,
+          "staked": 12.0,
+          "profit": 10.84,
+          "wins": 4,
+          "losses": 0,
+          "pushes": 0,
+          "roi": 90.31
+        }
+      }
+    },
+    {
+      "date": "2026-09-07",
+      "label": "Monday, September 7",
+      "fullCount": 4,
+      "fullUnits": 8,
+      "policies": {
+        "full": {
+          "tickets": 4,
+          "unitsListed": 8,
+          "staked": 6.0,
+          "profit": 0.39,
+          "wins": 2,
+          "losses": 1,
+          "pushes": 1,
+          "roi": 6.45
+        },
+        "full_ge2": {
+          "tickets": 4,
+          "unitsListed": 8,
+          "staked": 6.0,
+          "profit": 0.39,
+          "wins": 2,
+          "losses": 1,
+          "pushes": 1,
+          "roi": 6.45
+        },
+        "one_per_game_ge2": {
+          "tickets": 4,
+          "unitsListed": 8,
+          "staked": 6.0,
+          "profit": 0.39,
+          "wins": 2,
+          "losses": 1,
+          "pushes": 1,
+          "roi": 6.45
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 8,
+          "staked": 6.0,
+          "profit": 0.39,
+          "wins": 2,
+          "losses": 1,
+          "pushes": 1,
+          "roi": 6.45
+        }
+      }
+    },
+    {
+      "date": "2026-09-09",
+      "label": "Wednesday, September 9",
+      "fullCount": 4,
+      "fullUnits": 9,
+      "policies": {
+        "full": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": -6.32,
+          "wins": 1,
+          "losses": 3,
+          "pushes": 0,
+          "roi": -70.17
+        },
+        "full_ge2": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": -6.32,
+          "wins": 1,
+          "losses": 3,
+          "pushes": 0,
+          "roi": -70.17
+        },
+        "one_per_game_ge2": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": -6.32,
+          "wins": 1,
+          "losses": 3,
+          "pushes": 0,
+          "roi": -70.17
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": -6.32,
+          "wins": 1,
+          "losses": 3,
+          "pushes": 0,
+          "roi": -70.17
+        }
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "label": "Thursday, September 10",
+      "fullCount": 3,
+      "fullUnits": 6,
+      "policies": {
+        "full": {
+          "tickets": 3,
+          "unitsListed": 6,
+          "staked": 6.0,
+          "profit": 5.46,
+          "wins": 3,
+          "losses": 0,
+          "pushes": 0,
+          "roi": 91.02
+        },
+        "full_ge2": {
+          "tickets": 2,
+          "unitsListed": 5,
+          "staked": 5.0,
+          "profit": 4.55,
+          "wins": 2,
+          "losses": 0,
+          "pushes": 0,
+          "roi": 91.04
+        },
+        "one_per_game_ge2": {
+          "tickets": 2,
+          "unitsListed": 5,
+          "staked": 5.0,
+          "profit": 4.55,
+          "wins": 2,
+          "losses": 0,
+          "pushes": 0,
+          "roi": 91.04
+        },
+        "core": {
+          "tickets": 2,
+          "unitsListed": 5,
+          "staked": 5.0,
+          "profit": 4.55,
+          "wins": 2,
+          "losses": 0,
+          "pushes": 0,
+          "roi": 91.04
+        }
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "label": "Friday, September 11",
+      "fullCount": 14,
+      "fullUnits": 28,
+      "policies": {
+        "full": {
+          "tickets": 14,
+          "unitsListed": 28,
+          "staked": 28.0,
+          "profit": 16.57,
+          "wins": 12,
+          "losses": 2,
+          "pushes": 0,
+          "roi": 59.18
+        },
+        "full_ge2": {
+          "tickets": 11,
+          "unitsListed": 25,
+          "staked": 25.0,
+          "profit": 14.26,
+          "wins": 9,
+          "losses": 2,
+          "pushes": 0,
+          "roi": 57.06
+        },
+        "one_per_game_ge2": {
+          "tickets": 9,
+          "unitsListed": 21,
+          "staked": 21.0,
+          "profit": 14.48,
+          "wins": 8,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 68.94
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 11,
+          "staked": 11.0,
+          "profit": 9.98,
+          "wins": 4,
+          "losses": 0,
+          "pushes": 0,
+          "roi": 90.68
+        }
+      }
+    },
+    {
+      "date": "2026-09-12",
+      "label": "Saturday, September 12",
+      "fullCount": 132,
+      "fullUnits": 260,
+      "policies": {
+        "full": {
+          "tickets": 132,
+          "unitsListed": 260,
+          "staked": 260.0,
+          "profit": -6.81,
+          "wins": 71,
+          "losses": 61,
+          "pushes": 0,
+          "roi": -2.62
+        },
+        "full_ge2": {
+          "tickets": 114,
+          "unitsListed": 242,
+          "staked": 242.0,
+          "profit": -11.03,
+          "wins": 56,
+          "losses": 58,
+          "pushes": 0,
+          "roi": -4.56
+        },
+        "one_per_game_ge2": {
+          "tickets": 84,
+          "unitsListed": 182,
+          "staked": 182.0,
+          "profit": -4.27,
+          "wins": 42,
+          "losses": 42,
+          "pushes": 0,
+          "roi": -2.35
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 12,
+          "staked": 12.0,
+          "profit": 5.01,
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 41.79
+        }
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "label": "Tuesday, September 15",
+      "fullCount": 3,
+      "fullUnits": 7,
+      "policies": {
+        "full": {
+          "tickets": 3,
+          "unitsListed": 7,
+          "staked": 7.0,
+          "profit": -3.26,
+          "wins": 1,
+          "losses": 2,
+          "pushes": 0,
+          "roi": -46.58
+        },
+        "full_ge2": {
+          "tickets": 3,
+          "unitsListed": 7,
+          "staked": 7.0,
+          "profit": -3.26,
+          "wins": 1,
+          "losses": 2,
+          "pushes": 0,
+          "roi": -46.58
+        },
+        "one_per_game_ge2": {
+          "tickets": 3,
+          "unitsListed": 7,
+          "staked": 7.0,
+          "profit": -3.26,
+          "wins": 1,
+          "losses": 2,
+          "pushes": 0,
+          "roi": -46.58
+        },
+        "core": {
+          "tickets": 3,
+          "unitsListed": 7,
+          "staked": 7.0,
+          "profit": -3.26,
+          "wins": 1,
+          "losses": 2,
+          "pushes": 0,
+          "roi": -46.58
+        }
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "label": "Wednesday, September 16",
+      "fullCount": 3,
+      "fullUnits": 7,
+      "policies": {
+        "full": {
+          "tickets": 3,
+          "unitsListed": 7,
+          "staked": 7.0,
+          "profit": 0.18,
+          "wins": 2,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 2.57
+        },
+        "full_ge2": {
+          "tickets": 3,
+          "unitsListed": 7,
+          "staked": 7.0,
+          "profit": 0.18,
+          "wins": 2,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 2.57
+        },
+        "one_per_game_ge2": {
+          "tickets": 3,
+          "unitsListed": 7,
+          "staked": 7.0,
+          "profit": 0.18,
+          "wins": 2,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 2.57
+        },
+        "core": {
+          "tickets": 3,
+          "unitsListed": 7,
+          "staked": 7.0,
+          "profit": 0.18,
+          "wins": 2,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 2.57
+        }
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "label": "Tuesday, September 22",
+      "fullCount": 4,
+      "fullUnits": 9,
+      "policies": {
+        "full": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": 3.73,
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 41.43
+        },
+        "full_ge2": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": 3.73,
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 41.43
+        },
+        "one_per_game_ge2": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": 3.73,
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 41.43
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": 3.73,
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "roi": 41.43
+        }
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "label": "Wednesday, September 23",
+      "fullCount": 4,
+      "fullUnits": 9,
+      "policies": {
+        "full": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": -4.64,
+          "wins": 1,
+          "losses": 3,
+          "pushes": 0,
+          "roi": -51.56
+        },
+        "full_ge2": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": -4.64,
+          "wins": 1,
+          "losses": 3,
+          "pushes": 0,
+          "roi": -51.56
+        },
+        "one_per_game_ge2": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": -4.64,
+          "wins": 1,
+          "losses": 3,
+          "pushes": 0,
+          "roi": -51.56
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 9,
+          "staked": 9.0,
+          "profit": -4.64,
+          "wins": 1,
+          "losses": 3,
+          "pushes": 0,
+          "roi": -51.56
+        }
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "label": "Thursday, September 24",
+      "fullCount": 9,
+      "fullUnits": 18,
+      "policies": {
+        "full": {
+          "tickets": 9,
+          "unitsListed": 18,
+          "staked": 18.0,
+          "profit": -1.81,
+          "wins": 4,
+          "losses": 5,
+          "pushes": 0,
+          "roi": -10.05
+        },
+        "full_ge2": {
+          "tickets": 7,
+          "unitsListed": 16,
+          "staked": 16.0,
+          "profit": -2.81,
+          "wins": 3,
+          "losses": 4,
+          "pushes": 0,
+          "roi": -17.56
+        },
+        "one_per_game_ge2": {
+          "tickets": 6,
+          "unitsListed": 14,
+          "staked": 14.0,
+          "profit": -4.63,
+          "wins": 2,
+          "losses": 4,
+          "pushes": 0,
+          "roi": -33.05
+        },
+        "core": {
+          "tickets": 5,
+          "unitsListed": 12,
+          "staked": 12.0,
+          "profit": -2.63,
+          "wins": 2,
+          "losses": 3,
+          "pushes": 0,
+          "roi": -21.9
+        }
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "label": "Friday, September 25",
+      "fullCount": 18,
+      "fullUnits": 34,
+      "policies": {
+        "full": {
+          "tickets": 18,
+          "unitsListed": 34,
+          "staked": 34.0,
+          "profit": -8.61,
+          "wins": 7,
+          "losses": 11,
+          "pushes": 0,
+          "roi": -25.32
+        },
+        "full_ge2": {
+          "tickets": 14,
+          "unitsListed": 30,
+          "staked": 30.0,
+          "profit": -9.67,
+          "wins": 5,
+          "losses": 9,
+          "pushes": 0,
+          "roi": -32.22
+        },
+        "one_per_game_ge2": {
+          "tickets": 11,
+          "unitsListed": 24,
+          "staked": 24.0,
+          "profit": -3.67,
+          "wins": 5,
+          "losses": 6,
+          "pushes": 0,
+          "roi": -15.28
+        },
+        "core": {
+          "tickets": 5,
+          "unitsListed": 12,
+          "staked": 12.0,
+          "profit": -3.21,
+          "wins": 2,
+          "losses": 3,
+          "pushes": 0,
+          "roi": -26.73
+        }
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "label": "Saturday, September 26",
+      "fullCount": 291,
+      "fullUnits": 549,
+      "policies": {
+        "full": {
+          "tickets": 281,
+          "unitsListed": 549,
+          "staked": 532.0,
+          "profit": -3.24,
+          "wins": 142,
+          "losses": 138,
+          "pushes": 1,
+          "roi": -0.61
+        },
+        "full_ge2": {
+          "tickets": 222,
+          "unitsListed": 486,
+          "staked": 474.0,
+          "profit": 4.32,
+          "wins": 117,
+          "losses": 105,
+          "pushes": 0,
+          "roi": 0.91
+        },
+        "one_per_game_ge2": {
+          "tickets": 70,
+          "unitsListed": 172,
+          "staked": 164.0,
+          "profit": 8.5,
+          "wins": 38,
+          "losses": 32,
+          "pushes": 0,
+          "roi": 5.18
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 12,
+          "staked": 12.0,
+          "profit": -0.54,
+          "wins": 2,
+          "losses": 2,
+          "pushes": 0,
+          "roi": -4.53
+        }
+      }
+    },
+    {
+      "date": "2026-09-27",
+      "label": "Sunday, September 27",
+      "fullCount": 57,
+      "fullUnits": 84,
+      "policies": {
+        "full": {
+          "tickets": 55,
+          "unitsListed": 84,
+          "staked": 77.0,
+          "profit": 0.75,
+          "wins": 27,
+          "losses": 25,
+          "pushes": 3,
+          "roi": 0.97
+        },
+        "full_ge2": {
+          "tickets": 21,
+          "unitsListed": 49,
+          "staked": 45.0,
+          "profit": 2.91,
+          "wins": 12,
+          "losses": 8,
+          "pushes": 1,
+          "roi": 6.48
+        },
+        "one_per_game_ge2": {
+          "tickets": 19,
+          "unitsListed": 45,
+          "staked": 41.0,
+          "profit": 2.97,
+          "wins": 11,
+          "losses": 7,
+          "pushes": 1,
+          "roi": 7.25
+        },
+        "core": {
+          "tickets": 4,
+          "unitsListed": 12,
+          "staked": 12.0,
+          "profit": -12.0,
+          "wins": 0,
+          "losses": 4,
+          "pushes": 0,
+          "roi": -100.0
+        }
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "label": "Monday, September 28",
+      "fullCount": 4,
+      "fullUnits": 5,
+      "policies": {
+        "full": {
+          "tickets": 4,
+          "unitsListed": 5,
+          "staked": 5.0,
+          "profit": 5.41,
+          "wins": 4,
+          "losses": 0,
+          "pushes": 0,
+          "roi": 108.19
+        },
+        "full_ge2": {
+          "tickets": 1,
+          "unitsListed": 2,
+          "staked": 2.0,
+          "profit": 1.9,
+          "wins": 1,
+          "losses": 0,
+          "pushes": 0,
+          "roi": 95.24
+        },
+        "one_per_game_ge2": {
+          "tickets": 1,
+          "unitsListed": 2,
+          "staked": 2.0,
+          "profit": 1.9,
+          "wins": 1,
+          "losses": 0,
+          "pushes": 0,
+          "roi": 95.24
+        },
+        "core": {
+          "tickets": 1,
+          "unitsListed": 2,
+          "staked": 2.0,
+          "profit": 1.9,
+          "wins": 1,
+          "losses": 0,
+          "pushes": 0,
+          "roi": 95.24
+        }
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "label": "Tuesday, September 29",
+      "fullCount": 6,
+      "fullUnits": 7,
+      "policies": {
+        "full": {
+          "tickets": 6,
+          "unitsListed": 7,
+          "staked": 7.0,
+          "profit": -5.17,
+          "wins": 1,
+          "losses": 5,
+          "pushes": 0,
+          "roi": -73.91
+        },
+        "full_ge2": {
+          "tickets": 1,
+          "unitsListed": 2,
+          "staked": 2.0,
+          "profit": -2.0,
+          "wins": 0,
+          "losses": 1,
+          "pushes": 0,
+          "roi": -100.0
+        },
+        "one_per_game_ge2": {
+          "tickets": 1,
+          "unitsListed": 2,
+          "staked": 2.0,
+          "profit": -2.0,
+          "wins": 0,
+          "losses": 1,
+          "pushes": 0,
+          "roi": -100.0
+        },
+        "core": {
+          "tickets": 1,
+          "unitsListed": 2,
+          "staked": 2.0,
+          "profit": -2.0,
+          "wins": 0,
+          "losses": 1,
+          "pushes": 0,
+          "roi": -100.0
+        }
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "label": "Wednesday, September 30",
+      "fullCount": 8,
+      "fullUnits": 9,
+      "policies": {
+        "full": {
+          "tickets": 0,
+          "unitsListed": 9,
+          "staked": 0.0,
+          "profit": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "roi": null
+        },
+        "full_ge2": {
+          "tickets": 0,
+          "unitsListed": 2,
+          "staked": 0.0,
+          "profit": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "roi": null
+        },
+        "one_per_game_ge2": {
+          "tickets": 0,
+          "unitsListed": 2,
+          "staked": 0.0,
+          "profit": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "roi": null
+        },
+        "core": {
+          "tickets": 0,
+          "unitsListed": 2,
+          "staked": 0.0,
+          "profit": 0.0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "roi": null
+        }
+      }
+    }
+  ]
+}

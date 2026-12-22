@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-02",
+  "label": "Friday, October 2",
+  "builtAt": "2026-10-02T19:02:25.520042+00:00",
+  "rules": {
+    "agreement": "0.5u one system, 1.0 two, 1.5 three, 2.0 at four or more",
+    "quality": "add 1.0u when weighted hit rate >= 60, ROI >= 25, and every system has 100+ games",
+    "cap": 3.0,
+    "juice": "moneyline -160 or shorter is a sit",
+    "props": "\u2212120 to \u2212100 at the chart line, at least 7 of the last 10",
+    "card": "at most 10 plays: props that are 8 of the last 10 share the card with games at two systems and 60%+",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 0,
+  "gameBets": [],
+  "propBets": [],
+  "sits": [],
+  "unitTotal": 0,
+  "games": []
+}

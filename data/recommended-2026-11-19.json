@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-19",
+  "savedAt": "2026-11-19T20:45:50.921051+00:00",
+  "plays": [
+    {
+      "kind": "game",
+      "sport": "NFL",
+      "date": "2026-11-19",
+      "gameId": "401873066",
+      "game": "Colts at Texans",
+      "start": "2026-11-20T01:15Z",
+      "team": "Texans",
+      "opponent": "Colts",
+      "betType": "Spread",
+      "bet": "Texans -12.5 (-108)",
+      "price": "-108",
+      "total": 44.5,
+      "spread": -12.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 75.0,
+      "weightedRoi": 43.2,
+      "systems": [
+        {
+          "id": "epItOZZWzfv1wUuOTYyg",
+          "name": "Teams Favored by Double Digits in Prime Time",
+          "record": "30-10-0",
+          "games": 40,
+          "winRate": 75.0,
+          "roi": 43.2,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The game is begins after 7 PM EST.",
+            "The team is at home.",
+            "The team's spread is <= -10.0",
+            "The O/U total is set at <= 51.0.",
+            "The opponent's win percentage is <= 55.0 for the season at the time of the game.",
+            "The opponent's win percentage is >= 23.0 for the season at the time of the game.",
+            "The opponent allows more points per game than the league average for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": true
+    }
+  ]
+}

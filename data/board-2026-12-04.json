@@ -1,0 +1,1284 @@
+{
+  "date": "2026-12-04",
+  "label": "Friday, December 4",
+  "builtAt": "2026-12-05T06:54:20.289245+00:00",
+  "rules": {
+    "agreement": "1u when two different angles each have a 60% hit rate, 20% ROI, and 100 games",
+    "quality": "copies of the same angle count once; a weak system cannot be averaged in",
+    "cap": 1.0,
+    "juice": "moneyline -160 or shorter is a sit; hit rate must beat the price by 8 points",
+    "props": "player props are not on the card",
+    "card": "every side at 65% hit rate, 40% ROI, and 40 games; 1 unit per play",
+    "split": "if both moneylines qualify, that game is a no bet",
+    "news": "a prop is a no bet when an injury, a bigger role, or a transfer cuts against it"
+  },
+  "gameCount": 13,
+  "gameBets": [
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-04",
+      "gameId": "401869533",
+      "game": "Texas Tech at Utah",
+      "start": "2026-12-05T01:00Z",
+      "team": "UTAH",
+      "opponent": "TXT",
+      "betType": "Spread",
+      "bet": "UTAH -2.5 (-118)",
+      "price": "-118",
+      "total": 61.5,
+      "spread": -2.5,
+      "units": 1.0,
+      "juicePass": null,
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 81.8,
+      "weightedRoi": 56.2,
+      "systems": [
+        {
+          "id": "nBr25GSZVPxexIJcjSkO",
+          "name": "Ranked Home Favorite in Low Scoring Ranked Matchup",
+          "record": "45-10-1",
+          "games": 56,
+          "winRate": 81.8,
+          "roi": 56.2,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The team is favored to win.",
+            "The team's spread is <= -1.5",
+            "The team's spread is >= -9.0",
+            "The O/U total is set at <= 62.0.",
+            "The team is ranked.",
+            "The opponent is ranked.",
+            "The team is at home.",
+            "The O/U total is set at > 57."
+          ]
+        }
+      ],
+      "onCard": true
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "SETHA vs KANST",
+      "start": null,
+      "team": "SETHA",
+      "opponent": "KANST",
+      "betType": "Under",
+      "bet": "Under 145.5 (-340)",
+      "price": "-340",
+      "total": 145.5,
+      "spread": -7.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.8,
+      "weightedRoi": 27.6,
+      "systems": [
+        {
+          "id": "wt1GP2nSK5aRSIjFYWeb",
+          "name": "Seton Hall Unranked and Favored in Moderate Totals",
+          "record": "123-61-1",
+          "games": 185,
+          "winRate": 66.8,
+          "roi": 27.6,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The team is Seton Hall.",
+            "The team's spread is <= -3.0",
+            "The team's spread is >= -20.5",
+            "The O/U total is set at <= 156.5.",
+            "The O/U total is set at >= 122.0.",
+            "The team is unranked."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "LIB vs JVST",
+      "start": null,
+      "team": "LIB",
+      "opponent": "JVST",
+      "betType": "Spread",
+      "bet": "LIB -11.5 (-500)",
+      "price": "-500",
+      "total": 50.5,
+      "spread": -11.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 27.3,
+      "systems": [
+        {
+          "id": "Cgyk6BV2fW4JNgShpye4",
+          "name": "Friday Night Lights, Road Team Returns Home ",
+          "record": "104-52-6",
+          "games": 162,
+          "winRate": 66.7,
+          "roi": 27.3,
+          "last10record": "4-4-2",
+          "last10profit": -0.4,
+          "conditions": [
+            "The game is played on Friday.",
+            "The team is at home.",
+            "The team's previous game was away.",
+            "The opponent covered the spread in their previous game.",
+            "The team's spread is <= 27",
+            "The O/U total is set at <= 76.5.",
+            "The season is >= 2015.",
+            "The O/U total is set at >= 41.",
+            "The team's spread is >= -26",
+            "The team's spread is <= 18"
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "MSTM vs NIA",
+      "start": null,
+      "team": "MSTM",
+      "opponent": "NIA",
+      "betType": "Under",
+      "bet": "Under 145.5 (+110)",
+      "price": "+110",
+      "total": 145.5,
+      "spread": 2,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.3,
+      "weightedRoi": 26.6,
+      "systems": [
+        {
+          "id": "OjaQCBI7uTC3g8fkWGZh",
+          "name": "Mt. St. Mary\u2019s vs Conference Opponents Under\u2019s | since 2020",
+          "record": "67-34-0",
+          "games": 101,
+          "winRate": 66.3,
+          "roi": 26.6,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The game is after or on 03/04/2020.",
+            "The team is playing against an opponent in the same conference.",
+            "The team is Mount St. Mary's."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "MW vs SIENA",
+      "start": null,
+      "team": "MW",
+      "opponent": "SIENA",
+      "betType": "Under",
+      "bet": "Under 151.5 (+155)",
+      "price": "+155",
+      "total": 151.5,
+      "spread": 4.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 65.1,
+      "weightedRoi": 24.2,
+      "systems": [
+        {
+          "id": "csRUkOJgXnYHdUeHkNgi",
+          "name": "Merrimack Under\u2019s (O/U: >= 121.5)",
+          "record": "124-63-1",
+          "games": 188,
+          "winRate": 66.3,
+          "roi": 26.6,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is Merrimack Warriors.",
+            "The O/U total is set at >= 121.5.",
+            "The team's spread is >= -17.0"
+          ]
+        },
+        {
+          "id": "yqyPwLjJPAy4I9Dx1Acf",
+          "name": "Merrimack Warriors NCAAB Games Total Points Under Since 2015",
+          "record": "129-73-1",
+          "games": 203,
+          "winRate": 63.9,
+          "roi": 21.9,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is Merrimack Warriors.",
+            "The season is >= 2015."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "SETHA vs KANST",
+      "start": null,
+      "team": "SETHA",
+      "opponent": "KANST",
+      "betType": "Under",
+      "bet": "Under 144.5 (-340)",
+      "price": "-340",
+      "total": 144.5,
+      "spread": -7.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.5,
+      "weightedRoi": 23.1,
+      "systems": [
+        {
+          "id": "1xcz4R8AOwaoFvQACsCk",
+          "name": "Seton Hall Favorite Under\u2019s",
+          "record": "138-76-1",
+          "games": 215,
+          "winRate": 64.5,
+          "roi": 23.1,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The team is Seton Hall.",
+            "The team's spread is <= -3.0",
+            "The team's spread is >= -20.5",
+            "The O/U total is set at <= 156.5.",
+            "The O/U total is set at >= 122.0."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-04",
+      "gameId": "401869533",
+      "game": "Texas Tech at Utah",
+      "start": "2026-12-05T01:00Z",
+      "team": "UTAH",
+      "opponent": "TXT",
+      "betType": "Under",
+      "bet": "Under 62.5 (-112)",
+      "price": "-112",
+      "total": 62.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 63.8,
+      "weightedRoi": 21.8,
+      "systems": [
+        {
+          "id": "t0C0udENM2oXif2ZZmON",
+          "name": "Mid Season Fade of teams who\u2019ve crushed the overs",
+          "record": "67-38-0",
+          "games": 105,
+          "winRate": 63.8,
+          "roi": 21.8,
+          "last10record": "2-8-0",
+          "last10profit": -6.8,
+          "conditions": [
+            "The season is > 2017.",
+            "The week of the season is > 7.",
+            "The O/U total is set at > 54.5.",
+            "The O/U total is set at < 70.0.",
+            "The team's percentage for going over the point total is > 65.0 for the season at the time of the game.",
+            "The opponent's percentage for going over the point total is > 65.0 for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "BRAD vs NOTEX",
+      "start": null,
+      "team": "BRAD",
+      "opponent": "NOTEX",
+      "betType": "Spread",
+      "bet": "BRAD 8.5 (+310)",
+      "price": "+310",
+      "total": 132.5,
+      "spread": 8.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 63.6,
+      "weightedRoi": 21.4,
+      "systems": [
+        {
+          "id": "kPYpmvN7trnhnK9nT3nP",
+          "name": "Underdogs on the road with tough defense and sharp offense \u2708",
+          "record": "98-55-4",
+          "games": 157,
+          "winRate": 64.0,
+          "roi": 22.3,
+          "last10record": "6-3-1",
+          "last10profit": 2.7,
+          "conditions": [
+            "The team's previous points allowed < 50.",
+            "The team's previous points scored > 69.",
+            "The team is the underdog.",
+            "The season is > 2022.",
+            "The opponent is unranked.",
+            "The team is away."
+          ]
+        },
+        {
+          "id": "pwEtTHrl7TtZyfc6ZzvI",
+          "name": "Underdogs with stout defense and strong offense shine",
+          "record": "136-79-7",
+          "games": 222,
+          "winRate": 63.3,
+          "roi": 20.8,
+          "last10record": "5-4-1",
+          "last10profit": 0.6,
+          "conditions": [
+            "The team's previous points allowed < 50.",
+            "The team's previous points scored > 69.",
+            "The team is the underdog.",
+            "The season is > 2022.",
+            "The opponent is unranked."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "propBets": [],
+  "sits": [
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "SETHA vs KANST",
+      "start": null,
+      "team": "SETHA",
+      "opponent": "KANST",
+      "betType": "Under",
+      "bet": "Under 145.5 (-340)",
+      "price": "-340",
+      "total": 145.5,
+      "spread": -7.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.8,
+      "weightedRoi": 27.6,
+      "systems": [
+        {
+          "id": "wt1GP2nSK5aRSIjFYWeb",
+          "name": "Seton Hall Unranked and Favored in Moderate Totals",
+          "record": "123-61-1",
+          "games": 185,
+          "winRate": 66.8,
+          "roi": 27.6,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The team is Seton Hall.",
+            "The team's spread is <= -3.0",
+            "The team's spread is >= -20.5",
+            "The O/U total is set at <= 156.5.",
+            "The O/U total is set at >= 122.0.",
+            "The team is unranked."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "LIB vs JVST",
+      "start": null,
+      "team": "LIB",
+      "opponent": "JVST",
+      "betType": "Spread",
+      "bet": "LIB -11.5 (-500)",
+      "price": "-500",
+      "total": 50.5,
+      "spread": -11.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.7,
+      "weightedRoi": 27.3,
+      "systems": [
+        {
+          "id": "Cgyk6BV2fW4JNgShpye4",
+          "name": "Friday Night Lights, Road Team Returns Home ",
+          "record": "104-52-6",
+          "games": 162,
+          "winRate": 66.7,
+          "roi": 27.3,
+          "last10record": "4-4-2",
+          "last10profit": -0.4,
+          "conditions": [
+            "The game is played on Friday.",
+            "The team is at home.",
+            "The team's previous game was away.",
+            "The opponent covered the spread in their previous game.",
+            "The team's spread is <= 27",
+            "The O/U total is set at <= 76.5.",
+            "The season is >= 2015.",
+            "The O/U total is set at >= 41.",
+            "The team's spread is >= -26",
+            "The team's spread is <= 18"
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "MSTM vs NIA",
+      "start": null,
+      "team": "MSTM",
+      "opponent": "NIA",
+      "betType": "Under",
+      "bet": "Under 145.5 (+110)",
+      "price": "+110",
+      "total": 145.5,
+      "spread": 2,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 66.3,
+      "weightedRoi": 26.6,
+      "systems": [
+        {
+          "id": "OjaQCBI7uTC3g8fkWGZh",
+          "name": "Mt. St. Mary\u2019s vs Conference Opponents Under\u2019s | since 2020",
+          "record": "67-34-0",
+          "games": 101,
+          "winRate": 66.3,
+          "roi": 26.6,
+          "last10record": "7-3-0",
+          "last10profit": 3.7,
+          "conditions": [
+            "The game is after or on 03/04/2020.",
+            "The team is playing against an opponent in the same conference.",
+            "The team is Mount St. Mary's."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "MW vs SIENA",
+      "start": null,
+      "team": "MW",
+      "opponent": "SIENA",
+      "betType": "Under",
+      "bet": "Under 151.5 (+155)",
+      "price": "+155",
+      "total": 151.5,
+      "spread": 4.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 65.1,
+      "weightedRoi": 24.2,
+      "systems": [
+        {
+          "id": "csRUkOJgXnYHdUeHkNgi",
+          "name": "Merrimack Under\u2019s (O/U: >= 121.5)",
+          "record": "124-63-1",
+          "games": 188,
+          "winRate": 66.3,
+          "roi": 26.6,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is Merrimack Warriors.",
+            "The O/U total is set at >= 121.5.",
+            "The team's spread is >= -17.0"
+          ]
+        },
+        {
+          "id": "yqyPwLjJPAy4I9Dx1Acf",
+          "name": "Merrimack Warriors NCAAB Games Total Points Under Since 2015",
+          "record": "129-73-1",
+          "games": 203,
+          "winRate": 63.9,
+          "roi": 21.9,
+          "last10record": "8-2-0",
+          "last10profit": 5.8,
+          "conditions": [
+            "The team is Merrimack Warriors.",
+            "The season is >= 2015."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "SETHA vs KANST",
+      "start": null,
+      "team": "SETHA",
+      "opponent": "KANST",
+      "betType": "Under",
+      "bet": "Under 144.5 (-340)",
+      "price": "-340",
+      "total": 144.5,
+      "spread": -7.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 64.5,
+      "weightedRoi": 23.1,
+      "systems": [
+        {
+          "id": "1xcz4R8AOwaoFvQACsCk",
+          "name": "Seton Hall Favorite Under\u2019s",
+          "record": "138-76-1",
+          "games": 215,
+          "winRate": 64.5,
+          "roi": 23.1,
+          "last10record": "9-1-0",
+          "last10profit": 7.9,
+          "conditions": [
+            "The team is Seton Hall.",
+            "The team's spread is <= -3.0",
+            "The team's spread is >= -20.5",
+            "The O/U total is set at <= 156.5.",
+            "The O/U total is set at >= 122.0."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAF",
+      "date": "2026-12-04",
+      "gameId": "401869533",
+      "game": "Texas Tech at Utah",
+      "start": "2026-12-05T01:00Z",
+      "team": "UTAH",
+      "opponent": "TXT",
+      "betType": "Under",
+      "bet": "Under 62.5 (-112)",
+      "price": "-112",
+      "total": 62.5,
+      "spread": -1.5,
+      "units": 0,
+      "juicePass": "Fewer than two systems at 60% hit rate, 20% ROI, and 100 games",
+      "agreement": 1,
+      "angles": 1,
+      "weightedWinRate": 63.8,
+      "weightedRoi": 21.8,
+      "systems": [
+        {
+          "id": "t0C0udENM2oXif2ZZmON",
+          "name": "Mid Season Fade of teams who\u2019ve crushed the overs",
+          "record": "67-38-0",
+          "games": 105,
+          "winRate": 63.8,
+          "roi": 21.8,
+          "last10record": "2-8-0",
+          "last10profit": -6.8,
+          "conditions": [
+            "The season is > 2017.",
+            "The week of the season is > 7.",
+            "The O/U total is set at > 54.5.",
+            "The O/U total is set at < 70.0.",
+            "The team's percentage for going over the point total is > 65.0 for the season at the time of the game.",
+            "The opponent's percentage for going over the point total is > 65.0 for the season at the time of the game."
+          ]
+        }
+      ],
+      "onCard": false
+    },
+    {
+      "kind": "game",
+      "sport": "NCAAB",
+      "date": "2026-12-04",
+      "gameId": null,
+      "game": "BRAD vs NOTEX",
+      "start": null,
+      "team": "BRAD",
+      "opponent": "NOTEX",
+      "betType": "Spread",
+      "bet": "BRAD 8.5 (+310)",
+      "price": "+310",
+      "total": 132.5,
+      "spread": 8.5,
+      "units": 0,
+      "juicePass": "No matched book price",
+      "agreement": 2,
+      "angles": 2,
+      "weightedWinRate": 63.6,
+      "weightedRoi": 21.4,
+      "systems": [
+        {
+          "id": "kPYpmvN7trnhnK9nT3nP",
+          "name": "Underdogs on the road with tough defense and sharp offense \u2708",
+          "record": "98-55-4",
+          "games": 157,
+          "winRate": 64.0,
+          "roi": 22.3,
+          "last10record": "6-3-1",
+          "last10profit": 2.7,
+          "conditions": [
+            "The team's previous points allowed < 50.",
+            "The team's previous points scored > 69.",
+            "The team is the underdog.",
+            "The season is > 2022.",
+            "The opponent is unranked.",
+            "The team is away."
+          ]
+        },
+        {
+          "id": "pwEtTHrl7TtZyfc6ZzvI",
+          "name": "Underdogs with stout defense and strong offense shine",
+          "record": "136-79-7",
+          "games": 222,
+          "winRate": 63.3,
+          "roi": 20.8,
+          "last10record": "5-4-1",
+          "last10profit": 0.6,
+          "conditions": [
+            "The team's previous points allowed < 50.",
+            "The team's previous points scored > 69.",
+            "The team is the underdog.",
+            "The season is > 2022.",
+            "The opponent is unranked."
+          ]
+        }
+      ],
+      "onCard": false
+    }
+  ],
+  "unitTotal": 1.0,
+  "games": [
+    {
+      "id": "401869533",
+      "sport": "NCAAF",
+      "start": "2026-12-05T01:00Z",
+      "name": "Texas Tech Red Raiders at Utah Utes",
+      "home": {
+        "id": "254",
+        "abbr": "UTAH",
+        "name": "Utah Utes",
+        "short": "Utah",
+        "rank": 2,
+        "conf": "4"
+      },
+      "away": {
+        "id": "2641",
+        "abbr": "TTU",
+        "name": "Texas Tech Red Raiders",
+        "short": "Texas Tech",
+        "rank": 9,
+        "conf": "4"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 62.5,
+        "mlHome": "-120",
+        "mlAway": "+100",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o62.5",
+          "odds": "-108"
+        },
+        "under": {
+          "line": "u62.5",
+          "odds": "-112"
+        }
+      }
+    },
+    {
+      "id": "401869535",
+      "sport": "NCAAF",
+      "start": "2026-12-04T23:00Z",
+      "name": "Jacksonville State Gamecocks at Liberty Flames",
+      "home": {
+        "id": "2335",
+        "abbr": "LIB",
+        "name": "Liberty Flames",
+        "short": "Liberty",
+        "rank": null,
+        "conf": "12"
+      },
+      "away": {
+        "id": "55",
+        "abbr": "JXST",
+        "name": "Jacksonville State Gamecocks",
+        "short": "Jax State",
+        "rank": null,
+        "conf": "12"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 50.5,
+        "mlHome": "-535",
+        "mlAway": "+400",
+        "spreadHome": {
+          "line": "-13.5",
+          "odds": "-108"
+        },
+        "spreadAway": {
+          "line": "+13.5",
+          "odds": "-112"
+        },
+        "over": {
+          "line": "o50.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u50.5",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401869546",
+      "sport": "NCAAF",
+      "start": "2026-12-05T00:00Z",
+      "name": "Louisiana Tech Bulldogs at Georgia Southern Eagles",
+      "home": {
+        "id": "290",
+        "abbr": "GASO",
+        "name": "Georgia Southern Eagles",
+        "short": "GA Southern",
+        "rank": null,
+        "conf": "37"
+      },
+      "away": {
+        "id": "2348",
+        "abbr": "LT",
+        "name": "Louisiana Tech Bulldogs",
+        "short": "Louisiana Tech",
+        "rank": null,
+        "conf": "37"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 50.5,
+        "mlHome": "-170",
+        "mlAway": "+142",
+        "spreadHome": {
+          "line": "-3.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+3.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o50.5",
+          "odds": "-115"
+        },
+        "under": {
+          "line": "u50.5",
+          "odds": "-105"
+        }
+      }
+    },
+    {
+      "id": "401869542",
+      "sport": "NCAAF",
+      "start": "2026-12-05T01:00Z",
+      "name": "San Diego State Aztecs at Boise State Broncos",
+      "home": {
+        "id": "68",
+        "abbr": "BOIS",
+        "name": "Boise State Broncos",
+        "short": "Boise St",
+        "rank": null,
+        "conf": "9"
+      },
+      "away": {
+        "id": "21",
+        "abbr": "SDSU",
+        "name": "San Diego State Aztecs",
+        "short": "San Diego St",
+        "rank": null,
+        "conf": "9"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 55.5,
+        "mlHome": "-850",
+        "mlAway": "+575",
+        "spreadHome": {
+          "line": "-17.5",
+          "odds": "-102"
+        },
+        "spreadAway": {
+          "line": "+17.5",
+          "odds": "-118"
+        },
+        "over": {
+          "line": "o55.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u55.5",
+          "odds": "-110"
+        }
+      }
+    },
+    {
+      "id": "401874049",
+      "sport": "NCAAF",
+      "start": "2026-12-05T02:00Z",
+      "name": "North Dakota State Bison at New Mexico Lobos",
+      "home": {
+        "id": "167",
+        "abbr": "UNM",
+        "name": "New Mexico Lobos",
+        "short": "New Mexico",
+        "rank": null,
+        "conf": "17"
+      },
+      "away": {
+        "id": "2449",
+        "abbr": "NDSU",
+        "name": "North Dakota State Bison",
+        "short": "N Dakota St",
+        "rank": null,
+        "conf": "17"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 37.5,
+        "mlHome": "-355",
+        "mlAway": "+280",
+        "spreadHome": {
+          "line": "-9.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "+9.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o37.5",
+          "odds": "-112"
+        },
+        "under": {
+          "line": "u37.5",
+          "odds": "-108"
+        }
+      }
+    },
+    {
+      "id": "401909450",
+      "sport": "NBA",
+      "start": "2026-12-05T00:00Z",
+      "name": "Philadelphia 76ers at Atlanta Hawks",
+      "home": {
+        "id": "1",
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "short": "Hawks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "20",
+        "abbr": "PHI",
+        "name": "Philadelphia 76ers",
+        "short": "76ers",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 226.5,
+        "mlHome": "-103",
+        "mlAway": "-115",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-115"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "-105"
+        },
+        "over": {
+          "line": "o226.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u226.5",
+          "odds": "-115"
+        }
+      }
+    },
+    {
+      "id": "401909451",
+      "sport": "NBA",
+      "start": "2026-12-05T02:30Z",
+      "name": "San Antonio Spurs at Dallas Mavericks",
+      "home": {
+        "id": "6",
+        "abbr": "DAL",
+        "name": "Dallas Mavericks",
+        "short": "Mavericks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "away": {
+        "id": "24",
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "short": "Spurs",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 224.5,
+        "mlHome": "+263",
+        "mlAway": "-327",
+        "spreadHome": {
+          "line": "+8.5",
+          "odds": "-110"
+        },
+        "spreadAway": {
+          "line": "-8.5",
+          "odds": "-110"
+        },
+        "over": {
+          "line": "o224.5",
+          "odds": "-113"
+        },
+        "under": {
+          "line": "u224.5",
+          "odds": "-107"
+        }
+      }
+    },
+    {
+      "id": "401892855",
+      "sport": "NHL",
+      "start": "2026-12-05T00:00Z",
+      "name": "San Jose Sharks at New York Islanders",
+      "home": {
+        "id": "12",
+        "abbr": "NYI",
+        "name": "New York Islanders",
+        "short": "Islanders",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "18",
+        "abbr": "SJ",
+        "name": "San Jose Sharks",
+        "short": "Sharks",
+        "rank": null,
+        "conf": null
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-148",
+        "mlAway": "+124",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+150"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-180"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-105"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "-115"
+        }
+      }
+    },
+    {
+      "id": "401892856",
+      "sport": "NHL",
+      "start": "2026-12-05T01:00Z",
+      "name": "Chicago Blackhawks at St. Louis Blues",
+      "home": {
+        "id": "19",
+        "abbr": "STL",
+        "name": "St. Louis Blues",
+        "short": "Blues",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "4",
+        "abbr": "CHI",
+        "name": "Chicago Blackhawks",
+        "short": "Blackhawks",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 5.5,
+        "mlHome": "-298",
+        "mlAway": "+240",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "-118"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-102"
+        },
+        "over": {
+          "line": "o5.5",
+          "odds": "-125"
+        },
+        "under": {
+          "line": "u5.5",
+          "odds": "+105"
+        }
+      }
+    },
+    {
+      "id": "401892857",
+      "sport": "NHL",
+      "start": "2026-12-05T02:00Z",
+      "name": "Buffalo Sabres at Vancouver Canucks",
+      "home": {
+        "id": "22",
+        "abbr": "VAN",
+        "name": "Vancouver Canucks",
+        "short": "Canucks",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "2",
+        "abbr": "BUF",
+        "name": "Buffalo Sabres",
+        "short": "Sabres",
+        "rank": null,
+        "conf": "AFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "+164",
+        "mlAway": "-198",
+        "spreadHome": {
+          "line": "+1.5",
+          "odds": "-148"
+        },
+        "spreadAway": {
+          "line": "-1.5",
+          "odds": "+124"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-122"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+102"
+        }
+      }
+    },
+    {
+      "id": "401892858",
+      "sport": "NHL",
+      "start": "2026-12-05T03:00Z",
+      "name": "Seattle Kraken at Anaheim Ducks",
+      "home": {
+        "id": "25",
+        "abbr": "ANA",
+        "name": "Anaheim Ducks",
+        "short": "Ducks",
+        "rank": null,
+        "conf": null
+      },
+      "away": {
+        "id": "124292",
+        "abbr": "SEA",
+        "name": "Seattle Kraken",
+        "short": "Kraken",
+        "rank": null,
+        "conf": "NFC"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "mlHome": "-218",
+        "mlAway": "+180",
+        "spreadHome": {
+          "line": "-1.5",
+          "odds": "+114"
+        },
+        "spreadAway": {
+          "line": "+1.5",
+          "odds": "-135"
+        },
+        "over": {
+          "line": "o6.5",
+          "odds": "-130"
+        },
+        "under": {
+          "line": "u6.5",
+          "odds": "+110"
+        }
+      }
+    },
+    {
+      "id": "401913532",
+      "sport": "NCAAB",
+      "start": "2026-12-05T00:00Z",
+      "name": "UConn Huskies at Illinois Fighting Illini",
+      "home": {
+        "id": "356",
+        "abbr": "ILL",
+        "name": "Illinois Fighting Illini",
+        "short": "Illinois",
+        "rank": 4,
+        "conf": "7"
+      },
+      "away": {
+        "id": "41",
+        "abbr": "CONN",
+        "name": "UConn Huskies",
+        "short": "UConn",
+        "rank": 16,
+        "conf": "4"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 161.5,
+        "mlHome": "-192",
+        "mlAway": "+160",
+        "spreadHome": {
+          "line": "-4.5",
+          "odds": "-103"
+        },
+        "spreadAway": {
+          "line": "+4.5",
+          "odds": "-117"
+        },
+        "over": {
+          "line": "o161.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u161.5",
+          "odds": "-110"
+        }
+      }
+    },
+    {
+      "id": "401909569",
+      "sport": "NCAAB",
+      "start": "2026-12-05T00:00Z",
+      "name": "Harvard Crimson at Duke Blue Devils",
+      "home": {
+        "id": "150",
+        "abbr": "DUKE",
+        "name": "Duke Blue Devils",
+        "short": "Duke",
+        "rank": 13,
+        "conf": "2"
+      },
+      "away": {
+        "id": "108",
+        "abbr": "HARV",
+        "name": "Harvard Crimson",
+        "short": "Harvard",
+        "rank": null,
+        "conf": "12"
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "overUnder": 141.5,
+        "mlHome": null,
+        "mlAway": null,
+        "spreadHome": {
+          "line": "-32.5",
+          "odds": "-105"
+        },
+        "spreadAway": {
+          "line": "+32.5",
+          "odds": "-115"
+        },
+        "over": {
+          "line": "o141.5",
+          "odds": "-110"
+        },
+        "under": {
+          "line": "u141.5",
+          "odds": "-110"
+        }
+      }
+    }
+  ]
+}
