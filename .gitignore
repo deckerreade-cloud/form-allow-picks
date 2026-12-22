@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+data/_*.html
+phone-site/
+node_modules/
+
+# local caches (not site data)
+data/trend-logs/
+data/bt-venue-cache/
