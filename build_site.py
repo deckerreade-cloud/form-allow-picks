@@ -22,10 +22,12 @@ sys.path.insert(0, HERE)
 import scan_venue_blend as scan  # noqa: E402
 
 OUT_INDEX = os.path.join(HERE, 'index.html')
+OUT_TOMORROW = os.path.join(HERE, 'tomorrow.html')
 OUT_HISTORY = os.path.join(HERE, 'history.html')
 LEDGER_CSV = os.path.join(HERE, 'brand', 'grade-ledger.csv')
 LIVE_PLAYS_JSON = os.path.join(HERE, 'data', 'live-plays.json')
 TODAY_SLIP_JSON = os.path.join(HERE, 'data', 'today-slip.json')
+TOMORROW_SLIP_JSON = os.path.join(HERE, 'data', 'tomorrow-slip.json')
 
 GREEN = '#059669'
 RED = '#dc2626'
@@ -307,7 +309,7 @@ def page(title, css, body):
 
 def nav(active):
     tab = lambda href, label, key: f"<a href='{href}' class='{'on' if key == active else ''}'>{label}</a>"
-    return f"<div class='topbar'><nav class='nav'>{tab('index.html', 'Today', 'today')}{tab('history.html', 'History', 'history')}</nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>"
+    return f"<div class='topbar'><nav class='nav'>{tab('index.html', 'Today', 'today')}{tab('tomorrow.html', 'Tomorrow', 'tomorrow')}{tab('history.html', 'History', 'history')}</nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>"
 
 
 def kpis(stats):
@@ -517,6 +519,41 @@ def live_refresh_script(date_str, date_iso, stats):
   }});
 }})();
 </script>"""
+
+
+def build_tomorrow(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, ready=True):
+    d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
+    total_u = sum(p['units'] for p in slip_nfl + slip_cbb + slip_cfb)
+    n_plays = len(slip_nfl) + len(slip_cbb) + len(slip_cfb)
+    by_units = lambda x: (-x['units'], -x['gap'])
+
+    def section(title, plays, empty):
+        body = ''.join(render_play(p) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
+        units = sum(p['units'] for p in plays)
+        return f"<div class='sec'><span>{title}</span><span>{len(plays)} plays · {units:g}U</span></div>{body}"
+
+    if not ready:
+        content = "<div class='panel'><div class='empty'>Tomorrow's early card posts automatically at 5:00 PM ET.</div></div>"
+        sub = f"Updated {html.escape(updated_str)} · Early look posts at 5:00 PM ET"
+    else:
+        kills = ''.join(f"<li>{html.escape(k)}</li>" for k in killed)
+        kill_block = f"<div class='sec'><span>Hard kills</span></div><div class='panel kill'><ul>{kills}</ul></div>" if kills else ''
+        content = (
+            f"{section('NFL', slip_nfl, 'No qualifying NFL plays for tomorrow.')}"
+            f"{section('College Basketball', slip_cbb, 'No qualifying college basketball plays for tomorrow.')}"
+            f"{section('College Football', slip_cfb, 'No qualifying college football game totals for tomorrow.')}"
+            f"{kill_block}"
+        )
+        sub = f"Updated {html.escape(updated_str)} · {n_plays} plays · {total_u:g}U early look (lines may move)"
+
+    body = f"""
+  {nav('tomorrow')}
+  <header class="hdr">
+    <h1>{d.strftime('%A, %B %-d')}</h1>
+    <div class="sub">{sub}</div>
+  </header>
+  {content}"""
+    return page(f"Form Allow Picks · Tomorrow ({d.strftime('%b %-d')})", INDEX_CSS, body)
 
 
 def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays=None):
@@ -819,6 +856,20 @@ def main():
     now = et_now()
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     use_cache = '--cached' in sys.argv[1:]
+    only_tomorrow = '--tomorrow' in sys.argv[1:]
+    updated_str = now.strftime('%b %-d, %-I:%M %p ET')
+
+    if only_tomorrow:
+        tmr_date = args[0] if args else (now.date() + datetime.timedelta(days=1)).strftime('%Y%m%d')
+        t_nfl, t_cbb, t_cfb, t_killed, _passed = scan.run_scan(tmr_date)
+        os.makedirs(os.path.dirname(TOMORROW_SLIP_JSON), exist_ok=True)
+        with open(TOMORROW_SLIP_JSON, 'w') as f:
+            json.dump({'date': tmr_date, 'slip_nfl': t_nfl, 'slip_cbb': t_cbb, 'slip_cfb': t_cfb, 'killed': t_killed}, f)
+        with open(OUT_TOMORROW, 'w') as f:
+            f.write(build_tomorrow(tmr_date, updated_str, t_nfl, t_cbb, t_cfb, t_killed, ready=True))
+        print(f"wrote tomorrow.html for {tmr_date} ({len(t_nfl)} NFL, {len(t_cbb)} CBB, {len(t_cfb)} CFB)")
+        return
+
     date_str = args[0] if args else now.strftime('%Y%m%d')
     date_iso = f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}"
 
@@ -862,12 +913,25 @@ def main():
 
     live_plays = load_live_plays(date_iso)
     stats = load_ledger_stats()
-    updated_str = now.strftime('%b %-d, %-I:%M %p ET')
     with open(OUT_INDEX, 'w') as f:
         f.write(build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays))
     with open(OUT_HISTORY, 'w') as f:
         f.write(build_history(updated_str, stats, now.date()))
-    print(f"wrote index.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, {len(slip_cfb)} CFB, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
+
+    # Keep tomorrow.html in sync with nav/theme: show cached tomorrow slip if it matches tomorrow, else placeholder
+    tmr_date = (datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:])) + datetime.timedelta(days=1)).strftime('%Y%m%d')
+    tmr_ready, t_nfl, t_cbb, t_cfb, t_killed = False, [], [], [], []
+    if os.path.exists(TOMORROW_SLIP_JSON):
+        try:
+            tc = json.load(open(TOMORROW_SLIP_JSON))
+            if tc.get('date') == tmr_date:
+                tmr_ready = True
+                t_nfl, t_cbb, t_cfb, t_killed = tc.get('slip_nfl', []), tc.get('slip_cbb', []), tc.get('slip_cfb', []), tc.get('killed', [])
+        except Exception:
+            pass
+    with open(OUT_TOMORROW, 'w') as f:
+        f.write(build_tomorrow(tmr_date, updated_str, t_nfl, t_cbb, t_cfb, t_killed, ready=tmr_ready))
+    print(f"wrote index.html + tomorrow.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, {len(slip_cfb)} CFB, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
 
 
 if __name__ == '__main__':

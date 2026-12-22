@@ -1,0 +1,59 @@
+name: Tomorrow Early Card
+
+on:
+  schedule:
+    # 5:07 PM ET (22:07 UTC during EST) with two off-peak backup retries
+    - cron: '7 22 * * *'
+    - cron: '37 22 * * *'
+    - cron: '17 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-tomorrow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check if tomorrow's early card is already built
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 - << 'PY'
+          import datetime, json, os
+          from zoneinfo import ZoneInfo
+          tmr = (datetime.datetime.now(ZoneInfo('America/New_York')).date() + datetime.timedelta(days=1)).strftime('%Y%m%d')
+          done = False
+          if os.path.exists('data/tomorrow-slip.json'):
+              try:
+                  done = json.load(open('data/tomorrow-slip.json')).get('date') == tmr
+              except Exception:
+                  pass
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f"run={'false' if done else 'true'}\n")
+          print(f"tomorrow={tmr} already_built={done}")
+          PY
+
+      - name: Build tomorrow's early card
+        if: steps.check.outputs.run == 'true'
+        run: python3 build_site.py --tomorrow
+
+      - name: Commit and push tomorrow.html
+        if: steps.check.outputs.run == 'true'
+        run: |
+          git config user.name "Form Allow Bot"
+          git config user.email "bot@formallowpicks.local"
+          git add tomorrow.html data/tomorrow-slip.json
+          git diff --staged --quiet || git commit -m "Update tomorrow early card $(date -u +%Y-%m-%d)"
+          git push

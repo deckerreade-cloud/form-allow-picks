@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f4ef">
+<title>Form Allow Picks · Tomorrow (Dec 22)</title>
+<script>(function(){if(localStorage.getItem('fap-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f5f4ef; --card:#fff; --text:#111827; --muted:#6b7280; --subtext:#374151;
+    --border:#e5e7eb; --row-border:#f0efe9; --nav-bg:#e9e7df; --chip-bg:#f3f4f6;
+    --pos:#059669; --neg:#dc2626; --day-bg:#f9fafb;
+    --win-bg:#ecfdf5; --win-bd:#a7f3d0; --win-tx:#047857;
+    --loss-bg:#fef2f2; --loss-bd:#fecaca; --loss-tx:#dc2626;
+    --t15-bg:#eff6ff; --t15-bd:#bfdbfe; --t15-tx:#1d4ed8;
+    --t1-bg:#fffbeb; --t1-bd:#fde68a; --t1-tx:#b45309;
+    --t05-bg:#f3f4f6; --t05-bd:#e5e7eb; --t05-tx:#4b5563;
+  }
+  html[data-theme="dark"] {
+    --bg:#0f1115; --card:#171a21; --text:#f3f4f6; --muted:#9ca3af; --subtext:#d1d5db;
+    --border:#262b36; --row-border:#232833; --nav-bg:#1c2029; --chip-bg:#232834;
+    --pos:#34d399; --neg:#f87171; --day-bg:#1c2029;
+    --win-bg:#064e3b; --win-bd:#065f46; --win-tx:#6ee7b7;
+    --loss-bg:#450a0a; --loss-bd:#7f1d1d; --loss-tx:#fca5a5;
+    --t15-bg:#172554; --t15-bd:#1e3a8a; --t15-tx:#93c5fd;
+    --t1-bg:#451a03; --t1-bd:#78350f; --t1-tx:#fcd34d;
+    --t05-bg:#232834; --t05-bd:#323846; --t05-tx:#d1d5db;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:18px 16px 56px; }
+  .topbar { display:flex; gap:8px; align-items:center; margin-bottom:16px; }
+  .nav { flex:1; display:flex; gap:6px; background:var(--nav-bg); padding:4px; border-radius:12px; }
+  .nav a { flex:1; text-align:center; padding:9px 0; border-radius:9px; font-size:13px; font-weight:700; color:var(--muted); text-decoration:none; }
+  .nav a.on { background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  .theme-btn { background:var(--nav-bg); color:var(--text); border:none; border-radius:12px; padding:11px 14px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .hdr { border-bottom:2px solid var(--text); padding-bottom:12px; margin-bottom:14px; }
+  h1 { margin:0 0 4px; font-size:28px; font-weight:800; letter-spacing:-.02em; }
+  .sub { font-size:12px; color:var(--muted); }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0 8px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 8px; text-align:center; }
+  .kpi .l { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-weight:700; }
+  .kpi .v { font-size:19px; font-weight:800; margin-top:3px; }
+  .kpi .m { font-size:11px; color:var(--muted); margin-top:3px; font-weight:600; }
+  .highlights { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:0 0 14px; }
+  .hi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:9px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .hi .l { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-weight:700; }
+  .hi .m { font-size:11px; color:var(--muted); margin-top:2px; }
+  .hi .v { font-size:16px; font-weight:800; white-space:nowrap; }
+  .pos { color:var(--pos); } .neg { color:var(--neg); }
+  .sec { display:flex; justify-content:space-between; align-items:baseline; font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--muted); margin:22px 0 8px; text-transform:uppercase; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:10px; }
+  .empty { color:var(--muted); font-size:13px; padding:8px 2px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--row-border); font-size:13px; }
+  .row:last-child { border-bottom:none; }
+  .disclaimer { margin-top:22px; font-size:11px; color:var(--muted); text-align:center; line-height:1.6; }
+  @media (max-width:560px) { h1 { font-size:24px; } .kpi .v { font-size:16px; } .highlights { grid-template-columns:1fr; } }
+
+  .card { display:flex; gap:12px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+  .u { flex:0 0 54px; height:54px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:800; font-size:18px; line-height:1; }
+  .u small { font-size:9px; font-weight:700; letter-spacing:.1em; margin-top:3px; opacity:.8; }
+  .t2 .u { background:var(--win-bg); color:var(--win-tx); border:1px solid var(--win-bd); }
+  .t15 .u { background:var(--t15-bg); color:var(--t15-tx); border:1px solid var(--t15-bd); }
+  .t1 .u { background:var(--t1-bg); color:var(--t1-tx); border:1px solid var(--t1-bd); }
+  .t05 .u { background:var(--t05-bg); color:var(--t05-tx); border:1px solid var(--t05-bd); }
+  .c { flex:1; min-width:0; }
+  .top { font-size:11px; color:var(--muted); font-weight:600; }
+  .title { font-size:15px; font-weight:800; margin:3px 0; line-height:1.35; }
+  .pill-O, .pill-U, .pill-live { color:#fff; padding:1px 7px; border-radius:5px; font-size:12px; white-space:nowrap; }
+  .pill-O { background:#059669; } .pill-U { background:#2563eb; } .pill-live { background:#dc2626; font-size:10px; font-weight:800; letter-spacing:.06em; vertical-align:1px; margin-right:5px; }
+  .match { font-size:13px; font-weight:600; color:var(--subtext); }
+  .stats { display:flex; gap:6px; flex-wrap:wrap; margin-top:7px; }
+  .stats span { font-size:11px; background:var(--chip-bg); color:var(--subtext); padding:2px 7px; border-radius:6px; font-weight:600; }
+  .note { font-size:11px; color:var(--muted); margin-top:6px; }
+  .note b { color:var(--subtext); }
+  .kill { border-color:var(--loss-bd); }
+  .kill li { color:var(--neg); font-size:13px; margin-bottom:4px; }
+  .kill ul { margin:0; padding-left:18px; }
+  .res { width:24px; height:24px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; flex:0 0 24px; }
+  .res-W { background:var(--win-bg); color:var(--win-tx); } .res-L { background:var(--loss-bg); color:var(--loss-tx); } .res-P { background:var(--chip-bg); color:var(--muted); }
+  .rplay { flex:1; min-width:0; } .rplay small { display:block; color:var(--muted); font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class='topbar'><nav class='nav'><a href='index.html' class=''>Today</a><a href='tomorrow.html' class='on'>Tomorrow</a><a href='history.html' class=''>History</a></nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>
+  <header class="hdr">
+    <h1>Tuesday, December 22</h1>
+    <div class="sub">Updated Dec 21, 11:39 PM ET · 4 plays · 5.5U early look (lines may move)</div>
+  </header>
+  <div class='sec'><span>NFL</span><span>0 plays · 0U</span></div><div class='empty'>No qualifying NFL plays for tomorrow.</div><div class='sec'><span>College Basketball</span><span>4 plays · 5.5U</span></div>
+  <div class="card t2">
+    <div class="u">2U<small>UNITS</small></div>
+    <div class="c">
+      <div class="top">Tue 6:00 PM ET · Wofford Terriers −1.5 · O/U 149.5</div>
+      <div class="title">Wofford Terriers TT <span class="pill-O">OVER 75.5</span></div>
+      <div class="match">Western Carolina Catamounts @ Wofford Terriers</div>
+      <div class="stats"><span>Form 5/6</span><span>Allow 5/6</span><span>Blend 89.6</span><span>Gap +14.1</span></div>
+      <div class="note"><b>H2H</b> 4/4 agree → +0.5U</div>
+    </div>
+  </div>
+  <div class="card t15">
+    <div class="u">1.5U<small>UNITS</small></div>
+    <div class="c">
+      <div class="top">Tue 7:00 PM ET · South Florida Bulls −1.5 · O/U 172.5</div>
+      <div class="title">Game total <span class="pill-U">UNDER 172.5</span></div>
+      <div class="match">South Florida Bulls @ Charleston Cougars</div>
+      <div class="stats"><span>Form 5/6</span><span>Allow 4/6</span><span>Blend 163.6</span><span>Gap +8.9</span></div>
+      <div class="note"><b>H2H</b> 2/2 agree (n=2 cite only)</div>
+    </div>
+  </div>
+  <div class="card t1">
+    <div class="u">1U<small>UNITS</small></div>
+    <div class="c">
+      <div class="top">Tue 12:00 PM ET · Western Kentucky Hilltoppers −9.5 · O/U 151.5</div>
+      <div class="title">Western Kentucky Hilltoppers TT <span class="pill-U">UNDER 80.5</span></div>
+      <div class="match">Western Kentucky Hilltoppers @ Tulane Green Wave</div>
+      <div class="stats"><span>Form 3/5</span><span>Allow 6/6</span><span>Blend 69.8</span><span>Gap +10.7</span></div>
+      <div class="note"><b>H2H</b> no H2H</div>
+    </div>
+  </div>
+  <div class="card t1">
+    <div class="u">1U<small>UNITS</small></div>
+    <div class="c">
+      <div class="top">Tue 6:30 PM ET · Villanova Wildcats −1.5 · O/U 145.5</div>
+      <div class="title">Providence Friars TT <span class="pill-U">UNDER 72.0</span></div>
+      <div class="match">Providence Friars @ Villanova Wildcats</div>
+      <div class="stats"><span>Form 4/4</span><span>Allow 5/6</span><span>Blend 62.2</span><span>Gap +9.8</span></div>
+      <div class="note"><b>H2H</b> 0/4 strong fight → 1U cap</div>
+    </div>
+  </div><div class='sec'><span>College Football</span><span>0 plays · 0U</span></div><div class='empty'>No qualifying college football game totals for tomorrow.</div>
+  <p class="disclaimer">Shop real lines before kickoff. Skip a play if the number moves past the card.<br>18+ · For entertainment only · Not financial advice</p>
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle');
+  if(!btn) return;
+  function sync(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? 'Light' : 'Dark';
+    var m = document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute('content', dark ? '#0f1115' : '#f5f4ef');
+  }
+  btn.addEventListener('click', function(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if(dark){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('fap-theme','light'); }
+    else { document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('fap-theme','dark'); }
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
