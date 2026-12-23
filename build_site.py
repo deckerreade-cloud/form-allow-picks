@@ -130,7 +130,7 @@ def load_ledger_stats(path=LEDGER_CSV, today=None):
 def kickoff_et(iso):
     try:
         dt = datetime.datetime.fromisoformat(iso.replace('Z', '+00:00'))
-        return dt.astimezone(ZoneInfo('America/New_York')).strftime('%a %-I:%M %p ET')
+        return dt.astimezone(ZoneInfo('America/Los_Angeles')).strftime('%a %-I:%M %p %Z')
     except Exception:
         return ''
 
@@ -533,8 +533,8 @@ def build_tomorrow(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, 
         return f"<div class='sec'><span>{title}</span><span>{len(plays)} plays · {units:g}U</span></div>{body}"
 
     if not ready:
-        content = "<div class='panel'><div class='empty'>Tomorrow's early card posts automatically at 5:00 PM ET.</div></div>"
-        sub = f"Updated {html.escape(updated_str)} · Early look posts at 5:00 PM ET"
+        content = "<div class='panel'><div class='empty'>Tomorrow's early card posts automatically at 2:00 PM PST.</div></div>"
+        sub = f"Updated {html.escape(updated_str)} · Early look posts at 2:00 PM PST"
     else:
         kills = ''.join(f"<li>{html.escape(k)}</li>" for k in killed)
         kill_block = f"<div class='sec'><span>Hard kills</span></div><div class='panel kill'><ul>{kills}</ul></div>" if kills else ''
@@ -599,7 +599,7 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, sta
     ) or "<div class='empty'>Graded plays will show up here.</div>"
 
     if pending:
-        sections_block = "<div class='panel'><div class='empty'>Today's card locks at 9:00 AM ET. Live plays and results post here as they come in.</div></div>"
+        sections_block = "<div class='panel'><div class='empty'>Today's card locks at 6:00 AM PST. Live plays and results post here as they come in.</div></div>"
     else:
         sections_block = (
             section('NFL', 'NFL', slip_nfl, 'No qualifying NFL plays today.')
@@ -864,7 +864,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     use_cache = '--cached' in sys.argv[1:]
     only_tomorrow = '--tomorrow' in sys.argv[1:]
-    updated_str = now.strftime('%b %-d, %-I:%M %p ET')
+    updated_str = now.astimezone(ZoneInfo('America/Los_Angeles')).strftime('%b %-d, %-I:%M %p %Z')
 
     if only_tomorrow:
         tmr_date = args[0] if args else (now.date() + datetime.timedelta(days=1)).strftime('%Y%m%d')

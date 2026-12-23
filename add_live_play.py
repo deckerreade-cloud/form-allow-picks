@@ -17,7 +17,7 @@ FIELDS = ['date', 'sport', 'matchup', 'play', 'market', 'units', 'odds', 'result
 def main():
     now = datetime.datetime.now(ZoneInfo('America/New_York'))
     date_iso = now.strftime('%Y-%m-%d')
-    time_et = now.strftime('%-I:%M %p ET')
+    time_et = now.astimezone(ZoneInfo('America/Los_Angeles')).strftime('%-I:%M %p %Z')
 
     sport = (os.environ.get('LIVE_SPORT') or 'NFL').strip().upper()
     play = (os.environ.get('LIVE_PLAY') or '').strip()
