@@ -656,10 +656,10 @@ def cumulative_chart(days):
     if not days:
         return "<div class='empty'>The chart fills in once plays are graded.</div>"
     running, pts = 0.0, []
-    for _, rec in days:
+    for ds, rec in days:
         running += rec['pnl']
-        pts.append(running)
-    series = [0.0] + pts
+        pts.append((ds, round(running, 2), round(rec['pnl'], 2)))
+    series = [0.0] + [p[1] for p in pts]
     lo, hi = min(series), max(series)
     if hi - lo < 1:
         hi, lo = hi + 0.5, lo - 0.5
@@ -669,8 +669,9 @@ def cumulative_chart(days):
     area = f"{path} L{sx(len(series) - 1):.1f},{sy(0):.1f} L{sx(0):.1f},{sy(0):.1f} Z"
     color = GREEN if series[-1] >= 0 else RED
     dots = ''.join(f"<circle cx='{sx(i):.1f}' cy='{sy(v):.1f}' r='3' fill='{color}'/>" for i, v in enumerate(series) if i)
+    node_data = [{'x': round(sx(i + 1), 1), 'y': round(sy(val), 1), 'd': ds, 'v': val, 'day': dpnl} for i, (ds, val, dpnl) in enumerate(pts)]
     first, last = days[0][0][5:], days[-1][0][5:]
-    return f"""<svg viewBox="0 0 {w} {h}" role="img" aria-label="Cumulative units">
+    return f"""<svg id="cum-svg" viewBox="0 0 {w} {h}" role="img" aria-label="Cumulative units" style="touch-action:none;cursor:crosshair">
       <line x1="{pad}" x2="{w - pad}" y1="{sy(0):.1f}" y2="{sy(0):.1f}" stroke="#d1d5db" stroke-dasharray="4 4"/>
       <path d="{area}" fill="{color}" opacity="0.10"/>
       <path d="{path}" fill="none" stroke="{color}" stroke-width="2.5" stroke-linejoin="round"/>
@@ -679,7 +680,55 @@ def cumulative_chart(days):
       <text x="{w - pad}" y="{h - 8}" font-size="11" fill="#6b7280" text-anchor="end">{last}</text>
       <text x="{w - pad}" y="{sy(series[-1]) - 8:.1f}" font-size="13" font-weight="800" fill="{color}" text-anchor="end">{series[-1]:+.2f}U</text>
       <text x="4" y="{sy(0) + 4:.1f}" font-size="10" fill="#9ca3af">0</text>
-    </svg>"""
+      <g id="cum-hover" style="display:none;pointer-events:none">
+        <line id="cum-vline" y2="{h - pad}" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle id="cum-dot" r="5" fill="{color}" stroke="#fff" stroke-width="2"/>
+        <rect id="cum-box" rx="6" height="34" fill="#111827" opacity="0.92"/>
+        <text id="cum-t1" font-size="11" font-weight="800" fill="#fff"></text>
+        <text id="cum-t2" font-size="10" fill="#d1d5db"></text>
+      </g>
+    </svg>
+    <script>
+    (function(){{
+      var svg = document.getElementById('cum-svg');
+      var g = document.getElementById('cum-hover');
+      var vline = document.getElementById('cum-vline');
+      var dot = document.getElementById('cum-dot');
+      var box = document.getElementById('cum-box');
+      var t1 = document.getElementById('cum-t1');
+      var t2 = document.getElementById('cum-t2');
+      var pts = {json.dumps(node_data)};
+      if(!svg || !pts.length) return;
+      function show(clientX){{
+        var rect = svg.getBoundingClientRect();
+        var x = (clientX - rect.left) * ({w} / rect.width);
+        var best = pts[0], bestDist = Math.abs(x - pts[0].x);
+        for(var i = 1; i < pts.length; i++){{
+          var d = Math.abs(x - pts[i].x);
+          if(d < bestDist){{ best = pts[i]; bestDist = d; }}
+        }}
+        vline.setAttribute('x1', best.x); vline.setAttribute('x2', best.x); vline.setAttribute('y1', best.y);
+        dot.setAttribute('cx', best.x); dot.setAttribute('cy', best.y);
+        var s1 = (best.v >= 0 ? '+' : '') + best.v.toFixed(2) + 'U';
+        var s2 = best.d + ' (' + (best.day >= 0 ? '+' : '') + best.day.toFixed(2) + 'U)';
+        t1.textContent = s1; t2.textContent = s2;
+        var bw = Math.max(118, s2.length * 6.2 + 16);
+        var bx = best.x + 10;
+        if(bx + bw > {w} - 6) bx = best.x - bw - 10;
+        var by = Math.max(6, Math.min({h - pad - 38}, best.y - 18));
+        box.setAttribute('x', bx); box.setAttribute('y', by); box.setAttribute('width', bw);
+        t1.setAttribute('x', bx + 8); t1.setAttribute('y', by + 14);
+        t2.setAttribute('x', bx + 8); t2.setAttribute('y', by + 27);
+        g.style.display = 'block';
+      }}
+      function hide(){{ g.style.display = 'none'; }}
+      svg.addEventListener('mousemove', function(e){{ show(e.clientX); }});
+      svg.addEventListener('mouseleave', hide);
+      svg.addEventListener('touchstart', function(e){{ if(e.touches[0]) show(e.touches[0].clientX); }}, {{passive:true}});
+      svg.addEventListener('touchmove', function(e){{ if(e.touches[0]) show(e.touches[0].clientX); }}, {{passive:true}});
+      svg.addEventListener('touchend', hide);
+    }})();
+    </script>"""
 
 
 def daily_bars(days):
