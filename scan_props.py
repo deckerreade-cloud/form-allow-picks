@@ -7,7 +7,6 @@ Sources:
   (1 = stingiest, 32 = most generous). Projection = player L6 avg x (opp allowed / league avg).
 
 Markets:
-- player_pass_yds      (min gap 15.0)
 - player_rush_yds      (min gap 8.0)
 - player_reception_yds (min gap 7.0)
 - player_receptions    (min gap 0.8)
@@ -30,13 +29,17 @@ UA = {'User-Agent': 'Mozilla/5.0'}
 
 # market key: (label, min gap, player gamelog stat name, defense allowed metric)
 MARKETS = {
-    'player_pass_yds':      ('Pass Yds',   15.0, 'passingYards',   'pass_yds'),
     'player_rush_yds':      ('Rush Yds',    8.0, 'rushingYards',   'rush_yds'),
     'player_reception_yds': ('Rec Yds',     7.0, 'receivingYards', 'rec_yds'),
     'player_receptions':    ('Receptions',  0.8, 'receptions',     'receptions'),
 }
 DEF_LABEL = {'pass_yds': 'pass yds', 'rush_yds': 'rush yds', 'rec_yds': 'rec yds', 'receptions': 'catches'}
 POS_GROUPS = ('QB', 'RB', 'WR', 'TE')
+# Backtest (2026 Wks 7-16): Pass Yds, QBs, Rec/Rush Yds overs and 3x+ gaps lost money; unders carried the edge
+SKIP_POS = ('QB',)
+OVER_MARKETS = ('Receptions',)   # overs only on receptions, and only with Form 5/6+
+OVER_MIN_FORM = 5
+MAX_NORM_GAP = 3.0               # gaps >= 3x the minimum usually mean a role change the line already knows
 ALLOW_MIN_RANK_OVER = 17   # overs need a bottom-half defense (rank 17-32)
 ALLOW_MAX_RANK_UNDER = 16  # unders need a top-half defense (rank 1-16)
 
@@ -479,6 +482,8 @@ def run_prop_scan(date_str):
         if not dd:
             continue
         pos_grp = norm_pos(ath['pos'])
+        if pos_grp in SKIP_POS:
+            continue
         rank, allowed, lg = dd.get((def_metric, pos_grp)) or dd[(def_metric, 'ALL')]
         factor = max(0.75, min(1.25, allowed / lg)) if lg > 0 else 1.0
         avg_own = sum(own) / len(own)
@@ -492,7 +497,9 @@ def run_prop_scan(date_str):
             # Rank strength on a 0-1 scale toward the bet side (1 = most favorable defense)
             strength = (rank - 1) / (n_teams - 1) if side == 'O' else (n_teams - rank) / (n_teams - 1)
             gap = (proj - line) if side == 'O' else (line - proj)
-            if oh >= need_o and allow_ok and gap >= min_gap:
+            if side == 'O' and (label not in OVER_MARKETS or oh < OVER_MIN_FORM):
+                continue
+            if oh >= need_o and allow_ok and min_gap <= gap < MAX_NORM_GAP * min_gap:
                 cands.append({
                     'player': ath['name'],
                     'pos': ath['pos'],
@@ -522,7 +529,7 @@ def run_prop_scan(date_str):
                                    (g['a'] if str(g['h']['id']) == ath['team_id'] else g['h']).get('abbreviation', '')),
                 })
 
-    cands.sort(key=lambda x: -x['norm_gap'])
+    cands.sort(key=lambda x: (-x['oh'], -x['strength'], -x['norm_gap']))
     used_players = set()
     plays = []
     for p in cands:
@@ -531,12 +538,12 @@ def run_prop_scan(date_str):
         used_players.add(p['player'])
         oh, st, ng = p['oh'], p['strength'], p['norm_gap']
         # strength >= 0.8 ~ bottom/top 6-7 defense; >= 0.65 ~ bottom/top 11
-        # Base is 0.5U; upgrades need both strong Form and a favorable defense rank
-        if oh == 6 and st >= 0.8 and ng >= 2.0:
+        # Base 0.5U (Form 4/6); Form drives the upgrades, a top-7 defense matchup adds the top tiers
+        if oh == 6 and st >= 0.8:
             u = 2.0
-        elif oh >= 5 and st >= 0.75 and ng >= 1.5:
+        elif oh >= 5 and st >= 0.8:
             u = 1.5
-        elif oh >= 5 and st >= 0.65:
+        elif oh >= 5:
             u = 1.0
         else:
             u = 0.5
