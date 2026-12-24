@@ -105,7 +105,7 @@
       "inj_notes": [
         "PHI CB Riq Woolen Out (already out, in L6)"
       ],
-      "units": 1.0
+      "units": 0.5
     },
     {
       "player": "Marvin Harrison Jr.",
@@ -138,7 +138,7 @@
       "inj_notes": [
         "PHI CB Riq Woolen Out (already out, in L6)"
       ],
-      "units": 1.0
+      "units": 0.5
     },
     {
       "player": "Xavier Hutchinson",
@@ -171,7 +171,7 @@
       "inj_notes": [
         "PHI CB Riq Woolen Out (already out, in L6)"
       ],
-      "units": 1.0
+      "units": 0.5
     }
   ],
   "killed": []
