@@ -144,6 +144,15 @@ def fetch_def_allow_l6(team_id, cat_name, stat_label):
 DIAG = {}
 
 
+def et_date_of(iso):
+    # Odds API commence_time is UTC; game-day matching uses the Eastern date (late-night ET games are next day UTC)
+    try:
+        dt = datetime.datetime.fromisoformat((iso or '').replace('Z', '+00:00'))
+        return dt.astimezone(ZoneInfo('America/New_York')).strftime('%Y-%m-%d')
+    except Exception:
+        return ''
+
+
 def fetch_odds_api_props(api_key, date_iso):
     base = 'https://api.the-odds-api.com/v4/sports/americanfootball_nfl'
     try:
@@ -152,11 +161,12 @@ def fetch_odds_api_props(api_key, date_iso):
         DIAG['error'] = f'events request failed: {type(e).__name__} {e}'[:300]
         return []
     DIAG['events_total'] = len(events)
-    DIAG['events_on_date'] = [f"{ev.get('away_team')} @ {ev.get('home_team')} {ev.get('commence_time')}" for ev in events if (ev.get('commence_time') or '').startswith(date_iso)]
+    DIAG['events_on_date'] = [f"{ev.get('away_team')} @ {ev.get('home_team')} {ev.get('commence_time')}" for ev in events if et_date_of(ev.get('commence_time')) == date_iso]
+    DIAG['first_events'] = [f"{ev.get('away_team')} @ {ev.get('home_team')} {ev.get('commence_time')}" for ev in events[:5]]
     mkts = ','.join(MARKETS.keys())
     props = []
     for ev in events:
-        if not (ev.get('commence_time') or '').startswith(date_iso):
+        if et_date_of(ev.get('commence_time')) != date_iso:
             continue
         url = f"{base}/events/{ev['id']}/odds?apiKey={urllib.parse.quote(api_key)}&regions=us&markets={mkts}&oddsFormat=american"
         try:
