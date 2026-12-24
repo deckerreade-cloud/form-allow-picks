@@ -30,6 +30,7 @@ LIVE_PLAYS_JSON = os.path.join(HERE, 'data', 'live-plays.json')
 TODAY_SLIP_JSON = os.path.join(HERE, 'data', 'today-slip.json')
 TOMORROW_SLIP_JSON = os.path.join(HERE, 'data', 'tomorrow-slip.json')
 TODAY_PROPS_JSON = os.path.join(HERE, 'data', 'today-props.json')
+TOMORROW_PROPS_JSON = os.path.join(HERE, 'data', 'tomorrow-props.json')
 
 GREEN = '#059669'
 RED = '#dc2626'
@@ -188,6 +189,13 @@ BASE_CSS = """
   .nav a.on { background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(0,0,0,.08); }
   .theme-btn { background:var(--nav-bg); color:var(--text); border:none; border-radius:12px; padding:11px 14px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
   .hdr { border-bottom:2px solid var(--text); padding-bottom:12px; margin-bottom:14px; }
+  details.props { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:12px; }
+  details.props > summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:12px 14px; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+  details.props > summary::-webkit-details-marker { display:none; }
+  details.props > summary .pc { color:var(--muted); font-weight:700; text-transform:none; letter-spacing:0; }
+  details.props > summary .pc::after { content:'▾'; margin-left:8px; display:inline-block; transition:transform .15s; }
+  details.props[open] > summary .pc::after { transform:rotate(180deg); }
+  details.props .props-body { padding:0 10px 10px; }
   h1 { margin:0 0 4px; font-size:28px; font-weight:800; letter-spacing:-.02em; }
   .sub { font-size:12px; color:var(--muted); }
   .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0 8px; }
@@ -311,7 +319,7 @@ def page(title, css, body):
 
 def nav(active):
     tab = lambda href, label, key: f"<a href='{href}' class='{'on' if key == active else ''}'>{label}</a>"
-    return f"<div class='topbar'><nav class='nav'>{tab('index.html', 'Today', 'today')}{tab('tomorrow.html', 'Tomorrow', 'tomorrow')}{tab('props.html', 'Props', 'props')}{tab('history.html', 'History', 'history')}</nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>"
+    return f"<div class='topbar'><nav class='nav'>{tab('index.html', 'Today', 'today')}{tab('tomorrow.html', 'Tomorrow', 'tomorrow')}{tab('history.html', 'History', 'history')}</nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>"
 
 
 def kpis(stats):
@@ -529,6 +537,8 @@ def render_prop_play(p):
     allow = f"Allow #{p['def_rank']}/{p.get('def_n', 32)}{vs_pos} ({p['def_allowed']:g} {html.escape(p.get('def_label', ''))}/g)"
     stats = f"<span>Form {p['oh']}/{p['no']} (avg {p['avg']:g})</span><span>{allow}</span><span>Proj {p['proj']:.1f}</span><span>Gap {p['gap']:+.1f}</span>"
     book = f" · {p['book']}" if p.get('book') else ''
+    if p.get('odds') is not None:
+        book += f" {int(p['odds']):+d}"
     notes = []
     if p.get('h2h_note'):
         h2h = p['h2h_note'].removeprefix('H2H').strip()
@@ -551,45 +561,44 @@ def render_prop_play(p):
   </div>"""
 
 
-def build_props(date_str, updated_str, props_data):
-    d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
+def props_dropdown(props_data):
+    """Collapsible Player Props section shown under the main card on Today / Tomorrow."""
+    if not props_data:
+        return ''
     plays = props_data.get('plays') or []
     status = props_data.get('status') or 'no_games'
     sport_status = props_data.get('sport_status') or {}
     empty_msg = {
         'no_games': 'No games on this slate.',
-        'no_lines': 'No prop lines posted yet for this slate.',
-        'ok': 'No props passed the filter for this slate.',
+        'no_lines': 'No prop lines posted yet.',
+        'ok': 'No props passed the filter.',
     }
-
     if status == 'missing_key':
-        content = "<div class='panel'><div class='empty'>Add your free <code>ODDS_API_KEY</code> secret in GitHub repo settings to enable live player prop lines.</div></div>"
+        inner = "<div class='panel'><div class='empty'>Add the <code>ODDS_API_KEY</code> secret to enable player props.</div></div>"
     else:
-        content = ''
-        for sport, title in (('NFL', 'NFL Player Props'), ('CFB', 'College Football Player Props')):
+        inner = ''
+        for sport, title in (('NFL', 'NFL Props'), ('CFB', 'College Football Props')):
             sp = [p for p in plays if p.get('sport', 'NFL') == sport]
             if sp:
                 total_u = sum(float(p.get('units') or 0) for p in sp)
-                cards = ''.join(render_prop_play(p) for p in sp)
-                content += f"<div class='sec'><span>{title}</span><span>{len(sp)} plays · {total_u:g}U</span></div>{cards}"
+                inner += f"<div class='sec'><span>{title}</span><span>{len(sp)} plays · {total_u:g}U</span></div>" + ''.join(render_prop_play(p) for p in sp)
             else:
                 msg = empty_msg.get(sport_status.get(sport, status), empty_msg['no_games'])
-                content += f"<div class='sec'><span>{title}</span></div><div class='panel'><div class='empty'>{msg}</div></div>"
+                inner += f"<div class='sec'><span>{title}</span></div><div class='panel'><div class='empty'>{msg}</div></div>"
         kills = ''.join(f"<li>{html.escape(k)}</li>" for k in props_data.get('killed') or [])
         if kills:
-            content += f"<div class='sec'><span>Injury kills</span></div><div class='panel kill'><ul>{kills}</ul></div>"
-
-    body = f"""
-  {nav('props')}
-  <header class="hdr">
-    <h1>Player Props</h1>
-    <div class="sub">Updated {html.escape(updated_str)} · {d.strftime('%A, %B %-d')} · Form L6 + defense rank vs position · unders-first · 0.25U–1U sizing</div>
-  </header>
-  {content}"""
-    return page(f"Form Allow Picks · Player Props ({d.strftime('%b %-d')})", INDEX_CSS, body)
+            inner += f"<div class='sec'><span>Prop injury kills</span></div><div class='panel kill'><ul>{kills}</ul></div>"
+    total_u = sum(float(p.get('units') or 0) for p in plays)
+    count = f"{len(plays)} plays · {total_u:g}U" if plays else 'none today'
+    return (f"<details class='props'><summary><span>Player Props</span><span class='pc'>{count}</span></summary>"
+            f"<div class='props-body'><div class='sub' style='margin:2px 4px 6px'>Form L6 + defense rank vs position · unders-first · 0.25U–1U · skips props priced -200 or worse</div>{inner}</div></details>")
 
 
-def build_tomorrow(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, ready=True):
+def build_props_redirect():
+    return "<!doctype html><meta charset='utf-8'><meta http-equiv='refresh' content='0; url=index.html'><title>Form Allow Picks</title><a href='index.html'>Player props now live on the Today and Tomorrow cards.</a>"
+
+
+def build_tomorrow(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, ready=True, props_data=None):
     d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
     total_u = sum(p['units'] for p in slip_nfl + slip_cbb + slip_cfb)
     n_plays = len(slip_nfl) + len(slip_cbb) + len(slip_cfb)
@@ -613,6 +622,7 @@ def build_tomorrow(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, 
             f"{kill_block}"
         )
         sub = f"Updated {html.escape(updated_str)} · {n_plays} plays · {total_u:g}U early look (lines may move)"
+    content += props_dropdown(props_data)
 
     body = f"""
   {nav('tomorrow')}
@@ -624,7 +634,7 @@ def build_tomorrow(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, 
     return page(f"Form Allow Picks · Tomorrow ({d.strftime('%b %-d')})", INDEX_CSS, body)
 
 
-def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays=None, pending=False):
+def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays=None, pending=False, props_data=None):
     live_plays = live_plays or []
     d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
     date_iso = d.isoformat()
@@ -686,6 +696,7 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, sta
   {today_block}
   {live_block}
   {sections_block}
+  {props_dropdown(props_data)}
   <div class="sec"><span>Recent results</span></div>
   <div class="panel">{recent}</div>
   {live_grade_js}"""
@@ -976,6 +987,16 @@ def append_slip_to_ledger(date_iso, slip_nfl, slip_cbb, slip_cfb=()):
         w.writerows(to_add)
 
 
+def load_props(path, date_str):
+    if not os.path.exists(path):
+        return None
+    try:
+        pd = json.load(open(path))
+    except Exception:
+        return None
+    return pd if pd.get('date') == date_str else None
+
+
 def main():
     now = et_now()
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -990,7 +1011,8 @@ def main():
         with open(TOMORROW_SLIP_JSON, 'w') as f:
             json.dump({'date': tmr_date, 'slip_nfl': t_nfl, 'slip_cbb': t_cbb, 'slip_cfb': t_cfb, 'killed': t_killed}, f)
         with open(OUT_TOMORROW, 'w') as f:
-            f.write(build_tomorrow(tmr_date, updated_str, t_nfl, t_cbb, t_cfb, t_killed, ready=True))
+            f.write(build_tomorrow(tmr_date, updated_str, t_nfl, t_cbb, t_cfb, t_killed, ready=True,
+                                   props_data=load_props(TOMORROW_PROPS_JSON, tmr_date)))
         print(f"wrote tomorrow.html for {tmr_date} ({len(t_nfl)} NFL, {len(t_cbb)} CBB, {len(t_cfb)} CFB)")
         return
 
@@ -1040,8 +1062,10 @@ def main():
 
     live_plays = load_live_plays(date_iso)
     stats = load_ledger_stats()
+    today_props = load_props(TODAY_PROPS_JSON, date_str)
     with open(OUT_INDEX, 'w') as f:
-        f.write(build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays, pending=pending_today))
+        f.write(build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, stats, live_plays,
+                            pending=pending_today, props_data=today_props))
     with open(OUT_HISTORY, 'w') as f:
         f.write(build_history(updated_str, stats, now.date()))
 
@@ -1057,20 +1081,13 @@ def main():
         except Exception:
             pass
     with open(OUT_TOMORROW, 'w') as f:
-        f.write(build_tomorrow(tmr_date, updated_str, t_nfl, t_cbb, t_cfb, t_killed, ready=tmr_ready))
+        f.write(build_tomorrow(tmr_date, updated_str, t_nfl, t_cbb, t_cfb, t_killed, ready=tmr_ready,
+                               props_data=load_props(TOMORROW_PROPS_JSON, tmr_date)))
 
-    # Props show today's slate or tomorrow's (NFL props post the day before, e.g. Thursday games)
-    props_data = {'date': date_str, 'status': 'no_games', 'plays': []}
-    if os.path.exists(TODAY_PROPS_JSON):
-        try:
-            pd = json.load(open(TODAY_PROPS_JSON))
-            if pd.get('date') in (date_str, tmr_date):
-                props_data = pd
-        except Exception:
-            pass
     with open(OUT_PROPS, 'w') as f:
-        f.write(build_props(props_data.get('date') or date_str, updated_str, props_data))
-    print(f"wrote index.html + tomorrow.html + props.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, {len(slip_cfb)} CFB, {len(props_data.get('plays', []))} props, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
+        f.write(build_props_redirect())
+    n_props = len((today_props or {}).get('plays', []))
+    print(f"wrote index.html + tomorrow.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, {len(slip_cfb)} CFB, {n_props} props today, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
 
 
 if __name__ == '__main__':

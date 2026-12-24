@@ -66,6 +66,8 @@ DEF_LABEL = {'pass_yds': 'pass yds', 'rush_yds': 'rush yds', 'rec_yds': 'rec yds
 POS_GROUPS = ('QB', 'RB', 'WR', 'TE')
 OVER_MIN_FORM = 5
 MAX_NORM_GAP = 3.0
+# Price-adjusted backtest: props at -200 or worse were flat-to-losing in both sports (heavy juice eats the edge)
+MAX_JUICE = -200
 
 # Props are sized below the main card (1U-3U): 0.25U base -> 1.0U max, adjustments in 0.25U steps
 PROP_MIN_U, PROP_MAX_U, PROP_STEP = 0.25, 1.0, 0.25
@@ -419,6 +421,7 @@ def fetch_odds_api_props(sport, cfg, api_key, date_iso):
         if rem is not None:
             DIAG['credits_remaining'] = rem
         diag['bookmakers'] = diag.get('bookmakers', 0) + len(od.get('bookmakers') or [])
+        # Line from the first book that posts the prop; best price per side across books at that same line
         seen = {}
         for bm in od.get('bookmakers') or []:
             for m in bm.get('markets') or []:
@@ -433,9 +436,20 @@ def fetch_odds_api_props(sport, cfg, api_key, date_iso):
                         continue
                     k = (norm_name(pname), mkey)
                     if k not in seen:
-                        seen[k] = {'player': pname, 'market_key': mkey, 'line': float(pt), 'book': bm.get('title', '')}
+                        seen[k] = {'player': pname, 'market_key': mkey, 'line': float(pt), 'book': bm.get('title', ''), 'prices': {}}
+                    rec = seen[k]
+                    if float(pt) != rec['line'] or oc.get('price') is None:
+                        continue
+                    price = int(oc['price'])
+                    cur = rec['prices'].get(side[0])
+                    if cur is None or american_to_decimal(price) > american_to_decimal(cur[0]):
+                        rec['prices'][side[0]] = (price, bm.get('title', ''))
         props.extend(seen.values())
     return props
+
+
+def american_to_decimal(o):
+    return 1 + (100 / -o if o < 0 else o / 100)
 
 
 def base_units(oh, st):
@@ -527,8 +541,13 @@ def scan_sport(sport, cfg, api_key, date_str):
             allow_ok = rank > n_teams / 2 if side == 'O' else rank <= n_teams / 2
             strength = (rank - 1) / (n_teams - 1) if side == 'O' else (n_teams - rank) / (n_teams - 1)
             gap = (proj - line) if side == 'O' else (line - proj)
+            price_book = rp.get('prices', {}).get(side)
+            odds = price_book[0] if price_book else None
+            if odds is not None and odds <= MAX_JUICE:
+                continue
             if oh >= need_o and allow_ok and min_gap <= gap < MAX_NORM_GAP * min_gap:
                 cands.append({
+                    'odds': odds,
                     'sport': sport,
                     'player': ath['name'],
                     'pos': ath['pos'],
@@ -550,7 +569,7 @@ def scan_sport(sport, cfg, api_key, date_str):
                     'proj': round(proj, 1),
                     'gap': round(gap, 1),
                     'norm_gap': gap / min_gap,
-                    'book': rp['book'],
+                    'book': price_book[1] if price_book else rp['book'],
                     'inj_status': inj_status,
                     '_aid': ath['id'], '_stat': stat_name, '_opp': opp_id, '_rows': cur_rows,
                     '_gid': g['id'],
@@ -606,12 +625,18 @@ def run_prop_scan(date_str, sports=None):
 
 def main():
     now = datetime.datetime.now(ZoneInfo('America/New_York'))
-    date_str = sys.argv[1] if len(sys.argv) > 1 else now.strftime('%Y%m%d')
+    args = sys.argv[1:]
+    out_path = OUT_JSON
+    if '--out' in args:
+        i = args.index('--out')
+        out_path = os.path.join(HERE, args[i + 1]) if not os.path.isabs(args[i + 1]) else args[i + 1]
+        args = args[:i] + args[i + 2:]
+    date_str = args[0] if args else now.strftime('%Y%m%d')
     res = run_prop_scan(date_str)
     if DIAG:
         res['diag'] = DIAG
-    os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
-    with open(OUT_JSON, 'w') as f:
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, 'w') as f:
         json.dump(res, f, indent=2)
     print(f"scan_props: {date_str} status={res['status']} sports={res.get('sport_status')} plays={len(res['plays'])}")
     if DIAG:
