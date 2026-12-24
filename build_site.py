@@ -529,6 +529,14 @@ def render_prop_play(p):
     allow = f"Allow #{p['def_rank']}/{p.get('def_n', 32)}{vs_pos} ({p['def_allowed']:g} {html.escape(p.get('def_label', ''))}/g)"
     stats = f"<span>Form {p['oh']}/{p['no']} (avg {p['avg']:g})</span><span>{allow}</span><span>Proj {p['proj']:.1f}</span><span>Gap {p['gap']:+.1f}</span>"
     book = f" · {p['book']}" if p.get('book') else ''
+    notes = []
+    if p.get('h2h_note'):
+        h2h = p['h2h_note'].removeprefix('H2H').strip()
+        games = f" ({', '.join(p['h2h'])})" if p.get('h2h') else ''
+        notes.append(f"<b>H2H</b> {html.escape(h2h + games)}")
+    if p.get('inj_notes'):
+        notes.append(f"<b>Injuries</b> {html.escape('; '.join(p['inj_notes']))}")
+    note_html = f"<div class='note'>{' · '.join(notes)}</div>" if notes else ''
     return f"""
   <div class="card {unit_tier(p['units'])}">
     <div class="u">{p['units']:g}U<small>UNITS</small></div>
@@ -537,6 +545,7 @@ def render_prop_play(p):
       <div class="title">{html.escape(p['player'])} <span class="pill-{p['side']}">{side_word} {p['line']:g} {html.escape(p['market'])}</span></div>
       <div class="match">{html.escape(p['aname'])} @ {html.escape(p['hname'])}</div>
       <div class="stats">{stats}</div>
+      {note_html}
     </div>
   </div>"""
 
@@ -550,6 +559,9 @@ def build_props(date_str, updated_str, props_data):
     if plays:
         cards = ''.join(render_prop_play(p) for p in plays)
         content = f"<div class='sec'><span>NFL Player Props</span><span>{len(plays)} plays · {total_u:g}U</span></div>{cards}"
+        kills = ''.join(f"<li>{html.escape(k)}</li>" for k in props_data.get('killed') or [])
+        if kills:
+            content += f"<div class='sec'><span>Injury kills</span></div><div class='panel kill'><ul>{kills}</ul></div>"
     elif status == 'missing_key':
         content = "<div class='panel'><div class='empty'>Add your free <code>ODDS_API_KEY</code> secret in GitHub repo settings to enable live NFL player prop lines (Pass Yds, Rush Yds, Rec Yds, Receptions).</div></div>"
     elif status == 'no_games':

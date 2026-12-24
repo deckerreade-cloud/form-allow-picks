@@ -90,8 +90,11 @@ def fetch_roster_map(team_id):
     return out
 
 
-def fetch_player_l6(athlete_id, stat_name):
+def fetch_player_games(athlete_id, stat_name, season=None):
+    """[(gameDate, opponent_id, value)] for regular/postseason games, most recent first."""
     url = f'https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{athlete_id}/gamelog'
+    if season:
+        url += f'?season={season}'
     try:
         d = get_json(url)
     except Exception:
@@ -113,9 +116,56 @@ def fetch_player_l6(athlete_id, stat_name):
                         val = float(str(stats[idx]).replace(',', ''))
                     except ValueError:
                         continue
-                    rows.append(((meta.get(ev.get('eventId')) or {}).get('gameDate', ''), val))
+                    em = meta.get(ev.get('eventId')) or {}
+                    rows.append((em.get('gameDate', ''), str((em.get('opponent') or {}).get('id', '')), val))
     rows.sort(key=lambda r: r[0], reverse=True)
-    return [v for _, v in rows[:6]]
+    return rows
+
+
+def fetch_player_l6(athlete_id, stat_name):
+    return [v for _, _, v in fetch_player_games(athlete_id, stat_name)[:6]]
+
+
+def fetch_player_h2h(athlete_id, stat_name, opp_id, season, current_rows=None):
+    """Player's stat in every game vs opp_id over the current + previous 3 seasons."""
+    rows = list(current_rows or [])
+    for yr in (season - 1, season - 2, season - 3):
+        rows += fetch_player_games(athlete_id, stat_name, yr)
+    seen, out = set(), []
+    for dt, oid, v in sorted(rows, key=lambda r: r[0], reverse=True):
+        if oid == str(opp_id) and dt not in seen:
+            seen.add(dt)
+            out.append((dt[:10], v))
+    return out
+
+
+def apply_prop_h2h(units, agree, n):
+    if n < 2:
+        return units, (f'H2H n={n} (cite only)' if n == 1 else 'no H2H')
+    if agree == n:
+        return min(2.0, units + 0.5), f'H2H {agree}/{n} agree → +0.5U'
+    if agree == 0 or (n >= 3 and agree <= 1):
+        return max(0.5, units - 0.5), f'H2H {agree}/{n} fight → -0.5U'
+    return units, f'H2H {agree}/{n} mixed'
+
+
+KILL_STATUSES = ('out', 'doubtful', 'injured reserve', 'suspended', 'physically unable to perform')
+
+
+def fetch_game_injuries(event_id):
+    """{athlete_id: (name, pos, status, team_abbr)} from the ESPN game summary injury report."""
+    try:
+        s = get_json(f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={event_id}')
+    except Exception:
+        return {}
+    out = {}
+    for t in s.get('injuries') or []:
+        tab = (t.get('team') or {}).get('abbreviation', '')
+        for i in t.get('injuries') or []:
+            ath = i.get('athlete') or {}
+            if ath.get('id'):
+                out[str(ath['id'])] = (ath.get('displayName', ''), (ath.get('position') or {}).get('abbreviation', ''), i.get('status', ''), tab)
+    return out
 
 
 def _team_stat(tblk, name):
@@ -320,6 +370,12 @@ def run_prop_scan(date_str):
         game_by_team[str(g['h']['id'])] = (g, str(g['a']['id']), g['h']['displayName'], g['a']['displayName'])
         game_by_team[str(g['a']['id'])] = (g, str(g['h']['id']), g['a']['displayName'], g['h']['displayName'])
 
+    season = int(date_str[:4]) if int(date_str[4:6]) >= 8 else int(date_str[:4]) - 1
+    with ThreadPoolExecutor(6) as ex:
+        inj_by_game = dict(zip([g['id'] for g in espn_games], ex.map(fetch_game_injuries, [g['id'] for g in espn_games])))
+    killed = []
+    killed_seen = set()
+
     cands = []
     for rp in raw_props:
         ath = roster.get(norm_name(rp['player']))
@@ -327,7 +383,15 @@ def run_prop_scan(date_str):
             continue
         g, opp_id, team_name, opp_name = game_by_team[ath['team_id']]
         label, min_gap, stat_name, def_metric = MARKETS[rp['market_key']]
-        own = fetch_player_l6(ath['id'], stat_name)
+        inj = inj_by_game.get(g['id'], {}).get(ath['id'])
+        inj_status = (inj[2] if inj else '')
+        if inj_status.lower() in KILL_STATUSES:
+            if ath['name'] not in killed_seen:
+                killed_seen.add(ath['name'])
+                killed.append(f"{ath['name']} ({ath['pos']}) — {inj_status}")
+            continue
+        cur_rows = fetch_player_games(ath['id'], stat_name)
+        own = [v for _, _, v in cur_rows[:6]]
         if len(own) < 4:
             continue
         dd = defense.get(opp_id)
@@ -370,6 +434,9 @@ def run_prop_scan(date_str):
                     'gap': round(gap, 1),
                     'norm_gap': gap / min_gap,
                     'book': rp['book'],
+                    'inj_status': inj_status,
+                    '_aid': ath['id'], '_stat': stat_name, '_opp': opp_id, '_rows': cur_rows,
+                    '_gid': g['id'], '_team_abbr': None,
                 })
 
     cands.sort(key=lambda x: -x['norm_gap'])
@@ -389,13 +456,32 @@ def run_prop_scan(date_str):
             u = 1.0
         else:
             u = 0.5
+        # H2H: player's history vs this opponent (current + prior 3 seasons)
+        h2h = fetch_player_h2h(p['_aid'], p['_stat'], p['_opp'], season, p['_rows'])
+        line, side = p['line'], p['side']
+        agree = sum(1 for _, v in h2h if (v > line if side == 'O' else v < line))
+        u, h2h_note = apply_prop_h2h(u, agree, len(h2h))
+        p['h2h'] = [f"{dt} {v:g}" for dt, v in h2h[:5]]
+        p['h2h_note'] = h2h_note
+        # Injury: Questionable/Day-to-day → -0.5U (min 0.5U)
+        notes = []
+        if p['inj_status'] and p['inj_status'].lower() not in KILL_STATUSES:
+            u = max(0.5, u - 0.5)
+            notes.append(f"{p['player']} {p['inj_status']} → -0.5U")
+        game_inj = inj_by_game.get(p['_gid'], {})
+        for aid, (nm, pos, stt, tab) in game_inj.items():
+            if aid != p['_aid'] and stt.lower() in KILL_STATUSES and stt.lower() != 'injured reserve':
+                notes.append(f"{tab} {pos} {nm} {stt}")
+        p['inj_notes'] = notes[:5]
+        for k in ('_aid', '_stat', '_opp', '_rows', '_gid', '_team_abbr'):
+            p.pop(k, None)
         p['units'] = u
         plays.append(p)
         if len(plays) >= 6:
             break
 
     plays.sort(key=lambda x: (-x['units'], -x['norm_gap']))
-    return {'date': date_str, 'status': 'ok', 'plays': plays}
+    return {'date': date_str, 'status': 'ok', 'plays': plays, 'killed': killed}
 
 
 def main():
