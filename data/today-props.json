@@ -29,14 +29,9 @@
       "inj_status": "Questionable",
       "h2h": [],
       "h2h_note": "no H2H",
-      "inj_notes": [
-        "Tank Dell Questionable \u2192 -0.5U",
-        "PHI CB Riq Woolen Out",
-        "PHI WR Darius Cooper Out",
-        "HOU DT Tommy Togiai Out",
-        "HOU LB Henry To'oTo'o Out"
-      ],
-      "units": 1.5
+      "inj_adj": 0.0,
+      "inj_notes": [],
+      "units": 2.0
     },
     {
       "player": "Tank Bigsby",
@@ -70,14 +65,12 @@
         "2023-09-24 0"
       ],
       "h2h_note": "H2H 4/4 agree \u2192 +0.5U",
+      "inj_adj": 0.5,
       "inj_notes": [
-        "PHI CB Riq Woolen Out",
-        "PHI WR Darius Cooper Out",
-        "HOU DT Tommy Togiai Out",
-        "HOU LB Henry To'oTo'o Out",
-        "HOU TE Marlin Klein Out"
+        "PHI QB Joe Milton III Injured Reserve \u2192 weaker passing +0.5U",
+        "PHI WR Darius Cooper Out (already out, in L6)"
       ],
-      "units": 1.5
+      "units": 2.0
     },
     {
       "player": "Nico Collins",
@@ -106,13 +99,8 @@
       "inj_status": "",
       "h2h": [],
       "h2h_note": "no H2H",
-      "inj_notes": [
-        "PHI CB Riq Woolen Out",
-        "PHI WR Darius Cooper Out",
-        "HOU DT Tommy Togiai Out",
-        "HOU LB Henry To'oTo'o Out",
-        "HOU TE Marlin Klein Out"
-      ],
+      "inj_adj": 0.0,
+      "inj_notes": [],
       "units": 1.0
     },
     {
@@ -142,13 +130,8 @@
       "inj_status": "",
       "h2h": [],
       "h2h_note": "no H2H",
-      "inj_notes": [
-        "PHI CB Riq Woolen Out",
-        "PHI WR Darius Cooper Out",
-        "HOU DT Tommy Togiai Out",
-        "HOU LB Henry To'oTo'o Out",
-        "HOU TE Marlin Klein Out"
-      ],
+      "inj_adj": 0.0,
+      "inj_notes": [],
       "units": 1.0
     },
     {
@@ -178,13 +161,8 @@
       "inj_status": "",
       "h2h": [],
       "h2h_note": "no H2H",
-      "inj_notes": [
-        "PHI CB Riq Woolen Out",
-        "PHI WR Darius Cooper Out",
-        "HOU DT Tommy Togiai Out",
-        "HOU LB Henry To'oTo'o Out",
-        "HOU TE Marlin Klein Out"
-      ],
+      "inj_adj": 0.0,
+      "inj_notes": [],
       "units": 1.0
     }
   ],
