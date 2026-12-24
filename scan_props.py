@@ -482,11 +482,16 @@ def scan_sport(sport, cfg, api_key, date_str):
         inj_by_game = dict(zip([g['id'] for g in espn_games], ex.map(lambda e: fetch_game_injuries(cfg, e), [g['id'] for g in espn_games])))
     killed, killed_seen = [], set()
 
+    diag = DIAG.setdefault(sport, {})
+    diag.update({'raw_props': len(raw_props), 'matched': 0, 'with_l6': 0, 'unmatched_sample': []})
     cands = []
     for rp in raw_props:
         ath = roster.get(norm_name(rp['player']))
         if not ath or ath['team_id'] not in game_by_team:
+            if len(diag['unmatched_sample']) < 8:
+                diag['unmatched_sample'].append(rp['player'])
             continue
+        diag['matched'] += 1
         g, opp_id, team_name, opp_name = game_by_team[ath['team_id']]
         label, min_gap, stat_name, def_metric = ALL_MARKETS[rp['market_key']]
         pos_grp = norm_pos(ath['pos'])
@@ -506,6 +511,7 @@ def scan_sport(sport, cfg, api_key, date_str):
         own = [v for _, _, v in cur_rows[:6]]
         if len(own) < 4:
             continue
+        diag['with_l6'] += 1
         rank, allowed, lg = dd.get((def_metric, pos_grp)) or dd[(def_metric, 'ALL')]
         factor = max(0.75, min(1.25, allowed / lg)) if lg > 0 else 1.0
         avg_own = sum(own) / len(own)
@@ -552,6 +558,7 @@ def scan_sport(sport, cfg, api_key, date_str):
                                    (g['a'] if str(g['h']['id']) == ath['team_id'] else g['h']).get('abbreviation', '')),
                 })
 
+    diag['candidates'] = len(cands)
     cands.sort(key=lambda x: (-x['oh'], -x['strength'], -x['norm_gap']))
     used_players, plays = set(), []
     for p in cands:
