@@ -1,15 +1,16 @@
-"""NFL Player Props scanner using the Form-Allow L6 dual method.
+"""NFL + College Football Player Props scanner (Form L6 + defense-vs-position rank).
 
 Sources:
-- Prop lines: The Odds API (requires ODDS_API_KEY env var; free tier = 500 req/mo)
+- Prop lines: The Odds API (requires ODDS_API_KEY env var; free tier = 500 credits/mo)
 - Player Form L6: ESPN athlete gamelog (by stat name, most recent 6 games played)
-- Defense Allow: opponent's L6 per-game yards/catches allowed, ranked 1-32 across the NFL
-  (1 = stingiest, 32 = most generous). Projection = player L6 avg x (opp allowed / league avg).
+- Defense Allow: opponent's L6 per-game yards/catches allowed to the player's position (QB/RB/WR/TE),
+  ranked across the league (1 = stingiest). Projection = player L6 avg x (opp allowed / league avg).
 
-Markets:
-- player_rush_yds      (min gap 8.0)
-- player_reception_yds (min gap 7.0)
-- player_receptions    (min gap 0.8)
+Rules come from walk-forward backtests (2026 NFL Wks 7-16, CFB Wks 7-16, median + mean line proxies):
+- Unders carry the edge in both sports (receptions / rush yds / rec yds unders 58-73%).
+- Rec Yds and Rush Yds overs lost money; receptions overs only worked in the NFL with Form 5/6+.
+- NFL Pass Yds and QBs lost money; CFB Pass Yds unders won (66-69%).
+- Form 5/6+ is the strongest signal; gaps >= 3x the minimum underperform (role change already priced in).
 
 Writes data/today-props.json for build_site.py -> props.html.
 """
@@ -26,22 +27,48 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_JSON = os.path.join(HERE, 'data', 'today-props.json')
 UA = {'User-Agent': 'Mozilla/5.0'}
+ESPN_SITE = 'https://site.api.espn.com/apis/site/v2/sports/football'
+ESPN_COMMON = 'https://site.web.api.espn.com/apis/common/v3/sports/football'
+ODDS_BASE = 'https://api.the-odds-api.com/v4/sports'
 
-# market key: (label, min gap, player gamelog stat name, defense allowed metric)
-MARKETS = {
+# odds market key: (label, min gap, player gamelog stat name, defense allowed metric)
+ALL_MARKETS = {
+    'player_pass_yds':      ('Pass Yds',   15.0, 'passingYards',   'pass_yds'),
     'player_rush_yds':      ('Rush Yds',    8.0, 'rushingYards',   'rush_yds'),
     'player_reception_yds': ('Rec Yds',     7.0, 'receivingYards', 'rec_yds'),
     'player_receptions':    ('Receptions',  0.8, 'receptions',     'receptions'),
 }
+
+SPORTS = {
+    'NFL': {
+        'path': 'nfl',
+        'odds_key': 'americanfootball_nfl',
+        'sb_extra': '&limit=100',
+        'weeks': [(2, w) for w in range(1, 19)] + [(3, w) for w in range(1, 6)],
+        'markets': ('player_rush_yds', 'player_reception_yds', 'player_receptions'),
+        'over_markets': ('Receptions',),   # receptions overs only, Form 5/6+
+        'qb_markets': (),                  # QBs skipped entirely
+        'max_plays': 6,
+    },
+    'CFB': {
+        'path': 'college-football',
+        'odds_key': 'americanfootball_ncaaf',
+        'sb_extra': '&groups=80&limit=400',
+        'weeks': [(2, w) for w in range(1, 17)] + [(3, 1)],
+        'markets': ('player_pass_yds', 'player_rush_yds', 'player_reception_yds', 'player_receptions'),
+        'over_markets': (),                # unders only
+        'qb_markets': ('Pass Yds',),       # QBs only for pass yds unders
+        'max_plays': 6,
+    },
+}
+
 DEF_LABEL = {'pass_yds': 'pass yds', 'rush_yds': 'rush yds', 'rec_yds': 'rec yds', 'receptions': 'catches'}
 POS_GROUPS = ('QB', 'RB', 'WR', 'TE')
-# Backtest (2026 Wks 7-16): Pass Yds, QBs, Rec/Rush Yds overs and 3x+ gaps lost money; unders carried the edge
-SKIP_POS = ('QB',)
-OVER_MARKETS = ('Receptions',)   # overs only on receptions, and only with Form 5/6+
 OVER_MIN_FORM = 5
-MAX_NORM_GAP = 3.0               # gaps >= 3x the minimum usually mean a role change the line already knows
-ALLOW_MIN_RANK_OVER = 17   # overs need a bottom-half defense (rank 17-32)
-ALLOW_MAX_RANK_UNDER = 16  # unders need a top-half defense (rank 1-16)
+MAX_NORM_GAP = 3.0
+
+# Props are sized below the main card (1U-3U): 0.25U base -> 1.0U max, adjustments in 0.25U steps
+PROP_MIN_U, PROP_MAX_U, PROP_STEP = 0.25, 1.0, 0.25
 
 
 def norm_pos(pos):
@@ -57,12 +84,18 @@ def get_json(url, timeout=20):
         return json.loads(resp.read())
 
 
+def get_json_headers(url, timeout=20):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read()), dict(resp.headers)
+
+
 def norm_name(s):
     return re.sub(r'[^a-z0-9]', '', (s or '').lower())
 
 
-def fetch_espn_nfl_games(date_str):
-    url = f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={date_str}&limit=100'
+def fetch_espn_games(cfg, date_str):
+    url = f"{ESPN_SITE}/{cfg['path']}/scoreboard?dates={date_str}{cfg['sb_extra']}"
     try:
         evs = get_json(url).get('events') or []
     except Exception:
@@ -78,9 +111,9 @@ def fetch_espn_nfl_games(date_str):
     return out
 
 
-def fetch_roster_map(team_id):
+def fetch_roster_map(cfg, team_id):
     try:
-        d = get_json(f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/roster')
+        d = get_json(f"{ESPN_SITE}/{cfg['path']}/teams/{team_id}/roster")
     except Exception:
         return {}
     out = {}
@@ -93,9 +126,9 @@ def fetch_roster_map(team_id):
     return out
 
 
-def fetch_player_games(athlete_id, stat_name, season=None):
+def fetch_player_games(cfg, athlete_id, stat_name, season=None):
     """[(gameDate, opponent_id, value)] for regular/postseason games, most recent first."""
-    url = f'https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{athlete_id}/gamelog'
+    url = f"{ESPN_COMMON}/{cfg['path']}/athletes/{athlete_id}/gamelog"
     if season:
         url += f'?season={season}'
     try:
@@ -125,25 +158,17 @@ def fetch_player_games(athlete_id, stat_name, season=None):
     return rows
 
 
-def fetch_player_l6(athlete_id, stat_name):
-    return [v for _, _, v in fetch_player_games(athlete_id, stat_name)[:6]]
-
-
-def fetch_player_h2h(athlete_id, stat_name, opp_id, season, current_rows=None):
+def fetch_player_h2h(cfg, athlete_id, stat_name, opp_id, season, current_rows=None):
     """Player's stat in every game vs opp_id over the current + previous 3 seasons."""
     rows = list(current_rows or [])
     for yr in (season - 1, season - 2, season - 3):
-        rows += fetch_player_games(athlete_id, stat_name, yr)
+        rows += fetch_player_games(cfg, athlete_id, stat_name, yr)
     seen, out = set(), []
     for dt, oid, v in sorted(rows, key=lambda r: r[0], reverse=True):
         if oid == str(opp_id) and dt not in seen:
             seen.add(dt)
             out.append((dt[:10], v))
     return out
-
-
-# Props are sized below the main card (1U-3U): 0.25U base -> 1.0U max, adjustments in 0.25U steps
-PROP_MIN_U, PROP_MAX_U, PROP_STEP = 0.25, 1.0, 0.25
 
 
 def apply_prop_h2h(units, agree, n):
@@ -165,23 +190,26 @@ INJ_GROUP = {
     'LB': 'FRONT', 'OLB': 'FRONT', 'ILB': 'FRONT', 'MLB': 'FRONT',
     'DT': 'FRONT', 'DE': 'FRONT', 'NT': 'FRONT', 'DL': 'FRONT', 'EDGE': 'FRONT',
 }
-# Usage stat + L6 avg threshold for an injured player to count as a real contributor
+# Usage stat options + L6 avg threshold for an injured player to count as a real contributor
+# (CFB gamelogs have no targets column, so receptions is the fallback)
 USAGE = {
-    'QB': ('passingAttempts', 20.0), 'RB': ('rushingAttempts', 8.0), 'WR': ('receivingTargets', 4.0),
-    'TE': ('receivingTargets', 3.0), 'DB': ('totalTackles', 2.0), 'FRONT': ('totalTackles', 2.5),
+    'QB': [('passingAttempts', 20.0)], 'RB': [('rushingAttempts', 8.0)],
+    'WR': [('receivingTargets', 4.0), ('receptions', 2.5)], 'TE': [('receivingTargets', 3.0), ('receptions', 2.0)],
+    'DB': [('totalTackles', 2.0)], 'FRONT': [('totalTackles', 2.5)],
 }
 _usage_cache = {}
 
 
-def injured_usage(athlete_id, grp, slate_iso):
+def injured_usage(cfg, athlete_id, grp, slate_iso):
     """(is_contributor, is_new_absence): contributor by L6 usage; new if he played within 10 days of the slate."""
-    key = (athlete_id, grp)
+    key = (cfg['path'], athlete_id, grp)
     if key in _usage_cache:
         return _usage_cache[key]
-    stat, thr = USAGE[grp]
-    rows = fetch_player_games(athlete_id, stat)
     res = (False, False)
-    if rows:
+    for stat, thr in USAGE[grp]:
+        rows = fetch_player_games(cfg, athlete_id, stat)
+        if not rows:
+            continue
         avg = sum(v for _, _, v in rows[:6]) / len(rows[:6])
         try:
             last = datetime.date.fromisoformat(rows[0][0][:10])
@@ -189,11 +217,12 @@ def injured_usage(athlete_id, grp, slate_iso):
         except ValueError:
             new = False
         res = (avg >= thr, new)
+        break
     _usage_cache[key] = res
     return res
 
 
-def injury_adjustment(p, game_inj, team_abbr, opp_abbr, slate_iso):
+def injury_adjustment(cfg, p, game_inj, team_abbr, opp_abbr, slate_iso):
     """Net unit adjustment from teammate / opponent absences that are new (not already in the L6)."""
     over = p['side'] == 'O'
     mkt = p['market']
@@ -225,7 +254,7 @@ def injury_adjustment(p, game_inj, team_abbr, opp_abbr, slate_iso):
             effect = ('opp front', +1, f'{tab} {pos} {nm} {stt} → weaker run D')
         if not effect:
             continue
-        contributor, new = injured_usage(aid, grp, slate_iso)
+        contributor, new = injured_usage(cfg, aid, grp, slate_iso)
         if not contributor:
             continue
         cat, sign, text = effect
@@ -240,10 +269,10 @@ def injury_adjustment(p, game_inj, team_abbr, opp_abbr, slate_iso):
     return net, notes
 
 
-def fetch_game_injuries(event_id):
+def fetch_game_injuries(cfg, event_id):
     """{athlete_id: (name, pos, status, team_abbr)} from the ESPN game summary injury report."""
     try:
-        s = get_json(f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={event_id}')
+        s = get_json(f"{ESPN_SITE}/{cfg['path']}/summary?event={event_id}")
     except Exception:
         return {}
     out = {}
@@ -256,53 +285,45 @@ def fetch_game_injuries(event_id):
     return out
 
 
-def _team_stat(tblk, name):
-    for x in tblk.get('statistics') or []:
-        if x.get('name') == name:
-            dv = str(x.get('displayValue') or '')
-            try:
-                if name == 'completionAttempts':
-                    return float(dv.split('/')[0])
-                return float(dv.replace(',', ''))
-            except ValueError:
-                return None
-    return None
+def build_defense_table(cfg, season):
+    """Per team: L6 avg allowed per (metric, position), ranked across the league (1 = stingiest).
 
+    Built from weekly scoreboards (CFB team schedules are empty in the ESPN API) so both sports share one path.
+    """
+    def week(item):
+        stype, wk = item
+        url = f"{ESPN_SITE}/{cfg['path']}/scoreboard?seasontype={stype}&week={wk}&dates={season}{cfg['sb_extra']}"
+        try:
+            evs = get_json(url).get('events') or []
+        except Exception:
+            return []
+        out = []
+        for ev in evs:
+            c = (ev.get('competitions') or [{}])[0]
+            if c.get('status', {}).get('type', {}).get('completed'):
+                out.append((ev.get('date', ''), ev['id'], [str(x['team']['id']) for x in c.get('competitors', [])]))
+        return out
 
-def build_defense_table():
-    """Per team: L6 avg allowed per (metric, position) across all 32 NFL teams, ranked 1-32."""
-    try:
-        d = get_json('https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams')
-        teams = [t['team'] for t in d['sports'][0]['leagues'][0]['teams']]
-    except Exception:
-        return {}, {}
-    team_ids = [str(t['id']) for t in teams]
-
-    # Fetch all 32 rosters in parallel to map athlete_id -> position (QB/RB/WR/TE)
     with ThreadPoolExecutor(12) as ex:
-        rosters = list(ex.map(fetch_roster_map, team_ids))
-    pos_by_id = {}
-    all_roster = {}
+        evs = [e for res in ex.map(week, cfg['weeks']) for e in res]
+    evs = sorted({e[1]: e for e in evs}.values())
+    by_team = {}
+    for dt, eid, tids in evs:
+        for t in tids:
+            by_team.setdefault(t, []).append((dt, eid))
+    last6 = {t: [eid for _, eid in sorted(v)[-6:]] for t, v in by_team.items()}
+
+    with ThreadPoolExecutor(16) as ex:
+        rosters = list(ex.map(lambda t: fetch_roster_map(cfg, t), list(by_team)))
+    pos_by_id, all_roster = {}, {}
     for rm in rosters:
         all_roster.update(rm)
         for info in rm.values():
             pos_by_id[info['id']] = norm_pos(info['pos'])
 
-    def sched(tid):
-        try:
-            evs = get_json(f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{tid}/schedule').get('events') or []
-        except Exception:
-            return tid, []
-        done = [ev for ev in evs if (ev.get('competitions') or [{}])[0].get('status', {}).get('type', {}).get('completed')]
-        done.sort(key=lambda ev: ev.get('date', ''))
-        return tid, [ev['id'] for ev in done[-6:]]
-
-    with ThreadPoolExecutor(12) as ex:
-        last6 = dict(ex.map(sched, team_ids))
-
     def box(eid):
         try:
-            s = get_json(f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={eid}')
+            s = get_json(f"{ESPN_SITE}/{cfg['path']}/summary?event={eid}")
         except Exception:
             return eid, {}
         out = {}
@@ -340,7 +361,7 @@ def build_defense_table():
         return eid, out
 
     all_eids = sorted({e for v in last6.values() for e in v})
-    with ThreadPoolExecutor(12) as ex:
+    with ThreadPoolExecutor(20) as ex:
         boxes = dict(ex.map(box, all_eids))
 
     metrics = ('pass_yds', 'rush_yds', 'rec_yds', 'receptions')
@@ -351,11 +372,7 @@ def build_defense_table():
         games = [g for g in games if g is not None]
         if len(games) < 4:
             continue
-        entry = {}
-        for m in metrics:
-            for pos in pos_keys:
-                entry[(m, pos)] = sum(g.get((m, pos), 0.0) for g in games) / len(games)
-        table[tid] = entry
+        table[tid] = {(m, pos): sum(g.get((m, pos), 0.0) for g in games) / len(games) for m in metrics for pos in pos_keys}
 
     ranks = {}
     for m in metrics:
@@ -379,35 +396,34 @@ def et_date_of(iso):
         return ''
 
 
-def fetch_odds_api_props(api_key, date_iso):
-    base = 'https://api.the-odds-api.com/v4/sports/americanfootball_nfl'
+def fetch_odds_api_props(sport, cfg, api_key, date_iso):
+    base = f"{ODDS_BASE}/{cfg['odds_key']}"
+    diag = DIAG.setdefault(sport, {})
     try:
         events = get_json(f'{base}/events?apiKey={urllib.parse.quote(api_key)}')
     except Exception as e:
-        DIAG['error'] = f'events request failed: {type(e).__name__} {e}'[:300]
+        diag['error'] = f'events request failed: {type(e).__name__} {e}'[:300]
         return []
-    DIAG['events_total'] = len(events)
-    DIAG['events_on_date'] = [f"{ev.get('away_team')} @ {ev.get('home_team')} {ev.get('commence_time')}" for ev in events if et_date_of(ev.get('commence_time')) == date_iso]
-    DIAG['first_events'] = [f"{ev.get('away_team')} @ {ev.get('home_team')} {ev.get('commence_time')}" for ev in events[:5]]
-    mkts = ','.join(MARKETS.keys())
+    todays = [ev for ev in events if et_date_of(ev.get('commence_time')) == date_iso]
+    diag['events_on_date'] = [f"{ev.get('away_team')} @ {ev.get('home_team')}" for ev in todays]
+    mkts = ','.join(cfg['markets'])
     props = []
-    for ev in events:
-        if et_date_of(ev.get('commence_time')) != date_iso:
-            continue
+    for ev in todays:
         url = f"{base}/events/{ev['id']}/odds?apiKey={urllib.parse.quote(api_key)}&regions=us&markets={mkts}&oddsFormat=american"
         try:
-            od = get_json(url)
+            od, hdrs = get_json_headers(url)
         except Exception as e:
-            DIAG['error'] = f'odds request failed: {type(e).__name__} {e}'[:300]
+            diag['error'] = f'odds request failed: {type(e).__name__} {e}'[:300]
             continue
-        DIAG.setdefault('bookmakers', 0)
-        DIAG['bookmakers'] += len(od.get('bookmakers') or [])
-        # Take first bookmaker with lines for each (player, market)
+        rem = hdrs.get('x-requests-remaining') or hdrs.get('X-Requests-Remaining')
+        if rem is not None:
+            DIAG['credits_remaining'] = rem
+        diag['bookmakers'] = diag.get('bookmakers', 0) + len(od.get('bookmakers') or [])
         seen = {}
         for bm in od.get('bookmakers') or []:
             for m in bm.get('markets') or []:
                 mkey = m.get('key')
-                if mkey not in MARKETS:
+                if mkey not in cfg['markets']:
                     continue
                 for oc in m.get('outcomes') or []:
                     pname = oc.get('description') or ''
@@ -417,40 +433,44 @@ def fetch_odds_api_props(api_key, date_iso):
                         continue
                     k = (norm_name(pname), mkey)
                     if k not in seen:
-                        seen[k] = {
-                            'player': pname,
-                            'market_key': mkey,
-                            'line': float(pt),
-                            'away': ev.get('away_team', ''),
-                            'home': ev.get('home_team', ''),
-                            'iso': ev.get('commence_time', ''),
-                            'book': bm.get('title', ''),
-                        }
+                        seen[k] = {'player': pname, 'market_key': mkey, 'line': float(pt), 'book': bm.get('title', '')}
         props.extend(seen.values())
     return props
 
 
-def run_prop_scan(date_str):
+def base_units(oh, st):
+    # Base 0.25U (Form 4/6); Form drives the upgrades, a top-7-equivalent defense matchup (strength >= 0.8) adds the top tiers
+    if oh == 6 and st >= 0.8:
+        return 1.0
+    if oh >= 5 and st >= 0.8:
+        return 0.75
+    if oh >= 5:
+        return 0.5
+    return 0.25
+
+
+def scan_sport(sport, cfg, api_key, date_str):
     date_iso = f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}"
-    api_key = (os.environ.get('ODDS_API_KEY') or '').strip()
-    if not api_key:
-        return {'date': date_str, 'status': 'missing_key', 'plays': []}
-
-    espn_games = fetch_espn_nfl_games(date_str)
+    espn_games = fetch_espn_games(cfg, date_str)
     if not espn_games:
-        return {'date': date_str, 'status': 'no_games', 'plays': []}
-
-    raw_props = fetch_odds_api_props(api_key, date_iso)
+        return 'no_games', [], []
+    raw_props = fetch_odds_api_props(sport, cfg, api_key, date_iso)
     if not raw_props:
-        return {'date': date_str, 'status': 'no_lines', 'plays': [], 'diag': dict(DIAG)}
+        return 'no_lines', [], []
 
-    defense, all_roster = build_defense_table()
+    season = int(date_str[:4]) if int(date_str[4:6]) >= 8 else int(date_str[:4]) - 1
+    defense, all_roster = build_defense_table(cfg, season)
     if not defense:
-        return {'date': date_str, 'status': 'no_lines', 'plays': [], 'diag': {'error': 'defense table unavailable'}}
+        DIAG.setdefault(sport, {})['error'] = 'defense table unavailable'
+        return 'no_lines', [], []
     n_teams = len(defense)
 
-    # Roster lookup for teams playing today (reuses already-fetched 32-team rosters)
     team_ids = {str(g['h']['id']) for g in espn_games} | {str(g['a']['id']) for g in espn_games}
+    missing = [t for t in team_ids if not any(v['team_id'] == t for v in all_roster.values())]
+    if missing:
+        with ThreadPoolExecutor(8) as ex:
+            for rm in ex.map(lambda t: fetch_roster_map(cfg, t), missing):
+                all_roster.update(rm)
     roster = {k: v for k, v in all_roster.items() if v['team_id'] in team_ids}
 
     game_by_team = {}
@@ -458,11 +478,9 @@ def run_prop_scan(date_str):
         game_by_team[str(g['h']['id'])] = (g, str(g['a']['id']), g['h']['displayName'], g['a']['displayName'])
         game_by_team[str(g['a']['id'])] = (g, str(g['h']['id']), g['a']['displayName'], g['h']['displayName'])
 
-    season = int(date_str[:4]) if int(date_str[4:6]) >= 8 else int(date_str[:4]) - 1
     with ThreadPoolExecutor(6) as ex:
-        inj_by_game = dict(zip([g['id'] for g in espn_games], ex.map(fetch_game_injuries, [g['id'] for g in espn_games])))
-    killed = []
-    killed_seen = set()
+        inj_by_game = dict(zip([g['id'] for g in espn_games], ex.map(lambda e: fetch_game_injuries(cfg, e), [g['id'] for g in espn_games])))
+    killed, killed_seen = [], set()
 
     cands = []
     for rp in raw_props:
@@ -470,23 +488,23 @@ def run_prop_scan(date_str):
         if not ath or ath['team_id'] not in game_by_team:
             continue
         g, opp_id, team_name, opp_name = game_by_team[ath['team_id']]
-        label, min_gap, stat_name, def_metric = MARKETS[rp['market_key']]
+        label, min_gap, stat_name, def_metric = ALL_MARKETS[rp['market_key']]
+        pos_grp = norm_pos(ath['pos'])
+        if pos_grp == 'QB' and label not in cfg['qb_markets']:
+            continue
         inj = inj_by_game.get(g['id'], {}).get(ath['id'])
         inj_status = (inj[2] if inj else '')
         if inj_status.lower() in KILL_STATUSES:
             if ath['name'] not in killed_seen:
                 killed_seen.add(ath['name'])
-                killed.append(f"{ath['name']} ({ath['pos']}) — {inj_status}")
-            continue
-        cur_rows = fetch_player_games(ath['id'], stat_name)
-        own = [v for _, _, v in cur_rows[:6]]
-        if len(own) < 4:
+                killed.append(f"{sport} {ath['name']} ({ath['pos']}) — {inj_status}")
             continue
         dd = defense.get(opp_id)
         if not dd:
             continue
-        pos_grp = norm_pos(ath['pos'])
-        if pos_grp in SKIP_POS:
+        cur_rows = fetch_player_games(cfg, ath['id'], stat_name)
+        own = [v for _, _, v in cur_rows[:6]]
+        if len(own) < 4:
             continue
         rank, allowed, lg = dd.get((def_metric, pos_grp)) or dd[(def_metric, 'ALL')]
         factor = max(0.75, min(1.25, allowed / lg)) if lg > 0 else 1.0
@@ -497,14 +515,15 @@ def run_prop_scan(date_str):
 
         for side in ('O', 'U'):
             oh = sum(1 for v in own if (v > line if side == 'O' else v < line))
-            allow_ok = rank >= ALLOW_MIN_RANK_OVER if side == 'O' else rank <= ALLOW_MAX_RANK_UNDER
-            # Rank strength on a 0-1 scale toward the bet side (1 = most favorable defense)
+            if side == 'O' and (label not in cfg['over_markets'] or oh < OVER_MIN_FORM):
+                continue
+            # Overs need a bottom-half defense, unders a top-half defense
+            allow_ok = rank > n_teams / 2 if side == 'O' else rank <= n_teams / 2
             strength = (rank - 1) / (n_teams - 1) if side == 'O' else (n_teams - rank) / (n_teams - 1)
             gap = (proj - line) if side == 'O' else (line - proj)
-            if side == 'O' and (label not in OVER_MARKETS or oh < OVER_MIN_FORM):
-                continue
             if oh >= need_o and allow_ok and min_gap <= gap < MAX_NORM_GAP * min_gap:
                 cands.append({
+                    'sport': sport,
                     'player': ath['name'],
                     'pos': ath['pos'],
                     'pos_grp': pos_grp,
@@ -534,33 +553,21 @@ def run_prop_scan(date_str):
                 })
 
     cands.sort(key=lambda x: (-x['oh'], -x['strength'], -x['norm_gap']))
-    used_players = set()
-    plays = []
+    used_players, plays = set(), []
     for p in cands:
         if p['player'] in used_players:
             continue
         used_players.add(p['player'])
-        oh, st, ng = p['oh'], p['strength'], p['norm_gap']
-        # strength >= 0.8 ~ bottom/top 6-7 defense; >= 0.65 ~ bottom/top 11
-        # Base 0.25U (Form 4/6); Form drives the upgrades, a top-7 defense matchup adds the top tiers
-        if oh == 6 and st >= 0.8:
-            u = 1.0
-        elif oh >= 5 and st >= 0.8:
-            u = 0.75
-        elif oh >= 5:
-            u = 0.5
-        else:
-            u = 0.25
+        u = base_units(p['oh'], p['strength'])
         # H2H: player's history vs this opponent (current + prior 3 seasons)
-        h2h = fetch_player_h2h(p['_aid'], p['_stat'], p['_opp'], season, p['_rows'])
-        line, side = p['line'], p['side']
-        agree = sum(1 for _, v in h2h if (v > line if side == 'O' else v < line))
+        h2h = fetch_player_h2h(cfg, p['_aid'], p['_stat'], p['_opp'], season, p['_rows'])
+        agree = sum(1 for _, v in h2h if (v > p['line'] if p['side'] == 'O' else v < p['line']))
         u, h2h_note = apply_prop_h2h(u, agree, len(h2h))
         p['h2h'] = [f"{dt} {v:g}" for dt, v in h2h[:5]]
         p['h2h_note'] = h2h_note
-        # Teammate / opponent absences shift opportunity (e.g. WR2 out → WR1 over upgrade)
+        # Teammate / opponent absences shift opportunity (e.g. WR2 out → WR1 upgrade)
         team_abbr, opp_abbr = p['_team_abbr']
-        adj, notes = injury_adjustment(p, inj_by_game.get(p['_gid'], {}), team_abbr, opp_abbr, date_iso)
+        adj, notes = injury_adjustment(cfg, p, inj_by_game.get(p['_gid'], {}), team_abbr, opp_abbr, date_iso)
         u = max(PROP_MIN_U, min(PROP_MAX_U, u + adj))
         p['inj_adj'] = adj
         p['inj_notes'] = notes[:5]
@@ -568,21 +575,38 @@ def run_prop_scan(date_str):
             p.pop(k, None)
         p['units'] = u
         plays.append(p)
-        if len(plays) >= 6:
+        if len(plays) >= cfg['max_plays']:
             break
 
     plays.sort(key=lambda x: (-x['units'], -x['norm_gap']))
-    return {'date': date_str, 'status': 'ok', 'plays': plays, 'killed': killed}
+    return 'ok', plays, killed
+
+
+def run_prop_scan(date_str, sports=None):
+    api_key = (os.environ.get('ODDS_API_KEY') or '').strip()
+    if not api_key:
+        return {'date': date_str, 'status': 'missing_key', 'plays': []}
+    plays, killed, statuses = [], [], {}
+    for sport in sports or SPORTS:
+        st, sp_plays, sp_killed = scan_sport(sport, SPORTS[sport], api_key, date_str)
+        statuses[sport] = st
+        plays += sp_plays
+        killed += sp_killed
+    vals = set(statuses.values())
+    status = 'ok' if 'ok' in vals else ('no_lines' if 'no_lines' in vals else 'no_games')
+    return {'date': date_str, 'status': status, 'sport_status': statuses, 'plays': plays, 'killed': killed}
 
 
 def main():
     now = datetime.datetime.now(ZoneInfo('America/New_York'))
     date_str = sys.argv[1] if len(sys.argv) > 1 else now.strftime('%Y%m%d')
     res = run_prop_scan(date_str)
+    if DIAG:
+        res['diag'] = DIAG
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, 'w') as f:
         json.dump(res, f, indent=2)
-    print(f"scan_props: {date_str} status={res['status']} plays={len(res['plays'])}")
+    print(f"scan_props: {date_str} status={res['status']} sports={res.get('sport_status')} plays={len(res['plays'])}")
     if DIAG:
         print(f"diag: {json.dumps(DIAG)}")
 

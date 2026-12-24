@@ -555,26 +555,35 @@ def build_props(date_str, updated_str, props_data):
     d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
     plays = props_data.get('plays') or []
     status = props_data.get('status') or 'no_games'
-    total_u = sum(float(p.get('units') or 0) for p in plays)
+    sport_status = props_data.get('sport_status') or {}
+    empty_msg = {
+        'no_games': 'No games on this slate.',
+        'no_lines': 'No prop lines posted yet for this slate.',
+        'ok': 'No props passed the filter for this slate.',
+    }
 
-    if plays:
-        cards = ''.join(render_prop_play(p) for p in plays)
-        content = f"<div class='sec'><span>NFL Player Props</span><span>{len(plays)} plays · {total_u:g}U</span></div>{cards}"
+    if status == 'missing_key':
+        content = "<div class='panel'><div class='empty'>Add your free <code>ODDS_API_KEY</code> secret in GitHub repo settings to enable live player prop lines.</div></div>"
+    else:
+        content = ''
+        for sport, title in (('NFL', 'NFL Player Props'), ('CFB', 'College Football Player Props')):
+            sp = [p for p in plays if p.get('sport', 'NFL') == sport]
+            if sp:
+                total_u = sum(float(p.get('units') or 0) for p in sp)
+                cards = ''.join(render_prop_play(p) for p in sp)
+                content += f"<div class='sec'><span>{title}</span><span>{len(sp)} plays · {total_u:g}U</span></div>{cards}"
+            else:
+                msg = empty_msg.get(sport_status.get(sport, status), empty_msg['no_games'])
+                content += f"<div class='sec'><span>{title}</span></div><div class='panel'><div class='empty'>{msg}</div></div>"
         kills = ''.join(f"<li>{html.escape(k)}</li>" for k in props_data.get('killed') or [])
         if kills:
             content += f"<div class='sec'><span>Injury kills</span></div><div class='panel kill'><ul>{kills}</ul></div>"
-    elif status == 'missing_key':
-        content = "<div class='panel'><div class='empty'>Add your free <code>ODDS_API_KEY</code> secret in GitHub repo settings to enable live NFL player prop lines (Pass Yds, Rush Yds, Rec Yds, Receptions).</div></div>"
-    elif status == 'no_games':
-        content = "<div class='panel'><div class='empty'>No NFL games on today's slate. Player props post automatically on NFL game days.</div></div>"
-    else:
-        content = "<div class='panel'><div class='empty'>No qualifying NFL player props passed the Form-Allow dual filter today.</div></div>"
 
     body = f"""
   {nav('props')}
   <header class="hdr">
     <h1>Player Props</h1>
-    <div class="sub">Updated {html.escape(updated_str)} · {d.strftime('%A, %B %-d')} · Player Form L6 + opponent defense rank (1 = stingiest, 32 = most allowed)</div>
+    <div class="sub">Updated {html.escape(updated_str)} · {d.strftime('%A, %B %-d')} · Form L6 + defense rank vs position · unders-first · 0.25U–1U sizing</div>
   </header>
   {content}"""
     return page(f"Form Allow Picks · Player Props ({d.strftime('%b %-d')})", INDEX_CSS, body)
