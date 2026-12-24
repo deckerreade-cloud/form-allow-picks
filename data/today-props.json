@@ -1,5 +1,9 @@
 {
   "date": "20261224",
   "status": "no_lines",
-  "plays": []
+  "plays": [],
+  "diag": {
+    "events_total": 32,
+    "events_on_date": []
+  }
 }
