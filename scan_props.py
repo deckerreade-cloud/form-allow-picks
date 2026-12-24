@@ -150,6 +150,87 @@ def apply_prop_h2h(units, agree, n):
 
 
 KILL_STATUSES = ('out', 'doubtful', 'injured reserve', 'suspended', 'physically unable to perform')
+ABSENT_STATUSES = ('out', 'doubtful', 'injured reserve', 'suspended')
+
+INJ_GROUP = {
+    'QB': 'QB', 'RB': 'RB', 'FB': 'RB', 'HB': 'RB', 'WR': 'WR', 'TE': 'TE',
+    'CB': 'DB', 'S': 'DB', 'SS': 'DB', 'FS': 'DB', 'DB': 'DB',
+    'LB': 'FRONT', 'OLB': 'FRONT', 'ILB': 'FRONT', 'MLB': 'FRONT',
+    'DT': 'FRONT', 'DE': 'FRONT', 'NT': 'FRONT', 'DL': 'FRONT', 'EDGE': 'FRONT',
+}
+# Usage stat + L6 avg threshold for an injured player to count as a real contributor
+USAGE = {
+    'QB': ('passingAttempts', 20.0), 'RB': ('rushingAttempts', 8.0), 'WR': ('receivingTargets', 4.0),
+    'TE': ('receivingTargets', 3.0), 'DB': ('totalTackles', 3.0), 'FRONT': ('totalTackles', 2.5),
+}
+_usage_cache = {}
+
+
+def injured_usage(athlete_id, grp, slate_iso):
+    """(is_contributor, is_new_absence): contributor by L6 usage; new if he played within 10 days of the slate."""
+    key = (athlete_id, grp)
+    if key in _usage_cache:
+        return _usage_cache[key]
+    stat, thr = USAGE[grp]
+    rows = fetch_player_games(athlete_id, stat)
+    res = (False, False)
+    if rows:
+        avg = sum(v for _, _, v in rows[:6]) / len(rows[:6])
+        try:
+            last = datetime.date.fromisoformat(rows[0][0][:10])
+            new = (datetime.date.fromisoformat(slate_iso) - last).days <= 10
+        except ValueError:
+            new = False
+        res = (avg >= thr, new)
+    _usage_cache[key] = res
+    return res
+
+
+def injury_adjustment(p, game_inj, team_abbr, opp_abbr, slate_iso):
+    """Net unit adjustment from teammate / opponent absences that are new (not already in the L6)."""
+    over = p['side'] == 'O'
+    mkt = p['market']
+    my_grp = INJ_GROUP.get((p.get('pos') or '').upper(), '')
+    receiving = mkt in ('Rec Yds', 'Receptions')
+    effects, notes = {}, []
+    for aid, (nm, pos, stt, tab) in game_inj.items():
+        if aid == p['_aid'] or stt.lower() not in ABSENT_STATUSES:
+            continue
+        grp = INJ_GROUP.get((pos or '').upper())
+        if not grp:
+            continue
+        mine = tab == team_abbr
+        theirs = tab == opp_abbr
+        effect = None
+        if mine and receiving and grp in ('WR', 'TE'):
+            effect = ('target share', +1, f'{tab} {pos} {nm} {stt} → more targets')
+        elif mine and receiving and grp == 'QB':
+            effect = ('own QB', -1, f'{tab} QB {nm} {stt} → weaker passing')
+        elif mine and mkt == 'Rush Yds' and my_grp == 'RB' and grp == 'RB':
+            effect = ('carry share', +1, f'{tab} RB {nm} {stt} → more carries')
+        elif mine and mkt == 'Receptions' and my_grp == 'RB' and grp == 'RB':
+            effect = ('target share', +1, f'{tab} RB {nm} {stt} → more backfield targets')
+        elif mine and mkt == 'Pass Yds' and grp in ('WR', 'TE'):
+            effect = ('weapons', -1, f'{tab} {pos} {nm} {stt} → fewer weapons')
+        elif theirs and grp == 'DB' and (receiving or mkt == 'Pass Yds'):
+            effect = ('opp secondary', +1, f'{tab} {pos} {nm} {stt} → weaker coverage')
+        elif theirs and grp == 'FRONT' and mkt == 'Rush Yds':
+            effect = ('opp front', +1, f'{tab} {pos} {nm} {stt} → weaker run D')
+        if not effect:
+            continue
+        contributor, new = injured_usage(aid, grp, slate_iso)
+        if not contributor:
+            continue
+        cat, sign, text = effect
+        if not new:
+            notes.append(f'{text.split(" → ")[0]} (already out, in L6)')
+            continue
+        sign = sign if over else -sign
+        if cat not in effects:
+            effects[cat] = sign
+            notes.append(f"{text} {'+' if sign > 0 else '-'}0.5U")
+    net = max(-1.0, min(1.0, 0.5 * sum(effects.values())))
+    return net, notes
 
 
 def fetch_game_injuries(event_id):
@@ -436,7 +517,9 @@ def run_prop_scan(date_str):
                     'book': rp['book'],
                     'inj_status': inj_status,
                     '_aid': ath['id'], '_stat': stat_name, '_opp': opp_id, '_rows': cur_rows,
-                    '_gid': g['id'], '_team_abbr': None,
+                    '_gid': g['id'],
+                    '_team_abbr': ((g['h'] if str(g['h']['id']) == ath['team_id'] else g['a']).get('abbreviation', ''),
+                                   (g['a'] if str(g['h']['id']) == ath['team_id'] else g['h']).get('abbreviation', '')),
                 })
 
     cands.sort(key=lambda x: -x['norm_gap'])
@@ -463,15 +546,11 @@ def run_prop_scan(date_str):
         u, h2h_note = apply_prop_h2h(u, agree, len(h2h))
         p['h2h'] = [f"{dt} {v:g}" for dt, v in h2h[:5]]
         p['h2h_note'] = h2h_note
-        # Injury: Questionable/Day-to-day → -0.5U (min 0.5U)
-        notes = []
-        if p['inj_status'] and p['inj_status'].lower() not in KILL_STATUSES:
-            u = max(0.5, u - 0.5)
-            notes.append(f"{p['player']} {p['inj_status']} → -0.5U")
-        game_inj = inj_by_game.get(p['_gid'], {})
-        for aid, (nm, pos, stt, tab) in game_inj.items():
-            if aid != p['_aid'] and stt.lower() in KILL_STATUSES and stt.lower() != 'injured reserve':
-                notes.append(f"{tab} {pos} {nm} {stt}")
+        # Teammate / opponent absences shift opportunity (e.g. WR2 out → WR1 over upgrade)
+        team_abbr, opp_abbr = p['_team_abbr']
+        adj, notes = injury_adjustment(p, inj_by_game.get(p['_gid'], {}), team_abbr, opp_abbr, date_iso)
+        u = max(0.5, min(2.0, u + adj))
+        p['inj_adj'] = adj
         p['inj_notes'] = notes[:5]
         for k in ('_aid', '_stat', '_opp', '_rows', '_gid', '_team_abbr'):
             p.pop(k, None)
