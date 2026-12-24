@@ -1035,16 +1035,17 @@ def main():
     with open(OUT_TOMORROW, 'w') as f:
         f.write(build_tomorrow(tmr_date, updated_str, t_nfl, t_cbb, t_cfb, t_killed, ready=tmr_ready))
 
+    # Props show today's slate or tomorrow's (NFL props post the day before, e.g. Thursday games)
     props_data = {'date': date_str, 'status': 'no_games', 'plays': []}
     if os.path.exists(TODAY_PROPS_JSON):
         try:
             pd = json.load(open(TODAY_PROPS_JSON))
-            if pd.get('date') == date_str:
+            if pd.get('date') in (date_str, tmr_date):
                 props_data = pd
         except Exception:
             pass
     with open(OUT_PROPS, 'w') as f:
-        f.write(build_props(date_str, updated_str, props_data))
+        f.write(build_props(props_data.get('date') or date_str, updated_str, props_data))
     print(f"wrote index.html + tomorrow.html + props.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, {len(slip_cfb)} CFB, {len(props_data.get('plays', []))} props, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
 
 

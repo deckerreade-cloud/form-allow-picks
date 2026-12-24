@@ -1,0 +1,45 @@
+name: Run NFL Props Card
+
+# Props-only run: scans NFL player props for a given date and rebuilds props.html.
+# Does not touch the locked CBB/NFL/CFB card or the ledger.
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Slate date (YYYYMMDD), e.g. 20261224"
+        required: true
+        type: string
+        default: "20261224"
+
+permissions:
+  contents: write
+
+jobs:
+  props:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Scan NFL player props
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          SLATE_DATE: ${{ inputs.date }}
+        run: python3 scan_props.py "$SLATE_DATE"
+
+      - name: Build props page
+        run: python3 build_site.py --cached
+
+      - name: Commit and push props
+        run: |
+          git config user.name "Form Allow Bot"
+          git config user.email "bot@formallowpicks.local"
+          git add props.html data/today-props.json
+          git diff --staged --quiet || git commit -m "Update NFL props ${{ inputs.date }}"
+          git push
