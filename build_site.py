@@ -23,11 +23,13 @@ import scan_venue_blend as scan  # noqa: E402
 
 OUT_INDEX = os.path.join(HERE, 'index.html')
 OUT_TOMORROW = os.path.join(HERE, 'tomorrow.html')
+OUT_PROPS = os.path.join(HERE, 'props.html')
 OUT_HISTORY = os.path.join(HERE, 'history.html')
 LEDGER_CSV = os.path.join(HERE, 'brand', 'grade-ledger.csv')
 LIVE_PLAYS_JSON = os.path.join(HERE, 'data', 'live-plays.json')
 TODAY_SLIP_JSON = os.path.join(HERE, 'data', 'today-slip.json')
 TOMORROW_SLIP_JSON = os.path.join(HERE, 'data', 'tomorrow-slip.json')
+TODAY_PROPS_JSON = os.path.join(HERE, 'data', 'today-props.json')
 
 GREEN = '#059669'
 RED = '#dc2626'
@@ -309,7 +311,7 @@ def page(title, css, body):
 
 def nav(active):
     tab = lambda href, label, key: f"<a href='{href}' class='{'on' if key == active else ''}'>{label}</a>"
-    return f"<div class='topbar'><nav class='nav'>{tab('index.html', 'Today', 'today')}{tab('tomorrow.html', 'Tomorrow', 'tomorrow')}{tab('history.html', 'History', 'history')}</nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>"
+    return f"<div class='topbar'><nav class='nav'>{tab('index.html', 'Today', 'today')}{tab('tomorrow.html', 'Tomorrow', 'tomorrow')}{tab('props.html', 'Props', 'props')}{tab('history.html', 'History', 'history')}</nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>"
 
 
 def kpis(stats):
@@ -519,6 +521,48 @@ def live_refresh_script(date_str, date_iso, stats):
   }});
 }})();
 </script>"""
+
+
+def render_prop_play(p):
+    side_word = 'OVER' if p['side'] == 'O' else 'UNDER'
+    stats = f"<span>Form {p['oh']}/{p['no']}</span><span>Allow {p['ah']}/{p['na']}</span><span>Blend {p['blend']:.1f}</span><span>Gap {p['gap']:+.1f}</span>"
+    book = f" · {p['book']}" if p.get('book') else ''
+    return f"""
+  <div class="card {unit_tier(p['units'])}">
+    <div class="u">{p['units']:g}U<small>UNITS</small></div>
+    <div class="c">
+      <div class="top">{html.escape(kickoff_et(p['iso']))} · {html.escape(p.get('pos', ''))}{html.escape(book)}</div>
+      <div class="title">{html.escape(p['player'])} <span class="pill-{p['side']}">{side_word} {p['line']:g} {html.escape(p['market'])}</span></div>
+      <div class="match">{html.escape(p['aname'])} @ {html.escape(p['hname'])}</div>
+      <div class="stats">{stats}</div>
+    </div>
+  </div>"""
+
+
+def build_props(date_str, updated_str, props_data):
+    d = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
+    plays = props_data.get('plays') or []
+    status = props_data.get('status') or 'no_games'
+    total_u = sum(float(p.get('units') or 0) for p in plays)
+
+    if plays:
+        cards = ''.join(render_prop_play(p) for p in plays)
+        content = f"<div class='sec'><span>NFL Player Props</span><span>{len(plays)} plays · {total_u:g}U</span></div>{cards}"
+    elif status == 'missing_key':
+        content = "<div class='panel'><div class='empty'>Add your free <code>ODDS_API_KEY</code> secret in GitHub repo settings to enable live NFL player prop lines (Pass Yds, Rush Yds, Rec Yds, Receptions).</div></div>"
+    elif status == 'no_games':
+        content = "<div class='panel'><div class='empty'>No NFL games on today's slate. Player props post automatically on NFL game days.</div></div>"
+    else:
+        content = "<div class='panel'><div class='empty'>No qualifying NFL player props passed the Form-Allow dual filter today.</div></div>"
+
+    body = f"""
+  {nav('props')}
+  <header class="hdr">
+    <h1>Player Props</h1>
+    <div class="sub">Updated {html.escape(updated_str)} · {d.strftime('%A, %B %-d')} · Form-Allow L6 duals (Pass/Rush/Rec Yds &amp; Receptions)</div>
+  </header>
+  {content}"""
+    return page(f"Form Allow Picks · Player Props ({d.strftime('%b %-d')})", INDEX_CSS, body)
 
 
 def build_tomorrow(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, ready=True):
@@ -990,7 +1034,18 @@ def main():
             pass
     with open(OUT_TOMORROW, 'w') as f:
         f.write(build_tomorrow(tmr_date, updated_str, t_nfl, t_cbb, t_cfb, t_killed, ready=tmr_ready))
-    print(f"wrote index.html + tomorrow.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, {len(slip_cfb)} CFB, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
+
+    props_data = {'date': date_str, 'status': 'no_games', 'plays': []}
+    if os.path.exists(TODAY_PROPS_JSON):
+        try:
+            pd = json.load(open(TODAY_PROPS_JSON))
+            if pd.get('date') == date_str:
+                props_data = pd
+        except Exception:
+            pass
+    with open(OUT_PROPS, 'w') as f:
+        f.write(build_props(date_str, updated_str, props_data))
+    print(f"wrote index.html + tomorrow.html + props.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, {len(slip_cfb)} CFB, {len(props_data.get('plays', []))} props, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
 
 
 if __name__ == '__main__':
