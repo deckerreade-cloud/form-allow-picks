@@ -285,12 +285,15 @@ def run_prop_scan(date_str):
         if p['player'] in used_players:
             continue
         used_players.add(p['player'])
-        if not plays:
+        oh, ah, ng = p['oh'], p['ah'], p['norm_gap']
+        if oh == 6 and ah == 6 and ng >= 2.5:
             u = 2.0
-        elif (p['oh'] >= 5 and p['ah'] >= 5) or (max(p['oh'], p['ah']) >= 5 and min(p['oh'], p['ah']) >= 4):
+        elif (oh >= 5 and ah >= 5 and ng >= 2.0) or (max(oh, ah) == 6 and min(oh, ah) >= 5):
             u = 1.5
-        else:
+        elif max(oh, ah) >= 5 and min(oh, ah) >= 4:
             u = 1.0
+        else:
+            u = 0.5
         p['units'] = u
         plays.append(p)
         if len(plays) >= 6:

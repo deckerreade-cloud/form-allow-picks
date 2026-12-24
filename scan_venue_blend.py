@@ -121,7 +121,7 @@ def fetch_h2h(path, hid, aid, target_id, line, side, seasons=(2026, 2025, 2024))
     return m, agree, n
 
 
-def apply_h2h(base_u, agree, n):
+def apply_h2h(base_u, agree, n, extreme=False):
     if n < 2:
         note = f'H2H n={n} (cite only)' if n == 1 else 'no H2H'
         return base_u, note
@@ -137,7 +137,8 @@ def apply_h2h(base_u, agree, n):
     if agree <= 1:
         return max(0.5, base_u - 0.5), f'H2H {agree}/{n} fight → -0.5U'
     if agree >= n - 1:
-        return min(2.0, base_u + 0.5), f'H2H {agree}/{n} agree → +0.5U'
+        cap = 4.0 if extreme else 3.0
+        return min(cap, base_u + 0.5), f'H2H {agree}/{n} agree → +0.5U'
     return base_u, f'H2H {agree}/{n} mixed'
 
 
@@ -177,10 +178,19 @@ def fetch_nfl_context(event_id, away_ab, home_ab):
     return wx, qb_kills, inj_notes
 
 
-def base_units(oh, ah, is_anchor):
-    if is_anchor:
+def base_units(oh, ah, is_anchor, gap=0.0, min_gap=1.0):
+    ratio = (gap / min_gap) if min_gap else 0.0
+    # Extreme extreme case: 6/6 dual with massive blend gap (>= 4x min gap)
+    if oh == 6 and ah == 6 and ratio >= 4.0:
+        return 4.0
+    if oh == 6 and ah == 6 and ratio >= 3.0:
+        return 3.5
+    # Normal max play (3U): 6/6 dual or 5/6+ anchor with >= 2x min gap
+    if (oh == 6 and ah == 6 and ratio >= 2.0) or (is_anchor and oh >= 5 and ah >= 5 and ratio >= 2.0):
+        return 3.0
+    if is_anchor or (oh >= 5 and ah >= 5):
         return 2.0
-    if (oh >= 5 and ah >= 5) or (max(oh, ah) >= 5 and min(oh, ah) >= 4):
+    if max(oh, ah) >= 5 and min(oh, ah) >= 4:
         return 1.5
     return 1.0
 
@@ -357,8 +367,11 @@ def run_scan(date_str):
 
             # H2H
             m, agree, n = fetch_h2h(p['path'], p['hid'], p['aid'], p['target_id'], p['line'], p['side'])
-            bu = base_units(p['oh'], p['ah'], is_anchor=(not anchor_assigned))
-            units, h2h_note = apply_h2h(bu, agree, n)
+            _, tt_g, gt_g, _ = CFG[sport]
+            mg = (tt_g if p['market'] == 'TT' else gt_g) or 1.0
+            bu = base_units(p['oh'], p['ah'], is_anchor=(not anchor_assigned), gap=p['gap'], min_gap=mg)
+            extreme = (p['oh'] == 6 and p['ah'] == 6 and p['gap'] >= 3.0 * mg)
+            units, h2h_note = apply_h2h(bu, agree, n, extreme=extreme)
             anchor_assigned = True
             used_games.add(p['event_id'])
 
