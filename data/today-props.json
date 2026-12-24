@@ -66,27 +66,6 @@
       "units": 1.5
     },
     {
-      "player": "Marvin Harrison Jr.",
-      "pos": "WR",
-      "team_name": "Houston Texans",
-      "opp_name": "Philadelphia Eagles",
-      "aname": "Houston Texans",
-      "hname": "Philadelphia Eagles",
-      "iso": "2026-12-25T01:15Z",
-      "market": "Rec Yds",
-      "side": "O",
-      "line": 27.5,
-      "oh": 4,
-      "no": 6,
-      "ah": 6,
-      "na": 6,
-      "blend": 59.8,
-      "gap": 32.2,
-      "norm_gap": 4.607142857142857,
-      "book": "DraftKings",
-      "units": 1.5
-    },
-    {
       "player": "Dallas Goedert",
       "pos": "TE",
       "team_name": "Philadelphia Eagles",
@@ -108,6 +87,27 @@
       "units": 1.5
     },
     {
+      "player": "Marvin Harrison Jr.",
+      "pos": "WR",
+      "team_name": "Houston Texans",
+      "opp_name": "Philadelphia Eagles",
+      "aname": "Houston Texans",
+      "hname": "Philadelphia Eagles",
+      "iso": "2026-12-25T01:15Z",
+      "market": "Rec Yds",
+      "side": "O",
+      "line": 27.5,
+      "oh": 4,
+      "no": 6,
+      "ah": 6,
+      "na": 6,
+      "blend": 59.8,
+      "gap": 32.2,
+      "norm_gap": 4.607142857142857,
+      "book": "DraftKings",
+      "units": 1.0
+    },
+    {
       "player": "Makai Lemon",
       "pos": "WR",
       "team_name": "Philadelphia Eagles",
@@ -126,7 +126,7 @@
       "gap": 24.5,
       "norm_gap": 3.5,
       "book": "DraftKings",
-      "units": 1.5
+      "units": 1.0
     }
   ]
 }
