@@ -141,12 +141,18 @@ def fetch_def_allow_l6(team_id, cat_name, stat_label):
     return res
 
 
+DIAG = {}
+
+
 def fetch_odds_api_props(api_key, date_iso):
     base = 'https://api.the-odds-api.com/v4/sports/americanfootball_nfl'
     try:
         events = get_json(f'{base}/events?apiKey={urllib.parse.quote(api_key)}')
-    except Exception:
+    except Exception as e:
+        DIAG['error'] = f'events request failed: {type(e).__name__} {e}'[:300]
         return []
+    DIAG['events_total'] = len(events)
+    DIAG['events_on_date'] = [f"{ev.get('away_team')} @ {ev.get('home_team')} {ev.get('commence_time')}" for ev in events if (ev.get('commence_time') or '').startswith(date_iso)]
     mkts = ','.join(MARKETS.keys())
     props = []
     for ev in events:
@@ -155,8 +161,11 @@ def fetch_odds_api_props(api_key, date_iso):
         url = f"{base}/events/{ev['id']}/odds?apiKey={urllib.parse.quote(api_key)}&regions=us&markets={mkts}&oddsFormat=american"
         try:
             od = get_json(url)
-        except Exception:
+        except Exception as e:
+            DIAG['error'] = f'odds request failed: {type(e).__name__} {e}'[:300]
             continue
+        DIAG.setdefault('bookmakers', 0)
+        DIAG['bookmakers'] += len(od.get('bookmakers') or [])
         # Take first bookmaker with lines for each (player, market)
         seen = {}
         for bm in od.get('bookmakers') or []:
@@ -197,7 +206,7 @@ def run_prop_scan(date_str):
 
     raw_props = fetch_odds_api_props(api_key, date_iso)
     if not raw_props:
-        return {'date': date_str, 'status': 'no_lines', 'plays': []}
+        return {'date': date_str, 'status': 'no_lines', 'plays': [], 'diag': dict(DIAG)}
 
     # Build roster lookup for teams playing today
     team_ids = {g['h']['id'] for g in espn_games} | {g['a']['id'] for g in espn_games}
@@ -289,6 +298,8 @@ def main():
     with open(OUT_JSON, 'w') as f:
         json.dump(res, f, indent=2)
     print(f"scan_props: {date_str} status={res['status']} plays={len(res['plays'])}")
+    if DIAG:
+        print(f"diag: {json.dumps(DIAG)}")
 
 
 if __name__ == '__main__':
