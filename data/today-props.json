@@ -30,7 +30,9 @@
       "h2h": [],
       "h2h_note": "no H2H",
       "inj_adj": 0.0,
-      "inj_notes": [],
+      "inj_notes": [
+        "PHI CB Riq Woolen Out (already out, in L6)"
+      ],
       "units": 2.0
     },
     {
@@ -100,7 +102,9 @@
       "h2h": [],
       "h2h_note": "no H2H",
       "inj_adj": 0.0,
-      "inj_notes": [],
+      "inj_notes": [
+        "PHI CB Riq Woolen Out (already out, in L6)"
+      ],
       "units": 1.0
     },
     {
@@ -131,7 +135,9 @@
       "h2h": [],
       "h2h_note": "no H2H",
       "inj_adj": 0.0,
-      "inj_notes": [],
+      "inj_notes": [
+        "PHI CB Riq Woolen Out (already out, in L6)"
+      ],
       "units": 1.0
     },
     {
@@ -162,7 +168,9 @@
       "h2h": [],
       "h2h_note": "no H2H",
       "inj_adj": 0.0,
-      "inj_notes": [],
+      "inj_notes": [
+        "PHI CB Riq Woolen Out (already out, in L6)"
+      ],
       "units": 1.0
     }
   ],
