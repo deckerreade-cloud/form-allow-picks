@@ -32,12 +32,20 @@ UA = {'User-Agent': 'Mozilla/5.0'}
 MARKETS = {
     'player_pass_yds':      ('Pass Yds',   15.0, 'passingYards',   'pass_yds'),
     'player_rush_yds':      ('Rush Yds',    8.0, 'rushingYards',   'rush_yds'),
-    'player_reception_yds': ('Rec Yds',     7.0, 'receivingYards', 'pass_yds'),
-    'player_receptions':    ('Receptions',  0.8, 'receptions',     'completions'),
+    'player_reception_yds': ('Rec Yds',     7.0, 'receivingYards', 'rec_yds'),
+    'player_receptions':    ('Receptions',  0.8, 'receptions',     'receptions'),
 }
-DEF_LABEL = {'pass_yds': 'pass yds', 'rush_yds': 'rush yds', 'completions': 'catches'}
+DEF_LABEL = {'pass_yds': 'pass yds', 'rush_yds': 'rush yds', 'rec_yds': 'rec yds', 'receptions': 'catches'}
+POS_GROUPS = ('QB', 'RB', 'WR', 'TE')
 ALLOW_MIN_RANK_OVER = 17   # overs need a bottom-half defense (rank 17-32)
 ALLOW_MAX_RANK_UNDER = 16  # unders need a top-half defense (rank 1-16)
+
+
+def norm_pos(pos):
+    p = (pos or '').upper()
+    if p in ('FB', 'HB'):
+        return 'RB'
+    return p if p in POS_GROUPS else 'ALL'
 
 
 def get_json(url, timeout=20):
@@ -124,13 +132,23 @@ def _team_stat(tblk, name):
 
 
 def build_defense_table():
-    """Per team: L6 avg of opponent pass yds / rush yds / completions allowed, plus 1-32 rank per metric."""
+    """Per team: L6 avg allowed per (metric, position) across all 32 NFL teams, ranked 1-32."""
     try:
         d = get_json('https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams')
         teams = [t['team'] for t in d['sports'][0]['leagues'][0]['teams']]
     except Exception:
-        return {}
+        return {}, {}
     team_ids = [str(t['id']) for t in teams]
+
+    # Fetch all 32 rosters in parallel to map athlete_id -> position (QB/RB/WR/TE)
+    with ThreadPoolExecutor(12) as ex:
+        rosters = list(ex.map(fetch_roster_map, team_ids))
+    pos_by_id = {}
+    all_roster = {}
+    for rm in rosters:
+        all_roster.update(rm)
+        for info in rm.values():
+            pos_by_id[info['id']] = norm_pos(info['pos'])
 
     def sched(tid):
         try:
@@ -150,39 +168,65 @@ def build_defense_table():
         except Exception:
             return eid, {}
         out = {}
-        for t in (s.get('boxscore') or {}).get('teams') or []:
-            out[str((t.get('team') or {}).get('id'))] = {
-                'pass_yds': _team_stat(t, 'netPassingYards'),
-                'rush_yds': _team_stat(t, 'rushingYards'),
-                'completions': _team_stat(t, 'completionAttempts'),
-            }
+        for blk in (s.get('boxscore') or {}).get('players') or []:
+            tid = str((blk.get('team') or {}).get('id'))
+            totals = {}
+            for st in blk.get('statistics') or []:
+                cname = (st.get('name') or '').lower()
+                if cname not in ('passing', 'rushing', 'receiving'):
+                    continue
+                labels = [k.upper() for k in (st.get('labels') or [])]
+                cols = []
+                if cname == 'passing' and 'YDS' in labels:
+                    cols.append(('pass_yds', labels.index('YDS')))
+                elif cname == 'rushing' and 'YDS' in labels:
+                    cols.append(('rush_yds', labels.index('YDS')))
+                elif cname == 'receiving':
+                    if 'YDS' in labels:
+                        cols.append(('rec_yds', labels.index('YDS')))
+                    if 'REC' in labels:
+                        cols.append(('receptions', labels.index('REC')))
+                for ath in st.get('athletes') or []:
+                    aid = str((ath.get('athlete') or {}).get('id') or '')
+                    pos = pos_by_id.get(aid, 'ALL')
+                    arr = ath.get('stats') or []
+                    for mkey, idx in cols:
+                        if idx < len(arr):
+                            try:
+                                val = float(str(arr[idx]).replace(',', ''))
+                            except ValueError:
+                                continue
+                            totals[(mkey, pos)] = totals.get((mkey, pos), 0.0) + val
+                            totals[(mkey, 'ALL')] = totals.get((mkey, 'ALL'), 0.0) + val
+            out[tid] = totals
         return eid, out
 
     all_eids = sorted({e for v in last6.values() for e in v})
     with ThreadPoolExecutor(12) as ex:
         boxes = dict(ex.map(box, all_eids))
 
+    metrics = ('pass_yds', 'rush_yds', 'rec_yds', 'receptions')
+    pos_keys = POS_GROUPS + ('ALL',)
     table = {}
     for tid, eids in last6.items():
-        vals = {'pass_yds': [], 'rush_yds': [], 'completions': []}
-        for eid in eids:
-            bx = boxes.get(eid) or {}
-            opp = next((v for k, v in bx.items() if k != tid), None)
-            if not opp:
-                continue
-            for m in vals:
-                if opp.get(m) is not None:
-                    vals[m].append(opp[m])
-        if all(len(v) >= 4 for v in vals.values()):
-            table[tid] = {m: sum(v) / len(v) for m, v in vals.items()}
+        games = [next((v for k, v in (boxes.get(eid) or {}).items() if k != tid), None) for eid in eids]
+        games = [g for g in games if g is not None]
+        if len(games) < 4:
+            continue
+        entry = {}
+        for m in metrics:
+            for pos in pos_keys:
+                entry[(m, pos)] = sum(g.get((m, pos), 0.0) for g in games) / len(games)
+        table[tid] = entry
 
-    for m in ('pass_yds', 'rush_yds', 'completions'):
-        order = sorted(table, key=lambda t: table[t][m])
-        lg = sum(table[t][m] for t in table) / len(table) if table else 0
-        for i, t in enumerate(order, 1):
-            table[t][f'{m}_rank'] = i
-            table[t][f'{m}_lg'] = lg
-    return table
+    ranks = {}
+    for m in metrics:
+        for pos in pos_keys:
+            order = sorted(table, key=lambda t: table[t][(m, pos)])
+            lg = sum(table[t][(m, pos)] for t in table) / len(table) if table else 0.0
+            for i, t in enumerate(order, 1):
+                ranks.setdefault(t, {})[(m, pos)] = (i, table[t][(m, pos)], lg)
+    return ranks, all_roster
 
 
 DIAG = {}
@@ -262,22 +306,19 @@ def run_prop_scan(date_str):
     if not raw_props:
         return {'date': date_str, 'status': 'no_lines', 'plays': [], 'diag': dict(DIAG)}
 
-    # Build roster lookup for teams playing today
-    team_ids = {g['h']['id'] for g in espn_games} | {g['a']['id'] for g in espn_games}
-    roster = {}
-    with ThreadPoolExecutor(8) as ex:
-        for rm in ex.map(fetch_roster_map, team_ids):
-            roster.update(rm)
+    defense, all_roster = build_defense_table()
+    if not defense:
+        return {'date': date_str, 'status': 'no_lines', 'plays': [], 'diag': {'error': 'defense table unavailable'}}
+    n_teams = len(defense)
+
+    # Roster lookup for teams playing today (reuses already-fetched 32-team rosters)
+    team_ids = {str(g['h']['id']) for g in espn_games} | {str(g['a']['id']) for g in espn_games}
+    roster = {k: v for k, v in all_roster.items() if v['team_id'] in team_ids}
 
     game_by_team = {}
     for g in espn_games:
         game_by_team[str(g['h']['id'])] = (g, str(g['a']['id']), g['h']['displayName'], g['a']['displayName'])
         game_by_team[str(g['a']['id'])] = (g, str(g['h']['id']), g['a']['displayName'], g['h']['displayName'])
-
-    defense = build_defense_table()
-    if not defense:
-        return {'date': date_str, 'status': 'no_lines', 'plays': [], 'diag': {'error': 'defense table unavailable'}}
-    n_teams = len(defense)
 
     cands = []
     for rp in raw_props:
@@ -292,10 +333,9 @@ def run_prop_scan(date_str):
         dd = defense.get(opp_id)
         if not dd:
             continue
-        rank = dd[f'{def_metric}_rank']
-        allowed = dd[def_metric]
-        lg = dd[f'{def_metric}_lg'] or 1.0
-        factor = max(0.75, min(1.25, allowed / lg))
+        pos_grp = norm_pos(ath['pos'])
+        rank, allowed, lg = dd.get((def_metric, pos_grp)) or dd[(def_metric, 'ALL')]
+        factor = max(0.75, min(1.25, allowed / lg)) if lg > 0 else 1.0
         avg_own = sum(own) / len(own)
         proj = avg_own * factor
         line = rp['line']
@@ -311,6 +351,7 @@ def run_prop_scan(date_str):
                 cands.append({
                     'player': ath['name'],
                     'pos': ath['pos'],
+                    'pos_grp': pos_grp,
                     'team_name': team_name,
                     'opp_name': opp_name,
                     'aname': g['a']['displayName'],

@@ -525,7 +525,8 @@ def live_refresh_script(date_str, date_iso, stats):
 
 def render_prop_play(p):
     side_word = 'OVER' if p['side'] == 'O' else 'UNDER'
-    allow = f"Allow #{p['def_rank']}/{p.get('def_n', 32)} ({p['def_allowed']:g} {html.escape(p.get('def_label', ''))}/g)"
+    vs_pos = f" vs {html.escape(p['pos_grp'])}" if p.get('pos_grp') and p['pos_grp'] != 'ALL' else ''
+    allow = f"Allow #{p['def_rank']}/{p.get('def_n', 32)}{vs_pos} ({p['def_allowed']:g} {html.escape(p.get('def_label', ''))}/g)"
     stats = f"<span>Form {p['oh']}/{p['no']} (avg {p['avg']:g})</span><span>{allow}</span><span>Proj {p['proj']:.1f}</span><span>Gap {p['gap']:+.1f}</span>"
     book = f" · {p['book']}" if p.get('book') else ''
     return f"""
