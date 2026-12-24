@@ -161,7 +161,7 @@ INJ_GROUP = {
 # Usage stat + L6 avg threshold for an injured player to count as a real contributor
 USAGE = {
     'QB': ('passingAttempts', 20.0), 'RB': ('rushingAttempts', 8.0), 'WR': ('receivingTargets', 4.0),
-    'TE': ('receivingTargets', 3.0), 'DB': ('totalTackles', 3.0), 'FRONT': ('totalTackles', 2.5),
+    'TE': ('receivingTargets', 3.0), 'DB': ('totalTackles', 2.0), 'FRONT': ('totalTackles', 2.5),
 }
 _usage_cache = {}
 
