@@ -531,11 +531,12 @@ def run_prop_scan(date_str):
         used_players.add(p['player'])
         oh, st, ng = p['oh'], p['strength'], p['norm_gap']
         # strength >= 0.8 ~ bottom/top 6-7 defense; >= 0.65 ~ bottom/top 11
+        # Base is 0.5U; upgrades need both strong Form and a favorable defense rank
         if oh == 6 and st >= 0.8 and ng >= 2.0:
             u = 2.0
-        elif oh >= 5 and st >= 0.65 and ng >= 1.5:
+        elif oh >= 5 and st >= 0.75 and ng >= 1.5:
             u = 1.5
-        elif oh >= 5 or (st >= 0.65 and ng >= 1.5):
+        elif oh >= 5 and st >= 0.65:
             u = 1.0
         else:
             u = 0.5
