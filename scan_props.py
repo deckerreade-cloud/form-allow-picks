@@ -142,13 +142,17 @@ def fetch_player_h2h(athlete_id, stat_name, opp_id, season, current_rows=None):
     return out
 
 
+# Props are sized below the main card (1U-3U): 0.25U base -> 1.0U max, adjustments in 0.25U steps
+PROP_MIN_U, PROP_MAX_U, PROP_STEP = 0.25, 1.0, 0.25
+
+
 def apply_prop_h2h(units, agree, n):
     if n < 2:
         return units, (f'H2H n={n} (cite only)' if n == 1 else 'no H2H')
     if agree == n:
-        return min(2.0, units + 0.5), f'H2H {agree}/{n} agree → +0.5U'
+        return min(PROP_MAX_U, units + PROP_STEP), f'H2H {agree}/{n} agree → +{PROP_STEP:g}U'
     if agree == 0 or (n >= 3 and agree <= 1):
-        return max(0.5, units - 0.5), f'H2H {agree}/{n} fight → -0.5U'
+        return max(PROP_MIN_U, units - PROP_STEP), f'H2H {agree}/{n} fight → -{PROP_STEP:g}U'
     return units, f'H2H {agree}/{n} mixed'
 
 
@@ -231,8 +235,8 @@ def injury_adjustment(p, game_inj, team_abbr, opp_abbr, slate_iso):
         sign = sign if over else -sign
         if cat not in effects:
             effects[cat] = sign
-            notes.append(f"{text} {'+' if sign > 0 else '-'}0.5U")
-    net = max(-1.0, min(1.0, 0.5 * sum(effects.values())))
+            notes.append(f"{text} {'+' if sign > 0 else '-'}{PROP_STEP:g}U")
+    net = max(-2 * PROP_STEP, min(2 * PROP_STEP, PROP_STEP * sum(effects.values())))
     return net, notes
 
 
@@ -538,15 +542,15 @@ def run_prop_scan(date_str):
         used_players.add(p['player'])
         oh, st, ng = p['oh'], p['strength'], p['norm_gap']
         # strength >= 0.8 ~ bottom/top 6-7 defense; >= 0.65 ~ bottom/top 11
-        # Base 0.5U (Form 4/6); Form drives the upgrades, a top-7 defense matchup adds the top tiers
+        # Base 0.25U (Form 4/6); Form drives the upgrades, a top-7 defense matchup adds the top tiers
         if oh == 6 and st >= 0.8:
-            u = 2.0
-        elif oh >= 5 and st >= 0.8:
-            u = 1.5
-        elif oh >= 5:
             u = 1.0
-        else:
+        elif oh >= 5 and st >= 0.8:
+            u = 0.75
+        elif oh >= 5:
             u = 0.5
+        else:
+            u = 0.25
         # H2H: player's history vs this opponent (current + prior 3 seasons)
         h2h = fetch_player_h2h(p['_aid'], p['_stat'], p['_opp'], season, p['_rows'])
         line, side = p['line'], p['side']
@@ -557,7 +561,7 @@ def run_prop_scan(date_str):
         # Teammate / opponent absences shift opportunity (e.g. WR2 out → WR1 over upgrade)
         team_abbr, opp_abbr = p['_team_abbr']
         adj, notes = injury_adjustment(p, inj_by_game.get(p['_gid'], {}), team_abbr, opp_abbr, date_iso)
-        u = max(0.5, min(2.0, u + adj))
+        u = max(PROP_MIN_U, min(PROP_MAX_U, u + adj))
         p['inj_adj'] = adj
         p['inj_notes'] = notes[:5]
         for k in ('_aid', '_stat', '_opp', '_rows', '_gid', '_team_abbr'):

@@ -537,8 +537,9 @@ def render_prop_play(p):
     if p.get('inj_notes'):
         notes.append(f"<b>Injuries</b> {html.escape('; '.join(p['inj_notes']))}")
     note_html = f"<div class='note'>{' · '.join(notes)}</div>" if notes else ''
+    # Props run on a half-size scale (0.25U-1U), so color them by their place on that scale
     return f"""
-  <div class="card {unit_tier(p['units'])}">
+  <div class="card {unit_tier(p['units'] * 2)}">
     <div class="u">{p['units']:g}U<small>UNITS</small></div>
     <div class="c">
       <div class="top">{html.escape(kickoff_et(p['iso']))} · {html.escape(p.get('pos', ''))}{html.escape(book)}</div>
