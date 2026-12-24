@@ -525,7 +525,8 @@ def live_refresh_script(date_str, date_iso, stats):
 
 def render_prop_play(p):
     side_word = 'OVER' if p['side'] == 'O' else 'UNDER'
-    stats = f"<span>Form {p['oh']}/{p['no']}</span><span>Allow {p['ah']}/{p['na']}</span><span>Blend {p['blend']:.1f}</span><span>Gap {p['gap']:+.1f}</span>"
+    allow = f"Allow #{p['def_rank']}/{p.get('def_n', 32)} ({p['def_allowed']:g} {html.escape(p.get('def_label', ''))}/g)"
+    stats = f"<span>Form {p['oh']}/{p['no']} (avg {p['avg']:g})</span><span>{allow}</span><span>Proj {p['proj']:.1f}</span><span>Gap {p['gap']:+.1f}</span>"
     book = f" · {p['book']}" if p.get('book') else ''
     return f"""
   <div class="card {unit_tier(p['units'])}">
@@ -559,7 +560,7 @@ def build_props(date_str, updated_str, props_data):
   {nav('props')}
   <header class="hdr">
     <h1>Player Props</h1>
-    <div class="sub">Updated {html.escape(updated_str)} · {d.strftime('%A, %B %-d')} · Form-Allow L6 duals (Pass/Rush/Rec Yds &amp; Receptions)</div>
+    <div class="sub">Updated {html.escape(updated_str)} · {d.strftime('%A, %B %-d')} · Player Form L6 + opponent defense rank (1 = stingiest, 32 = most allowed)</div>
   </header>
   {content}"""
     return page(f"Form Allow Picks · Player Props ({d.strftime('%b %-d')})", INDEX_CSS, body)
