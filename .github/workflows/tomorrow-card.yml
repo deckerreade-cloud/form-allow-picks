@@ -45,14 +45,6 @@ jobs:
           print(f"tomorrow={tmr} already_built={done}")
           PY
 
-      - name: Scan tomorrow's player props
-        if: steps.check.outputs.run == 'true'
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: |
-          TMR=$(TZ=America/New_York date -d tomorrow +%Y%m%d)
-          python3 scan_props.py "$TMR" --out data/tomorrow-props.json
-
       - name: Build tomorrow's early card
         if: steps.check.outputs.run == 'true'
         run: python3 build_site.py --tomorrow
@@ -62,6 +54,6 @@ jobs:
         run: |
           git config user.name "Form Allow Bot"
           git config user.email "bot@formallowpicks.local"
-          git add tomorrow.html data/tomorrow-slip.json data/tomorrow-props.json
+          git add tomorrow.html data/tomorrow-slip.json
           git diff --staged --quiet || git commit -m "Update tomorrow early card $(date -u +%Y-%m-%d)"
           git push
