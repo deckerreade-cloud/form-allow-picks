@@ -33,7 +33,7 @@
       "inj_notes": [
         "PHI CB Riq Woolen Out (already out, in L6)"
       ],
-      "units": 2.0
+      "units": 1.0
     },
     {
       "player": "Tank Bigsby",
@@ -66,13 +66,13 @@
         "2023-11-26 0",
         "2023-09-24 0"
       ],
-      "h2h_note": "H2H 4/4 agree \u2192 +0.5U",
-      "inj_adj": 0.5,
+      "h2h_note": "H2H 4/4 agree \u2192 +0.25U",
+      "inj_adj": 0.25,
       "inj_notes": [
-        "PHI QB Joe Milton III Injured Reserve \u2192 weaker passing +0.5U",
+        "PHI QB Joe Milton III Injured Reserve \u2192 weaker passing +0.25U",
         "PHI WR Darius Cooper Out (already out, in L6)"
       ],
-      "units": 2.0
+      "units": 1.0
     }
   ],
   "killed": []
