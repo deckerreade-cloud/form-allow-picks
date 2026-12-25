@@ -1,6 +1,7 @@
 import datetime
 import json
 import sys
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -142,50 +143,144 @@ def apply_h2h(base_u, agree, n, extreme=False):
     return base_u, f'H2H {agree}/{n} mixed'
 
 
-def classify_weather(venue, w):
-    """Return (wx_str, severity, reason) where severity is 'indoor'|'clear'|'moderate'|'severe'."""
+_GEO_CACHE = {}
+_US_STATES = {
+    'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California',
+    'CO': 'Colorado', 'CT': 'Connecticut', 'DE': 'Delaware', 'FL': 'Florida', 'GA': 'Georgia',
+    'HI': 'Hawaii', 'ID': 'Idaho', 'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa',
+    'KS': 'Kansas', 'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine', 'MD': 'Maryland',
+    'MA': 'Massachusetts', 'MI': 'Michigan', 'MN': 'Minnesota', 'MS': 'Mississippi', 'MO': 'Missouri',
+    'MT': 'Montana', 'NE': 'Nebraska', 'NV': 'Nevada', 'NH': 'New Hampshire', 'NJ': 'New Jersey',
+    'NM': 'New Mexico', 'NY': 'New York', 'NC': 'North Carolina', 'ND': 'North Dakota', 'OH': 'Ohio',
+    'OK': 'Oklahoma', 'OR': 'Oregon', 'PA': 'Pennsylvania', 'RI': 'Rhode Island', 'SC': 'South Carolina',
+    'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VT': 'Vermont',
+    'VA': 'Virginia', 'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming',
+    'DC': 'District of Columbia',
+}
+
+
+def fetch_open_meteo_window(venue, kickoff_iso):
+    """Fetch 3-hour game-window precipitation amount (in), snow (in), and max wind gust (mph) via Open-Meteo."""
+    if not kickoff_iso:
+        return None
+    addr = (venue or {}).get('address') or {}
+    city = (addr.get('city') or '').strip()
+    state = (addr.get('state') or '').strip()
+    if not city:
+        return None
+    key = (city, state)
+    if key not in _GEO_CACHE:
+        try:
+            q = urllib.parse.quote(city)
+            g = get(f'https://geocoding-api.open-meteo.com/v1/search?name={q}&count=10&language=en&format=json')
+            results = g.get('results') or []
+            state_full = _US_STATES.get(state.upper(), state).lower()
+            hit = next((r for r in results if r.get('country_code') == 'US' and (r.get('admin1') or '').lower() == state_full), None)
+            if not hit and results:
+                hit = next((r for r in results if r.get('country_code') == 'US'), results[0])
+            _GEO_CACHE[key] = (hit['latitude'], hit['longitude']) if hit else None
+        except Exception:
+            _GEO_CACHE[key] = None
+    coords = _GEO_CACHE[key]
+    if not coords:
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(kickoff_iso.replace('Z', '+00:00'))
+        # 3-hour game window: kickoff hour through kickoff + 3h
+        want = {(dt + datetime.timedelta(hours=h)).strftime('%Y-%m-%dT%H:00') for h in range(4)}
+        lat, lon = coords
+        url = (f'https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}'
+               f'&hourly=precipitation,snowfall,wind_gusts_10m&precipitation_unit=inch&wind_speed_unit=mph'
+               f'&timezone=UTC&forecast_days=4')
+        data = get(url)
+        h = data.get('hourly') or {}
+        times = h.get('time') or []
+        precs = h.get('precipitation') or []
+        snows = h.get('snowfall') or []
+        gusts = h.get('wind_gusts_10m') or []
+        p_vals, s_vals, g_vals = [], [], []
+        for t, pv, sv, gv in zip(times, precs, snows, gusts):
+            if t in want:
+                if pv is not None:
+                    p_vals.append(float(pv))
+                if sv is not None:
+                    s_vals.append(float(sv))
+                if gv is not None:
+                    g_vals.append(float(gv))
+        if not p_vals and not g_vals:
+            return None
+        return {
+            'total_in': round(sum(p_vals), 3),
+            'peak_in_hr': round(max(p_vals), 3) if p_vals else 0.0,
+            'snow_in': round(sum(s_vals), 2),
+            'max_gust': round(max(g_vals), 1) if g_vals else 0.0,
+        }
+    except Exception:
+        return None
+
+
+def classify_weather(venue, w, om=None):
+    """Return (wx_str, severity, reason) where severity is 'indoor'|'clear'|'moderate'|'severe'.
+
+    Uses actual Open-Meteo precipitation amount (in) over the 3-hour game window when available,
+    falling back to ESPN precip% when Open-Meteo is unavailable.
+    """
     if venue.get('indoor'):
         return f"dome ({venue.get('fullName', '')})", 'indoor', ''
     parts = []
     cond = (w.get('conditionId') or w.get('displayValue') or '').strip()
     cond_l = cond.lower()
     temp = w.get('temperature')
-    gust = w.get('gust')
-    precip = w.get('precipitation')
+    espn_gust = w.get('gust')
+    precip_pct = w.get('precipitation')
+    gust = max(float(espn_gust or 0), float((om or {}).get('max_gust') or 0)) or None
     if cond:
         parts.append(cond)
     if temp is not None:
         parts.append(f"{temp}F")
     if gust:
-        parts.append(f"gust {gust}")
-    if precip is not None:
-        parts.append(f"precip {precip}%")
+        parts.append(f"gust {gust:.0f}mph")
+    if om is not None:
+        parts.append(f"rain {om['total_in']:.2f}in (pk {om['peak_in_hr']:.2f}/hr)")
+        if om.get('snow_in', 0) > 0:
+            parts.append(f"snow {om['snow_in']:.2f}in")
+    elif precip_pct is not None:
+        parts.append(f"precip {precip_pct}%")
     wx = ', '.join(parts) if parts else venue.get('fullName', '')
 
     severe_reasons = []
-    if precip is not None and precip >= 60:
-        severe_reasons.append(f"precip {precip}%")
+    if om is not None:
+        if om['total_in'] >= 0.15 or om['peak_in_hr'] >= 0.10:
+            severe_reasons.append(f"rain {om['total_in']:.2f}in (pk {om['peak_in_hr']:.2f}/hr)")
+        if om.get('snow_in', 0) >= 0.25:
+            severe_reasons.append(f"snow {om['snow_in']:.2f}in")
+    elif precip_pct is not None and precip_pct >= 60:
+        severe_reasons.append(f"precip {precip_pct}%")
     if gust is not None and gust >= 20:
-        severe_reasons.append(f"gust {gust}mph")
+        severe_reasons.append(f"gust {gust:.0f}mph")
     if any(k in cond_l for k in ('heavy rain', 'snow', 'blizzard', 'sleet', 'thunderstorm', 'freezing')):
         severe_reasons.append(cond)
     if severe_reasons:
         return wx, 'severe', ', '.join(severe_reasons)
 
     mod_reasons = []
-    if precip is not None and precip >= 35:
-        mod_reasons.append(f"precip {precip}%")
+    if om is not None:
+        if om['total_in'] >= 0.05 or om['peak_in_hr'] >= 0.03:
+            mod_reasons.append(f"rain {om['total_in']:.2f}in (pk {om['peak_in_hr']:.2f}/hr)")
+    else:
+        if precip_pct is not None and precip_pct >= 35:
+            mod_reasons.append(f"precip {precip_pct}%")
+        if any(k in cond_l for k in ('rain', 'shower', 'drizzle')):
+            mod_reasons.append(cond)
     if gust is not None and gust >= 15:
-        mod_reasons.append(f"gust {gust}mph")
-    if any(k in cond_l for k in ('rain', 'shower', 'drizzle')):
-        mod_reasons.append(cond)
+        mod_reasons.append(f"gust {gust:.0f}mph")
     if mod_reasons:
         return wx, 'moderate', ', '.join(mod_reasons)
 
     return wx, 'clear', ''
 
 
-def fetch_football_context(path, event_id, away_ab, home_ab):
+def fetch_football_context(path, event_id, away_ab, home_ab, kickoff_iso=''):
     try:
         s = get(f'https://site.api.espn.com/apis/site/v2/sports/{path}/summary?event={event_id}')
     except Exception:
@@ -193,7 +288,8 @@ def fetch_football_context(path, event_id, away_ab, home_ab):
     gi = s.get('gameInfo') or {}
     venue = gi.get('venue') or {}
     w = gi.get('weather') or {}
-    wx, wx_sev, wx_reason = classify_weather(venue, w)
+    om = None if venue.get('indoor') else fetch_open_meteo_window(venue, kickoff_iso)
+    wx, wx_sev, wx_reason = classify_weather(venue, w, om)
 
     qb_kills = []
     inj_notes = []
@@ -385,7 +481,7 @@ def run_scan(date_str):
             wx, wx_sev, wx_reason, inj_notes = '', 'clear', '', []
             if sport in ('NFL', 'CFB'):
                 if p['event_id'] not in fb_ctx_cache:
-                    fb_ctx_cache[p['event_id']] = fetch_football_context(p['path'], p['event_id'], p['aab'], p['hab'])
+                    fb_ctx_cache[p['event_id']] = fetch_football_context(p['path'], p['event_id'], p['aab'], p['hab'], p.get('iso', ''))
                 wx, wx_sev, wx_reason, qb_kills, inj_notes = fb_ctx_cache[p['event_id']]
                 # Check QB hard kill
                 kill_hit = None
