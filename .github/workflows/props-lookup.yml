@@ -1,0 +1,39 @@
+name: Props Lookup (manual)
+
+# Manual only. Runs the props scanner for a date and uploads the result as a downloadable artifact.
+# Does NOT write to the website or commit anything.
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Slate date (YYYYMMDD)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Scan props
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          SLATE_DATE: ${{ inputs.date }}
+        run: python3 scan_props.py "$SLATE_DATE" --out props-lookup.json
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: props-lookup-${{ inputs.date }}
+          path: props-lookup.json
