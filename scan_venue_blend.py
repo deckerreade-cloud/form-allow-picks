@@ -7,7 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 UA = {'User-Agent': 'Mozilla/5.0'}
 CFG = {
-    'NFL': ('football/nfl', 1.5, 2.0, '&limit=100'),
+    # NFL: 1.5x min gaps (2.25 TT / 3.0 GAME), drop Game Total Overs, kill H2H fights (2021-26 holdout backtest)
+    'NFL': ('football/nfl', 2.25, 3.0, '&limit=100'),
     'CBB': ('basketball/mens-college-basketball', 2.5, 3.0, '&groups=50&limit=400'),
     # CFB: game totals only (12/2-12/19 backtest: team totals lost, game totals won). None = no team totals.
     'CFB': ('football/college-football', None, 3.0, '&groups=80&limit=400'),
@@ -376,7 +377,8 @@ def run_scan(date_str):
                 passed_notes[sport].append(f"{matchup} (spread {g['sp']:.1f} > 20)")
                 continue
             hl, al = logs_map[h['id']], logs_map[a['id']]
-            if len(hl) < 4 or len(al) < 4:
+            min_games = 6 if sport == 'CBB' else 4
+            if len(hl) < min_games or len(al) < min_games:
                 continue
 
             a_own, at = venue_slice(al, 'away')
@@ -392,6 +394,7 @@ def run_scan(date_str):
             h_bl = (avg(h_gf) + avg(a_ga)) / 2
 
             # Team totals
+            min_hits_req = 5 if sport == 'CBB' else 4
             for team, tid, own, allow, tt, bl, tag in (
                 (a['abbreviation'], a['id'], a_gf, h_ga, a_tt, a_bl, f'{at}/{ht}'),
                 (h['abbreviation'], h['id'], h_gf, a_ga, h_tt, h_bl, f'{ht}/{at}'),
@@ -399,7 +402,9 @@ def run_scan(date_str):
                 for side in ('O', 'U'):
                     oh, ah = hits(own, tt, side), hits(allow, tt, side)
                     gap = (bl - tt) if side == 'O' else (tt - bl)
-                    if tt_gap is not None and oh >= need_hits(own) and ah >= need_hits(allow) and gap >= tt_gap:
+                    nh_o = max(min_hits_req, need_hits(own)) if len(own) >= 6 else need_hits(own)
+                    nh_a = max(min_hits_req, need_hits(allow)) if len(allow) >= 6 else need_hits(allow)
+                    if tt_gap is not None and oh >= nh_o and ah >= nh_a and gap >= tt_gap:
                         all_candidates[sport].append({
                             'sport': sport,
                             'path': path,
@@ -433,9 +438,11 @@ def run_scan(date_str):
             if len(a_gt) == 6 and len(h_gt) == 6:
                 proj = a_bl + h_bl
                 for side in ('O', 'U'):
+                    if sport == 'NFL' and side == 'O':
+                        continue
                     oh, ah = hits(a_gt, g['tot'], side), hits(h_gt, g['tot'], side)
                     gap = (proj - g['tot']) if side == 'O' else (g['tot'] - proj)
-                    if oh >= 4 and ah >= 4 and gap >= gt_gap:
+                    if oh >= min_hits_req and ah >= min_hits_req and gap >= gt_gap:
                         all_candidates[sport].append({
                             'sport': sport,
                             'path': path,
@@ -501,6 +508,9 @@ def run_scan(date_str):
 
             # H2H
             m, agree, n = fetch_h2h(p['path'], p['hid'], p['aid'], p['target_id'], p['line'], p['side'])
+            if sport == 'NFL' and n >= 2 and agree <= (0 if n == 2 else 1):
+                killed.append(f"{p['sport']} {p['play']} ({p['matchup']}) — HARD KILL: H2H {agree}/{n} fight")
+                continue
             _, tt_g, gt_g, _ = CFG[sport]
             mg = (tt_g if p['market'] == 'TT' else gt_g) or 1.0
             bu = base_units(p['oh'], p['ah'], is_anchor=(not anchor_assigned), gap=p['gap'], min_gap=mg)
