@@ -228,7 +228,9 @@ def classify_weather(venue, w, om=None):
     if venue.get('indoor'):
         return f"dome ({venue.get('fullName', '')})", 'indoor', ''
     parts = []
-    cond = (w.get('conditionId') or w.get('displayValue') or '').strip()
+    cond = str(w.get('displayValue') or w.get('conditionId') or '').strip()
+    if cond.isdigit():  # ESPN sometimes sends a numeric condition code instead of text
+        cond = ''
     cond_l = cond.lower()
     temp = w.get('temperature')
     espn_gust = w.get('gust')
