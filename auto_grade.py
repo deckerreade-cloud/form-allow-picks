@@ -55,11 +55,17 @@ def extract_finals(events):
                 sc = float(c.get('score'))
             except (TypeError, ValueError):
                 continue
+            ls = c.get('linescores') or []
+            try:
+                q1 = float(ls[0].get('value')) if ls else None
+            except (TypeError, ValueError):
+                q1 = None
             teams[ha] = {
                 'abbr': (t.get('abbreviation') or '').upper(),
                 'name': (t.get('displayName') or '').upper(),
                 'short': (t.get('shortDisplayName') or '').upper(),
                 'score': sc,
+                'q1': q1,
             }
         if 'away' in teams and 'home' in teams:
             finals.append(teams)
@@ -99,6 +105,28 @@ def grade_row(row, game):
     market = (row.get('market') or '').strip().upper()
     a, h = game['away'], game['home']
     total_pts = a['score'] + h['score']
+
+    # 0. 1st-quarter markets: "LAR 1Q TT U3.5" (Q1_TT), "LAR @ SEA 1Q U7.5" (Q1_GAME)
+    if market in ('Q1_TT', 'Q1_GAME'):
+        if a.get('q1') is None or h.get('q1') is None:
+            return None
+        m_q = re.search(r'\b([OU])\s*(\d+(?:\.\d+)?)\s*$', play.upper())
+        if not m_q:
+            return None
+        side, line = m_q.group(1), float(m_q.group(2))
+        if market == 'Q1_GAME':
+            val = a['q1'] + h['q1']
+        else:
+            team_abbr = play.upper().split()[0]
+            if team_abbr == a['abbr'] or team_abbr in a['name']:
+                val = a['q1']
+            elif team_abbr == h['abbr'] or team_abbr in h['name']:
+                val = h['q1']
+            else:
+                return None
+        if val == line:
+            return 'P'
+        return 'W' if ((side == 'O' and val > line) or (side == 'U' and val < line)) else 'L'
 
     # 1. Team total: e.g. "PIT TT O21.0", "GB TT U28.5", "PIT o20.5 -105"
     m_tt = re.search(r'\b([A-Z0-9]+)\s+(?:TT\s+)?([OU])\s*(\d+(?:\.\d+)?)', play.upper())

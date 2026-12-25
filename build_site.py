@@ -354,7 +354,7 @@ def kpis(stats):
 
 def render_play(p, result_row=None):
     side_word = 'OVER' if p['side'] == 'O' else 'UNDER'
-    subject = 'Game total' if p['market'] == 'GAME' else f"{p['team_name']} TT"
+    subject = {'GAME': 'Game total', 'Q1GAME': '1Q game total', 'Q1TT': f"{p['team_name']} 1Q TT"}.get(p['market'], f"{p['team_name']} TT")
     stats = f"<span>Form {p['oh']}/{p['no']}</span><span>Allow {p['ah']}/{p['na']}</span><span>Blend {p['blend']:.1f}</span><span>Gap {p['gap']:+.1f}</span>"
     h2h = p['h2h_note'].removeprefix('H2H').strip()
     notes = [f"<b>H2H</b> {html.escape(h2h)}"]
@@ -362,6 +362,9 @@ def render_play(p, result_row=None):
         notes.append(f"<b>Weather</b> {html.escape(p['wx'])}")
     if p['inj']:
         notes.append(f"<b>Injuries</b> {html.escape('; '.join(p['inj']))}")
+    if p['market'].startswith('Q1'):
+        price = f"{p['book']} {p['odds']:+d}" if p.get('odds') is not None else 'est. line, no book posted yet (bet only at -120 or better)'
+        notes.append(f"<b>1Q line</b> {html.escape(price)}")
     badge = ''
     if result_row:
         res = result_row['res']
@@ -473,6 +476,7 @@ def live_refresh_script(date_str, date_iso, stats):
         return (aq === g.away.abbr || g.away.name.indexOf(aq) >= 0) && (hq === g.home.abbr || g.home.name.indexOf(hq) >= 0);
       }});
       if(!game) return;
+      if((row.market || '').indexOf('Q1') === 0) return;
       var play = row.play.toUpperCase(), res = null;
       var mtt = play.match(/\\b([A-Z0-9]+)\\s+(?:TT\\s+)?([OU])\\s*(\\d+(?:\\.\\d+)?)/);
       var mgt = play.match(/\\b([OU])\\s*(\\d+(?:\\.\\d+)?)/);
@@ -953,6 +957,12 @@ def append_slip_to_ledger(date_iso, slip_nfl, slip_cbb, slip_cfb=()):
             if p.get('market') == 'GAME':
                 play = f"{matchup} {p['side']}{p['line']:g}"
                 market = 'FG_GAME'
+            elif p.get('market') == 'Q1GAME':
+                play = f"{matchup} 1Q {p['side']}{p['line']:g}"
+                market = 'Q1_GAME'
+            elif p.get('market') == 'Q1TT':
+                play = f"{p['team']} 1Q TT {p['side']}{p['line']:g}"
+                market = 'Q1_TT'
             else:
                 play = f"{p['team']} TT {p['side']}{p['line']:.1f}"
                 market = 'FG_TT'
@@ -967,7 +977,7 @@ def append_slip_to_ledger(date_iso, slip_nfl, slip_cbb, slip_cfb=()):
                 'play': play,
                 'market': market,
                 'units': f"{p['units']:g}",
-                'odds': '-110',
+                'odds': f"{p['odds']:+d}" if p.get('odds') is not None else '-110',
                 'result': '',
                 'pnl_units': '',
                 'h2h_note': p.get('h2h_note', ''),

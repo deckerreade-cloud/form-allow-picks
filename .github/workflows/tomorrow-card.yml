@@ -55,6 +55,8 @@ jobs:
 
       - name: Build tomorrow's early card
         if: steps.check.outputs.run == 'true'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python3 build_site.py --tomorrow
 
       - name: Commit and push tomorrow.html

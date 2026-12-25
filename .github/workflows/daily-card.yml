@@ -58,6 +58,8 @@ jobs:
 
       - name: Build daily card page
         if: steps.check.outputs.run == 'true'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python3 build_site.py
 
       - name: Commit and push updated card
