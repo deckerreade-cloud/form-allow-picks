@@ -757,6 +757,8 @@ def daily_bars(days):
 def build_history(updated_str, stats, today):
     daily = {k: v for k, v in stats['daily'].items() if k}
     days = sorted(daily.items())
+    cutoff_30 = (today - datetime.timedelta(days=29)).isoformat()
+    days_30 = [(k, v) for k, v in days if k >= cutoff_30]
     months = sorted({(int(k[:4]), int(k[5:7])) for k in daily} | {(today.year, today.month)}, reverse=True)[:1]
     calendars = ''.join(month_calendar(y, m, daily, today) for y, m in months)
 
@@ -786,8 +788,8 @@ def build_history(updated_str, stats, today):
     <div class="sub">Updated {html.escape(updated_str)} · Daily units won or lost</div>
   </header>
   {kpis(stats)}
-  <div class="sec"><span>Cumulative units</span></div>
-  <div class="panel chart">{cumulative_chart(days)}</div>
+  <div class="sec"><span>Cumulative units</span><span>Last 30 days</span></div>
+  <div class="panel chart">{cumulative_chart(days_30)}</div>
   <div class="sec"><span>Calendar</span><span>Tap a day for plays</span></div>
   {calendars}
   <div class="legend"><span><i style="background:#a7f3d0"></i>Up day</span><span><i style="background:#fecaca"></i>Down day</span><span><i style="background:#fff;outline:2px solid #111827"></i>Today</span></div>
@@ -797,8 +799,8 @@ def build_history(updated_str, stats, today):
   </div>
   <div class="sec"><span>Summary</span></div>
   <div class="panel">{summary}</div>
-  <div class="sec"><span>Daily units</span></div>
-  <div class="panel chart">{daily_bars(days)}</div>
+  <div class="sec"><span>Daily units</span><span>Last 30 days</span></div>
+  <div class="panel chart">{daily_bars(days_30)}</div>
   <script>
   (function(){{
     window.__byDate = {json.dumps(stats['by_date'])};
