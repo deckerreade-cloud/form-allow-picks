@@ -37,6 +37,9 @@ def main():
     print(f"{ath['name']} ({ath['pos']}) vs {opp_id} — {game['a']['displayName']} @ {game['h']['displayName']}")
     if not lines:
         print(f'No {label} line posted for {name}')
+        last = sp.norm_name(name.split()[-1])
+        near = [(r['player'], r['market_key'], r['line']) for r in raw if last in sp.norm_name(r['player'])]
+        print(f'Any props with "{name.split()[-1]}" in name: {near}')
         return
     for r in lines:
         print(f"Line: {label} {r['line']}  book(first): {r['book']}  prices: {r.get('prices')}")
