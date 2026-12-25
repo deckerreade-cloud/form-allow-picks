@@ -252,13 +252,12 @@ def classify_weather(venue, w, om=None):
     if om is not None:
         if om['total_in'] >= 0.15 or om['peak_in_hr'] >= 0.10:
             severe_reasons.append(f"rain {om['total_in']:.2f}in (pk {om['peak_in_hr']:.2f}/hr)")
-        if om.get('snow_in', 0) >= 0.25:
-            severe_reasons.append(f"snow {om['snow_in']:.2f}in")
     elif precip_pct is not None and precip_pct >= 60:
         severe_reasons.append(f"precip {precip_pct}%")
-    if gust is not None and gust >= 20:
+    # 2021-2025 backtest: Overs held up at 20-24 mph gusts and collapsed at 25+; snow alone did not hurt Overs
+    if gust is not None and gust >= 25:
         severe_reasons.append(f"gust {gust:.0f}mph")
-    if any(k in cond_l for k in ('heavy rain', 'snow', 'blizzard', 'sleet', 'thunderstorm', 'freezing')):
+    if any(k in cond_l for k in ('heavy rain', 'sleet', 'thunderstorm', 'freezing')):
         severe_reasons.append(cond)
     if severe_reasons:
         return wx, 'severe', ', '.join(severe_reasons)
