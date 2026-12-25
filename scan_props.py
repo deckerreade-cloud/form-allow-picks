@@ -66,8 +66,8 @@ DEF_LABEL = {'pass_yds': 'pass yds', 'rush_yds': 'rush yds', 'rec_yds': 'rec yds
 POS_GROUPS = ('QB', 'RB', 'WR', 'TE')
 OVER_MIN_FORM = 5
 MAX_NORM_GAP = 3.0
-# Price-adjusted backtest: props at -200 or worse were flat-to-losing in both sports (heavy juice eats the edge)
-MAX_JUICE = -200
+# Cap juice at -120 or better (worse than -120 eats too much of the edge)
+MAX_JUICE = -120
 
 # Props are sized below the main card (1U-3U): 0.25U base -> 1.0U max, adjustments in 0.25U steps
 PROP_MIN_U, PROP_MAX_U, PROP_STEP = 0.25, 1.0, 0.25
@@ -543,7 +543,7 @@ def scan_sport(sport, cfg, api_key, date_str):
             gap = (proj - line) if side == 'O' else (line - proj)
             price_book = rp.get('prices', {}).get(side)
             odds = price_book[0] if price_book else None
-            if odds is not None and odds <= MAX_JUICE:
+            if odds is not None and odds < MAX_JUICE:
                 continue
             if oh >= need_o and allow_ok and min_gap <= gap < MAX_NORM_GAP * min_gap:
                 cands.append({

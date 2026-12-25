@@ -38,6 +38,13 @@
   .nav a.on { background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(0,0,0,.08); }
   .theme-btn { background:var(--nav-bg); color:var(--text); border:none; border-radius:12px; padding:11px 14px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
   .hdr { border-bottom:2px solid var(--text); padding-bottom:12px; margin-bottom:14px; }
+  details.props { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:12px; }
+  details.props > summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:12px 14px; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+  details.props > summary::-webkit-details-marker { display:none; }
+  details.props > summary .pc { color:var(--muted); font-weight:700; text-transform:none; letter-spacing:0; }
+  details.props > summary .pc::after { content:'▾'; margin-left:8px; display:inline-block; transition:transform .15s; }
+  details.props[open] > summary .pc::after { transform:rotate(180deg); }
+  details.props .props-body { padding:0 10px 10px; }
   h1 { margin:0 0 4px; font-size:28px; font-weight:800; letter-spacing:-.02em; }
   .sub { font-size:12px; color:var(--muted); }
   .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0 8px; }
@@ -90,7 +97,7 @@
   <div class='topbar'><nav class='nav'><a href='index.html' class='on'>Today</a><a href='tomorrow.html' class=''>Tomorrow</a><a href='history.html' class=''>History</a></nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>
   <header class="hdr">
     <h1>Friday, December 25</h1>
-    <div class="sub">Updated Dec 25, 8:33 AM PST · 0 plays · 0U total exposure</div>
+    <div class="sub">Updated Dec 25, 8:57 AM PST · 0 plays · 0U total exposure</div>
   </header>
   
   <div class="kpis">
@@ -105,6 +112,47 @@
   <div class='sec'><span>Today's results</span></div><div class='panel' id='today-results'><div class='row' style='border-bottom:none'><span>Record</span><b id='today-rec'>0-0</b></div><div class='row' style='border-bottom:none'><span>Units</span><b id='today-pnl' class='pos'>+0.00U</b></div></div>
   
   <div class='sec'><span>NFL</span><span>0 plays · 0U</span></div><div class='empty'>No qualifying NFL plays today.</div><div class='sec'><span>College Basketball</span><span>0 plays · 0U</span></div><div class='empty'>No qualifying college basketball plays today.</div><div class='sec'><span>College Football</span><span>0 plays · 0U</span></div><div class='empty'>No qualifying college football game totals today.</div><div class='sec'><span>Hard kills</span></div><div class='panel kill'><ul><li>NFL GB TT U22.0 (GB @ CHI) — HARD KILL: H2H 1/4 fight</li><li>NFL DEN TT O24.8 (BUF @ DEN) — filtered: gap +1.8 below new NFL min 2.25</li></ul></div>
+  <details class='props'><summary><span>Player Props</span><span class='pc'>4 plays · 2.25U</span></summary><div class='props-body'><div class='sub' style='margin:2px 4px 6px'>Form L6 + defense rank vs position · unders-first · 0.25U–1U · skips props worse than -120</div><div class='sec'><span>NFL Props</span><span>4 plays · 2.25U</span></div>
+  <div class="card t2">
+    <div class="u">1U<small>UNITS</small></div>
+    <div class="c">
+      <div class="top">Fri 1:30 PM PST · WR · DraftKings -116</div>
+      <div class="title">Keon Coleman <span class="pill-U">UNDER 20.5 Rec Yds</span></div>
+      <div class="match">Buffalo Bills @ Denver Broncos</div>
+      <div class="stats"><span>Form 5/6 (avg 13.8)</span><span>Allow #2/32 vs WR (104.5 rec yds/g)</span><span>Proj 10.4</span><span>Gap +10.1</span></div>
+      <div class='note'><b>H2H</b> 2/2 agree → +0.25U (2026-01-17 10, 2025-01-12 5)</div>
+    </div>
+  </div>
+  <div class="card t15">
+    <div class="u">0.75U<small>UNITS</small></div>
+    <div class="c">
+      <div class="top">Fri 10:00 AM PST · TE · DraftKings -108</div>
+      <div class="title">Jonnu Smith <span class="pill-U">UNDER 15.5 Rec Yds</span></div>
+      <div class="match">Green Bay Packers @ Chicago Bears</div>
+      <div class="stats"><span>Form 6/6 (avg 2.2)</span><span>Allow #3/32 vs TE (31.2 rec yds/g)</span><span>Proj 1.6</span><span>Gap +13.9</span></div>
+      <div class='note'><b>H2H</b> 2/3 mixed (2026-10-11 0, 2025-11-23 21, 2023-12-31 0) · <b>Injuries</b> CHI S Elijah Hicks Injured Reserve → weaker coverage -0.25U; CHI S Coby Bryant Injured Reserve (already out, in L6); CHI CB Clark Phillips III Out (already out, in L6)</div>
+    </div>
+  </div>
+  <div class="card t05">
+    <div class="u">0.25U<small>UNITS</small></div>
+    <div class="c">
+      <div class="top">Fri 5:15 PM PST · WR · DraftKings -111</div>
+      <div class="title">Rashid Shaheed <span class="pill-U">UNDER 16.5 Rec Yds</span></div>
+      <div class="match">Los Angeles Rams @ Seattle Seahawks</div>
+      <div class="stats"><span>Form 4/6 (avg 8)</span><span>Allow #11/32 vs WR (139.7 rec yds/g)</span><span>Proj 7.4</span><span>Gap +9.1</span></div>
+      <div class='note'><b>H2H</b> 1/5 fight → -0.25U (2026-01-25 51, 2025-12-19 0, 2025-11-16 27, 2025-11-02 68, 2023-12-22 70)</div>
+    </div>
+  </div>
+  <div class="card t05">
+    <div class="u">0.25U<small>UNITS</small></div>
+    <div class="c">
+      <div class="top">Fri 5:15 PM PST · RB · DraftKings -113</div>
+      <div class="title">Kyren Williams <span class="pill-U">UNDER 15.5 Rec Yds</span></div>
+      <div class="match">Los Angeles Rams @ Seattle Seahawks</div>
+      <div class="stats"><span>Form 4/6 (avg 10)</span><span>Allow #5/32 vs RB (21.5 rec yds/g)</span><span>Proj 7.5</span><span>Gap +8.0</span></div>
+      <div class='note'><b>H2H</b> 3/5 mixed (2026-01-25 22, 2025-12-19 15, 2025-11-16 5, 2024-11-03 26, 2023-09-10 2) · <b>Injuries</b> SEA CB Josh Jobe Out → weaker coverage -0.25U; LAR WR Davante Adams Injured Reserve (already out, in L6); LAR WR Puka Nacua Injured Reserve (already out, in L6)</div>
+    </div>
+  </div><div class='sec'><span>College Football Props</span></div><div class='panel'><div class='empty'>No games on this slate.</div></div></div></details>
   <div class="sec"><span>Recent results</span></div>
   <div class="panel"><div class='row'><span class='res res-L'>L</span><span class='rplay'>HOU TT O21.2<small>2026-12-24 · NFL · 2U</small></span><span class='neg'>-2.20U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>WAG TT O67.0<small>2026-12-23 · CBB · 1.5U</small></span><span class='pos'>+1.50U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>GTWN @ CONN O144.5<small>2026-12-23 · CBB · 1U</small></span><span class='pos'>+1.00U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>MARQ TT U80.5<small>2026-12-23 · CBB · 1.5U</small></span><span class='pos'>+1.50U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>UNM TT U83.5<small>2026-12-23 · CBB · 2U</small></span><span class='pos'>+2.00U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>PROV TT U72.0<small>2026-12-22 · CBB · 1U</small></span><span class='pos'>+1.00U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>WKU TT U80.5<small>2026-12-22 · CBB · 1U</small></span><span class='neg'>-1.10U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>USF @ COFC U172.5<small>2026-12-22 · CBB · 1.5U</small></span><span class='pos'>+1.50U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>WOF TT O75.5<small>2026-12-22 · CBB · 2U</small></span><span class='neg'>-2.20U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>KC TT O72.0<small>2026-12-21 · CBB · 1.5U</small></span><span class='neg'>-1.65U</span></div></div>
   

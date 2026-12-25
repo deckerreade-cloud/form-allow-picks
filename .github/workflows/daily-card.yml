@@ -50,6 +50,12 @@ jobs:
         if: steps.check.outputs.run == 'true'
         run: python3 auto_grade.py
 
+      - name: Scan player props
+        if: steps.check.outputs.run == 'true'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python3 scan_props.py
+
       - name: Build daily card page
         if: steps.check.outputs.run == 'true'
         run: python3 build_site.py
@@ -59,6 +65,6 @@ jobs:
         run: |
           git config user.name "Form Allow Bot"
           git config user.email "bot@formallowpicks.local"
-          git add index.html tomorrow.html history.html data/today-slip.json brand/grade-ledger.csv
+          git add index.html tomorrow.html history.html data/today-slip.json data/today-props.json brand/grade-ledger.csv
           git diff --staged --quiet || git commit -m "Update daily card $(date -u +%Y-%m-%d)"
           git push
