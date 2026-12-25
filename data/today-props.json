@@ -7,7 +7,7 @@
   },
   "plays": [
     {
-      "odds": -116,
+      "odds": -114,
       "sport": "NFL",
       "player": "Keon Coleman",
       "pos": "WR",
@@ -41,47 +41,6 @@
       "inj_adj": 0.0,
       "inj_notes": [],
       "units": 1.0
-    },
-    {
-      "odds": -108,
-      "sport": "NFL",
-      "player": "Jonnu Smith",
-      "pos": "TE",
-      "pos_grp": "TE",
-      "team_name": "Green Bay Packers",
-      "opp_name": "Chicago Bears",
-      "aname": "Green Bay Packers",
-      "hname": "Chicago Bears",
-      "iso": "2026-12-25T18:00Z",
-      "market": "Rec Yds",
-      "side": "U",
-      "line": 15.5,
-      "oh": 6,
-      "no": 6,
-      "avg": 2.2,
-      "def_rank": 3,
-      "def_n": 32,
-      "def_allowed": 31.2,
-      "def_label": "rec yds",
-      "strength": 0.94,
-      "proj": 1.6,
-      "gap": 13.9,
-      "norm_gap": 1.9821428571428572,
-      "book": "DraftKings",
-      "inj_status": "",
-      "h2h": [
-        "2026-10-11 0",
-        "2025-11-23 21",
-        "2023-12-31 0"
-      ],
-      "h2h_note": "H2H 2/3 mixed",
-      "inj_adj": -0.25,
-      "inj_notes": [
-        "CHI S Elijah Hicks Injured Reserve \u2192 weaker coverage -0.25U",
-        "CHI S Coby Bryant Injured Reserve (already out, in L6)",
-        "CHI CB Clark Phillips III Out (already out, in L6)"
-      ],
-      "units": 0.75
     },
     {
       "odds": -111,
@@ -176,15 +135,20 @@
       ],
       "bookmakers": 18,
       "raw_props": 112,
-      "matched": 109,
-      "with_l6": 103,
+      "matched": 69,
+      "with_l6": 65,
       "unmatched_sample": [
-        "James Cook",
-        "James Cook",
-        "James Cook"
+        "Matthew Golden",
+        "Christian Watson",
+        "Rome Odunze",
+        "Luther Burden III",
+        "Savion Williams",
+        "Colston Loveland",
+        "Kalif Raymond",
+        "Josh Jacobs"
       ],
-      "candidates": 7
+      "candidates": 3
     },
-    "credits_remaining": "348"
+    "credits_remaining": "330"
   }
 }
