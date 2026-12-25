@@ -142,25 +142,58 @@ def apply_h2h(base_u, agree, n, extreme=False):
     return base_u, f'H2H {agree}/{n} mixed'
 
 
-def fetch_nfl_context(event_id, away_ab, home_ab):
+def classify_weather(venue, w):
+    """Return (wx_str, severity, reason) where severity is 'indoor'|'clear'|'moderate'|'severe'."""
+    if venue.get('indoor'):
+        return f"dome ({venue.get('fullName', '')})", 'indoor', ''
+    parts = []
+    cond = (w.get('conditionId') or w.get('displayValue') or '').strip()
+    cond_l = cond.lower()
+    temp = w.get('temperature')
+    gust = w.get('gust')
+    precip = w.get('precipitation')
+    if cond:
+        parts.append(cond)
+    if temp is not None:
+        parts.append(f"{temp}F")
+    if gust:
+        parts.append(f"gust {gust}")
+    if precip is not None:
+        parts.append(f"precip {precip}%")
+    wx = ', '.join(parts) if parts else venue.get('fullName', '')
+
+    severe_reasons = []
+    if precip is not None and precip >= 60:
+        severe_reasons.append(f"precip {precip}%")
+    if gust is not None and gust >= 20:
+        severe_reasons.append(f"gust {gust}mph")
+    if any(k in cond_l for k in ('heavy rain', 'snow', 'blizzard', 'sleet', 'thunderstorm', 'freezing')):
+        severe_reasons.append(cond)
+    if severe_reasons:
+        return wx, 'severe', ', '.join(severe_reasons)
+
+    mod_reasons = []
+    if precip is not None and precip >= 35:
+        mod_reasons.append(f"precip {precip}%")
+    if gust is not None and gust >= 15:
+        mod_reasons.append(f"gust {gust}mph")
+    if any(k in cond_l for k in ('rain', 'shower', 'drizzle')):
+        mod_reasons.append(cond)
+    if mod_reasons:
+        return wx, 'moderate', ', '.join(mod_reasons)
+
+    return wx, 'clear', ''
+
+
+def fetch_football_context(path, event_id, away_ab, home_ab):
     try:
-        s = get(f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={event_id}')
+        s = get(f'https://site.api.espn.com/apis/site/v2/sports/{path}/summary?event={event_id}')
     except Exception:
-        return '', [], []
+        return '', 'clear', '', [], []
     gi = s.get('gameInfo') or {}
     venue = gi.get('venue') or {}
     w = gi.get('weather') or {}
-    if venue.get('indoor'):
-        wx = f"dome ({venue.get('fullName', '')})"
-    else:
-        parts = []
-        if w.get('temperature') is not None:
-            parts.append(f"{w['temperature']}F")
-        if w.get('gust'):
-            parts.append(f"gust {w['gust']}")
-        if w.get('precipitation') is not None:
-            parts.append(f"precip {w['precipitation']}%")
-        wx = ', '.join(parts) if parts else venue.get('fullName', '')
+    wx, wx_sev, wx_reason = classify_weather(venue, w)
 
     qb_kills = []
     inj_notes = []
@@ -175,7 +208,7 @@ def fetch_nfl_context(event_id, away_ab, home_ab):
                 qb_kills.append((tab, name, st))
             if st in ('Out', 'Doubtful') and pos in KEY_POS:
                 inj_notes.append(f"{tab} {pos} {name} {st}")
-    return wx, qb_kills, inj_notes
+    return wx, wx_sev, wx_reason, qb_kills, inj_notes
 
 
 def base_units(oh, ah, is_anchor, gap=0.0, min_gap=1.0):
@@ -337,7 +370,7 @@ def run_scan(date_str):
     final_plays = {'NFL': [], 'CBB': [], 'CFB': []}
     killed = []
 
-    nfl_ctx_cache = {}
+    fb_ctx_cache = {}
     for sport in ('NFL', 'CBB', 'CFB'):
         cands = sorted(all_candidates[sport], key=lambda x: -x['gap'])
         used_games = set()
@@ -348,12 +381,12 @@ def run_scan(date_str):
                 passed_notes[sport].append(f"{p['play']} (de-nested; stronger play in {p['matchup']})")
                 continue
 
-            # NFL weather, injuries, QB kill
-            wx, inj_notes = '', []
-            if sport == 'NFL':
-                if p['event_id'] not in nfl_ctx_cache:
-                    nfl_ctx_cache[p['event_id']] = fetch_nfl_context(p['event_id'], p['aab'], p['hab'])
-                wx, qb_kills, inj_notes = nfl_ctx_cache[p['event_id']]
+            # NFL & CFB weather, injuries, QB kill
+            wx, wx_sev, wx_reason, inj_notes = '', 'clear', '', []
+            if sport in ('NFL', 'CFB'):
+                if p['event_id'] not in fb_ctx_cache:
+                    fb_ctx_cache[p['event_id']] = fetch_football_context(p['path'], p['event_id'], p['aab'], p['hab'])
+                wx, wx_sev, wx_reason, qb_kills, inj_notes = fb_ctx_cache[p['event_id']]
                 # Check QB hard kill
                 kill_hit = None
                 for qtab, qname, qst in qb_kills:
@@ -364,6 +397,10 @@ def run_scan(date_str):
                 if kill_hit:
                     killed.append(f"{p['sport']} {p['play']} ({p['matchup']}) — HARD KILL: {kill_hit}")
                     continue
+                # Severe weather hard kill on Overs (Unders unchanged)
+                if p['side'] == 'O' and wx_sev == 'severe':
+                    killed.append(f"{p['sport']} {p['play']} ({p['matchup']}) — HARD KILL: Weather ({wx_reason})")
+                    continue
 
             # H2H
             m, agree, n = fetch_h2h(p['path'], p['hid'], p['aid'], p['target_id'], p['line'], p['side'])
@@ -372,6 +409,9 @@ def run_scan(date_str):
             bu = base_units(p['oh'], p['ah'], is_anchor=(not anchor_assigned), gap=p['gap'], min_gap=mg)
             extreme = (p['oh'] == 6 and p['ah'] == 6 and p['gap'] >= 3.0 * mg)
             units, h2h_note = apply_h2h(bu, agree, n, extreme=extreme)
+            if p['side'] == 'O' and wx_sev == 'moderate':
+                units = max(0.5, units - 0.5)
+                wx = f"{wx} (moderate wx → -0.5U)" if wx else f"moderate wx ({wx_reason}) → -0.5U"
             anchor_assigned = True
             used_games.add(p['event_id'])
 
