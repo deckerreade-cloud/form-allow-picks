@@ -7,42 +7,6 @@
   },
   "plays": [
     {
-      "odds": -114,
-      "sport": "NFL",
-      "player": "Keon Coleman",
-      "pos": "WR",
-      "pos_grp": "WR",
-      "team_name": "Buffalo Bills",
-      "opp_name": "Denver Broncos",
-      "aname": "Buffalo Bills",
-      "hname": "Denver Broncos",
-      "iso": "2026-12-25T21:30Z",
-      "market": "Rec Yds",
-      "side": "U",
-      "line": 20.5,
-      "oh": 5,
-      "no": 6,
-      "avg": 13.8,
-      "def_rank": 2,
-      "def_n": 32,
-      "def_allowed": 104.5,
-      "def_label": "rec yds",
-      "strength": 0.97,
-      "proj": 10.4,
-      "gap": 10.1,
-      "norm_gap": 1.4464285714285714,
-      "book": "DraftKings",
-      "inj_status": "",
-      "h2h": [
-        "2026-01-17 10",
-        "2025-01-12 5"
-      ],
-      "h2h_note": "H2H 2/2 agree \u2192 +0.25U",
-      "inj_adj": 0.0,
-      "inj_notes": [],
-      "units": 1.0
-    },
-    {
       "odds": -111,
       "sport": "NFL",
       "player": "Rashid Shaheed",
@@ -59,14 +23,14 @@
       "oh": 4,
       "no": 6,
       "avg": 8.0,
-      "def_rank": 11,
+      "def_rank": 14,
       "def_n": 32,
       "def_allowed": 139.7,
       "def_label": "rec yds",
-      "strength": 0.68,
-      "proj": 7.4,
-      "gap": 9.1,
-      "norm_gap": 1.3017739689973582,
+      "strength": 0.58,
+      "proj": 7.6,
+      "gap": 8.9,
+      "norm_gap": 1.2684136164235065,
       "book": "DraftKings",
       "inj_status": "",
       "h2h": [
@@ -98,11 +62,11 @@
       "oh": 4,
       "no": 6,
       "avg": 10.0,
-      "def_rank": 5,
+      "def_rank": 4,
       "def_n": 32,
-      "def_allowed": 21.5,
+      "def_allowed": 19.2,
       "def_label": "rec yds",
-      "strength": 0.87,
+      "strength": 0.9,
       "proj": 7.5,
       "gap": 8.0,
       "norm_gap": 1.1428571428571428,
@@ -123,32 +87,69 @@
         "LAR WR Puka Nacua Injured Reserve (already out, in L6)"
       ],
       "units": 0.25
+    },
+    {
+      "odds": -110,
+      "sport": "NFL",
+      "player": "Tyler Higbee",
+      "pos": "TE",
+      "pos_grp": "TE",
+      "team_name": "Los Angeles Rams",
+      "opp_name": "Seattle Seahawks",
+      "aname": "Los Angeles Rams",
+      "hname": "Seattle Seahawks",
+      "iso": "2026-12-26T01:15Z",
+      "market": "Rec Yds",
+      "side": "U",
+      "line": 25.5,
+      "oh": 4,
+      "no": 6,
+      "avg": 19.7,
+      "def_rank": 14,
+      "def_n": 32,
+      "def_allowed": 45.7,
+      "def_label": "rec yds",
+      "strength": 0.58,
+      "proj": 18.3,
+      "gap": 7.2,
+      "norm_gap": 1.0256814212659695,
+      "book": "DraftKings",
+      "inj_status": "",
+      "h2h": [
+        "2026-01-25 12",
+        "2025-11-16 23",
+        "2025-01-05 46",
+        "2023-11-19 17",
+        "2023-09-10 49"
+      ],
+      "h2h_note": "H2H 3/5 mixed",
+      "inj_adj": -0.25,
+      "inj_notes": [
+        "SEA CB Josh Jobe Out \u2192 weaker coverage -0.25U",
+        "LAR WR Davante Adams Injured Reserve (already out, in L6)",
+        "LAR WR Puka Nacua Injured Reserve (already out, in L6)"
+      ],
+      "units": 0.25
     }
   ],
   "killed": [],
   "diag": {
     "NFL": {
       "events_on_date": [
-        "Green Bay Packers @ Chicago Bears",
         "Buffalo Bills @ Denver Broncos",
         "Los Angeles Rams @ Seattle Seahawks"
       ],
-      "bookmakers": 18,
-      "raw_props": 112,
+      "bookmakers": 12,
+      "raw_props": 72,
       "matched": 69,
       "with_l6": 65,
       "unmatched_sample": [
-        "Matthew Golden",
-        "Christian Watson",
-        "Rome Odunze",
-        "Luther Burden III",
-        "Savion Williams",
-        "Colston Loveland",
-        "Kalif Raymond",
-        "Josh Jacobs"
+        "James Cook",
+        "James Cook",
+        "James Cook"
       ],
-      "candidates": 3
+      "candidates": 4
     },
-    "credits_remaining": "330"
+    "credits_remaining": "318"
   }
 }

@@ -17,7 +17,8 @@ CFG = {
 }
 KEY_POS = {'QB', 'RB', 'WR', 'TE', 'OT', 'G', 'C', 'DE', 'LB', 'CB', 'S', 'DT'}
 
-# NFL 1st-quarter Unders (2021-26 backtest: 1Q TT Unders 56.9% / 1Q GT Unders 60.6%, positive train + holdout).
+# NFL 1st-quarter game-total Unders only (2021-26 backtest: 60.6%, positive train + holdout).
+# 1Q team totals are not scanned: the book we can bet does not post them.
 # 1Q Overs, 1Q/1H spreads and 1H totals lost money and are not scanned.
 Q1_SHARE = 0.192            # share of full-game points scored in Q1 (used only when no book line is posted)
 Q1_TT_GAP, Q1_GT_GAP = 1.0, 1.5
@@ -158,7 +159,7 @@ def fetch_q1_lines(date_str):
         if et.strftime('%Y-%m-%d') != date_iso:
             continue
         od = None
-        for mkts in ('totals_q1,team_totals_q1', 'totals_q1'):
+        for mkts in ('totals_q1',):
             try:
                 od = get(f"{ODDS_BASE}/events/{ev['id']}/odds?apiKey={urllib.parse.quote(key)}&regions=us&markets={mkts}&oddsFormat=american")
                 break
@@ -176,14 +177,12 @@ def fetch_q1_lines(date_str):
                     better = lambda cur: cur is None or (cand[0] == cur[0] and american_dec(cand[1]) > american_dec(cur[1]))
                     if m.get('key') == 'totals_q1' and better(rec['game']):
                         rec['game'] = cand
-                    elif m.get('key') == 'team_totals_q1' and oc.get('description') and better(rec['teams'].get(oc['description'])):
-                        rec['teams'][oc['description']] = cand
         out[ev.get('home_team', '')] = rec
     return out
 
 
 def scan_nfl_q1(date_str, games):
-    """1Q Under candidates (team totals + game total) using venue-split L6 1Q form vs opponent 1Q allow."""
+    """1Q game-total Under candidates using L6 1Q scoring. Team totals are skipped (not posted where we bet)."""
     if not games:
         return [], []
     logs = nfl_q1_logs(date_str)
@@ -217,23 +216,6 @@ def scan_nfl_q1(date_str, games):
                 return False
             return True
 
-        for team, tm, own, allow, bl, fg_tt in (
-            (a['abbreviation'], a, a_gf, h_ga, a_bl, (g['tot'] + g['hs']) / 2),
-            (h['abbreviation'], h, h_gf, a_ga, h_bl, (g['tot'] - g['hs']) / 2),
-        ):
-            bk = book.get('teams', {}).get(tm.get('displayName', ''))
-            line = bk[0] if bk else rhalf(fg_tt * Q1_SHARE)
-            oh, ah = hits(own, line, 'U'), hits(allow, line, 'U')
-            gap = line - bl
-            if oh >= need_hits(own) and ah >= need_hits(allow) and gap >= Q1_TT_GAP:
-                label = f"{team} 1Q TT U{line:g}"
-                if not price_ok(bk, label):
-                    continue
-                plays.append({**base, 'market': 'Q1TT', 'team': team, 'target_id': tm['id'], 'line': line,
-                              'play': label, 'oh': oh, 'no': len(own), 'ah': ah, 'na': len(allow), 'blend': bl,
-                              'gap': gap, 'odds': bk[1] if bk else None, 'book': bk[2] if bk else '',
-                              'est_line': not bk, 'team_name': base['aname'] if tm is a else base['hname']})
-
         if len(al) >= 6 and len(hl) >= 6:
             bk = book.get('game')
             line = bk[0] if bk else rhalf(g['tot'] * Q1_SHARE)
@@ -251,7 +233,7 @@ def scan_nfl_q1(date_str, games):
                                   'est_line': not bk, 'team_name': '1Q game total'})
 
     # One 1Q play per game (largest gap relative to its minimum), flat 1U
-    plays.sort(key=lambda p: -(p['gap'] / (Q1_TT_GAP if p['market'] == 'Q1TT' else Q1_GT_GAP)))
+    plays.sort(key=lambda p: -(p['gap'] / Q1_GT_GAP))
     used, final = set(), []
     for p in plays:
         if p['event_id'] in used:
