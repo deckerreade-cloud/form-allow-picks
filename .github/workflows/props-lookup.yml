@@ -10,6 +10,16 @@ on:
         description: "Slate date (YYYYMMDD)"
         required: true
         type: string
+      player:
+        description: "Optional: check one player instead of the full scan"
+        required: false
+        default: ""
+        type: string
+      market:
+        description: "Market label for --player (e.g. Receptions, Rec Yds)"
+        required: false
+        default: "Receptions"
+        type: string
 
 permissions:
   contents: read
@@ -27,13 +37,26 @@ jobs:
           python-version: '3.12'
 
       - name: Scan props
+        if: inputs.player == ''
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           SLATE_DATE: ${{ inputs.date }}
         run: python3 scan_props.py "$SLATE_DATE" --out props-lookup.json
 
+      - name: Check one player
+        if: inputs.player != ''
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          SLATE_DATE: ${{ inputs.date }}
+          PLAYER: ${{ inputs.player }}
+          MARKET: ${{ inputs.market }}
+        run: python3 player_check.py "$SLATE_DATE" "$PLAYER" "$MARKET" | tee props-lookup.txt
+
       - name: Upload result
         uses: actions/upload-artifact@v4
         with:
           name: props-lookup-${{ inputs.date }}
-          path: props-lookup.json
+          path: |
+            props-lookup.json
+            props-lookup.txt
+          if-no-files-found: ignore
