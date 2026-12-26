@@ -30,14 +30,15 @@
       "strength": 0.81,
       "proj": 1.6,
       "gap": 0.9,
-      "norm_gap": 1.1430180180180183,
+      "norm_gap": 1.149461991020282,
       "book": "BetMGM",
       "inj_status": "",
       "h2h": [],
       "h2h_note": "no H2H",
       "inj_adj": -0.25,
       "inj_notes": [
-        "CIN S Kyle Dugger Out \u2192 weaker coverage -0.25U"
+        "IND TE Will Mallory Injured Reserve (already out, in L6)",
+        "CIN S Kyle Dugger Injured Reserve \u2192 weaker coverage -0.25U"
       ],
       "units": 0.5
     },
@@ -63,9 +64,9 @@
       "def_allowed": 43.8,
       "def_label": "rec yds",
       "strength": 0.65,
-      "proj": 21.7,
-      "gap": 7.8,
-      "norm_gap": 1.1207856826402984,
+      "proj": 21.9,
+      "gap": 7.6,
+      "norm_gap": 1.0868930724744672,
       "book": "DraftKings",
       "inj_status": "",
       "h2h": [
@@ -77,42 +78,7 @@
       "units": 0.5
     },
     {
-      "odds": -114,
-      "sport": "NFL",
-      "player": "Laquon Treadwell",
-      "pos": "WR",
-      "pos_grp": "WR",
-      "team_name": "Indianapolis Colts",
-      "opp_name": "Cincinnati Bengals",
-      "aname": "Cincinnati Bengals",
-      "hname": "Indianapolis Colts",
-      "iso": "2026-12-26T21:30Z",
-      "market": "Receptions",
-      "side": "U",
-      "line": 2.5,
-      "oh": 4,
-      "no": 6,
-      "avg": 1.7,
-      "def_rank": 7,
-      "def_n": 32,
-      "def_allowed": 9.7,
-      "def_label": "catches",
-      "strength": 0.81,
-      "proj": 1.4,
-      "gap": 1.1,
-      "norm_gap": 1.3231981981981982,
-      "book": "DraftKings",
-      "inj_status": "",
-      "h2h": [],
-      "h2h_note": "no H2H",
-      "inj_adj": -0.25,
-      "inj_notes": [
-        "CIN S Kyle Dugger Out \u2192 weaker coverage -0.25U"
-      ],
-      "units": 0.25
-    },
-    {
-      "odds": -120,
+      "odds": -115,
       "sport": "CFB",
       "player": "Ty Robinson",
       "pos": "WR",
@@ -124,7 +90,7 @@
       "iso": "2026-12-26T20:30Z",
       "market": "Rec Yds",
       "side": "U",
-      "line": 29.5,
+      "line": 28.5,
       "oh": 5,
       "no": 6,
       "avg": 17.5,
@@ -134,8 +100,8 @@
       "def_label": "rec yds",
       "strength": 0.85,
       "proj": 13.2,
-      "gap": 16.3,
-      "norm_gap": 2.3216118801735033,
+      "gap": 15.3,
+      "norm_gap": 2.17875473731636,
       "book": "BetOnline.ag",
       "inj_status": "",
       "h2h": [],
@@ -153,18 +119,18 @@
         "Washington Commanders @ Minnesota Vikings"
       ],
       "bookmakers": 12,
-      "raw_props": 69,
-      "matched": 65,
-      "with_l6": 60,
+      "raw_props": 71,
+      "matched": 67,
+      "with_l6": 62,
       "unmatched_sample": [
         "Anthony Richardson",
         "Aaron Jones",
         "Aaron Jones",
         "Aaron Jones"
       ],
-      "candidates": 3
+      "candidates": 2
     },
-    "credits_remaining": "296",
+    "credits_remaining": "272",
     "CFB": {
       "events_on_date": [
         "Virginia Cavaliers @ Northwestern Wildcats",
