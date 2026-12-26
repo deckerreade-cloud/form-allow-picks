@@ -64,6 +64,6 @@ jobs:
         run: |
           git config user.name "Form Allow Bot"
           git config user.email "bot@formallowpicks.local"
-          git add tomorrow.html data/tomorrow-slip.json data/tomorrow-props.json
+          git add tomorrow.html props.html data/tomorrow-slip.json data/tomorrow-props.json brand/props-ledger.csv
           git diff --staged --quiet || git commit -m "Update tomorrow early card $(date -u +%Y-%m-%d)"
           git push

@@ -18,14 +18,16 @@ jobs:
         with:
           python-version: '3.12'
       - name: Grade completed plays
-        run: python3 auto_grade.py
+        run: |
+          python3 auto_grade.py
+          python3 grade_props.py
       - name: Rebuild and publish if any play was graded
         run: |
-          if ! git diff --quiet brand/grade-ledger.csv; then
+          if ! git diff --quiet brand/grade-ledger.csv brand/props-ledger.csv; then
             python3 build_site.py --cached
             git config user.name "Form Allow Bot"
             git config user.email "bot@formallowpicks.local"
-            git add brand/grade-ledger.csv index.html history.html
+            git add brand/grade-ledger.csv brand/props-ledger.csv index.html props.html history.html
             git commit -m "Grade completed plays $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi

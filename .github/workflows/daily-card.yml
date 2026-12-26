@@ -48,7 +48,9 @@ jobs:
 
       - name: Auto-grade completed pending plays
         if: steps.check.outputs.run == 'true'
-        run: python3 auto_grade.py
+        run: |
+          python3 auto_grade.py
+          python3 grade_props.py
 
       - name: Scan player props
         if: steps.check.outputs.run == 'true'
@@ -67,6 +69,6 @@ jobs:
         run: |
           git config user.name "Form Allow Bot"
           git config user.email "bot@formallowpicks.local"
-          git add index.html tomorrow.html history.html data/today-slip.json data/today-props.json brand/grade-ledger.csv
+          git add index.html tomorrow.html props.html history.html data/today-slip.json data/today-props.json brand/grade-ledger.csv brand/props-ledger.csv
           git diff --staged --quiet || git commit -m "Update daily card $(date -u +%Y-%m-%d)"
           git push

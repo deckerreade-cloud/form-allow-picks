@@ -20,10 +20,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import scan_venue_blend as scan  # noqa: E402
+import grade_props  # noqa: E402
 
 OUT_INDEX = os.path.join(HERE, 'index.html')
 OUT_TOMORROW = os.path.join(HERE, 'tomorrow.html')
 OUT_HISTORY = os.path.join(HERE, 'history.html')
+OUT_PROPS = os.path.join(HERE, 'props.html')
+PROPS_LEDGER = os.path.join(HERE, 'brand', 'props-ledger.csv')
 LEDGER_CSV = os.path.join(HERE, 'brand', 'grade-ledger.csv')
 LIVE_PLAYS_JSON = os.path.join(HERE, 'data', 'live-plays.json')
 TODAY_SLIP_JSON = os.path.join(HERE, 'data', 'today-slip.json')
@@ -184,7 +187,7 @@ BASE_CSS = """
   .wrap { max-width:760px; margin:0 auto; padding:18px 16px 56px; }
   .topbar { display:flex; gap:8px; align-items:center; margin-bottom:16px; }
   .nav { flex:1; display:flex; gap:6px; background:var(--nav-bg); padding:4px; border-radius:12px; }
-  .nav a { flex:1; text-align:center; padding:9px 0; border-radius:9px; font-size:13px; font-weight:700; color:var(--muted); text-decoration:none; }
+  .nav a { flex:1; text-align:center; padding:9px 0; border-radius:9px; font-size:12px; font-weight:700; color:var(--muted); text-decoration:none; }
   .nav a.on { background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(0,0,0,.08); }
   .theme-btn { background:var(--nav-bg); color:var(--text); border:none; border-radius:12px; padding:11px 14px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
   .hdr { border-bottom:2px solid var(--text); padding-bottom:12px; margin-bottom:14px; }
@@ -324,7 +327,7 @@ def page(title, css, body):
 
 def nav(active):
     tab = lambda href, label, key: f"<a href='{href}' class='{'on' if key == active else ''}'>{label}</a>"
-    return f"<div class='topbar'><nav class='nav'>{tab('index.html', 'Today', 'today')}{tab('tomorrow.html', 'Tomorrow', 'tomorrow')}{tab('history.html', 'History', 'history')}</nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>"
+    return f"<div class='topbar'><nav class='nav'>{tab('index.html', 'Today', 'today')}{tab('tomorrow.html', 'Tomorrow', 'tomorrow')}{tab('props.html', 'Props', 'props')}{tab('history.html', 'History', 'history')}</nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>"
 
 
 def kpis(stats):
@@ -1126,6 +1129,118 @@ def one_full_game_play(plays):
     return out
 
 
+def load_props_rows():
+    if not os.path.exists(PROPS_LEDGER):
+        return []
+    with open(PROPS_LEDGER, newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def props_record(rows):
+    w = l = p = 0
+    pnl = risk = 0.0
+    for r in rows:
+        res = (r.get('result') or '').strip().upper()
+        if res not in ('W', 'L', 'P'):
+            continue
+        try:
+            units = float(r.get('units') or 0)
+        except ValueError:
+            units = 0.0
+        try:
+            odds = int(str(r.get('odds') or '-110').strip())
+        except ValueError:
+            odds = -110
+        try:
+            pnl += float(r.get('pnl_units') or 0)
+        except ValueError:
+            pass
+        risk += units if odds > 0 else units * abs(odds) / 100.0
+        if res == 'W':
+            w += 1
+        elif res == 'L':
+            l += 1
+        else:
+            p += 1
+    return w, l, p, pnl, risk
+
+
+def build_props_page(updated_str):
+    rows = load_props_rows()
+    w, l, p, pnl, risk = props_record(rows)
+    decided = w + l
+    win_pct = (100 * w / decided) if decided else 0.0
+    roi = (100 * pnl / risk) if risk else 0.0
+    rec = f"{w}-{l}" + (f"-{p}" if p else '')
+    pending = [r for r in rows if (r.get('result') or '').strip().upper() not in ('W', 'L', 'P')]
+    graded = [r for r in rows if (r.get('result') or '').strip().upper() in ('W', 'L', 'P')]
+
+    def row_html(r):
+        res = (r.get('result') or '').strip().upper()
+        side = 'UNDER' if r.get('side') == 'U' else 'OVER'
+        label = f"{r.get('player')} {side} {r.get('line')} {r.get('market')}"
+        meta = f"{r.get('units')}U · {r.get('odds')} · {r.get('aname')} @ {r.get('hname')}"
+        if res in ('W', 'L', 'P'):
+            stat = r.get('stat') or ''
+            note = 'did not play' if res == 'P' and not stat else (f"stat {stat}" if stat else '')
+            try:
+                pnl_u = float(r.get('pnl_units') or 0)
+            except ValueError:
+                pnl_u = 0.0
+            right = f"<b class='{'pos' if pnl_u >= 0 else 'neg'}'>{pnl_u:+.2f}U</b>"
+            badge = f"<span class='res res-{res}'>{res}</span>"
+        else:
+            note = 'pending'
+            right = "<span class='sub'>open</span>"
+            badge = "<span class='res res-P'>·</span>"
+        return (
+            f"<div class='row'>{badge}<div class='rplay'>{html.escape(label)}"
+            f"<small>{html.escape(meta)}{' · ' + html.escape(note) if note else ''}</small></div>{right}</div>"
+        )
+
+    body = f"""
+  {nav('props')}
+  <header class="hdr">
+    <h1>Player Props</h1>
+    <div class="sub">Updated {html.escape(updated_str)} · Tracked separately from the main card record</div>
+  </header>
+  <div class="kpis">
+    <div class='kpi'><div class='l'>Props record</div><div class='v'>{rec}</div><div class='m'>{win_pct:.0f}% · graded only</div></div>
+    <div class='kpi'><div class='l'>Props units</div><div class='v {'pos' if pnl >= 0 else 'neg'}'>{pnl:+.2f}U</div><div class='m'>not in the main record</div></div>
+    <div class='kpi'><div class='l'>Props ROI</div><div class='v {'pos' if roi >= 0 else 'neg'}'>{roi:+.1f}%</div><div class='m'>{len(pending)} still open</div></div>
+  </div>
+  <div class='sec'><span>Open props</span><span>{len(pending)}</span></div>
+  <div class='panel'>{''.join(row_html(r) for r in pending) or "<div class='empty'>No open props.</div>"}</div>
+"""
+    by_date = {}
+    for r in graded:
+        by_date.setdefault(r.get('date') or '', []).append(r)
+    for date in sorted(by_date, reverse=True):
+        day = by_date[date]
+        day_pnl = sum(float(r.get('pnl_units') or 0) for r in day)
+        body += (
+            f"<div class='sec'><span>{html.escape(date)}</span>"
+            f"<span class='{'pos' if day_pnl >= 0 else 'neg'}'>{day_pnl:+.2f}U</span></div>"
+            f"<div class='panel'>{''.join(row_html(r) for r in day)}</div>"
+        )
+    if not graded:
+        body += "<div class='panel'><div class='empty'>No graded props yet.</div></div>"
+    body += "<p class='sub' style='margin-top:12px'>Each prop is kept at the line posted for that day. A later scan does not rewrite it. This record starts Dec 24, when prop scanning began, and it is not included in the main card record.</p>"
+    return page('Form Allow Picks · Props', INDEX_CSS, body)
+
+
+def record_current_props():
+    for path in (TODAY_PROPS_JSON, TOMORROW_PROPS_JSON):
+        data = None
+        if os.path.exists(path):
+            try:
+                data = json.load(open(path))
+            except Exception:
+                data = None
+        if data:
+            grade_props.record_posted_props(data)
+
+
 def main():
     now = et_now()
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -1143,6 +1258,9 @@ def main():
         with open(OUT_TOMORROW, 'w') as f:
             f.write(build_tomorrow(tmr_date, updated_str, t_nfl, t_cbb, t_cfb, t_killed, ready=True,
                                    props_data=load_props(TOMORROW_PROPS_JSON, tmr_date)))
+        record_current_props()
+        with open(OUT_PROPS, 'w') as f:
+            f.write(build_props_page(updated_str))
         print(f"wrote tomorrow.html for {tmr_date} ({len(t_nfl)} NFL, {len(t_cbb)} CBB, {len(t_cfb)} CFB)")
         return
 
@@ -1200,9 +1318,12 @@ def main():
     with open(OUT_TOMORROW, 'w') as f:
         f.write(build_tomorrow(tmr_date, updated_str, t_nfl, t_cbb, t_cfb, t_killed, ready=tmr_ready,
                                props_data=load_props(TOMORROW_PROPS_JSON, tmr_date)))
+    record_current_props()
+    with open(OUT_PROPS, 'w') as f:
+        f.write(build_props_page(updated_str))
 
     n_props = len((today_props or {}).get('plays', []))
-    print(f"wrote index.html + tomorrow.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, {len(slip_cfb)} CFB, {n_props} props today, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
+    print(f"wrote index.html + tomorrow.html + props.html + history.html ({len(live_plays)} live, {len(slip_nfl)} NFL, {len(slip_cbb)} CBB, {len(slip_cfb)} CFB, {n_props} props today, ledger {stats['w']}-{stats['l']} {stats['pnl']:+.2f}U)")
 
 
 if __name__ == '__main__':

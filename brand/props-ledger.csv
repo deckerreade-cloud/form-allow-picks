@@ -1,0 +1,17 @@
+date,sport,player,team,opp,aname,hname,market,side,line,units,odds,book,result,stat,pnl_units,notes
+2026-12-24,NFL,Tank Dell,Houston Texans,Philadelphia Eagles,Houston Texans,Philadelphia Eagles,Receptions,O,2.5,1,-111,BetMGM,P,,0,Dec 24 scan; did not play
+2026-12-24,NFL,Tank Bigsby,Philadelphia Eagles,Houston Texans,Houston Texans,Philadelphia Eagles,Rec Yds,U,9.5,1,-115,DraftKings,W,-12,1,Dec 24 scan
+2026-12-24,CFB,Destyn Hill,Tulane Green Wave,Wyoming Cowboys,Wyoming Cowboys,Tulane Green Wave,Rec Yds,U,54.5,0.75,-114,FanDuel,L,115,-0.855,Dec 24 scan
+2026-12-24,CFB,Bredell Richardson,Tulane Green Wave,Wyoming Cowboys,Wyoming Cowboys,Tulane Green Wave,Receptions,U,2.5,0.25,+112,FanDuel,W,0,0.28,"Dec 24 scan; no stat line, graded as 0"
+2026-12-25,NFL,Keon Coleman,Buffalo Bills,Denver Broncos,Buffalo Bills,Denver Broncos,Rec Yds,U,20.5,1,-116,DraftKings,W,12,1,Dec 25 morning card
+2026-12-25,NFL,Jonnu Smith,Green Bay Packers,Chicago Bears,Green Bay Packers,Chicago Bears,Rec Yds,U,15.5,0.75,-108,DraftKings,L,35,-0.81,Dec 25 morning card
+2026-12-25,NFL,Rashid Shaheed,Seattle Seahawks,Los Angeles Rams,Los Angeles Rams,Seattle Seahawks,Rec Yds,U,16.5,0.25,-111,DraftKings,W,11,0.25,Dec 25 morning card
+2026-12-25,NFL,Kyren Williams,Los Angeles Rams,Seattle Seahawks,Los Angeles Rams,Seattle Seahawks,Rec Yds,U,15.5,0.25,-113,DraftKings,L,32,-0.2825,Dec 25 morning card
+2026-12-25,NFL,Tyler Higbee,Los Angeles Rams,Seattle Seahawks,Los Angeles Rams,Seattle Seahawks,Rec Yds,U,25.5,0.25,-110,DraftKings,W,24,0.25,Dec 25 later card
+2026-12-26,NFL,Anthony Gould,Indianapolis Colts,Cincinnati Bengals,Cincinnati Bengals,Indianapolis Colts,Receptions,U,2.5,0.5,-110,BetMGM,,,,Dec 26 early card
+2026-12-26,NFL,Chig Okonkwo,Washington Commanders,Minnesota Vikings,Washington Commanders,Minnesota Vikings,Rec Yds,U,29.5,0.5,-110,DraftKings,,,,Dec 26 early card
+2026-12-26,NFL,Laquon Treadwell,Indianapolis Colts,Cincinnati Bengals,Cincinnati Bengals,Indianapolis Colts,Receptions,U,2.5,0.25,-114,DraftKings,,,,Dec 26 early card
+2026-12-26,CFB,Ty Robinson,Illinois Fighting Illini,North Carolina Tar Heels,Illinois Fighting Illini,North Carolina Tar Heels,Rec Yds,U,28.5,0.75,-115,BetOnline.ag,,,,"Dec 26 early card, line left up overnight"
+2026-12-26,CFB,Owen Sweeney,Marshall Thundering Herd,Central Michigan Chippewas,Marshall Thundering Herd,Central Michigan Chippewas,Receptions,U,2.5,0.75,+112,FanDuel,,,,Dec 26 morning card
+2026-12-26,CFB,Braylen Naves,Central Michigan Chippewas,Marshall Thundering Herd,Marshall Thundering Herd,Central Michigan Chippewas,Rec Yds,U,36.5,0.25,-114,FanDuel,,,,Dec 26 morning card
+2026-12-26,CFB,Justin Ruffin Jr.,Central Michigan Chippewas,Marshall Thundering Herd,Marshall Thundering Herd,Central Michigan Chippewas,Rec Yds,U,40.5,0.25,-114,FanDuel,,,,Dec 26 morning card
