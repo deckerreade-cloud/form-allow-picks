@@ -233,7 +233,6 @@ date,sport,matchup,play,market,units,odds,result,pnl_units,h2h_note,notes
 2026-12-24,NFL,HOU @ PHI,HOU TT O21.2,FG_TT,2,-110,L,-2.2,no H2H,4/6+4/6; blend 25.6 gap +4.3
 2026-12-25,NFL,BUF @ DEN,BUF @ DEN 1Q U9.5,Q1_GAME,1,+100,W,1,H2H n/a (1Q),"3/6+3/6; blend 6.8 gap +2.7; 1Q final 6; taken +100; score 1Q BUF 3, DEN 3"
 2026-12-25,NFL,LAR @ SEA,LAR +7.5,SPREAD,1.5,-110,W,1.5,,"live late 4Q; score LAR 13, SEA 20; price not given, logged at -110"
-2026-12-26,NFL,CIN @ IND,CIN TT U31.5,FG_TT,2,-110,,,no H2H,4/6+4/6; blend 26.4 gap +5.1
 2026-12-26,NFL,WSH @ MIN,MIN TT U24.8,FG_TT,2,-110,,,H2H n=1 (cite only),"4/6+4/6; blend 22.3 gap +2.4; early card, kept after morning rescan"
 2026-12-26,NFL,CIN @ IND,CIN @ IND U54.5,FG_GAME,2,-117,,,no H2H,"4/6+5/6; blend 50.3 gap +4.2; early card line was 53.5, taken number 54.5 at about -117"
 2026-12-26,CFB,UVA @ NU,UVA @ NU O42.5,FG_GAME,1.5,-110,,,no H2H,"4/6+4/6; blend 48.0 gap +5.5; moderate wx -0.5U; early card, kept after morning rescan"

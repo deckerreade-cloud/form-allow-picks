@@ -1102,11 +1102,28 @@ def carry_forward_slip(date_str, slip_nfl, slip_cbb, slip_cfb, killed):
         kept_cfb = merge_plays(kept_cfb, prev.get('slip_cfb', []))
         kept_killed = list(dict.fromkeys(kept_killed + prev.get('killed', [])))
     return (
-        merge_plays(kept_nfl, slip_nfl),
-        merge_plays(kept_cbb, slip_cbb),
-        merge_plays(kept_cfb, slip_cfb),
+        one_full_game_play(merge_plays(kept_nfl, slip_nfl)),
+        one_full_game_play(merge_plays(kept_cbb, slip_cbb)),
+        one_full_game_play(merge_plays(kept_cfb, slip_cfb)),
         list(dict.fromkeys(kept_killed + list(killed))),
     )
+
+
+def one_full_game_play(plays):
+    """Keep the first posted full-game or team-total play in a game. 1Q plays can stay beside it."""
+    seen = set()
+    out = []
+    for p in plays:
+        market = str(p.get('market') or '')
+        if market.startswith('Q1') or market == 'SPREAD':
+            out.append(p)
+            continue
+        key = p.get('event_id') or p.get('matchup')
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(p)
+    return out
 
 
 def main():
