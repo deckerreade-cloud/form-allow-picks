@@ -235,6 +235,12 @@ INDEX_CSS = """
   .stats span { font-size:11px; background:var(--chip-bg); color:var(--subtext); padding:2px 7px; border-radius:6px; font-weight:600; }
   .note { font-size:11px; color:var(--muted); margin-top:6px; }
   .note b { color:var(--subtext); }
+  .result { flex:0 0 78px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:6px 4px; }
+  .result b { font-size:15px; font-weight:800; letter-spacing:.04em; line-height:1; }
+  .result small { font-size:10px; font-weight:700; margin-top:4px; line-height:1.25; }
+  .result-W { background:var(--win-bg); color:var(--win-tx); border:1px solid var(--win-bd); }
+  .result-L { background:var(--loss-bg); color:var(--loss-tx); border:1px solid var(--loss-bd); }
+  .result-P { background:var(--chip-bg); color:var(--muted); }
   .kill { border-color:var(--loss-bd); }
   .kill li { color:var(--neg); font-size:13px; margin-bottom:4px; }
   .kill ul { margin:0; padding-left:18px; }
@@ -353,34 +359,84 @@ def kpis(stats):
 
 
 def render_play(p, result_row=None):
-    side_word = 'OVER' if p['side'] == 'O' else 'UNDER'
-    subject = {'GAME': 'Game total', 'Q1GAME': '1Q game total', 'Q1TT': f"{p['team_name']} 1Q TT"}.get(p['market'], f"{p['team_name']} TT")
-    stats = f"<span>Form {p['oh']}/{p['no']}</span><span>Allow {p['ah']}/{p['na']}</span><span>Blend {p['blend']:.1f}</span><span>Gap {p['gap']:+.1f}</span>"
-    h2h = p['h2h_note'].removeprefix('H2H').strip()
-    notes = [f"<b>H2H</b> {html.escape(h2h)}"]
-    if p['wx']:
+    if p.get('market') == 'SPREAD':
+        subject = p.get('team_name') or p['team']
+        pill = f"<span class='pill-U'>{p['line']:+g}</span>"
+        stats = ''
+    else:
+        side_word = 'OVER' if p['side'] == 'O' else 'UNDER'
+        subject = {'GAME': 'Game total', 'Q1GAME': '1Q game total', 'Q1TT': f"{p['team_name']} 1Q TT"}.get(p['market'], f"{p['team_name']} TT")
+        pill = f"<span class='pill-{p['side']}'>{side_word} {p['line']:.1f}</span>"
+        stats = f"<div class='stats'><span>Form {p['oh']}/{p['no']}</span><span>Allow {p['ah']}/{p['na']}</span><span>Blend {p['blend']:.1f}</span><span>Gap {p['gap']:+.1f}</span></div>"
+    h2h = (p.get('h2h_note') or '').removeprefix('H2H').strip()
+    notes = [f"<b>H2H</b> {html.escape(h2h)}"] if h2h else []
+    if p.get('wx'):
         notes.append(f"<b>Weather</b> {html.escape(p['wx'])}")
-    if p['inj']:
+    if p.get('inj'):
         notes.append(f"<b>Injuries</b> {html.escape('; '.join(p['inj']))}")
-    if p['market'].startswith('Q1'):
+    if str(p.get('market', '')).startswith('Q1'):
         price = f"{p['book']} {p['odds']:+d}" if p.get('odds') is not None else 'est. line, no book posted yet (bet only at -120 or better)'
         notes.append(f"<b>1Q line</b> {html.escape(price)}")
-    badge = ''
+    if p.get('odds') is not None and p.get('market') == 'SPREAD':
+        notes.append(f"<b>Price</b> {int(p['odds']):+d}")
+    result_html = ''
     if result_row:
         res = result_row['res']
+        word = {'W': 'WIN', 'L': 'LOSS', 'P': 'PUSH'}[res]
+        score = result_row.get('score') or ''
         pnl = result_row['pnl']
-        badge = f" <span class='res res-{res}' style='width:auto;padding:0 7px;margin-left:6px;font-size:11px'>{res} {pnl:+.2f}U</span>"
+        result_html = (
+            f"<div class='result result-{res}'><b>{word}</b>"
+            f"<small>{html.escape(score)}<br>{pnl:+.2f}U</small></div>"
+        )
     return f"""
   <div class="card {unit_tier(p['units'])}">
     <div class="u">{p['units']:g}U<small>UNITS</small></div>
     <div class="c">
       <div class="top">{html.escape(kickoff_et(p['iso']))} · {html.escape(line_info(p))}</div>
-      <div class="title">{html.escape(subject)} <span class="pill-{p['side']}">{side_word} {p['line']:.1f}</span>{badge}</div>
+      <div class="title">{html.escape(subject)} {pill}</div>
       <div class="match">{html.escape(p['aname'])} @ {html.escape(p['hname'])}</div>
-      <div class="stats">{stats}</div>
+      {stats}
       <div class="note">{' · '.join(notes)}</div>
     </div>
+    {result_html}
   </div>"""
+
+
+def slip_play_key(p):
+    if p.get('market') == 'GAME':
+        return f"{p.get('matchup', '')} {p['side']}{p['line']:g}"
+    if p.get('market') == 'Q1GAME':
+        return f"{p.get('matchup', '')} 1Q {p['side']}{p['line']:g}"
+    if p.get('market') == 'Q1TT':
+        return f"{p['team']} 1Q TT {p['side']}{p['line']:g}"
+    if p.get('market') == 'SPREAD':
+        return f"{p['team']} {p['line']:+g}"
+    return f"{p['team']} TT {p['side']}{p['line']:.1f}"
+
+
+def load_today_results(date_iso):
+    """Graded results for today's card, keyed by the ledger play string."""
+    out = {}
+    if not os.path.exists(LEDGER_CSV):
+        return out
+    with open(LEDGER_CSV, newline='') as f:
+        for r in csv.DictReader(f):
+            if (r.get('date') or '') != date_iso:
+                continue
+            res = (r.get('result') or '').strip().upper()
+            if res not in ('W', 'L', 'P'):
+                continue
+            try:
+                u = float(r.get('units') or 1)
+            except ValueError:
+                u = 1.0
+            score = ''
+            notes = r.get('notes') or ''
+            if 'score ' in notes:
+                score = notes.split('score ', 1)[1].split(';')[0].strip()
+            out[r.get('play', '')] = {'res': res, 'pnl': pnl_for(res, u, r.get('pnl_units')), 'score': score}
+    return out
 
 
 def load_live_plays(date_iso):
@@ -654,8 +710,10 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, sta
 
     live_grade_js = live_refresh_script(date_str, date_iso, stats)
 
+    today_results = load_today_results(date_iso)
+
     def section(title, sp, plays, empty):
-        body = ''.join(render_play(p) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
+        body = ''.join(render_play(p, today_results.get(slip_play_key(p))) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
         units = sum(p['units'] for p in plays)
         return f"<div class='sec'><span>{title}</span><span>{len(plays)} plays · {units:g}U</span></div>{body}"
 
@@ -963,6 +1021,9 @@ def append_slip_to_ledger(date_iso, slip_nfl, slip_cbb, slip_cfb=()):
             elif p.get('market') == 'Q1TT':
                 play = f"{p['team']} 1Q TT {p['side']}{p['line']:g}"
                 market = 'Q1_TT'
+            elif p.get('market') == 'SPREAD':
+                play = f"{p['team']} {p['line']:+g}"
+                market = 'SPREAD'
             else:
                 play = f"{p['team']} TT {p['side']}{p['line']:.1f}"
                 market = 'FG_TT'
