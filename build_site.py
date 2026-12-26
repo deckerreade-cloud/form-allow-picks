@@ -1065,6 +1065,50 @@ def load_props(path, date_str):
     return pd if pd.get('date') == date_str else None
 
 
+def load_slip(path, date_str):
+    if not os.path.exists(path):
+        return None
+    try:
+        slip = json.load(open(path))
+    except Exception:
+        return None
+    return slip if slip.get('date') == date_str else None
+
+
+def play_keep_key(p):
+    """Same bet even if a later scan moves the line. Posted plays must not be dropped."""
+    return (p.get('aname'), p.get('hname'), p.get('market'), p.get('team_name'), p.get('side'))
+
+
+def merge_plays(kept, incoming):
+    """Keep already-posted plays, including their original line and units, then add new ones."""
+    seen = {play_keep_key(x) for x in kept}
+    return list(kept) + [x for x in incoming if play_keep_key(x) not in seen]
+
+
+def carry_forward_slip(date_str, slip_nfl, slip_cbb, slip_cfb, killed):
+    """A morning rescan or a tomorrow rerun must not erase plays already on the card.
+
+    The early card is what gets bet the night before. When that date becomes today,
+    those plays stay even if the new scan would not select them.
+    """
+    kept_nfl, kept_cbb, kept_cfb, kept_killed = [], [], [], []
+    for path in (TODAY_SLIP_JSON, TOMORROW_SLIP_JSON):
+        prev = load_slip(path, date_str)
+        if not prev:
+            continue
+        kept_nfl = merge_plays(kept_nfl, prev.get('slip_nfl', []))
+        kept_cbb = merge_plays(kept_cbb, prev.get('slip_cbb', []))
+        kept_cfb = merge_plays(kept_cfb, prev.get('slip_cfb', []))
+        kept_killed = list(dict.fromkeys(kept_killed + prev.get('killed', [])))
+    return (
+        merge_plays(kept_nfl, slip_nfl),
+        merge_plays(kept_cbb, slip_cbb),
+        merge_plays(kept_cfb, slip_cfb),
+        list(dict.fromkeys(kept_killed + list(killed))),
+    )
+
+
 def main():
     now = et_now()
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -1075,6 +1119,7 @@ def main():
     if only_tomorrow:
         tmr_date = args[0] if args else (now.date() + datetime.timedelta(days=1)).strftime('%Y%m%d')
         t_nfl, t_cbb, t_cfb, t_killed, _passed = scan.run_scan(tmr_date)
+        t_nfl, t_cbb, t_cfb, t_killed = carry_forward_slip(tmr_date, t_nfl, t_cbb, t_cfb, t_killed)
         os.makedirs(os.path.dirname(TOMORROW_SLIP_JSON), exist_ok=True)
         with open(TOMORROW_SLIP_JSON, 'w') as f:
             json.dump({'date': tmr_date, 'slip_nfl': t_nfl, 'slip_cbb': t_cbb, 'slip_cfb': t_cfb, 'killed': t_killed}, f)
@@ -1107,22 +1152,9 @@ def main():
     pending_today = use_cache and not loaded_cache
     if not loaded_cache and not pending_today:
         slip_nfl, slip_cbb, slip_cfb, killed, _passed = scan.run_scan(date_str)
-        # Preserve already-posted plays for today if a later re-run happens after kickoff
-        if os.path.exists(TODAY_SLIP_JSON):
-            try:
-                with open(TODAY_SLIP_JSON) as f:
-                    prev = json.load(f)
-                if prev.get('date') == date_str:
-                    def merge_plays(old_list, new_list):
-                        key = lambda x: (x.get('aname'), x.get('hname'), x.get('market'), x.get('team_name'), x.get('side'))
-                        seen = {key(x) for x in old_list}
-                        return old_list + [x for x in new_list if key(x) not in seen]
-                    slip_nfl = merge_plays(prev.get('slip_nfl', []), slip_nfl)
-                    slip_cbb = merge_plays(prev.get('slip_cbb', []), slip_cbb)
-                    slip_cfb = merge_plays(prev.get('slip_cfb', []), slip_cfb)
-                    killed = list(dict.fromkeys(prev.get('killed', []) + killed))
-            except Exception:
-                pass
+        # Keep the night-before early card and any plays already posted for today.
+        slip_nfl, slip_cbb, slip_cfb, killed = carry_forward_slip(
+            date_str, slip_nfl, slip_cbb, slip_cfb, killed)
         os.makedirs(os.path.dirname(TODAY_SLIP_JSON), exist_ok=True)
         with open(TODAY_SLIP_JSON, 'w') as f:
             json.dump({'date': date_str, 'slip_nfl': slip_nfl, 'slip_cbb': slip_cbb, 'slip_cfb': slip_cfb, 'killed': killed}, f)
