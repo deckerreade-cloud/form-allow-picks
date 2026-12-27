@@ -10,11 +10,16 @@ from concurrent.futures import ThreadPoolExecutor
 UA = {'User-Agent': 'Mozilla/5.0'}
 CFG = {
     # NFL: 1.5x min gaps (2.25 TT / 3.0 GAME), drop Game Total Overs, kill H2H fights (2021-26 holdout backtest)
+    # NFL card also requires a spread of 3 or less and week 10 or later.
     'NFL': ('football/nfl', 2.25, 3.0, '&limit=100'),
     'CBB': ('basketball/mens-college-basketball', 2.5, 3.0, '&groups=50&limit=400'),
     # CFB: game totals only (12/2-12/19 backtest: team totals lost, game totals won). None = no team totals.
     'CFB': ('football/college-football', None, 3.0, '&groups=80&limit=400'),
 }
+# Same week count as the backtest: days since the season's first game, in 7-day blocks, plus 1.
+NFL_MAX_SPREAD = 3.0
+NFL_MIN_WEEK = 10
+_NFL_FIRST_GAME = {}
 KEY_POS = {'QB', 'RB', 'WR', 'TE', 'OT', 'G', 'C', 'DE', 'LB', 'CB', 'S', 'DT'}
 
 # NFL 1st-quarter game-total Unders only (2021-26 backtest: 60.6%, positive train + holdout).
@@ -30,6 +35,35 @@ ODDS_BASE = 'https://api.the-odds-api.com/v4/sports/americanfootball_nfl'
 def get(url):
     req = urllib.request.Request(url, headers=UA)
     return json.loads(urllib.request.urlopen(req, timeout=25).read())
+
+
+def nfl_season_for(date_str):
+    year, month = int(date_str[:4]), int(date_str[4:6])
+    return year if month >= 8 else year - 1
+
+
+def nfl_week(date_str):
+    """Backtest week: (slate date - first game date).days // 7 + 1. First date uses the same fixed -5h shift."""
+    season = nfl_season_for(date_str)
+    if season not in _NFL_FIRST_GAME:
+        sb = get(
+            f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard'
+            f'?dates={season}&seasontype=2&week=1&limit=50'
+        )
+        first = None
+        for ev in sb.get('events') or []:
+            ko = datetime.datetime.fromisoformat(ev['date'].replace('Z', '+00:00'))
+            et = (ko - datetime.timedelta(hours=5)).date()
+            first = et if first is None or et < first else first
+        if first is None:
+            raise RuntimeError(f'no NFL week 1 games for {season}')
+        _NFL_FIRST_GAME[season] = first
+    slate = datetime.date(int(date_str[:4]), int(date_str[4:6]), int(date_str[6:]))
+    return (slate - _NFL_FIRST_GAME[season]).days // 7 + 1
+
+
+def nfl_game_allowed(date_str, spread):
+    return spread <= NFL_MAX_SPREAD and nfl_week(date_str) >= NFL_MIN_WEEK
 
 
 def sv(x):
@@ -519,7 +553,7 @@ def run_scan(date_str):
             })
 
         if sport == 'NFL':
-            nfl_games = games
+            nfl_games = [g for g in games if nfl_game_allowed(date_str, g['sp'])]
         ids = {g['h']['id'] for g in games} | {g['a']['id'] for g in games}
         if sport == 'CFB':
             sb_logs = cfb_scoreboard_logs(path, date_str) if games else {}
@@ -540,6 +574,13 @@ def run_scan(date_str):
             }
             if g['sp'] > 20:
                 passed_notes[sport].append(f"{matchup} (spread {g['sp']:.1f} > 20)")
+                continue
+            if sport == 'NFL' and not nfl_game_allowed(date_str, g['sp']):
+                week = nfl_week(date_str)
+                if week < NFL_MIN_WEEK:
+                    passed_notes[sport].append(f"{matchup} (NFL week {week} < {NFL_MIN_WEEK})")
+                else:
+                    passed_notes[sport].append(f"{matchup} (spread {g['sp']:.1f} > {NFL_MAX_SPREAD:g})")
                 continue
             hl, al = logs_map[h['id']], logs_map[a['id']]
             min_games = 6 if sport == 'CBB' else 4
@@ -715,6 +756,7 @@ def run_scan(date_str):
 def format_card(date_str, slip_nfl, slip_cbb, slip_cfb, killed, passed_notes):
     lines = [f"Form Allow Daily Card — {date_str[:4]}-{date_str[4:6]}-{date_str[6:]}",
              "Venue-split L6 duals + blend gap + H2H sizing + weather/injuries/QB kill",
+             "NFL: spread 3 or less, week 10 or later",
              "=" * 68]
 
     for sport, plays in (('NFL', slip_nfl), ('CBB', slip_cbb), ('CFB', slip_cfb)):
