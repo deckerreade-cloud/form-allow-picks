@@ -472,7 +472,7 @@ def load_live_plays(date_iso):
     return [p for p in plays if p.get('date') == date_iso]
 
 
-def render_live_play(p):
+def render_live_play(p, result_row=None):
     u = float(p.get('units') or 1.0)
     top_bits = [p.get('sport', ''), p.get('time_et', '')]
     if p.get('odds'):
@@ -480,6 +480,16 @@ def render_live_play(p):
     top = ' · '.join(b for b in top_bits if b)
     match = f"<div class='match'>{html.escape(p['matchup'])}</div>" if p.get('matchup') else ''
     note = f"<div class='note'>{html.escape(p['note'])}</div>" if p.get('note') else ''
+    result_html = ''
+    if result_row:
+        res = result_row['res']
+        word = {'W': 'WIN', 'L': 'LOSS', 'P': 'PUSH'}[res]
+        score = result_row.get('score') or ''
+        pnl = result_row['pnl']
+        result_html = (
+            f"<div class='result result-{res}'><b>{word}</b>"
+            f"<small>{html.escape(score)}<br>{pnl:+.2f}U</small></div>"
+        )
     return f"""
   <div class="card {unit_tier(u)}">
     <div class="u">{u:g}U<small>UNITS</small></div>
@@ -489,6 +499,7 @@ def render_live_play(p):
       {match}
       {note}
     </div>
+    {result_html}
   </div>"""
 
 
@@ -742,7 +753,10 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, sta
     live_block = ''
     if live_plays:
         lu = sum(float(p.get('units') or 0) for p in live_plays)
-        lbody = ''.join(render_live_play(p) for p in reversed(live_plays))
+        def live_result(p):
+            play = p.get('play') or ''
+            return today_results.get(play) or today_results.get(f"(Live) {play}")
+        lbody = ''.join(render_live_play(p, live_result(p)) for p in reversed(live_plays))
         live_block = f"<div class='sec'><span>Live Plays</span><span>{len(live_plays)} plays · {lu:g}U</span></div>{lbody}"
 
     kills = ''.join(f"<li>{html.escape(k)}</li>" for k in killed)

@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "date": "2026-12-26",
+    "time_et": "",
+    "sport": "NFL",
+    "matchup": "WSH @ MIN",
+    "play": "WSH TT O15.5",
+    "units": 1.0,
+    "odds": "+100",
+    "note": "Live team total"
+  }
+]
