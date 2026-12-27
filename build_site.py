@@ -370,9 +370,26 @@ def render_play(p, result_row=None):
         side_word = 'OVER' if p['side'] == 'O' else 'UNDER'
         subject = {'GAME': 'Game total', 'Q1GAME': '1Q game total', 'Q1TT': f"{p['team_name']} 1Q TT"}.get(p['market'], f"{p['team_name']} TT")
         pill = f"<span class='pill-{p['side']}'>{side_word} {p['line']:.1f}</span>"
-        stats = f"<div class='stats'><span>Form {p['oh']}/{p['no']}</span><span>Allow {p['ah']}/{p['na']}</span><span>Blend {p['blend']:.1f}</span><span>Gap {p['gap']:+.1f}</span></div>"
+        if p.get('market') in ('GAME', 'Q1GAME'):
+            form_lbl, allow_lbl = 'Away games', 'Home games'
+        elif p.get('team') == p.get('aab'):
+            form_lbl, allow_lbl = 'Road form', 'Home allow'
+        else:
+            form_lbl, allow_lbl = 'Home form', 'Road allow'
+        stats = (f"<div class='stats'><span>{form_lbl} {p['oh']}/{p['no']}</span>"
+                 f"<span>{allow_lbl} {p['ah']}/{p['na']}</span>"
+                 f"<span>Blend {p['blend']:.1f}</span><span>Gap {p['gap']:+.1f}</span></div>")
     h2h = (p.get('h2h_note') or '').removeprefix('H2H').strip()
     notes = [f"<b>H2H</b> {html.escape(h2h)}"] if h2h else []
+    if p.get('form_vals') and p.get('allow_vals'):
+        fmt = lambda vals: ', '.join(f"{v:g}" for v in vals)
+        if p.get('market') in ('GAME', 'Q1GAME'):
+            sample = f"Away totals {fmt(p['form_vals'])} · Home totals {fmt(p['allow_vals'])}"
+        elif p.get('team') == p.get('aab'):
+            sample = f"Road scores {fmt(p['form_vals'])} · Opponent home allowed {fmt(p['allow_vals'])}"
+        else:
+            sample = f"Home scores {fmt(p['form_vals'])} · Opponent road allowed {fmt(p['allow_vals'])}"
+        notes.append(f"<b>Sample</b> {html.escape(sample)}")
     if p.get('wx'):
         notes.append(f"<b>Weather</b> {html.escape(p['wx'])}")
     if p.get('inj'):

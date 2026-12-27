@@ -42,7 +42,9 @@ def sv(x):
         return None
 
 
-def fetch_logs(path, tid):
+def fetch_logs(path, tid, before_date=None):
+    """Completed games before the slate date. A game already played today must not enter the form sample."""
+    from zoneinfo import ZoneInfo
     out = []
     try:
         evs = get(f'https://site.api.espn.com/apis/site/v2/sports/{path}/teams/{tid}/schedule').get('events') or []
@@ -59,7 +61,10 @@ def fetch_logs(path, tid):
         gf, ga = sv(me[0]), sv(op[0])
         if gf is None or ga is None:
             continue
-        out.append({'d': ev['date'][:10], 'ha': me[0]['homeAway'], 'gf': gf, 'ga': ga})
+        et = datetime.datetime.fromisoformat(ev['date'].replace('Z', '+00:00')).astimezone(ZoneInfo('America/New_York'))
+        if before_date and et.strftime('%Y%m%d') >= before_date:
+            continue
+        out.append({'d': et.strftime('%Y-%m-%d'), 'ha': me[0]['homeAway'], 'gf': gf, 'ga': ga})
     out.sort(key=lambda x: x['d'])
     return out
 
@@ -521,7 +526,7 @@ def run_scan(date_str):
             logs_map = {i: sb_logs.get(i, []) for i in ids}
         else:
             with ThreadPoolExecutor(12) as ex:
-                logs_map = dict(zip(ids, ex.map(lambda i: fetch_logs(path, i), ids)))
+                logs_map = dict(zip(ids, ex.map(lambda i: fetch_logs(path, i, date_str), ids)))
 
         for g in games:
             h, a = g['h'], g['a']
@@ -589,6 +594,8 @@ def run_scan(date_str):
                             'gap': gap,
                             'tag': tag,
                             'team_name': ginfo['aname'] if tid == a['id'] else ginfo['hname'],
+                            'form_vals': list(own),
+                            'allow_vals': list(allow),
                             **ginfo,
                         })
 
@@ -627,6 +634,8 @@ def run_scan(date_str):
                             'gap': gap,
                             'tag': 'L6gt',
                             'team_name': 'Game total',
+                            'form_vals': list(a_gt),
+                            'allow_vals': list(h_gt),
                             **ginfo,
                         })
 
