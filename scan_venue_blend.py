@@ -478,11 +478,29 @@ def classify_weather(venue, w, om=None):
     return wx, 'clear', ''
 
 
-def fetch_football_context(path, event_id, away_ab, home_ab, kickoff_iso=''):
+def roster_status(team_id):
+    """Current Out/Doubtful/IR from the team roster. The game summary sometimes omits a ruled-out QB."""
+    out = []
+    try:
+        roster = get(f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/roster')
+    except Exception:
+        return out
+    for grp in roster.get('athletes') or []:
+        for ath in grp.get('items') or []:
+            pos = (ath.get('position') or {}).get('abbreviation', '')
+            name = ath.get('displayName', '')
+            for inj in ath.get('injuries') or []:
+                st = inj.get('status', '')
+                if st in ('Out', 'Doubtful', 'Injured Reserve'):
+                    out.append((pos, name, st))
+    return out
+
+
+def fetch_football_context(path, event_id, away_ab, home_ab, kickoff_iso='', away_id=None, home_id=None):
     try:
         s = get(f'https://site.api.espn.com/apis/site/v2/sports/{path}/summary?event={event_id}')
     except Exception:
-        return '', 'clear', '', [], []
+        s = {}
     gi = s.get('gameInfo') or {}
     venue = gi.get('venue') or {}
     w = gi.get('weather') or {}
@@ -491,18 +509,35 @@ def fetch_football_context(path, event_id, away_ab, home_ab, kickoff_iso=''):
 
     qb_kills = []
     inj_notes = []
+    skill_outs = {'away': set(), 'home': set()}
+    seen = set()
+
+    def add_injury(tab, pos, name, st, side):
+        key = (tab, pos, name, st)
+        if key in seen:
+            return
+        seen.add(key)
+        if pos == 'QB' and st in ('Out', 'Doubtful'):
+            qb_kills.append((tab, name, st))
+        if st in ('Out', 'Doubtful') and pos in KEY_POS:
+            inj_notes.append(f"{tab} {pos} {name} {st}")
+        if side and st in ('Out', 'Doubtful') and pos in ('RB', 'WR'):
+            skill_outs[side].add(pos)
+
     for t in s.get('injuries') or []:
         tab = (t.get('team') or {}).get('abbreviation', '')
+        side = 'away' if tab == away_ab else 'home' if tab == home_ab else None
         for i in t.get('injuries') or []:
             ath = i.get('athlete') or {}
             pos = (ath.get('position') or {}).get('abbreviation', '')
-            st = i.get('status', '')
-            name = ath.get('displayName', '')
-            if pos == 'QB' and st in ('Out', 'Doubtful'):
-                qb_kills.append((tab, name, st))
-            if st in ('Out', 'Doubtful') and pos in KEY_POS:
-                inj_notes.append(f"{tab} {pos} {name} {st}")
-    return wx, wx_sev, wx_reason, qb_kills, inj_notes
+            add_injury(tab, pos, ath.get('displayName', ''), i.get('status', ''), side)
+    if path.endswith('/nfl'):
+        for side, tab, tid in (('away', away_ab, away_id), ('home', home_ab, home_id)):
+            if not tid:
+                continue
+            for pos, name, st in roster_status(tid):
+                add_injury(tab, pos, name, st, side)
+    return wx, wx_sev, wx_reason, qb_kills, inj_notes, skill_outs
 
 
 def base_units(oh, ah, is_anchor, gap=0.0, min_gap=1.0):
@@ -637,6 +672,7 @@ def run_scan(date_str):
                             'team_name': ginfo['aname'] if tid == a['id'] else ginfo['hname'],
                             'form_vals': list(own),
                             'allow_vals': list(allow),
+                            'overall_vals': [x['gf'] for x in (al if tid == a['id'] else hl)[-6:]],
                             **ginfo,
                         })
 
@@ -699,8 +735,9 @@ def run_scan(date_str):
             wx, wx_sev, wx_reason, inj_notes = '', 'clear', '', []
             if sport in ('NFL', 'CFB'):
                 if p['event_id'] not in fb_ctx_cache:
-                    fb_ctx_cache[p['event_id']] = fetch_football_context(p['path'], p['event_id'], p['aab'], p['hab'], p.get('iso', ''))
-                wx, wx_sev, wx_reason, qb_kills, inj_notes = fb_ctx_cache[p['event_id']]
+                    fb_ctx_cache[p['event_id']] = fetch_football_context(
+                        p['path'], p['event_id'], p['aab'], p['hab'], p.get('iso', ''), p.get('aid'), p.get('hid'))
+                wx, wx_sev, wx_reason, qb_kills, inj_notes, skill_outs = fb_ctx_cache[p['event_id']]
                 # Check QB hard kill
                 kill_hit = None
                 for qtab, qname, qst in qb_kills:
@@ -711,6 +748,31 @@ def run_scan(date_str):
                 if kill_hit:
                     killed.append(f"{p['sport']} {p['play']} ({p['matchup']}) — HARD KILL: {kill_hit}")
                     continue
+                # NFL team-total unders: recent scoring has to agree, and an opponent QB or
+                # skill-player absence can give this team extra possessions.
+                if sport == 'NFL' and p['market'] == 'TT' and p['side'] == 'U':
+                    overall = p.get('overall_vals') or []
+                    if len(overall) == 6:
+                        ohits = hits(overall, p['line'], 'U')
+                        if ohits < 4:
+                            killed.append(
+                                f"{p['sport']} {p['play']} ({p['matchup']}) — HARD KILL: last 6 overall {ohits}/6 under "
+                                f"({', '.join(f'{v:g}' for v in overall)})"
+                            )
+                            continue
+                    opp = p['hab'] if p['team'] == p['aab'] else p['aab']
+                    opp_side = 'home' if p['team'] == p['aab'] else 'away'
+                    qb_hit = next((f"{qtab} QB {qname} {qst}" for qtab, qname, qst in qb_kills if qtab == opp), None)
+                    if qb_hit:
+                        killed.append(
+                            f"{p['sport']} {p['play']} ({p['matchup']}) — HARD KILL: opponent {qb_hit}, possession risk"
+                        )
+                        continue
+                    if skill_outs.get(opp_side, set()) >= {'RB', 'WR'}:
+                        killed.append(
+                            f"{p['sport']} {p['play']} ({p['matchup']}) — HARD KILL: opponent RB and WR out, possession risk"
+                        )
+                        continue
                 # Severe weather hard kill on Overs (Unders unchanged)
                 if p['side'] == 'O' and wx_sev == 'severe':
                     killed.append(f"{p['sport']} {p['play']} ({p['matchup']}) — HARD KILL: Weather ({wx_reason})")

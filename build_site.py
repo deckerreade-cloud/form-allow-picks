@@ -390,6 +390,8 @@ def render_play(p, result_row=None):
         else:
             sample = f"Home scores {fmt(p['form_vals'])} · Opponent road allowed {fmt(p['allow_vals'])}"
         notes.append(f"<b>Sample</b> {html.escape(sample)}")
+    if p.get('overall_vals'):
+        notes.append("<b>Last 6</b> " + html.escape(', '.join(f"{v:g}" for v in p['overall_vals'])))
     if p.get('wx'):
         notes.append(f"<b>Weather</b> {html.escape(p['wx'])}")
     if p.get('inj'):
