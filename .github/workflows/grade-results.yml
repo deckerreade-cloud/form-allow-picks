@@ -2,8 +2,9 @@ name: Live Grade Results
 
 on:
   schedule:
-    # Off-peak minutes every 15 min from 11:07 AM ET to 12:52 AM ET
-    - cron: '7,22,37,52 16-23,0-5 * * *'
+    # Off-peak minutes every 15 min from 11:07 AM ET through 8:52 AM ET the next morning.
+    # Late games were being left open when the overnight runs did not fire.
+    - cron: '7,22,37,52 16-23,0-13 * * *'
   workflow_dispatch:
 
 permissions:
