@@ -8,5 +8,15 @@
     "units": 1.0,
     "odds": "+100",
     "note": "Live team total"
+  },
+  {
+    "date": "2026-12-27",
+    "time_et": "",
+    "sport": "NFL",
+    "matchup": "NE @ NYJ",
+    "play": "NE TT O19.5",
+    "units": 1.0,
+    "odds": "-115",
+    "note": "User play. Price given as about -115. Not a model card play."
   }
 ]

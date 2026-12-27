@@ -237,3 +237,6 @@ date,sport,matchup,play,market,units,odds,result,pnl_units,h2h_note,notes
 2026-12-26,NFL,CIN @ IND,CIN @ IND U54.5,FG_GAME,2,-117,L,-2.34,no H2H,"4/6+5/6; blend 50.3 gap +4.2; early card line was 53.5, taken number 54.5 at about -117"
 2026-12-26,CFB,UVA @ NU,UVA @ NU O42.5,FG_GAME,1.5,-110,L,-1.65,no H2H,"4/6+4/6; blend 48.0 gap +5.5; moderate wx -0.5U; early card, kept after morning rescan"
 2026-12-26,NFL,WSH @ MIN,(Live) WSH TT O15.5,FG_TT,1,+100,W,1,,"live; 1U at +100; score WSH 17, MIN 10"
+2026-12-27,NFL,TB @ ATL,TB TT O22.2,FG_TT,2,-110,,,H2H 3/4 agree → +0.5U,5/6+4/6; blend 28.5 gap +6.2
+2026-12-27,NFL,SF @ KC,KC TT O22.0,FG_TT,1,-110,,,H2H n=1 (cite only),4/6+4/6; blend 27.0 gap +5.0
+2026-12-27,NFL,NE @ NYJ,NE TT O19.5,FG_TT,1,-115,,,,"user play; price about -115; DeVito starting, Maye out"

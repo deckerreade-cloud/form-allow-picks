@@ -495,7 +495,7 @@ def render_live_play(p, result_row=None):
     <div class="u">{u:g}U<small>UNITS</small></div>
     <div class="c">
       <div class="top">{html.escape(top)}</div>
-      <div class="title"><span class="pill-live">LIVE</span>{html.escape(p.get('play', ''))}</div>
+      <div class="title">{'<span class="pill-live">LIVE</span>' if 'live' in (p.get('note') or '').lower() else ''}{html.escape(p.get('play', ''))}</div>
       {match}
       {note}
     </div>
@@ -757,7 +757,8 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, sta
             play = p.get('play') or ''
             return today_results.get(play) or today_results.get(f"(Live) {play}")
         lbody = ''.join(render_live_play(p, live_result(p)) for p in reversed(live_plays))
-        live_block = f"<div class='sec'><span>Live Plays</span><span>{len(live_plays)} plays · {lu:g}U</span></div>{lbody}"
+        label = 'Live Plays' if all('live' in (p.get('note') or '').lower() for p in live_plays) else 'User plays'
+        live_block = f"<div class='sec'><span>{label}</span><span>{len(live_plays)} plays · {lu:g}U</span></div>{lbody}"
 
     kills = ''.join(f"<li>{html.escape(k)}</li>" for k in killed)
     kill_block = f"<div class='sec'><span>Hard kills</span></div><div class='panel kill'><ul>{kills}</ul></div>" if kills else ''
