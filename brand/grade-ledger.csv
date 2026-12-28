@@ -240,3 +240,5 @@ date,sport,matchup,play,market,units,odds,result,pnl_units,h2h_note,notes
 2026-12-27,NFL,TB @ ATL,TB TT O22.2,FG_TT,2,-110,W,2,H2H 3/4 agree → +0.5U,5/6+4/6; blend 28.5 gap +6.2
 2026-12-27,NFL,SF @ KC,KC TT O22.0,FG_TT,1,-110,L,-1.1,H2H n=1 (cite only),4/6+4/6; blend 27.0 gap +5.0
 2026-12-27,NFL,NE @ NYJ,NE TT O19.5,FG_TT,1,-115,L,-1.15,,"user play; price about -115; DeVito starting, Maye out"
+2026-12-28,CBB,STET @ CARK,STET TT U71.0,FG_TT,1,-110,,,H2H 0/4 strong fight → 1U cap,5/6+5/6; blend 64.3 gap +6.7
+2026-12-28,CBB,COR @ WASH,WASH TT U89.5,FG_TT,3,-110,,,no H2H,6/6+5/6; blend 77.0 gap +12.5
