@@ -251,4 +251,4 @@ date,sport,matchup,play,market,units,odds,result,pnl_units,h2h_note,notes
 2026-12-30,CBB,ETSU @ MER,ETSU TT U76.5,FG_TT,2,-110,,,H2H 3/4 agree → +0.5U,5/5+4/4; blend 62.9 gap +13.6
 2026-12-30,CBB,AKR @ MASS,AKR TT U78.0,FG_TT,1.5,-110,,,H2H n=1 (cite only),4/5+5/6; blend 65.2 gap +12.8
 2026-12-30,CBB,MORE @ UTM,UTM TT O76.5,FG_TT,1,-110,,,H2H 0/4 strong fight → 1U cap,5/6+5/6; blend 90.9 gap +14.4
-2026-12-30,CFB,LOU @ AUB,LOU @ AUB O49.5,FG_GAME,2,-110,,,no H2H,4/6+5/6; blend 57.0 gap +7.5
+2026-12-30,CFB,LOU @ AUB,LOU @ AUB O49.5,FG_GAME,2,-110,W,2,no H2H,"4/6+5/6; blend 57.0 gap +7.5; score LOU 17, AUB 61, total 78"
