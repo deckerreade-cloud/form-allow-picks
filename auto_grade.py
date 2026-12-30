@@ -213,7 +213,15 @@ def main():
         r['result'] = res
         r['pnl_units'] = f"{pnl:g}"
         a, h = game['away'], game['home']
-        score_note = f"score {a['abbr']} {a['score']:g}, {h['abbr']} {h['score']:g}"
+        market = (r.get('market') or '').strip().upper()
+        if market.startswith('Q1') and a.get('q1') is not None and h.get('q1') is not None:
+            away_pts, home_pts = a['q1'], h['q1']
+        else:
+            away_pts, home_pts = a['score'], h['score']
+        score_note = (
+            f"score {a['abbr']} {away_pts:g}, {h['abbr']} {home_pts:g}, "
+            f"total {away_pts + home_pts:g}"
+        )
         notes = (r.get('notes') or '').strip()
         if 'score ' not in notes:
             r['notes'] = f"{notes}; {score_note}" if notes else score_note

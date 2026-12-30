@@ -101,7 +101,7 @@
   <div class='topbar'><nav class='nav'><a href='index.html' class=''>Today</a><a href='tomorrow.html' class=''>Tomorrow</a><a href='props.html' class=''>Props</a><a href='history.html' class='on'>History</a></nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>
   <header class="hdr">
     <h1>History</h1>
-    <div class="sub">Updated Dec 29, 6:25 PM PST · Daily units won or lost</div>
+    <div class="sub">Updated Dec 29, 6:30 PM PST · Daily units won or lost</div>
   </header>
   
   <div class="kpis">
@@ -324,6 +324,11 @@
       label = game.away.abbr + ' ' + aa + ', ' + game.home.abbr + ' ' + hh + ' · ' + val;
     }
     if(val == null || line == null || !side) return null;
+    var totalPlay = market !== 'SPREAD' && (market.indexOf('TT') >= 0 || market.indexOf('GAME') >= 0 || play.indexOf('TT') >= 0 || /\b[OU]\s*\d/.test(play));
+    if(totalPlay){
+      var sa = q1 ? game.away.q1 : game.away.score, sh = q1 ? game.home.q1 : game.home.score;
+      if(sa != null && sh != null) label = game.away.abbr + ' ' + sa + ', ' + game.home.abbr + ' ' + sh + ', total ' + (sa + sh);
+    }
     var res = val === line ? 'P' : ((side === 'O' && val > line) || (side === 'U' && val < line) ? 'W' : 'L');
     return { res: res, label: label, val: val };
   }

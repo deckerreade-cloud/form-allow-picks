@@ -238,7 +238,7 @@ INDEX_CSS = """
   .stats span { font-size:11px; background:var(--chip-bg); color:var(--subtext); padding:2px 7px; border-radius:6px; font-weight:600; }
   .note { font-size:11px; color:var(--muted); margin-top:6px; }
   .note b { color:var(--subtext); }
-  .result { flex:0 0 78px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:6px 4px; }
+  .result { flex:0 0 96px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:6px 4px; }
   .result b { font-size:15px; font-weight:800; letter-spacing:.04em; line-height:1; }
   .result small { font-size:10px; font-weight:700; margin-top:4px; line-height:1.25; }
   .result-W { background:var(--win-bg); color:var(--win-tx); border:1px solid var(--win-bd); }
@@ -648,6 +648,11 @@ def live_refresh_script(date_str, date_iso, stats, watch=None):
       label = game.away.abbr + ' ' + aa + ', ' + game.home.abbr + ' ' + hh + ' · ' + val;
     }}
     if(val == null || line == null || !side) return null;
+    var totalPlay = market !== 'SPREAD' && (market.indexOf('TT') >= 0 || market.indexOf('GAME') >= 0 || play.indexOf('TT') >= 0 || /\\b[OU]\\s*\\d/.test(play));
+    if(totalPlay){{
+      var sa = q1 ? game.away.q1 : game.away.score, sh = q1 ? game.home.q1 : game.home.score;
+      if(sa != null && sh != null) label = game.away.abbr + ' ' + sa + ', ' + game.home.abbr + ' ' + sh + ', total ' + (sa + sh);
+    }}
     var res = val === line ? 'P' : ((side === 'O' && val > line) || (side === 'U' && val < line) ? 'W' : 'L');
     return {{ res: res, label: label, val: val }};
   }}

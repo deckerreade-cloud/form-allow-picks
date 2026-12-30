@@ -83,7 +83,7 @@
   .stats span { font-size:11px; background:var(--chip-bg); color:var(--subtext); padding:2px 7px; border-radius:6px; font-weight:600; }
   .note { font-size:11px; color:var(--muted); margin-top:6px; }
   .note b { color:var(--subtext); }
-  .result { flex:0 0 78px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:6px 4px; }
+  .result { flex:0 0 96px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:6px 4px; }
   .result b { font-size:15px; font-weight:800; letter-spacing:.04em; line-height:1; }
   .result small { font-size:10px; font-weight:700; margin-top:4px; line-height:1.25; }
   .result-W { background:var(--win-bg); color:var(--win-tx); border:1px solid var(--win-bd); }
@@ -103,7 +103,7 @@
   <div class='topbar'><nav class='nav'><a href='index.html' class='on'>Today</a><a href='tomorrow.html' class=''>Tomorrow</a><a href='props.html' class=''>Props</a><a href='history.html' class=''>History</a></nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>
   <header class="hdr">
     <h1>Tuesday, December 29</h1>
-    <div class="sub">Updated Dec 29, 6:25 PM PST · 5 plays · 9U total exposure</div>
+    <div class="sub">Updated Dec 29, 6:30 PM PST · 5 plays · 9U total exposure</div>
   </header>
   
   <div class="kpis">
@@ -138,7 +138,7 @@
       <div class='stats'><span>Home form 4/5</span><span>Road allow 5/6</span><span>Blend 71.5</span><span>Gap +10.0</span></div>
       <div class="note"><b>H2H</b> 2/4 mixed · <b>Sample</b> Home scores 68, 65, 67, 60, 122 · Opponent road allowed 65, 68, 75, 57, 62, 73 · <b>Last 6</b> 64, 68, 60, 53, 47, 122</div>
     </div>
-    <div class='result result-W'><b>WIN</b><small>MRST 66, MSM 71<br>+2.00U</small></div>
+    <div class='result result-W'><b>WIN</b><small>MRST 66, MSM 71, total 137<br>+2.00U</small></div>
   </div>
   <div class="card t2" data-play="PRIN TT O69.5" data-matchup="PRIN @ SMC" data-sport="CBB">
     <div class="u">2U<small>UNITS</small></div>
@@ -171,7 +171,7 @@
       <div class='stats'><span>Road form 6/6</span><span>Home allow 3/5</span><span>Blend 57.8</span><span>Gap +7.7</span></div>
       <div class="note"><b>H2H</b> 1/3 fight → -0.5U · <b>Sample</b> Road scores 52, 55, 47, 62, 56, 57 · Opponent home allowed 61, 70, 67, 55, 51 · <b>Last 6</b> 87, 63, 47, 62, 56, 57</div>
     </div>
-    <div class='result result-L'><b>LOSS</b><small>COPP 75, UMBC 63<br>-0.55U</small></div>
+    <div class='result result-L'><b>LOSS</b><small>COPP 75, UMBC 63, total 138<br>-0.55U</small></div>
   </div><div class='sec'><span>College Football</span><span>0 plays · 0U</span></div><div class='empty'>No qualifying college football game totals today.</div>
   <details class='props'><summary><span>Player Props</span><span class='pc'>4 plays · 1.75U</span></summary><div class='props-body'><div class='sub' style='margin:2px 4px 6px'>Form L6 + defense rank vs position · unders-first · 0.25U–1U · skips props worse than -120</div><div class='sec'><span>NFL Props</span></div><div class='panel'><div class='empty'>No games on this slate.</div></div><div class='sec'><span>College Football Props</span><span>4 plays · 1.75U</span></div>
   <div class="card t1">
@@ -291,6 +291,11 @@
       label = game.away.abbr + ' ' + aa + ', ' + game.home.abbr + ' ' + hh + ' · ' + val;
     }
     if(val == null || line == null || !side) return null;
+    var totalPlay = market !== 'SPREAD' && (market.indexOf('TT') >= 0 || market.indexOf('GAME') >= 0 || play.indexOf('TT') >= 0 || /\b[OU]\s*\d/.test(play));
+    if(totalPlay){
+      var sa = q1 ? game.away.q1 : game.away.score, sh = q1 ? game.home.q1 : game.home.score;
+      if(sa != null && sh != null) label = game.away.abbr + ' ' + sa + ', ' + game.home.abbr + ' ' + sh + ', total ' + (sa + sh);
+    }
     var res = val === line ? 'P' : ((side === 'O' && val > line) || (side === 'U' && val < line) ? 'W' : 'L');
     return { res: res, label: label, val: val };
   }
