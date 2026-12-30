@@ -244,10 +244,6 @@ INDEX_CSS = """
   .result-W { background:var(--win-bg); color:var(--win-tx); border:1px solid var(--win-bd); }
   .result-L { background:var(--loss-bg); color:var(--loss-tx); border:1px solid var(--loss-bd); }
   .result-P { background:var(--chip-bg); color:var(--muted); }
-  .result-live { background:var(--chip-bg); color:var(--subtext); border:1px solid var(--border); }
-  .result-live.hit { background:var(--win-bg); color:var(--win-tx); border-color:var(--win-bd); }
-  .result-live.miss { background:var(--loss-bg); color:var(--loss-tx); border-color:var(--loss-bd); }
-  .result-live b { font-size:12px; }
   .kill { border-color:var(--loss-bd); }
   .kill li { color:var(--neg); font-size:13px; margin-bottom:4px; }
   .kill ul { margin:0; padding-left:18px; }
@@ -667,20 +663,11 @@ def live_refresh_script(date_str, date_iso, stats, watch=None):
       box.setAttribute('data-live-result', '');
       card.appendChild(box);
     }}
-    if(!graded){{ box.remove(); return; }}
-    var clock = game.detail ? esc(game.detail) : '';
-    if(game.final || (graded.q1 && game.q1done)){{
-      var word = graded.res === 'W' ? 'WIN' : (graded.res === 'L' ? 'LOSS' : 'PUSH');
-      var riskU = row.odds > 0 ? row.units : row.units * Math.abs(row.odds) / 100;
-      var pnl = graded.res === 'W' ? (row.odds > 0 ? row.units * row.odds / 100 : row.units) : (graded.res === 'L' ? -riskU : 0);
-      box.className = 'result result-' + graded.res;
-      box.innerHTML = '<b>' + word + '</b><small>' + esc(graded.label) + '<br>' + (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + 'U</small>';
-    }} else {{
-      var state = graded.res === 'W' ? 'hit' : (graded.res === 'L' ? 'miss' : '');
-      var call = graded.res === 'W' ? 'covering' : (graded.res === 'L' ? 'behind' : 'on the number');
-      box.className = 'result result-live' + (state ? ' ' + state : '');
-      box.innerHTML = '<b>LIVE</b><small>' + esc(graded.label) + '<br>' + call + (clock ? '<br>' + clock : '') + '</small>';
-    }}
+    var word = graded.res === 'W' ? 'WIN' : (graded.res === 'L' ? 'LOSS' : 'PUSH');
+    var riskU = row.odds > 0 ? row.units : row.units * Math.abs(row.odds) / 100;
+    var pnl = graded.res === 'W' ? (row.odds > 0 ? row.units * row.odds / 100 : row.units) : (graded.res === 'L' ? -riskU : 0);
+    box.className = 'result result-' + graded.res;
+    box.innerHTML = '<b>' + word + '</b><small>' + esc(graded.label) + '<br>' + (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + 'U</small>';
   }}
   function refresh(){{
     Promise.all(sports.map(function(sp){{
@@ -693,8 +680,10 @@ def live_refresh_script(date_str, date_iso, stats, watch=None):
           var comp = (ev.competitions || [{{}}])[0];
           var st = ((comp.status || {{}}).type) || {{}};
           var state = st.state || '';
-          if(state !== 'in' && state !== 'post' && !st.completed) return;
-          var g = {{ detail: st.shortDetail || st.detail || '', final: !!(st.completed || state === 'post'), period: (comp.status || {{}}).period || 0 }};
+          var final = !!(st.completed || state === 'post');
+          var period = (comp.status || {{}}).period || 0;
+          if(!final && !(state === 'in' && period > 1)) return;
+          var g = {{ detail: st.shortDetail || st.detail || '', final: final, period: period }};
           g.q1done = g.final || g.period > 1;
           (comp.competitors || []).forEach(function(c){{
             var t = c.team || {{}};
@@ -725,10 +714,9 @@ def live_refresh_script(date_str, date_iso, stats, watch=None):
         var graded = gradePlay(row, game);
         if(!graded) return;
         var q1 = (row.market || '').indexOf('Q1') === 0;
-        graded.q1 = q1;
         var settled = q1 ? game.q1done : game.final;
-        paint(row, game, graded);
         if(!settled) return;
+        paint(row, game, graded);
         var riskU = row.odds > 0 ? row.units : row.units * Math.abs(row.odds) / 100;
         var pnl = graded.res === 'W' ? (row.odds > 0 ? row.units * row.odds / 100 : row.units) : (graded.res === 'L' ? -riskU : 0);
         newly.push({{ date: dateIso, sport: row.sport, play: row.play, units: row.units, res: graded.res, pnl: Math.round(pnl * 100) / 100 }});
