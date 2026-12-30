@@ -212,6 +212,11 @@ def main():
         pnl = calc_pnl(res, u, r.get('odds'))
         r['result'] = res
         r['pnl_units'] = f"{pnl:g}"
+        a, h = game['away'], game['home']
+        score_note = f"score {a['abbr']} {a['score']:g}, {h['abbr']} {h['score']:g}"
+        notes = (r.get('notes') or '').strip()
+        if 'score ' not in notes:
+            r['notes'] = f"{notes}; {score_note}" if notes else score_note
         graded_count += 1
         print(f"{'[DRY] ' if dry_run else ''}Graded {r['date']} {sp} {r['play']} -> {res} ({pnl:+.2f}U)")
 

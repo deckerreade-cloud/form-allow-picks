@@ -89,6 +89,10 @@
   .result-W { background:var(--win-bg); color:var(--win-tx); border:1px solid var(--win-bd); }
   .result-L { background:var(--loss-bg); color:var(--loss-tx); border:1px solid var(--loss-bd); }
   .result-P { background:var(--chip-bg); color:var(--muted); }
+  .result-live { background:var(--chip-bg); color:var(--subtext); border:1px solid var(--border); }
+  .result-live.hit { background:var(--win-bg); color:var(--win-tx); border-color:var(--win-bd); }
+  .result-live.miss { background:var(--loss-bg); color:var(--loss-tx); border-color:var(--loss-bd); }
+  .result-live b { font-size:12px; }
   .kill { border-color:var(--loss-bd); }
   .kill li { color:var(--neg); font-size:13px; margin-bottom:4px; }
   .kill ul { margin:0; padding-left:18px; }
@@ -103,22 +107,22 @@
   <div class='topbar'><nav class='nav'><a href='index.html' class='on'>Today</a><a href='tomorrow.html' class=''>Tomorrow</a><a href='props.html' class=''>Props</a><a href='history.html' class=''>History</a></nav><button id='theme-toggle' class='theme-btn' type='button'>Dark</button></div>
   <header class="hdr">
     <h1>Tuesday, December 29</h1>
-    <div class="sub">Updated Dec 29, 7:23 AM PST · 5 plays · 9U total exposure</div>
+    <div class="sub">Updated Dec 29, 6:21 PM PST · 5 plays · 9U total exposure</div>
   </header>
   
   <div class="kpis">
-    <div class='kpi'><div class='l'>Last 7 Days</div><div class='v pos' id='kpi-d7-v'>+6.96U</div><div class='m' id='kpi-d7-m'>10-6 · 62% · +25.3%</div></div>
-    <div class='kpi'><div class='l'>Last 30 Days</div><div class='v pos' id='kpi-d30-v'>+23.57U</div><div class='m' id='kpi-d30-m'>87-63 · 58% · +9.9%</div></div>
-    <div class='kpi'><div class='l'>All Time</div><div class='v pos' id='kpi-all-v'>+44.71U</div><div class='m' id='kpi-all-m'>137-102 · 57% · +12.0%</div></div>
+    <div class='kpi'><div class='l'>Last 7 Days</div><div class='v pos' id='kpi-d7-v'>+8.41U</div><div class='m' id='kpi-d7-m'>11-7 · 61% · +27.8%</div></div>
+    <div class='kpi'><div class='l'>Last 30 Days</div><div class='v pos' id='kpi-d30-v'>+25.02U</div><div class='m' id='kpi-d30-m'>88-64 · 58% · +10.4%</div></div>
+    <div class='kpi'><div class='l'>All Time</div><div class='v pos' id='kpi-all-v'>+46.16U</div><div class='m' id='kpi-all-m'>138-103 · 57% · +12.3%</div></div>
   </div>
   <div class="highlights">
     <div class="hi"><div><div class="l">Avg Per Play</div><div class="m">All-time units per graded play</div></div><div class="v pos" id="kpi-avg-v">+0.19U</div></div>
     <div class="hi"><div><div class="l">Best 7-Day Run</div><div class="m">Nov 29 – Dec 5</div></div><div class="v pos">+21.27U</div></div>
   </div>
-  <div class='sec'><span>Today's results</span></div><div class='panel' id='today-results'><div class='row' style='border-bottom:none'><span>Record</span><b id='today-rec'>0-0</b></div><div class='row' style='border-bottom:none'><span>Units</span><b id='today-pnl' class='pos'>+0.00U</b></div></div>
+  <div class='sec'><span>Today's results</span></div><div class='panel' id='today-results'><div class='row' style='border-bottom:none'><span>Record</span><b id='today-rec'>1-1</b></div><div class='row' style='border-bottom:none'><span>Units</span><b id='today-pnl' class='pos'>+1.45U</b></div></div>
   
   <div class='sec'><span>NFL</span><span>0 plays · 0U</span></div><div class='empty'>No qualifying NFL plays today.</div><div class='sec'><span>College Basketball</span><span>5 plays · 9U</span></div>
-  <div class="card t2">
+  <div class="card t2" data-play="LAM @ BOIS U171.5" data-matchup="LAM @ BOIS" data-sport="CBB">
     <div class="u">3U<small>UNITS</small></div>
     <div class="c">
       <div class="top">Tue 6:00 PM PST · Boise State Broncos −18.5 · O/U 171.5</div>
@@ -129,7 +133,7 @@
     </div>
     
   </div>
-  <div class="card t2">
+  <div class="card t2" data-play="MSM TT O61.5" data-matchup="MRST @ MSM" data-sport="CBB">
     <div class="u">2U<small>UNITS</small></div>
     <div class="c">
       <div class="top">Tue 4:00 PM PST · Marist Red Foxes −2.5 · O/U 125.5</div>
@@ -138,9 +142,9 @@
       <div class='stats'><span>Home form 4/5</span><span>Road allow 5/6</span><span>Blend 71.5</span><span>Gap +10.0</span></div>
       <div class="note"><b>H2H</b> 2/4 mixed · <b>Sample</b> Home scores 68, 65, 67, 60, 122 · Opponent road allowed 65, 68, 75, 57, 62, 73 · <b>Last 6</b> 64, 68, 60, 53, 47, 122</div>
     </div>
-    
+    <div class='result result-W'><b>WIN</b><small>MRST 66, MSM 71<br>+2.00U</small></div>
   </div>
-  <div class="card t2">
+  <div class="card t2" data-play="PRIN TT O69.5" data-matchup="PRIN @ SMC" data-sport="CBB">
     <div class="u">2U<small>UNITS</small></div>
     <div class="c">
       <div class="top">Tue 7:00 PM PST · Saint Mary&#x27;s Gaels −14.5 · O/U 153.5</div>
@@ -151,7 +155,7 @@
     </div>
     
   </div>
-  <div class="card t15">
+  <div class="card t15" data-play="IONA TT O62.0" data-matchup="IONA @ MRMK" data-sport="CBB">
     <div class="u">1.5U<small>UNITS</small></div>
     <div class="c">
       <div class="top">Tue 4:00 PM PST · Merrimack Warriors −3.5 · O/U 127.5</div>
@@ -162,7 +166,7 @@
     </div>
     
   </div>
-  <div class="card t05">
+  <div class="card t05" data-play="COPP TT U65.5" data-matchup="COPP @ UMBC" data-sport="CBB">
     <div class="u">0.5U<small>UNITS</small></div>
     <div class="c">
       <div class="top">Tue 3:00 PM PST · UMBC Retrievers −5.5 · O/U 136.5</div>
@@ -171,7 +175,7 @@
       <div class='stats'><span>Road form 6/6</span><span>Home allow 3/5</span><span>Blend 57.8</span><span>Gap +7.7</span></div>
       <div class="note"><b>H2H</b> 1/3 fight → -0.5U · <b>Sample</b> Road scores 52, 55, 47, 62, 56, 57 · Opponent home allowed 61, 70, 67, 55, 51 · <b>Last 6</b> 87, 63, 47, 62, 56, 57</div>
     </div>
-    
+    <div class='result result-L'><b>LOSS</b><small>COPP 75, UMBC 63<br>-0.55U</small></div>
   </div><div class='sec'><span>College Football</span><span>0 plays · 0U</span></div><div class='empty'>No qualifying college football game totals today.</div>
   <details class='props'><summary><span>Player Props</span><span class='pc'>4 plays · 1.75U</span></summary><div class='props-body'><div class='sub' style='margin:2px 4px 6px'>Form L6 + defense rank vs position · unders-first · 0.25U–1U · skips props worse than -120</div><div class='sec'><span>NFL Props</span></div><div class='panel'><div class='empty'>No games on this slate.</div></div><div class='sec'><span>College Football Props</span><span>4 plays · 1.75U</span></div>
   <div class="card t1">
@@ -215,12 +219,12 @@
     </div>
   </div></div></details>
   <div class="sec"><span>Recent results</span></div>
-  <div class="panel"><div class='row'><span class='res res-W'>W</span><span class='rplay'>WASH TT U89.5<small>2026-12-28 · CBB · 3U</small></span><span class='pos'>+3.00U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>STET TT U71.0<small>2026-12-28 · CBB · 1U</small></span><span class='neg'>-1.10U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>NE TT O19.5<small>2026-12-27 · NFL · 1U</small></span><span class='neg'>-1.15U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>KC TT O22.0<small>2026-12-27 · NFL · 1U</small></span><span class='neg'>-1.10U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>TB TT O22.2<small>2026-12-27 · NFL · 2U</small></span><span class='pos'>+2.00U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>(Live) WSH TT O15.5<small>2026-12-26 · NFL · 1U</small></span><span class='pos'>+1.00U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>UVA @ NU O42.5<small>2026-12-26 · CFB · 1.5U</small></span><span class='neg'>-1.65U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>CIN @ IND U54.5<small>2026-12-26 · NFL · 2U</small></span><span class='neg'>-2.34U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>MIN TT U24.8<small>2026-12-26 · NFL · 2U</small></span><span class='pos'>+2.00U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>LAR +7.5<small>2026-12-25 · NFL · 1.5U</small></span><span class='pos'>+1.50U</span></div></div>
+  <div class="panel"><div class='row'><span class='res res-W'>W</span><span class='rplay'>MSM TT O61.5<small>2026-12-29 · CBB · 2U</small></span><span class='pos'>+2.00U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>COPP TT U65.5<small>2026-12-29 · CBB · 0.5U</small></span><span class='neg'>-0.55U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>WASH TT U89.5<small>2026-12-28 · CBB · 3U</small></span><span class='pos'>+3.00U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>STET TT U71.0<small>2026-12-28 · CBB · 1U</small></span><span class='neg'>-1.10U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>NE TT O19.5<small>2026-12-27 · NFL · 1U</small></span><span class='neg'>-1.15U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>KC TT O22.0<small>2026-12-27 · NFL · 1U</small></span><span class='neg'>-1.10U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>TB TT O22.2<small>2026-12-27 · NFL · 2U</small></span><span class='pos'>+2.00U</span></div><div class='row'><span class='res res-W'>W</span><span class='rplay'>(Live) WSH TT O15.5<small>2026-12-26 · NFL · 1U</small></span><span class='pos'>+1.00U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>UVA @ NU O42.5<small>2026-12-26 · CFB · 1.5U</small></span><span class='neg'>-1.65U</span></div><div class='row'><span class='res res-L'>L</span><span class='rplay'>CIN @ IND U54.5<small>2026-12-26 · NFL · 2U</small></span><span class='neg'>-2.34U</span></div></div>
   
 <script>
 (function(){
-  var pending = [{"sport": "CBB", "matchup": "LAM @ BOIS", "play": "LAM @ BOIS U171.5", "market": "FG_GAME", "units": 3.0, "odds": -110}, {"sport": "CBB", "matchup": "PRIN @ SMC", "play": "PRIN TT O69.5", "market": "FG_TT", "units": 2.0, "odds": -110}, {"sport": "CBB", "matchup": "IONA @ MRMK", "play": "IONA TT O62.0", "market": "FG_TT", "units": 1.5, "odds": -110}, {"sport": "CBB", "matchup": "COPP @ UMBC", "play": "COPP TT U65.5", "market": "FG_TT", "units": 0.5, "odds": -110}, {"sport": "CBB", "matchup": "MRST @ MSM", "play": "MSM TT O61.5", "market": "FG_TT", "units": 2.0, "odds": -110}];
-  var base = {"today": {"w": 0, "l": 0, "p": 0, "pnl": 0.0, "risk": 0.0}, "d7": {"w": 10, "l": 6, "p": 0, "pnl": 6.96, "risk": 27.49}, "d30": {"w": 87, "l": 63, "p": 0, "pnl": 23.5692, "risk": 238.02}, "all": {"w": 137, "l": 102, "p": 0, "pnl": 44.7147, "risk": 373.33}};
+  var pending = [{"sport": "CBB", "matchup": "LAM @ BOIS", "play": "LAM @ BOIS U171.5", "market": "FG_GAME", "units": 3.0, "odds": -110}, {"sport": "CBB", "matchup": "PRIN @ SMC", "play": "PRIN TT O69.5", "market": "FG_TT", "units": 2.0, "odds": -110}, {"sport": "CBB", "matchup": "IONA @ MRMK", "play": "IONA TT O62.0", "market": "FG_TT", "units": 1.5, "odds": -110}];
+  var base = {"today": {"w": 1, "l": 1, "p": 0, "pnl": 1.45, "risk": 0.0}, "d7": {"w": 11, "l": 7, "p": 0, "pnl": 8.41, "risk": 30.24}, "d30": {"w": 88, "l": 64, "p": 0, "pnl": 25.0192, "risk": 240.77}, "all": {"w": 138, "l": 103, "p": 0, "pnl": 46.1647, "risk": 376.08}};
   var dateIso = "2026-12-29";
   if(!pending.length) return;
   var apis = {
@@ -229,87 +233,194 @@
     CFB: 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261229&groups=80&limit=200'
   };
   var sports = Array.from(new Set(pending.map(function(p){ return p.sport; }).filter(function(s){ return apis[s]; })));
-  Promise.all(sports.map(function(sp){
-    return fetch(apis[sp]).then(function(r){ return r.json(); }).then(function(d){ return [sp, d.events || []]; }).catch(function(){ return [sp, []]; });
-  })).then(function(results){
-    var bySport = {};
-    results.forEach(function(pair){
-      var finals = [];
-      pair[1].forEach(function(ev){
-        var comp = (ev.competitions || [{}])[0];
-        if(!((comp.status || {}).type || {}).completed) return;
-        var g = {};
-        (comp.competitors || []).forEach(function(c){
-          var t = c.team || {};
-          g[c.homeAway] = { abbr: (t.abbreviation || '').toUpperCase(), name: (t.displayName || '').toUpperCase(), score: parseFloat(c.score) };
-        });
-        if(g.away && g.home) finals.push(g);
-      });
-      bySport[pair[0]] = finals;
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
-    var newly = [];
-    pending.forEach(function(row){
-      var m = (row.matchup || '').toUpperCase().match(/^\s*([A-Z0-9.\-& ]+?)\s*@\s*([A-Z0-9.\-& ]+)\s*$/);
-      if(!m) return;
-      var aq = m[1].trim(), hq = m[2].trim();
-      var game = (bySport[row.sport] || []).find(function(g){
-        return (aq === g.away.abbr || g.away.name.indexOf(aq) >= 0) && (hq === g.home.abbr || g.home.name.indexOf(hq) >= 0);
-      });
-      if(!game) return;
-      if((row.market || '').indexOf('Q1') === 0) return;
-      var play = row.play.toUpperCase(), res = null;
-      var mtt = play.match(/\b([A-Z0-9]+)\s+(?:TT\s+)?([OU])\s*(\d+(?:\.\d+)?)/);
-      var mgt = play.match(/\b([OU])\s*(\d+(?:\.\d+)?)/);
-      if((row.market === 'FG_TT' || play.indexOf('TT') >= 0) && mtt){
-        var ta = mtt[1], side = mtt[2], line = parseFloat(mtt[3]);
-        var val = (ta === game.away.abbr || game.away.name.indexOf(ta) >= 0) ? game.away.score : ((ta === game.home.abbr || game.home.name.indexOf(ta) >= 0) ? game.home.score : null);
-        if(val !== null) res = val === line ? 'P' : ((side === 'O' && val > line) || (side === 'U' && val < line) ? 'W' : 'L');
-      } else if((row.market === 'FG_GAME' || row.market === 'GAME') && mgt){
-        var tot = game.away.score + game.home.score, side = mgt[1], line = parseFloat(mgt[2]);
-        res = tot === line ? 'P' : ((side === 'O' && tot > line) || (side === 'U' && tot < line) ? 'W' : 'L');
-      }
-      if(!res) return;
+  }
+  function num(v){
+    var n = parseFloat(v);
+    return isFinite(n) ? n : null;
+  }
+  function q1Value(c){
+    var ls = c.linescores || [];
+    if(!ls.length) return null;
+    var first = ls[0];
+    return num(first && first.value != null ? first.value : first);
+  }
+  function sideOf(game, token, q1){
+    if(!token) return null;
+    var hit = function(t){
+      return token === t.abbr || token === t.short || (t.name && t.name.indexOf(token) >= 0) || (t.short && t.short.indexOf(token) >= 0);
+    };
+    var team = hit(game.away) ? game.away : (hit(game.home) ? game.home : null);
+    if(!team) return null;
+    return q1 ? team.q1 : team.score;
+  }
+  function gradePlay(row, game){
+    var play = (row.play || '').toUpperCase().replace(/^\(LIVE\)\s*/, '');
+    var market = (row.market || '').toUpperCase();
+    var q1 = market.indexOf('Q1') === 0 || /\b1Q\b/.test(play);
+    if(q1 && game.away.q1 == null && game.home.q1 == null) return null;
+    var mtt = play.match(/\b([A-Z0-9]+)\s+(?:1Q\s+)?(?:TT\s+)?([OU])\s*(\d+(?:\.\d+)?)/);
+    var mgt = play.match(/\b([OU])\s*(\d+(?:\.\d+)?)/);
+    var msp = play.match(/\b([A-Z0-9]+)\s+([+-]\d+(?:\.\d+)?)/);
+    var val = null, line = null, side = null, label = '';
+    if((market === 'FG_TT' || market === 'Q1_TT' || play.indexOf('TT') >= 0) && mtt){
+      side = mtt[2]; line = parseFloat(mtt[3]);
+      val = sideOf(game, mtt[1], q1);
+      label = mtt[1] + ' ' + (val == null ? '' : val);
+    } else if((market === 'FG_GAME' || market === 'GAME' || market === 'Q1_GAME' || market === 'LIVE') && mgt && play.indexOf('TT') < 0 && !msp){
+      side = mgt[1]; line = parseFloat(mgt[2]);
+      var a = q1 ? game.away.q1 : game.away.score, h = q1 ? game.home.q1 : game.home.score;
+      if(a == null || h == null) return null;
+      val = a + h;
+      label = game.away.abbr + ' ' + a + ', ' + game.home.abbr + ' ' + h + ' · ' + val;
+    } else if(msp && Math.abs(parseFloat(msp[2])) < 60){
+      var spread = parseFloat(msp[2]);
+      var mine = null, theirs = null;
+      if(msp[1] === game.away.abbr || msp[1] === game.away.short || game.away.name.indexOf(msp[1]) >= 0){
+        mine = game.away.score; theirs = game.home.score;
+      } else if(msp[1] === game.home.abbr || msp[1] === game.home.short || game.home.name.indexOf(msp[1]) >= 0){
+        mine = game.home.score; theirs = game.away.score;
+      } else return null;
+      val = mine + spread - theirs;
+      line = 0; side = 'O';
+      label = game.away.abbr + ' ' + game.away.score + ', ' + game.home.abbr + ' ' + game.home.score;
+    } else if(mgt){
+      side = mgt[1]; line = parseFloat(mgt[2]);
+      var aa = q1 ? game.away.q1 : game.away.score, hh = q1 ? game.home.q1 : game.home.score;
+      if(aa == null || hh == null) return null;
+      val = aa + hh;
+      label = game.away.abbr + ' ' + aa + ', ' + game.home.abbr + ' ' + hh + ' · ' + val;
+    }
+    if(val == null || line == null || !side) return null;
+    var res = val === line ? 'P' : ((side === 'O' && val > line) || (side === 'U' && val < line) ? 'W' : 'L');
+    return { res: res, label: label, val: val };
+  }
+  function paint(row, game, graded){
+    var card = null;
+    document.querySelectorAll('.card[data-play]').forEach(function(el){
+      if(!card && el.getAttribute('data-play') === row.play) card = el;
+    });
+    if(!card || card.querySelector('.result-W, .result-L, .result-P')) return;
+    var box = card.querySelector('[data-live-result]');
+    if(!box){
+      box = document.createElement('div');
+      box.setAttribute('data-live-result', '');
+      card.appendChild(box);
+    }
+    if(!graded){ box.remove(); return; }
+    var clock = game.detail ? esc(game.detail) : '';
+    if(game.final || (graded.q1 && game.q1done)){
+      var word = graded.res === 'W' ? 'WIN' : (graded.res === 'L' ? 'LOSS' : 'PUSH');
       var riskU = row.odds > 0 ? row.units : row.units * Math.abs(row.odds) / 100;
-      var pnl = res === 'W' ? (row.odds > 0 ? row.units * row.odds / 100 : row.units) : (res === 'L' ? -riskU : 0);
-      newly.push({ date: dateIso, sport: row.sport, play: row.play, units: row.units, res: res, pnl: Math.round(pnl * 100) / 100 });
-      ['today', 'd7', 'd30', 'all'].forEach(function(k){
-        var b = base[k];
-        if(res === 'W') b.w++; else if(res === 'L') b.l++; else b.p++;
-        b.pnl += pnl;
-        if(res !== 'P') b.risk += riskU;
+      var pnl = graded.res === 'W' ? (row.odds > 0 ? row.units * row.odds / 100 : row.units) : (graded.res === 'L' ? -riskU : 0);
+      box.className = 'result result-' + graded.res;
+      box.innerHTML = '<b>' + word + '</b><small>' + esc(graded.label) + '<br>' + (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + 'U</small>';
+    } else {
+      var state = graded.res === 'W' ? 'hit' : (graded.res === 'L' ? 'miss' : '');
+      var call = graded.res === 'W' ? 'covering' : (graded.res === 'L' ? 'behind' : 'on the number');
+      box.className = 'result result-live' + (state ? ' ' + state : '');
+      box.innerHTML = '<b>LIVE</b><small>' + esc(graded.label) + '<br>' + call + (clock ? '<br>' + clock : '') + '</small>';
+    }
+  }
+  function refresh(){
+    Promise.all(sports.map(function(sp){
+      return fetch(apis[sp] + '&_=' + Date.now()).then(function(r){ return r.json(); }).then(function(d){ return [sp, d.events || []]; }).catch(function(){ return [sp, []]; });
+    })).then(function(results){
+      var bySport = {};
+      results.forEach(function(pair){
+        var games = [];
+        pair[1].forEach(function(ev){
+          var comp = (ev.competitions || [{}])[0];
+          var st = ((comp.status || {}).type) || {};
+          var state = st.state || '';
+          if(state !== 'in' && state !== 'post' && !st.completed) return;
+          var g = { detail: st.shortDetail || st.detail || '', final: !!(st.completed || state === 'post'), period: (comp.status || {}).period || 0 };
+          g.q1done = g.final || g.period > 1;
+          (comp.competitors || []).forEach(function(c){
+            var t = c.team || {};
+            g[c.homeAway] = {
+              abbr: (t.abbreviation || '').toUpperCase(),
+              name: (t.displayName || '').toUpperCase(),
+              short: (t.shortDisplayName || '').toUpperCase(),
+              score: num(c.score),
+              q1: q1Value(c)
+            };
+          });
+          if(g.away && g.home && g.away.score != null && g.home.score != null) games.push(g);
+        });
+        bySport[pair[0]] = games;
       });
-    });
-    if(!newly.length) return;
-    function setKpi(tid, b){
-      var v = document.getElementById('kpi-' + tid + '-v'), m = document.getElementById('kpi-' + tid + '-m');
-      if(v){ v.textContent = (b.pnl >= 0 ? '+' : '') + b.pnl.toFixed(2) + 'U'; v.className = 'v ' + (b.pnl >= 0 ? 'pos' : 'neg'); }
-      if(m){
-        var rec = b.w + '-' + b.l + (b.p ? '-' + b.p : '');
-        var wp = (b.w + b.l) ? Math.round(100 * b.w / (b.w + b.l)) : 0;
-        var roi = b.risk ? (100 * b.pnl / b.risk).toFixed(1) : '0.0';
-        m.textContent = rec + ' · ' + wp + '% · ' + (parseFloat(roi) >= 0 ? '+' : '') + roi + '%';
+      var snap = JSON.parse(JSON.stringify(base));
+      var newly = [];
+      pending.forEach(function(row){
+        var m = (row.matchup || '').toUpperCase().match(/^\s*([A-Z0-9.\-& ]+?)\s*@\s*([A-Z0-9.\-& ]+)\s*$/);
+        if(!m) return;
+        var aq = m[1].trim(), hq = m[2].trim();
+        var game = (bySport[row.sport] || []).find(function(g){
+          var awayHit = aq === g.away.abbr || aq === g.away.short || g.away.name.indexOf(aq) >= 0;
+          var homeHit = hq === g.home.abbr || hq === g.home.short || g.home.name.indexOf(hq) >= 0;
+          return awayHit && homeHit;
+        });
+        if(!game) return;
+        var graded = gradePlay(row, game);
+        if(!graded) return;
+        var q1 = (row.market || '').indexOf('Q1') === 0;
+        graded.q1 = q1;
+        var settled = q1 ? game.q1done : game.final;
+        paint(row, game, graded);
+        if(!settled) return;
+        var riskU = row.odds > 0 ? row.units : row.units * Math.abs(row.odds) / 100;
+        var pnl = graded.res === 'W' ? (row.odds > 0 ? row.units * row.odds / 100 : row.units) : (graded.res === 'L' ? -riskU : 0);
+        newly.push({ date: dateIso, sport: row.sport, play: row.play, units: row.units, res: graded.res, pnl: Math.round(pnl * 100) / 100 });
+        ['today', 'd7', 'd30', 'all'].forEach(function(k){
+          var b = snap[k];
+          if(graded.res === 'W') b.w++; else if(graded.res === 'L') b.l++; else b.p++;
+          b.pnl += pnl;
+          if(graded.res !== 'P') b.risk += riskU;
+        });
+      });
+      function setKpi(tid, b){
+        var v = document.getElementById('kpi-' + tid + '-v'), m = document.getElementById('kpi-' + tid + '-m');
+        if(v){ v.textContent = (b.pnl >= 0 ? '+' : '') + b.pnl.toFixed(2) + 'U'; v.className = 'v ' + (b.pnl >= 0 ? 'pos' : 'neg'); }
+        if(m){
+          var rec = b.w + '-' + b.l + (b.p ? '-' + b.p : '');
+          var wp = (b.w + b.l) ? Math.round(100 * b.w / (b.w + b.l)) : 0;
+          var roi = b.risk ? (100 * b.pnl / b.risk).toFixed(1) : '0.0';
+          m.textContent = rec + ' · ' + wp + '% · ' + (parseFloat(roi) >= 0 ? '+' : '') + roi + '%';
+        }
       }
-    }
-    setKpi('d7', base.d7); setKpi('d30', base.d30); setKpi('all', base.all);
-    var avgEl = document.getElementById('kpi-avg-v');
-    if(avgEl){
-      var gn = base.all.w + base.all.l + base.all.p, ap = gn ? base.all.pnl / gn : 0;
-      avgEl.textContent = (ap >= 0 ? '+' : '') + ap.toFixed(2) + 'U';
-      avgEl.className = 'v ' + (ap >= 0 ? 'pos' : 'neg');
-    }
-    var recEl = document.getElementById('today-rec'), pnlEl = document.getElementById('today-pnl');
-    if(recEl) recEl.textContent = base.today.w + '-' + base.today.l + (base.today.p ? '-' + base.today.p : '');
-    if(pnlEl){ pnlEl.textContent = (base.today.pnl >= 0 ? '+' : '') + base.today.pnl.toFixed(2) + 'U'; pnlEl.className = base.today.pnl >= 0 ? 'pos' : 'neg'; }
-    var calCell = document.querySelector('.day.today');
-    if(calCell){
-      calCell.classList.remove('win', 'loss', 'push');
-      calCell.classList.add(base.today.pnl > 0 ? 'win' : (base.today.pnl < 0 ? 'loss' : 'push'), 'has-plays');
-      calCell.setAttribute('data-date', dateIso);
-      var pEl = calCell.querySelector('.p');
-      if(pEl) pEl.textContent = (base.today.pnl >= 0 ? '+' : '') + base.today.pnl.toFixed(1);
-    }
-    if(window.__byDate){ window.__byDate[dateIso] = (window.__byDate[dateIso] || []).concat(newly); }
-  });
+      setKpi('d7', snap.d7); setKpi('d30', snap.d30); setKpi('all', snap.all);
+      var avgEl = document.getElementById('kpi-avg-v');
+      if(avgEl){
+        var gn = snap.all.w + snap.all.l + snap.all.p, ap = gn ? snap.all.pnl / gn : 0;
+        avgEl.textContent = (ap >= 0 ? '+' : '') + ap.toFixed(2) + 'U';
+        avgEl.className = 'v ' + (ap >= 0 ? 'pos' : 'neg');
+      }
+      var recEl = document.getElementById('today-rec'), pnlEl = document.getElementById('today-pnl');
+      if(recEl) recEl.textContent = snap.today.w + '-' + snap.today.l + (snap.today.p ? '-' + snap.today.p : '');
+      if(pnlEl){ pnlEl.textContent = (snap.today.pnl >= 0 ? '+' : '') + snap.today.pnl.toFixed(2) + 'U'; pnlEl.className = snap.today.pnl >= 0 ? 'pos' : 'neg'; }
+      var calCell = document.querySelector('.day.today');
+      if(calCell && newly.length){
+        calCell.classList.remove('win', 'loss', 'push');
+        calCell.classList.add(snap.today.pnl > 0 ? 'win' : (snap.today.pnl < 0 ? 'loss' : 'push'), 'has-plays');
+        calCell.setAttribute('data-date', dateIso);
+        var pEl = calCell.querySelector('.p');
+        if(pEl) pEl.textContent = (snap.today.pnl >= 0 ? '+' : '') + snap.today.pnl.toFixed(1);
+      }
+      if(window.__byDate){
+        var kept = (window.__byDate[dateIso] || []).filter(function(g){
+          return !newly.some(function(n){ return n.play === g.play; });
+        });
+        window.__byDate[dateIso] = kept.concat(newly);
+      }
+    });
+  }
+  refresh();
+  setInterval(refresh, 20000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) refresh(); });
 })();
 </script>
   <p class="disclaimer">Shop real lines before kickoff. Skip a play if the number moves past the card.<br>18+ · For entertainment only · Not financial advice</p>

@@ -20,12 +20,18 @@ jobs:
           python-version: '3.12'
       - name: Grade completed plays
         run: |
+          python3 -c "import json, build_site; s=json.load(open('data/today-slip.json')); d=str(s.get('date') or ''); iso=d[:4]+'-'+d[4:6]+'-'+d[6:] if len(d)==8 else ''; build_site.append_slip_to_ledger(iso, s.get('slip_nfl') or [], s.get('slip_cbb') or [], s.get('slip_cfb') or []) if iso else None"
           python3 auto_grade.py
           python3 grade_props.py
       - name: Rebuild and publish if any play was graded
         run: |
           if ! git diff --quiet brand/grade-ledger.csv brand/props-ledger.csv; then
-            python3 build_site.py --cached
+            DATE=$(python3 -c "import json; print(json.load(open('data/today-slip.json')).get('date') or '')")
+            if [ -n "$DATE" ]; then
+              python3 build_site.py --cached "$DATE"
+            else
+              python3 build_site.py --cached
+            fi
             git config user.name "Form Allow Bot"
             git config user.email "bot@formallowpicks.local"
             git add brand/grade-ledger.csv brand/props-ledger.csv index.html props.html history.html

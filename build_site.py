@@ -244,6 +244,10 @@ INDEX_CSS = """
   .result-W { background:var(--win-bg); color:var(--win-tx); border:1px solid var(--win-bd); }
   .result-L { background:var(--loss-bg); color:var(--loss-tx); border:1px solid var(--loss-bd); }
   .result-P { background:var(--chip-bg); color:var(--muted); }
+  .result-live { background:var(--chip-bg); color:var(--subtext); border:1px solid var(--border); }
+  .result-live.hit { background:var(--win-bg); color:var(--win-tx); border-color:var(--win-bd); }
+  .result-live.miss { background:var(--loss-bg); color:var(--loss-tx); border-color:var(--loss-bd); }
+  .result-live b { font-size:12px; }
   .kill { border-color:var(--loss-bd); }
   .kill li { color:var(--neg); font-size:13px; margin-bottom:4px; }
   .kill ul { margin:0; padding-left:18px; }
@@ -411,8 +415,13 @@ def render_play(p, result_row=None):
             f"<div class='result result-{res}'><b>{word}</b>"
             f"<small>{html.escape(score)}<br>{pnl:+.2f}U</small></div>"
         )
+    attrs = (
+        f" data-play=\"{html.escape(slip_play_key(p), quote=True)}\""
+        f" data-matchup=\"{html.escape(p.get('matchup') or '', quote=True)}\""
+        f" data-sport=\"{html.escape((p.get('sport') or '').upper(), quote=True)}\""
+    )
     return f"""
-  <div class="card {unit_tier(p['units'])}">
+  <div class="card {unit_tier(p['units'])}"{attrs}>
     <div class="u">{p['units']:g}U<small>UNITS</small></div>
     <div class="c">
       <div class="top">{html.escape(kickoff_et(p['iso']))} · {html.escape(line_info(p))}</div>
@@ -490,8 +499,13 @@ def render_live_play(p, result_row=None):
             f"<div class='result result-{res}'><b>{word}</b>"
             f"<small>{html.escape(score)}<br>{pnl:+.2f}U</small></div>"
         )
+    attrs = (
+        f" data-play=\"{html.escape(p.get('play') or '', quote=True)}\""
+        f" data-matchup=\"{html.escape(p.get('matchup') or '', quote=True)}\""
+        f" data-sport=\"{html.escape((p.get('sport') or '').upper(), quote=True)}\""
+    )
     return f"""
-  <div class="card {unit_tier(u)}">
+  <div class="card {unit_tier(u)}"{attrs}>
     <div class="u">{u:g}U<small>UNITS</small></div>
     <div class="c">
       <div class="top">{html.escape(top)}</div>
@@ -520,8 +534,46 @@ def load_pending_today(date_iso):
     return pending
 
 
-def live_refresh_script(date_str, date_iso, stats):
-    pending = load_pending_today(date_iso)
+def watch_rows_for_card(date_iso, slip_nfl, slip_cbb, slip_cfb, live_plays):
+    """Open card plays the page should follow live, even before the ledger catches up."""
+    graded = load_today_results(date_iso)
+    rows = []
+    market_map = {'GAME': 'FG_GAME', 'Q1GAME': 'Q1_GAME', 'Q1TT': 'Q1_TT', 'SPREAD': 'SPREAD'}
+    for plays in (slip_nfl, slip_cbb, slip_cfb):
+        for p in plays or []:
+            key = slip_play_key(p)
+            if graded.get(key):
+                continue
+            odds = p.get('odds')
+            rows.append({
+                'sport': (p.get('sport') or '').strip().upper(),
+                'matchup': (p.get('matchup') or '').strip(),
+                'play': key,
+                'market': market_map.get(p.get('market'), 'FG_TT'),
+                'units': float(p.get('units') or 1.0),
+                'odds': int(odds) if odds is not None else -110,
+            })
+    for p in live_plays or []:
+        play = (p.get('play') or '').strip()
+        if not play or graded.get(play) or graded.get(f'(Live) {play}'):
+            continue
+        try:
+            odds = int(str(p.get('odds') or '-110').strip() or '-110')
+        except ValueError:
+            odds = -110
+        rows.append({
+            'sport': (p.get('sport') or '').strip().upper(),
+            'matchup': (p.get('matchup') or '').strip(),
+            'play': play,
+            'market': 'LIVE',
+            'units': float(p.get('units') or 1.0),
+            'odds': odds,
+        })
+    return rows
+
+
+def live_refresh_script(date_str, date_iso, stats, watch=None):
+    pending = watch if watch is not None else load_pending_today(date_iso)
     today_rec = stats['daily'].get(date_iso) or {'w': 0, 'l': 0, 'p': 0, 'pnl': 0.0}
     pack = lambda b: {'w': b['w'], 'l': b['l'], 'p': b['p'], 'pnl': round(b['pnl'], 4), 'risk': round(b.get('risk', 0.0), 4)}
     base = {'today': pack(today_rec), 'd7': pack(stats['d7']), 'd30': pack(stats['d30']), 'all': pack(stats)}
@@ -538,87 +590,194 @@ def live_refresh_script(date_str, date_iso, stats):
     CFB: 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates={date_str}&groups=80&limit=200'
   }};
   var sports = Array.from(new Set(pending.map(function(p){{ return p.sport; }}).filter(function(s){{ return apis[s]; }})));
-  Promise.all(sports.map(function(sp){{
-    return fetch(apis[sp]).then(function(r){{ return r.json(); }}).then(function(d){{ return [sp, d.events || []]; }}).catch(function(){{ return [sp, []]; }});
-  }})).then(function(results){{
-    var bySport = {{}};
-    results.forEach(function(pair){{
-      var finals = [];
-      pair[1].forEach(function(ev){{
-        var comp = (ev.competitions || [{{}}])[0];
-        if(!((comp.status || {{}}).type || {{}}).completed) return;
-        var g = {{}};
-        (comp.competitors || []).forEach(function(c){{
-          var t = c.team || {{}};
-          g[c.homeAway] = {{ abbr: (t.abbreviation || '').toUpperCase(), name: (t.displayName || '').toUpperCase(), score: parseFloat(c.score) }};
-        }});
-        if(g.away && g.home) finals.push(g);
-      }});
-      bySport[pair[0]] = finals;
+  function esc(s){{
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){{
+      return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c];
     }});
-    var newly = [];
-    pending.forEach(function(row){{
-      var m = (row.matchup || '').toUpperCase().match(/^\\s*([A-Z0-9.\\-& ]+?)\\s*@\\s*([A-Z0-9.\\-& ]+)\\s*$/);
-      if(!m) return;
-      var aq = m[1].trim(), hq = m[2].trim();
-      var game = (bySport[row.sport] || []).find(function(g){{
-        return (aq === g.away.abbr || g.away.name.indexOf(aq) >= 0) && (hq === g.home.abbr || g.home.name.indexOf(hq) >= 0);
-      }});
-      if(!game) return;
-      if((row.market || '').indexOf('Q1') === 0) return;
-      var play = row.play.toUpperCase(), res = null;
-      var mtt = play.match(/\\b([A-Z0-9]+)\\s+(?:TT\\s+)?([OU])\\s*(\\d+(?:\\.\\d+)?)/);
-      var mgt = play.match(/\\b([OU])\\s*(\\d+(?:\\.\\d+)?)/);
-      if((row.market === 'FG_TT' || play.indexOf('TT') >= 0) && mtt){{
-        var ta = mtt[1], side = mtt[2], line = parseFloat(mtt[3]);
-        var val = (ta === game.away.abbr || game.away.name.indexOf(ta) >= 0) ? game.away.score : ((ta === game.home.abbr || game.home.name.indexOf(ta) >= 0) ? game.home.score : null);
-        if(val !== null) res = val === line ? 'P' : ((side === 'O' && val > line) || (side === 'U' && val < line) ? 'W' : 'L');
-      }} else if((row.market === 'FG_GAME' || row.market === 'GAME') && mgt){{
-        var tot = game.away.score + game.home.score, side = mgt[1], line = parseFloat(mgt[2]);
-        res = tot === line ? 'P' : ((side === 'O' && tot > line) || (side === 'U' && tot < line) ? 'W' : 'L');
-      }}
-      if(!res) return;
+  }}
+  function num(v){{
+    var n = parseFloat(v);
+    return isFinite(n) ? n : null;
+  }}
+  function q1Value(c){{
+    var ls = c.linescores || [];
+    if(!ls.length) return null;
+    var first = ls[0];
+    return num(first && first.value != null ? first.value : first);
+  }}
+  function sideOf(game, token, q1){{
+    if(!token) return null;
+    var hit = function(t){{
+      return token === t.abbr || token === t.short || (t.name && t.name.indexOf(token) >= 0) || (t.short && t.short.indexOf(token) >= 0);
+    }};
+    var team = hit(game.away) ? game.away : (hit(game.home) ? game.home : null);
+    if(!team) return null;
+    return q1 ? team.q1 : team.score;
+  }}
+  function gradePlay(row, game){{
+    var play = (row.play || '').toUpperCase().replace(/^\\(LIVE\\)\\s*/, '');
+    var market = (row.market || '').toUpperCase();
+    var q1 = market.indexOf('Q1') === 0 || /\\b1Q\\b/.test(play);
+    if(q1 && game.away.q1 == null && game.home.q1 == null) return null;
+    var mtt = play.match(/\\b([A-Z0-9]+)\\s+(?:1Q\\s+)?(?:TT\\s+)?([OU])\\s*(\\d+(?:\\.\\d+)?)/);
+    var mgt = play.match(/\\b([OU])\\s*(\\d+(?:\\.\\d+)?)/);
+    var msp = play.match(/\\b([A-Z0-9]+)\\s+([+-]\\d+(?:\\.\\d+)?)/);
+    var val = null, line = null, side = null, label = '';
+    if((market === 'FG_TT' || market === 'Q1_TT' || play.indexOf('TT') >= 0) && mtt){{
+      side = mtt[2]; line = parseFloat(mtt[3]);
+      val = sideOf(game, mtt[1], q1);
+      label = mtt[1] + ' ' + (val == null ? '' : val);
+    }} else if((market === 'FG_GAME' || market === 'GAME' || market === 'Q1_GAME' || market === 'LIVE') && mgt && play.indexOf('TT') < 0 && !msp){{
+      side = mgt[1]; line = parseFloat(mgt[2]);
+      var a = q1 ? game.away.q1 : game.away.score, h = q1 ? game.home.q1 : game.home.score;
+      if(a == null || h == null) return null;
+      val = a + h;
+      label = game.away.abbr + ' ' + a + ', ' + game.home.abbr + ' ' + h + ' · ' + val;
+    }} else if(msp && Math.abs(parseFloat(msp[2])) < 60){{
+      var spread = parseFloat(msp[2]);
+      var mine = null, theirs = null;
+      if(msp[1] === game.away.abbr || msp[1] === game.away.short || game.away.name.indexOf(msp[1]) >= 0){{
+        mine = game.away.score; theirs = game.home.score;
+      }} else if(msp[1] === game.home.abbr || msp[1] === game.home.short || game.home.name.indexOf(msp[1]) >= 0){{
+        mine = game.home.score; theirs = game.away.score;
+      }} else return null;
+      val = mine + spread - theirs;
+      line = 0; side = 'O';
+      label = game.away.abbr + ' ' + game.away.score + ', ' + game.home.abbr + ' ' + game.home.score;
+    }} else if(mgt){{
+      side = mgt[1]; line = parseFloat(mgt[2]);
+      var aa = q1 ? game.away.q1 : game.away.score, hh = q1 ? game.home.q1 : game.home.score;
+      if(aa == null || hh == null) return null;
+      val = aa + hh;
+      label = game.away.abbr + ' ' + aa + ', ' + game.home.abbr + ' ' + hh + ' · ' + val;
+    }}
+    if(val == null || line == null || !side) return null;
+    var res = val === line ? 'P' : ((side === 'O' && val > line) || (side === 'U' && val < line) ? 'W' : 'L');
+    return {{ res: res, label: label, val: val }};
+  }}
+  function paint(row, game, graded){{
+    var card = null;
+    document.querySelectorAll('.card[data-play]').forEach(function(el){{
+      if(!card && el.getAttribute('data-play') === row.play) card = el;
+    }});
+    if(!card || card.querySelector('.result-W, .result-L, .result-P')) return;
+    var box = card.querySelector('[data-live-result]');
+    if(!box){{
+      box = document.createElement('div');
+      box.setAttribute('data-live-result', '');
+      card.appendChild(box);
+    }}
+    if(!graded){{ box.remove(); return; }}
+    var clock = game.detail ? esc(game.detail) : '';
+    if(game.final || (graded.q1 && game.q1done)){{
+      var word = graded.res === 'W' ? 'WIN' : (graded.res === 'L' ? 'LOSS' : 'PUSH');
       var riskU = row.odds > 0 ? row.units : row.units * Math.abs(row.odds) / 100;
-      var pnl = res === 'W' ? (row.odds > 0 ? row.units * row.odds / 100 : row.units) : (res === 'L' ? -riskU : 0);
-      newly.push({{ date: dateIso, sport: row.sport, play: row.play, units: row.units, res: res, pnl: Math.round(pnl * 100) / 100 }});
-      ['today', 'd7', 'd30', 'all'].forEach(function(k){{
-        var b = base[k];
-        if(res === 'W') b.w++; else if(res === 'L') b.l++; else b.p++;
-        b.pnl += pnl;
-        if(res !== 'P') b.risk += riskU;
+      var pnl = graded.res === 'W' ? (row.odds > 0 ? row.units * row.odds / 100 : row.units) : (graded.res === 'L' ? -riskU : 0);
+      box.className = 'result result-' + graded.res;
+      box.innerHTML = '<b>' + word + '</b><small>' + esc(graded.label) + '<br>' + (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + 'U</small>';
+    }} else {{
+      var state = graded.res === 'W' ? 'hit' : (graded.res === 'L' ? 'miss' : '');
+      var call = graded.res === 'W' ? 'covering' : (graded.res === 'L' ? 'behind' : 'on the number');
+      box.className = 'result result-live' + (state ? ' ' + state : '');
+      box.innerHTML = '<b>LIVE</b><small>' + esc(graded.label) + '<br>' + call + (clock ? '<br>' + clock : '') + '</small>';
+    }}
+  }}
+  function refresh(){{
+    Promise.all(sports.map(function(sp){{
+      return fetch(apis[sp] + '&_=' + Date.now()).then(function(r){{ return r.json(); }}).then(function(d){{ return [sp, d.events || []]; }}).catch(function(){{ return [sp, []]; }});
+    }})).then(function(results){{
+      var bySport = {{}};
+      results.forEach(function(pair){{
+        var games = [];
+        pair[1].forEach(function(ev){{
+          var comp = (ev.competitions || [{{}}])[0];
+          var st = ((comp.status || {{}}).type) || {{}};
+          var state = st.state || '';
+          if(state !== 'in' && state !== 'post' && !st.completed) return;
+          var g = {{ detail: st.shortDetail || st.detail || '', final: !!(st.completed || state === 'post'), period: (comp.status || {{}}).period || 0 }};
+          g.q1done = g.final || g.period > 1;
+          (comp.competitors || []).forEach(function(c){{
+            var t = c.team || {{}};
+            g[c.homeAway] = {{
+              abbr: (t.abbreviation || '').toUpperCase(),
+              name: (t.displayName || '').toUpperCase(),
+              short: (t.shortDisplayName || '').toUpperCase(),
+              score: num(c.score),
+              q1: q1Value(c)
+            }};
+          }});
+          if(g.away && g.home && g.away.score != null && g.home.score != null) games.push(g);
+        }});
+        bySport[pair[0]] = games;
       }});
-    }});
-    if(!newly.length) return;
-    function setKpi(tid, b){{
-      var v = document.getElementById('kpi-' + tid + '-v'), m = document.getElementById('kpi-' + tid + '-m');
-      if(v){{ v.textContent = (b.pnl >= 0 ? '+' : '') + b.pnl.toFixed(2) + 'U'; v.className = 'v ' + (b.pnl >= 0 ? 'pos' : 'neg'); }}
-      if(m){{
-        var rec = b.w + '-' + b.l + (b.p ? '-' + b.p : '');
-        var wp = (b.w + b.l) ? Math.round(100 * b.w / (b.w + b.l)) : 0;
-        var roi = b.risk ? (100 * b.pnl / b.risk).toFixed(1) : '0.0';
-        m.textContent = rec + ' · ' + wp + '% · ' + (parseFloat(roi) >= 0 ? '+' : '') + roi + '%';
+      var snap = JSON.parse(JSON.stringify(base));
+      var newly = [];
+      pending.forEach(function(row){{
+        var m = (row.matchup || '').toUpperCase().match(/^\\s*([A-Z0-9.\\-& ]+?)\\s*@\\s*([A-Z0-9.\\-& ]+)\\s*$/);
+        if(!m) return;
+        var aq = m[1].trim(), hq = m[2].trim();
+        var game = (bySport[row.sport] || []).find(function(g){{
+          var awayHit = aq === g.away.abbr || aq === g.away.short || g.away.name.indexOf(aq) >= 0;
+          var homeHit = hq === g.home.abbr || hq === g.home.short || g.home.name.indexOf(hq) >= 0;
+          return awayHit && homeHit;
+        }});
+        if(!game) return;
+        var graded = gradePlay(row, game);
+        if(!graded) return;
+        var q1 = (row.market || '').indexOf('Q1') === 0;
+        graded.q1 = q1;
+        var settled = q1 ? game.q1done : game.final;
+        paint(row, game, graded);
+        if(!settled) return;
+        var riskU = row.odds > 0 ? row.units : row.units * Math.abs(row.odds) / 100;
+        var pnl = graded.res === 'W' ? (row.odds > 0 ? row.units * row.odds / 100 : row.units) : (graded.res === 'L' ? -riskU : 0);
+        newly.push({{ date: dateIso, sport: row.sport, play: row.play, units: row.units, res: graded.res, pnl: Math.round(pnl * 100) / 100 }});
+        ['today', 'd7', 'd30', 'all'].forEach(function(k){{
+          var b = snap[k];
+          if(graded.res === 'W') b.w++; else if(graded.res === 'L') b.l++; else b.p++;
+          b.pnl += pnl;
+          if(graded.res !== 'P') b.risk += riskU;
+        }});
+      }});
+      function setKpi(tid, b){{
+        var v = document.getElementById('kpi-' + tid + '-v'), m = document.getElementById('kpi-' + tid + '-m');
+        if(v){{ v.textContent = (b.pnl >= 0 ? '+' : '') + b.pnl.toFixed(2) + 'U'; v.className = 'v ' + (b.pnl >= 0 ? 'pos' : 'neg'); }}
+        if(m){{
+          var rec = b.w + '-' + b.l + (b.p ? '-' + b.p : '');
+          var wp = (b.w + b.l) ? Math.round(100 * b.w / (b.w + b.l)) : 0;
+          var roi = b.risk ? (100 * b.pnl / b.risk).toFixed(1) : '0.0';
+          m.textContent = rec + ' · ' + wp + '% · ' + (parseFloat(roi) >= 0 ? '+' : '') + roi + '%';
+        }}
       }}
-    }}
-    setKpi('d7', base.d7); setKpi('d30', base.d30); setKpi('all', base.all);
-    var avgEl = document.getElementById('kpi-avg-v');
-    if(avgEl){{
-      var gn = base.all.w + base.all.l + base.all.p, ap = gn ? base.all.pnl / gn : 0;
-      avgEl.textContent = (ap >= 0 ? '+' : '') + ap.toFixed(2) + 'U';
-      avgEl.className = 'v ' + (ap >= 0 ? 'pos' : 'neg');
-    }}
-    var recEl = document.getElementById('today-rec'), pnlEl = document.getElementById('today-pnl');
-    if(recEl) recEl.textContent = base.today.w + '-' + base.today.l + (base.today.p ? '-' + base.today.p : '');
-    if(pnlEl){{ pnlEl.textContent = (base.today.pnl >= 0 ? '+' : '') + base.today.pnl.toFixed(2) + 'U'; pnlEl.className = base.today.pnl >= 0 ? 'pos' : 'neg'; }}
-    var calCell = document.querySelector('.day.today');
-    if(calCell){{
-      calCell.classList.remove('win', 'loss', 'push');
-      calCell.classList.add(base.today.pnl > 0 ? 'win' : (base.today.pnl < 0 ? 'loss' : 'push'), 'has-plays');
-      calCell.setAttribute('data-date', dateIso);
-      var pEl = calCell.querySelector('.p');
-      if(pEl) pEl.textContent = (base.today.pnl >= 0 ? '+' : '') + base.today.pnl.toFixed(1);
-    }}
-    if(window.__byDate){{ window.__byDate[dateIso] = (window.__byDate[dateIso] || []).concat(newly); }}
-  }});
+      setKpi('d7', snap.d7); setKpi('d30', snap.d30); setKpi('all', snap.all);
+      var avgEl = document.getElementById('kpi-avg-v');
+      if(avgEl){{
+        var gn = snap.all.w + snap.all.l + snap.all.p, ap = gn ? snap.all.pnl / gn : 0;
+        avgEl.textContent = (ap >= 0 ? '+' : '') + ap.toFixed(2) + 'U';
+        avgEl.className = 'v ' + (ap >= 0 ? 'pos' : 'neg');
+      }}
+      var recEl = document.getElementById('today-rec'), pnlEl = document.getElementById('today-pnl');
+      if(recEl) recEl.textContent = snap.today.w + '-' + snap.today.l + (snap.today.p ? '-' + snap.today.p : '');
+      if(pnlEl){{ pnlEl.textContent = (snap.today.pnl >= 0 ? '+' : '') + snap.today.pnl.toFixed(2) + 'U'; pnlEl.className = snap.today.pnl >= 0 ? 'pos' : 'neg'; }}
+      var calCell = document.querySelector('.day.today');
+      if(calCell && newly.length){{
+        calCell.classList.remove('win', 'loss', 'push');
+        calCell.classList.add(snap.today.pnl > 0 ? 'win' : (snap.today.pnl < 0 ? 'loss' : 'push'), 'has-plays');
+        calCell.setAttribute('data-date', dateIso);
+        var pEl = calCell.querySelector('.p');
+        if(pEl) pEl.textContent = (snap.today.pnl >= 0 ? '+' : '') + snap.today.pnl.toFixed(1);
+      }}
+      if(window.__byDate){{
+        var kept = (window.__byDate[dateIso] || []).filter(function(g){{
+          return !newly.some(function(n){{ return n.play === g.play; }});
+        }});
+        window.__byDate[dateIso] = kept.concat(newly);
+      }}
+    }});
+  }}
+  refresh();
+  setInterval(refresh, 20000);
+  document.addEventListener('visibilitychange', function(){{ if(!document.hidden) refresh(); }});
 }})();
 </script>"""
 
@@ -741,9 +900,11 @@ def build_index(date_str, updated_str, slip_nfl, slip_cbb, slip_cfb, killed, sta
         f"</div>"
     )
 
-    live_grade_js = live_refresh_script(date_str, date_iso, stats)
-
     today_results = load_today_results(date_iso)
+    live_grade_js = live_refresh_script(
+        date_str, date_iso, stats,
+        watch_rows_for_card(date_iso, slip_nfl, slip_cbb, slip_cfb, live_plays),
+    )
 
     def section(title, sp, plays, empty):
         body = ''.join(render_play(p, today_results.get(slip_play_key(p))) for p in sorted(plays, key=by_units)) or f"<div class='empty'>{empty}</div>"
@@ -1313,6 +1474,9 @@ def main():
                 slip_cfb = cached.get('slip_cfb', [])
                 killed = cached.get('killed', [])
                 loaded_cache = True
+                # Cached rebuilds still have to put the posted card on the ledger,
+                # or the grade job has nothing to settle while games are finishing.
+                append_slip_to_ledger(date_iso, slip_nfl, slip_cbb, slip_cfb)
         except Exception:
             pass
 
