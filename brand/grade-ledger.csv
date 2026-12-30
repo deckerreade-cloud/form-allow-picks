@@ -247,3 +247,8 @@ date,sport,matchup,play,market,units,odds,result,pnl_units,h2h_note,notes
 2026-12-29,CBB,IONA @ MRMK,IONA TT O62.0,FG_TT,1.5,-110,L,-1.65,H2H 2/3 agree → +0.5U,"5/6+3/4; blend 69.7 gap +7.7; score IONA 61, MRMK 64, total 125"
 2026-12-29,CBB,COPP @ UMBC,COPP TT U65.5,FG_TT,0.5,-110,L,-0.55,H2H 1/3 fight → -0.5U,"6/6+3/5; blend 57.8 gap +7.7; score COPP 75, UMBC 63, total 138"
 2026-12-29,CBB,MRST @ MSM,MSM TT O61.5,FG_TT,2,-110,W,2,H2H 2/4 mixed,"4/5+5/6; blend 71.5 gap +10.0; score MRST 66, MSM 71, total 137"
+2026-12-30,CBB,IUIN @ NKU,IUIN TT U79.0,FG_TT,2.5,-110,,,H2H 3/4 agree → +0.5U,5/6+5/6; blend 67.8 gap +11.2
+2026-12-30,CBB,ETSU @ MER,ETSU TT U76.5,FG_TT,2,-110,,,H2H 3/4 agree → +0.5U,5/5+4/4; blend 62.9 gap +13.6
+2026-12-30,CBB,AKR @ MASS,AKR TT U78.0,FG_TT,1.5,-110,,,H2H n=1 (cite only),4/5+5/6; blend 65.2 gap +12.8
+2026-12-30,CBB,MORE @ UTM,UTM TT O76.5,FG_TT,1,-110,,,H2H 0/4 strong fight → 1U cap,5/6+5/6; blend 90.9 gap +14.4
+2026-12-30,CFB,LOU @ AUB,LOU @ AUB O49.5,FG_GAME,2,-110,,,no H2H,4/6+5/6; blend 57.0 gap +7.5
