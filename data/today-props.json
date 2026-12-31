@@ -1,35 +1,81 @@
 {
-  "date": "20261230",
+  "date": "20261231",
   "status": "ok",
   "sport_status": {
-    "NFL": "no_games",
+    "NFL": "ok",
     "CFB": "ok"
   },
-  "plays": [],
+  "plays": [
+    {
+      "odds": -102,
+      "sport": "NFL",
+      "player": "Ja'Kobi Lane",
+      "pos": "WR",
+      "pos_grp": "WR",
+      "team_name": "Baltimore Ravens",
+      "opp_name": "Cincinnati Bengals",
+      "aname": "Baltimore Ravens",
+      "hname": "Cincinnati Bengals",
+      "iso": "2027-01-01T01:15Z",
+      "market": "Receptions",
+      "side": "U",
+      "line": 3.5,
+      "oh": 4,
+      "no": 6,
+      "avg": 2.5,
+      "def_rank": 15,
+      "def_n": 32,
+      "def_allowed": 10.5,
+      "def_label": "catches",
+      "strength": 0.55,
+      "proj": 2.4,
+      "gap": 1.1,
+      "norm_gap": 1.3863851992409864,
+      "book": "DraftKings",
+      "inj_status": "",
+      "h2h": [
+        "2026-10-25 3"
+      ],
+      "h2h_note": "H2H n=1 (cite only)",
+      "inj_adj": -0.25,
+      "inj_notes": [
+        "CIN CB Dax Hill Out \u2192 weaker coverage -0.25U"
+      ],
+      "units": 0.25
+    }
+  ],
   "killed": [],
   "diag": {
+    "NFL": {
+      "events_on_date": [
+        "Baltimore Ravens @ Cincinnati Bengals"
+      ],
+      "bookmakers": 6,
+      "raw_props": 38,
+      "matched": 36,
+      "with_l6": 34,
+      "unmatched_sample": [
+        "Matthew Hibner",
+        "Matthew Hibner"
+      ],
+      "candidates": 1
+    },
+    "credits_remaining": "143",
     "CFB": {
       "events_on_date": [
-        "Louisville Cardinals @ Auburn Tigers",
-        "Penn State Nittany Lions @ Kentucky Wildcats",
-        "Miami Hurricanes @ Utah Utes"
+        "Florida Gators @ Nebraska Cornhuskers",
+        "SMU Mustangs @ UCLA Bruins",
+        "USC Trojans @ Ole Miss Rebels",
+        "Baylor Bears @ Missouri Tigers"
       ],
-      "bookmakers": 9,
-      "raw_props": 73,
-      "matched": 48,
-      "with_l6": 46,
+      "bookmakers": 7,
+      "raw_props": 31,
+      "matched": 30,
+      "with_l6": 30,
       "unmatched_sample": [
-        "Byrum Brown",
-        "TreyShun Hurry",
-        "Chas Nimrod",
-        "Keshaun Singleton",
-        "DeShawn Spencer",
-        "Jackson Voth",
-        "Lawayne McCoy",
-        "Lawayne McCoy"
+        "Matt Zollers"
       ],
       "candidates": 0
-    },
-    "credits_remaining": "172"
+    }
   }
 }
