@@ -40,14 +40,32 @@ def fetch_scoreboard(sport, date_str):
         return []
 
 
+def _period_points(linescores, index):
+    if len(linescores) <= index:
+        return None
+    try:
+        return float(linescores[index].get('value'))
+    except (TypeError, ValueError, AttributeError):
+        return None
+
+
 def extract_finals(events):
+    """Completed games, plus games whose first half is already over.
+
+    A first-half bet can settle at halftime. Full-game bets still wait for the final.
+    """
     finals = []
     for ev in events:
         comp = (ev.get('competitions') or [{}])[0]
-        status = (comp.get('status') or {}).get('type') or {}
-        if not status.get('completed'):
+        status_block = comp.get('status') or {}
+        status = status_block.get('type') or {}
+        completed = bool(status.get('completed'))
+        period = status_block.get('period') or 0
+        detail = f"{status.get('detail') or ''} {status.get('name') or ''}".upper()
+        half_done = completed or period > 2 or 'HALFTIME' in detail
+        if not completed and not half_done:
             continue
-        teams = {}
+        teams = {'final': completed}
         for c in comp.get('competitors', []):
             ha = c.get('homeAway')
             t = c.get('team') or {}
@@ -56,16 +74,16 @@ def extract_finals(events):
             except (TypeError, ValueError):
                 continue
             ls = c.get('linescores') or []
-            try:
-                q1 = float(ls[0].get('value')) if ls else None
-            except (TypeError, ValueError):
-                q1 = None
+            q1 = _period_points(ls, 0)
+            q2 = _period_points(ls, 1)
+            h1 = (q1 + q2) if q1 is not None and q2 is not None else None
             teams[ha] = {
                 'abbr': (t.get('abbreviation') or '').upper(),
                 'name': (t.get('displayName') or '').upper(),
                 'short': (t.get('shortDisplayName') or '').upper(),
                 'score': sc,
                 'q1': q1,
+                'h1': h1,
             }
         if 'away' in teams and 'home' in teams:
             finals.append(teams)
@@ -105,6 +123,28 @@ def grade_row(row, game):
     market = (row.get('market') or '').strip().upper()
     a, h = game['away'], game['home']
     total_pts = a['score'] + h['score']
+    play_u = play.upper()
+
+    # First-half markets settle once the half is over, even if the game is still going.
+    if market == 'H1_TT' or '1H' in play_u:
+        if a.get('h1') is None or h.get('h1') is None:
+            return None
+        m_h = re.search(r'\b([A-Z0-9]+)\s+1H\s+TT\s+([OU])\s*(\d+(?:\.\d+)?)', play_u)
+        if not m_h:
+            return None
+        team_abbr, side, line = m_h.group(1), m_h.group(2), float(m_h.group(3))
+        if team_abbr == a['abbr'] or team_abbr in a['name']:
+            val = a['h1']
+        elif team_abbr == h['abbr'] or team_abbr in h['name']:
+            val = h['h1']
+        else:
+            return None
+        if val == line:
+            return 'P'
+        return 'W' if ((side == 'O' and val > line) or (side == 'U' and val < line)) else 'L'
+
+    if not game.get('final', True):
+        return None
 
     # 0. 1st-quarter markets: "LAR 1Q TT U3.5" (Q1_TT), "LAR @ SEA 1Q U7.5" (Q1_GAME)
     if market in ('Q1_TT', 'Q1_GAME'):
@@ -214,14 +254,24 @@ def main():
         r['pnl_units'] = f"{pnl:g}"
         a, h = game['away'], game['home']
         market = (r.get('market') or '').strip().upper()
-        if market.startswith('Q1') and a.get('q1') is not None and h.get('q1') is not None:
+        if (market == 'H1_TT' or '1H' in (r.get('play') or '').upper()) and a.get('h1') is not None and h.get('h1') is not None:
+            away_pts, home_pts = a['h1'], h['h1']
+            score_note = (
+                f"score 1H {a['abbr']} {away_pts:g}, {h['abbr']} {home_pts:g}, "
+                f"total {away_pts + home_pts:g}"
+            )
+        elif market.startswith('Q1') and a.get('q1') is not None and h.get('q1') is not None:
             away_pts, home_pts = a['q1'], h['q1']
+            score_note = (
+                f"score {a['abbr']} {away_pts:g}, {h['abbr']} {home_pts:g}, "
+                f"total {away_pts + home_pts:g}"
+            )
         else:
             away_pts, home_pts = a['score'], h['score']
-        score_note = (
-            f"score {a['abbr']} {away_pts:g}, {h['abbr']} {home_pts:g}, "
-            f"total {away_pts + home_pts:g}"
-        )
+            score_note = (
+                f"score {a['abbr']} {away_pts:g}, {h['abbr']} {home_pts:g}, "
+                f"total {away_pts + home_pts:g}"
+            )
         notes = (r.get('notes') or '').strip()
         if 'score ' not in notes:
             r['notes'] = f"{notes}; {score_note}" if notes else score_note

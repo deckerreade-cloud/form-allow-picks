@@ -601,31 +601,42 @@ def live_refresh_script(date_str, date_iso, stats, watch=None):
     var first = ls[0];
     return num(first && first.value != null ? first.value : first);
   }}
-  function sideOf(game, token, q1){{
+  function h1Value(c){{
+    var ls = c.linescores || [];
+    if(ls.length < 2) return null;
+    var q1 = num(ls[0] && ls[0].value != null ? ls[0].value : ls[0]);
+    var q2 = num(ls[1] && ls[1].value != null ? ls[1].value : ls[1]);
+    if(q1 == null || q2 == null) return null;
+    return q1 + q2;
+  }}
+  function sideOf(game, token, q1, h1){{
     if(!token) return null;
     var hit = function(t){{
       return token === t.abbr || token === t.short || (t.name && t.name.indexOf(token) >= 0) || (t.short && t.short.indexOf(token) >= 0);
     }};
     var team = hit(game.away) ? game.away : (hit(game.home) ? game.home : null);
     if(!team) return null;
+    if(h1) return team.h1;
     return q1 ? team.q1 : team.score;
   }}
   function gradePlay(row, game){{
     var play = (row.play || '').toUpperCase().replace(/^\\(LIVE\\)\\s*/, '');
     var market = (row.market || '').toUpperCase();
-    var q1 = market.indexOf('Q1') === 0 || /\\b1Q\\b/.test(play);
+    var h1 = market.indexOf('H1') === 0 || /\\b1H\\b/.test(play);
+    var q1 = !h1 && (market.indexOf('Q1') === 0 || /\\b1Q\\b/.test(play));
+    if(h1 && game.away.h1 == null && game.home.h1 == null) return null;
     if(q1 && game.away.q1 == null && game.home.q1 == null) return null;
-    var mtt = play.match(/\\b([A-Z0-9]+)\\s+(?:1Q\\s+)?(?:TT\\s+)?([OU])\\s*(\\d+(?:\\.\\d+)?)/);
+    var mtt = play.match(/\\b([A-Z0-9]+)\\s+(?:1Q\\s+|1H\\s+)?(?:TT\\s+)?([OU])\\s*(\\d+(?:\\.\\d+)?)/);
     var mgt = play.match(/\\b([OU])\\s*(\\d+(?:\\.\\d+)?)/);
     var msp = play.match(/\\b([A-Z0-9]+)\\s+([+-]\\d+(?:\\.\\d+)?)/);
     var val = null, line = null, side = null, label = '';
-    if((market === 'FG_TT' || market === 'Q1_TT' || play.indexOf('TT') >= 0) && mtt){{
+    if((market === 'FG_TT' || market === 'Q1_TT' || market === 'H1_TT' || play.indexOf('TT') >= 0) && mtt){{
       side = mtt[2]; line = parseFloat(mtt[3]);
-      val = sideOf(game, mtt[1], q1);
+      val = sideOf(game, mtt[1], q1, h1);
       label = mtt[1] + ' ' + (val == null ? '' : val);
     }} else if((market === 'FG_GAME' || market === 'GAME' || market === 'Q1_GAME' || market === 'LIVE') && mgt && play.indexOf('TT') < 0 && !msp){{
       side = mgt[1]; line = parseFloat(mgt[2]);
-      var a = q1 ? game.away.q1 : game.away.score, h = q1 ? game.home.q1 : game.home.score;
+      var a = h1 ? game.away.h1 : (q1 ? game.away.q1 : game.away.score), h = h1 ? game.home.h1 : (q1 ? game.home.q1 : game.home.score);
       if(a == null || h == null) return null;
       val = a + h;
       label = game.away.abbr + ' ' + a + ', ' + game.home.abbr + ' ' + h + ' · ' + val;
@@ -642,7 +653,7 @@ def live_refresh_script(date_str, date_iso, stats, watch=None):
       label = game.away.abbr + ' ' + game.away.score + ', ' + game.home.abbr + ' ' + game.home.score;
     }} else if(mgt){{
       side = mgt[1]; line = parseFloat(mgt[2]);
-      var aa = q1 ? game.away.q1 : game.away.score, hh = q1 ? game.home.q1 : game.home.score;
+      var aa = h1 ? game.away.h1 : (q1 ? game.away.q1 : game.away.score), hh = h1 ? game.home.h1 : (q1 ? game.home.q1 : game.home.score);
       if(aa == null || hh == null) return null;
       val = aa + hh;
       label = game.away.abbr + ' ' + aa + ', ' + game.home.abbr + ' ' + hh + ' · ' + val;
@@ -650,8 +661,8 @@ def live_refresh_script(date_str, date_iso, stats, watch=None):
     if(val == null || line == null || !side) return null;
     var totalPlay = market !== 'SPREAD' && (market.indexOf('TT') >= 0 || market.indexOf('GAME') >= 0 || play.indexOf('TT') >= 0 || /\\b[OU]\\s*\\d/.test(play));
     if(totalPlay){{
-      var sa = q1 ? game.away.q1 : game.away.score, sh = q1 ? game.home.q1 : game.home.score;
-      if(sa != null && sh != null) label = game.away.abbr + ' ' + sa + ', ' + game.home.abbr + ' ' + sh + ', total ' + (sa + sh);
+      var sa = h1 ? game.away.h1 : (q1 ? game.away.q1 : game.away.score), sh = h1 ? game.home.h1 : (q1 ? game.home.q1 : game.home.score);
+      if(sa != null && sh != null) label = (h1 ? '1H ' : '') + game.away.abbr + ' ' + sa + ', ' + game.home.abbr + ' ' + sh + ', total ' + (sa + sh);
     }}
     var res = val === line ? 'P' : ((side === 'O' && val > line) || (side === 'U' && val < line) ? 'W' : 'L');
     return {{ res: res, label: label, val: val }};
@@ -687,9 +698,11 @@ def live_refresh_script(date_str, date_iso, stats, watch=None):
           var state = st.state || '';
           var final = !!(st.completed || state === 'post');
           var period = (comp.status || {{}}).period || 0;
+          var detail = String(st.shortDetail || st.detail || st.name || '');
           if(!final && !(state === 'in' && period > 1)) return;
-          var g = {{ detail: st.shortDetail || st.detail || '', final: final, period: period }};
+          var g = {{ detail: detail, final: final, period: period }};
           g.q1done = g.final || g.period > 1;
+          g.h1done = g.final || g.period > 2 || /half/i.test(detail);
           (comp.competitors || []).forEach(function(c){{
             var t = c.team || {{}};
             g[c.homeAway] = {{
@@ -697,7 +710,8 @@ def live_refresh_script(date_str, date_iso, stats, watch=None):
               name: (t.displayName || '').toUpperCase(),
               short: (t.shortDisplayName || '').toUpperCase(),
               score: num(c.score),
-              q1: q1Value(c)
+              q1: q1Value(c),
+              h1: h1Value(c)
             }};
           }});
           if(g.away && g.home && g.away.score != null && g.home.score != null) games.push(g);
@@ -718,8 +732,9 @@ def live_refresh_script(date_str, date_iso, stats, watch=None):
         if(!game) return;
         var graded = gradePlay(row, game);
         if(!graded) return;
-        var q1 = (row.market || '').indexOf('Q1') === 0;
-        var settled = q1 ? game.q1done : game.final;
+        var q1 = (row.market || '').indexOf('Q1') === 0 || /\\b1Q\\b/.test(row.play || '');
+        var h1 = (row.market || '').indexOf('H1') === 0 || /\\b1H\\b/.test(row.play || '');
+        var settled = h1 ? game.h1done : (q1 ? game.q1done : game.final);
         if(!settled) return;
         paint(row, game, graded);
         var riskU = row.odds > 0 ? row.units : row.units * Math.abs(row.odds) / 100;

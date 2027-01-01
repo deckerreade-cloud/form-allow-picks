@@ -18,5 +18,25 @@
     "units": 1.0,
     "odds": "-115",
     "note": "User play. Price given as about -115. Not a model card play."
+  },
+  {
+    "date": "2026-12-31",
+    "time_et": "",
+    "sport": "CFB",
+    "matchup": "FLA @ NEB",
+    "play": "NEB +2.5",
+    "units": 0.5,
+    "odds": "+720",
+    "note": "Live bet. Nebraska +2.5 at +720."
+  },
+  {
+    "date": "2026-12-31",
+    "time_et": "",
+    "sport": "NFL",
+    "matchup": "BAL @ CIN",
+    "play": "BAL 1H TT O9.5",
+    "units": 1.0,
+    "odds": "-118",
+    "note": "User play. Baltimore first-half team total over 9.5 at -118."
   }
 ]
