@@ -252,11 +252,11 @@ date,sport,matchup,play,market,units,odds,result,pnl_units,h2h_note,notes
 2026-12-30,CBB,AKR @ MASS,AKR TT U78.0,FG_TT,1.5,-110,L,-1.65,H2H n=1 (cite only),"4/5+5/6; blend 65.2 gap +12.8; score AKR 81, MASS 70, total 151"
 2026-12-30,CBB,MORE @ UTM,UTM TT O76.5,FG_TT,1,-110,W,1,H2H 0/4 strong fight → 1U cap,"5/6+5/6; blend 90.9 gap +14.4; score MORE 67, UTM 84, total 151"
 2026-12-30,CFB,LOU @ AUB,LOU @ AUB O49.5,FG_GAME,2,-110,W,2,no H2H,"4/6+5/6; blend 57.0 gap +7.5; score LOU 17, AUB 61, total 78"
-2026-12-31,CBB,UNA @ BELL,BELL TT O74.5,FG_TT,2.5,-110,,,H2H 1/4 fight → -0.5U,5/6+6/6; blend 85.4 gap +10.9
+2026-12-31,CBB,UNA @ BELL,BELL TT O74.5,FG_TT,2.5,-110,L,-2.75,H2H 1/4 fight → -0.5U,"5/6+6/6; blend 85.4 gap +10.9; score UNA 73, BELL 63, total 136"
 2026-12-31,CBB,CONN @ BTLR,BTLR TT O69.5,FG_TT,2,-110,,,H2H 3/4 agree → +0.5U,6/6+4/4; blend 80.3 gap +10.8
-2026-12-31,CBB,UNCO @ MONT,MONT TT O74.5,FG_TT,1.5,-110,,,H2H 3/4 agree → +0.5U,3/5+6/6; blend 84.6 gap +10.1
-2026-12-31,CBB,TROY @ APP,APP TT O73.0,FG_TT,1,-110,,,H2H 0/3 strong fight → 1U cap,5/6+4/4; blend 82.3 gap +9.3
-2026-12-31,CBB,SEMO @ EIU,EIU TT O67.5,FG_TT,3,-110,,,H2H 2/4 mixed,5/6+6/6; blend 83.2 gap +15.8
-2026-12-31,CBB,EKU @ UWF,EKU TT U73.5,FG_TT,1.5,-110,,,no H2H,4/5+5/6; blend 64.4 gap +9.1
-2026-12-31,CFB,USC @ MISS,USC @ MISS U68.5,FG_GAME,3,-110,,,no H2H,6/6+5/6; blend 53.5 gap +15.0
+2026-12-31,CBB,UNCO @ MONT,MONT TT O74.5,FG_TT,1.5,-110,W,1.5,H2H 3/4 agree → +0.5U,"3/5+6/6; blend 84.6 gap +10.1; score UNCO 71, MONT 80, total 151"
+2026-12-31,CBB,TROY @ APP,APP TT O73.0,FG_TT,1,-110,W,1,H2H 0/3 strong fight → 1U cap,"5/6+4/4; blend 82.3 gap +9.3; score TROY 85, APP 75, total 160"
+2026-12-31,CBB,SEMO @ EIU,EIU TT O67.5,FG_TT,3,-110,L,-3.3,H2H 2/4 mixed,"5/6+6/6; blend 83.2 gap +15.8; score SEMO 88, EIU 64, total 152"
+2026-12-31,CBB,EKU @ UWF,EKU TT U73.5,FG_TT,1.5,-110,W,1.5,no H2H,"4/5+5/6; blend 64.4 gap +9.1; score EKU 70, UWF 69, total 139"
+2026-12-31,CFB,USC @ MISS,USC @ MISS U68.5,FG_GAME,3,-110,W,3,no H2H,"6/6+5/6; blend 53.5 gap +15.0; score USC 24, MISS 35, total 59"
 2026-12-31,CFB,BAY @ MIZ,BAY @ MIZ O42.5,FG_GAME,0.5,-110,,,no H2H,4/6+4/6; blend 49.8 gap +7.3
