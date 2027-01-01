@@ -264,4 +264,4 @@ date,sport,matchup,play,market,units,odds,result,pnl_units,h2h_note,notes
 2026-12-31,NFL,BAL @ CIN,BAL 1H TT O9.5,H1_TT,1,-118,W,1,,"user play; 1U at -118; score 1H BAL 17, CIN 17, total 34"
 2027-01-01,CBB,FAIR @ RID,FAIR TT U75.0,FG_TT,2,-110,,,H2H 2/4 mixed,6/6+4/4; blend 62.7 gap +12.3
 2027-01-01,CBB,UIC @ BEL,BEL TT O67.5,FG_TT,2,-110,,,H2H 4/4 agree → +0.5U,5/6+4/5; blend 73.1 gap +5.6
-2027-01-01,CBB,IONA @ SIE,SIE TT U86.0,FG_TT,1.5,-110,,,H2H 4/4 agree → +0.5U,3/5+6/6; blend 80.5 gap +5.5
+2027-01-01,CBB,IONA @ SIE,SIE TT U86.0,FG_TT,1.5,-110,W,1.5,H2H 4/4 agree → +0.5U,"3/5+6/6; blend 80.5 gap +5.5; score IONA 71, SIE 84, total 155"
